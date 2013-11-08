@@ -1,0 +1,288 @@
+
+<T3DataStructure>
+    <meta>
+        <langDisable>1</langDisable>
+        <!--  <langChildren>1</langChildren>!-->
+    </meta>
+    <sheets>
+        <bib_general>
+            <ROOT>
+                <TCEforms>
+                    <sheetTitle>Content Selection</sheetTitle>
+                    <cshFile>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_csh_flexform.xml</cshFile>
+                </TCEforms>
+                <type>array</type>
+                <el>
+                    <settings.bib_content_key>
+                        <TCEforms>
+                            <label>Select content source</label>
+                            <config>
+                                <type>select</type>
+                                <items>
+                                    <numIndex index="0" type="array">
+                                        <numIndex index="0">user</numIndex>
+                                        <numIndex index="1">user</numIndex>
+                                    </numIndex>
+                                    <numIndex index="1" type="array">
+                                        <numIndex index="0">group</numIndex>
+                                        <numIndex index="1">group</numIndex>                                            
+                                    </numIndex>
+                                    <numIndex index="2" type="array">
+                                        <numIndex index="0">viewable</numIndex>
+                                        <numIndex index="1">viewable</numIndex>
+                                    </numIndex>
+                                </items>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_content_key>
+                    <settings.bib_content_value>
+                        <TCEforms>
+                            <label>Insert the id of user, group or viewable source </label>
+                            <config>
+                                <type>input</type>
+                                <size>30</size>
+                                <max>255</max>
+                                <default></default>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_content_value>
+                    <settings.bib_tags>
+                        <TCEforms>
+                            <label>Select content via tags (space separated)</label>
+                            <config>
+                                <type>input</type>
+                                <size>30</size>
+                                <max>255</max>
+                                <default></default>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_tags>
+                    
+                    <settings.bib_search>
+                        <TCEforms>
+                            <label>Select content fulltext search</label>
+                            <config>
+                                <type>input</type>
+                                <size>30</size>
+                                <max>255</max>
+                                <default></default>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_search>
+                    <settings.bib_maxcount>
+                        <TCEforms>
+                            <label>Maximum number of publications</label>
+                            <config>
+                                <type>input</type>
+                                <size>6</size>
+                                <max>4</max>
+                                <default>100</default>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_maxcount>
+                    <settings.bib_custom_api_query>
+                        <TCEforms>
+                            <label>Alternatively, define your own BibSonomy/PUMA API query to fetch a set of publications.\n(Ignores previous settings!)</label>
+                            <config>
+                                <type>input</type>
+                                <size>55</size>
+                                <max>255</max>
+                                <default></default>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_custom_api_query>
+                    <settings.bib_custom_csl_source>
+                        <TCEforms>
+                            <label>Or, if you want to use a different source (than BibSonomy) for publications, you can type in an custom url.\n(Ignores previous settings and settings in Login tab!)</label>
+                            <config>
+                                <type>input</type>
+                                <size>45</size>
+                                <max>255</max>
+                                <default>http://</default>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_custom_csl_source>
+                </el>
+            </ROOT>
+        </bib_general>
+        <bib_layout>
+            <ROOT>
+                <TCEforms>
+                    <sheetTitle>Layout</sheetTitle>
+                    <cshFile>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_csh_flexform.xml</cshFile>
+                </TCEforms>
+                <type>array</type>
+                <el>                  
+                    <settings.bib_stylesheet>
+                        <TCEforms>
+                            <label>Select citation style...</label>
+                            <config>
+                                <type>select</type>
+                                <itemsProcFunc>Tx_ExtBibsonomyCsl_Helper->user_getLayouts</itemsProcFunc>
+                                <maxitems>1</maxitems>
+                                <size>1</size>
+                            </config>	       	
+                        </TCEforms>
+                    </settings.bib_stylesheet>
+                    <settings.bib_ownstylesheet>
+                        <TCEforms>
+                            <label>...or insert your own citation style</label>
+                            <config>
+                                <type>text</type>
+                                <cols>45</cols>
+                                <rows>15</rows>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_ownstylesheet>
+                    <settings.bib_sorting>
+                        <TCEforms>
+                            <label>Sorting by</label>
+                            <config>
+                                <type>select</type>
+                                <items>
+                                    <numIndex index="0" type="array">
+                                        <numIndex index="0">year</numIndex>
+                                        <numIndex index="1">year</numIndex>
+                                    </numIndex>
+                                    <!--
+                                    <numIndex index="1" type="array">
+    <numIndex index="0">title</numIndex>
+    <numIndex index="1">title</numIndex>                                            
+</numIndex>
+                                    -->
+                                </items>
+                            </config>	       	
+                        </TCEforms>
+                    </settings.bib_sorting>
+                    <settings.bib_sorting_order>
+                        <TCEforms>
+                            <label>Sorting order</label>
+                            <config>
+                                <type>select</type>
+                                <items>
+                                    <numIndex index="0" type="array">
+                                        <numIndex index="0">descending</numIndex>
+                                        <numIndex index="1">desc</numIndex>
+                                    </numIndex>
+                                    <numIndex index="1" type="array">
+                                        <numIndex index="0">ascending</numIndex>
+                                        <numIndex index="1">asc</numIndex>                                            
+                                    </numIndex>
+                                </items>
+                            </config>	       	
+                        </TCEforms>
+                    </settings.bib_sorting_order>
+                    <settings.bib_grouping>
+                        <TCEforms>
+                            <label>Group by year</label>
+                            
+                            <config>
+                                <type>check</type>
+                            </config>                           	       	
+                        </TCEforms>
+                    </settings.bib_grouping>
+                    <settings.bib_display_anchors>
+                        <TCEforms>
+                            <label>Display year anchors on top of the list</label>
+                            <config>
+                                <type>check</type>
+                            </config>                           	       	
+                        </TCEforms>
+                    </settings.bib_display_anchors>
+                    <settings.bib_css_attribute_for_list_item>
+                        <TCEforms>
+                            <label>Define layout modifications with CSS</label>
+                            <config>
+                                <type>text</type>
+                                <cols>45</cols>
+                                <rows>15</rows>
+                                <default>							
+                                    .bibsonomy_publications li {
+                                    font-size: 1.0em;
+                                    line-height: 1.5em;
+                                    padding-bottom: 0.5em;
+                                    }
+
+                                    .bibsonomy_publications {
+                                    font-size: 1.0em;
+                                    }
+
+                                    .bibsonomy_publications span.title { 
+                                    display: block;
+                                    text-decoration: none;
+                                    font-weight: bold;
+                                    font-size: 1.1em !important;
+                                    }
+
+                                    .bibsonomy_publications span.pdf {
+                                    display: block;
+                                    font-size: 1.1em;
+                                    line-height: 2em;
+                                    margin-right: 1.5em;
+                                    float: left;
+                                    }
+
+                                    .bibsonomy_publications span.bibtex {
+                                    display: block;
+                                    font-size: 1.1em;
+                                    line-height: 2em;
+                                    margin-right: 1.5em;
+                                    float: left;
+                                    }
+
+                                    .collection-title {
+                                    font-style:italic;
+                                    }
+                                </default>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_css_attribute_for_list_item>
+                </el>
+            </ROOT>
+        </bib_layout>
+        <bib_login>
+            <ROOT>
+                <TCEforms>
+                    <sheetTitle>Login</sheetTitle>
+                    <cshFile>LLL:EXT:ext_bibsonomy/pi1/locallang_csh_flexform.xml</cshFile>
+                </TCEforms>
+                <type>array</type>
+                <el>
+                    <settings.bib_server>
+                        <TCEforms>
+                            <label>Insert the URL of BibSonomy or PUMA server. (default: http://www.bibsonomy.org/)</label>
+                            <config>
+                                
+                                <type>input</type>
+                                <size>30</size>
+                                <max>255</max>
+                                <default>http://www.bibsonomy.org/</default>
+                            </config>	       	
+                        </TCEforms>
+                    </settings.bib_server>
+                    
+                    <settings.bib_login_name>
+                        <TCEforms>
+                            <label>Username</label>
+                            <config>
+                                <type>input</type>
+                                <size>20</size>
+                                <max>50</max>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_login_name>
+                    <settings.bib_api_key>
+                        <TCEforms>
+                            <label>API-Key</label>
+                            <config>
+                                <type>input</type>
+                                <size>32</size>
+                                <max>32</max>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_api_key>
+                </el>
+            </ROOT>
+        </bib_login>
+    </sheets>
+</T3DataStructure>

@@ -1,0 +1,61 @@
+<f:layout name="Backend" />
+
+This Template is responsible for creating a table of domain objects.
+
+If you modify this template, do not forget to change the overwrite settings
+in /Configuration/ExtensionBuilder/settings.yaml:
+  Resources:
+    Private:
+      Templates:
+        List.html: keep
+
+Otherwise your changes will be overwritten the next time you save the extension in the extension builder
+{namespace bib=Tx_ExtBibsonomyCsl_ViewHelpers}
+<f:section name="header"></f:section>
+<f:section name="menu"></f:section>
+<f:section name="title">Add new CSL Style</f:section>
+<f:section name="main">
+<h4>Input</h4>
+
+<f:form action="create">
+    <table>
+        <tr>
+            <td style="width:20%">XML source</td>
+            <td style="width:60%">
+                <f:form.textarea name="xmlSource" cols="40" rows="10" value="{xmlSource}" />
+            </td>
+        </tr>
+        <tr>
+            <td>
+                
+            </td>
+            <td>
+                 <f:form.submit value="Save" style="width:40%"/>
+            </td>
+        </tr>
+    </table>
+   
+</f:form>
+<hr />
+<h4>Import from url</h4>
+<f:form action="import">
+    
+    <f:if condition="{url}==''">
+        <f:then>
+            <f:form.textfield style="width:50%;" property="url" name="url" value="http://" />
+        </f:then>
+        <f:else>
+            
+            <f:form.textfield property="url" name="url" value="{url}" />
+        </f:else>
+    </f:if>
+    <f:form.submit style="width: 20%" value="Import" />
+</f:form>
+<hr />
+<h4>Upload a xml-File</h4>
+<f:form action="upload" enctype="multipart/form-data" method="post">
+    
+    <f:form.upload name="file" />
+    <f:form.submit value="Upload" style="width:20%"/>
+</f:form>
+</f:section>

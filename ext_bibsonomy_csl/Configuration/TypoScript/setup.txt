@@ -1,0 +1,46 @@
+plugin.tx_extbibsonomycsl {
+	view {
+		templateRootPath = {$plugin.tx_extbibsonomycsl.view.templateRootPath}
+		partialRootPath = {$plugin.tx_extbibsonomycsl.view.partialRootPath}
+		layoutRootPath = {$plugin.tx_extbibsonomycsl.view.layoutRootPath}
+	}
+	persistence {
+		storagePid = {$plugin.tx_extbibsonomycsl.persistence.storagePid}
+	}
+	features {
+		# uncomment the following line to enable the new Property Mapper.
+		# rewrittenPropertyMapper = 1
+	}
+}
+
+plugin.tx_extbibsonomycsl._CSS_DEFAULT_STYLE (
+	input.f3-form-error {
+		background-color:#FF9F9F;
+		border: 1px #FF0000 solid;
+	}
+
+	.tx-ext-bibsonomy-csl table {
+		border-collapse:separate;
+		border-spacing:10px;
+	}
+
+	.tx-ext-bibsonomy-csl table th {
+		font-weight:bold;
+	}
+
+	.tx-ext-bibsonomy-csl table td {
+		vertical-align:top;
+	}
+)
+
+ # Module configuration
+module.tx_extbibsonomycsl {
+	persistence {
+		storagePid = {$module.tx_extbibsonomycsl.persistence.storagePid}
+	}
+	view {
+		templateRootPath = {$module.tx_extbibsonomycsl.view.templateRootPath}
+		partialRootPath = {$module.tx_extbibsonomycsl.view.partialRootPath}
+		layoutRootPath = {$module.tx_extbibsonomycsl.view.layoutRootPath}
+	}
+}

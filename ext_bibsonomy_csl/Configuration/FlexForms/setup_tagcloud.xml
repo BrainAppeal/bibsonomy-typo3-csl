@@ -1,0 +1,123 @@
+
+<T3DataStructure>
+    <meta>
+        <langDisable>1</langDisable>
+	<!--  <langChildren>1</langChildren>!-->
+    </meta>
+    <sheets>
+        <bib_general>
+            <ROOT>
+                <TCEforms>
+                    <sheetTitle>Content Selection</sheetTitle>
+                    <cshFile>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_csh_flexform.xml</cshFile>
+                </TCEforms>
+                <type>array</type>
+                <el>
+                    <settings.bib_tag_content_key>
+                        <TCEforms>
+                            <label>Select content source</label>
+                            <config>
+                                <type>select</type>
+                                <items>
+                                    <numIndex index="0" type="array">
+                                        <numIndex index="0">user</numIndex>
+                                        <numIndex index="1">user</numIndex>
+                                    </numIndex>
+                                    <numIndex index="1" type="array">
+                                        <numIndex index="0">group</numIndex>
+                                        <numIndex index="1">group</numIndex>                                            
+                                    </numIndex>
+                                    <numIndex index="2" type="array">
+                                        <numIndex index="0">viewable</numIndex>
+                                        <numIndex index="1">viewable</numIndex>
+                                    </numIndex>
+                                </items>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_tag_content_key>
+                    <settings.bib_tag_content_value>
+                        <TCEforms>
+                            <label>Insert the id of user, group or viewable source </label>
+                            <config>
+                                <type>input</type>
+                                <size>30</size>
+                                <max>255</max>
+                                <default></default>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_tag_content_value>
+                    <settings.bib_tag_maxcount>
+                        <TCEforms>
+                            <label>Maximum number of Tags</label>
+                            <config>
+                                <type>input</type>
+                                <size>6</size>
+                                <max>4</max>
+                                <default>100</default>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_tag_maxcount>
+                </el>
+            </ROOT>
+        </bib_general>
+        <bib_login>
+            <ROOT>
+                <TCEforms>
+                    <sheetTitle>Login</sheetTitle>
+                    <cshFile>LLL:EXT:ext_bibsonomy/pi1/locallang_csh_flexform.xml</cshFile>
+                </TCEforms>
+                <type>array</type>
+                <el>
+                    <settings.bib_tag_server>
+                        <TCEforms>
+                            <label>Insert the URL of Bibsonomy or PUMA server. (default: http://www.bibsonomy.org/)</label>
+                            <config>
+                                
+								<type>input</type>
+                                <size>30</size>
+                                <max>255</max>
+                                <default>http://www.bibsonomy.org/</default>
+								<!--
+								<type>select</type>
+                                <items type="array">
+                                    <numIndex index="0" type="array">
+                                        <numIndex index="0">Bibsonomy</numIndex>
+                                        <numIndex index="1">http://www.bibsonomy.org/</numIndex>
+                                    </numIndex>
+                                    <numIndex index="1" type="array">
+                                        <numIndex index="0">Puma</numIndex>
+                                        <numIndex index="1">http://puma.uni-kassel.de/</numIndex>
+                                    </numIndex>
+                                </items>
+                                <maxitems>1</maxitems>
+                                <size>1</size>
+								-->
+                            </config>	       	
+                        </TCEforms>
+                    </settings.bib_tag_server>
+                    
+                    <settings.bib_tag_login_name>
+                        <TCEforms>
+                            <label>Username</label>
+                            <config>
+                                <type>input</type>
+                                <size>20</size>
+                                <max>50</max>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_tag_login_name>
+                    <settings.bib_tag_api_key>
+                        <TCEforms>
+                            <label>API-Key</label>
+                            <config>
+                                <type>input</type>
+                                <size>32</size>
+                                <max>32</max>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_tag_api_key>
+                </el>
+            </ROOT>
+        </bib_login>
+    </sheets>
+</T3DataStructure>

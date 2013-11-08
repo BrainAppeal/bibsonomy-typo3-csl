@@ -1,0 +1,54 @@
+<f:layout name="Backend" />
+
+This Template is responsible for creating a table of domain objects.
+
+If you modify this template, do not forget to change the overwrite settings
+in /Configuration/ExtensionBuilder/settings.yaml:
+  Resources:
+    Private:
+      Templates:
+        List.html: keep
+
+Otherwise your changes will be overwritten the next time you save the extension in the extension builder
+{namespace bib=Tx_ExtBibsonomyCsl_ViewHelpers}
+<f:section name="header">
+	<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.5/jquery.min.js"></script>
+	<script type="text/javascript">
+		//<![CDATA[
+		$(document).ready(function(){
+			
+			$('.tx_extbibsonomycsl_delete_button a').click(function() {
+				return confirm("Are you sure you wish to "+$(this).attr('title')+"?");
+			});
+		});
+		//]]>
+	</script>
+</f:section>
+<f:section name="menu"></f:section>
+<f:section name="title">Manage CSL Style</f:section>
+<f:section name="main">
+    <div class="tx_extbibsonomycsl_main_flashmsg">
+        <f:flashMessages />
+    </div>
+    <ol class="tx_extbibsonomy_main_stylelist">
+    <f:for each="{styles}" as="style">
+        <li>
+            <f:if condition="style">
+                <div class="tx_extbibsonomycsl_delete">
+                    <div class="tx_extbibsonomycsl_delete_button">
+                        <f:link.action title="delete '{style.title}'" action="delete" arguments="{stylesheet : style}">
+							<f:image src="typo3conf/ext/ext_bibsonomy_csl/Resources/Public/Icons/trash.png" alt="Delete '{style.title}'" width="24" height="24" />
+						</f:link.action>
+                    </div>
+                </div>
+            </f:if>
+            <strong>{style.title}</strong> <span style="font-style: italic;"><a target="_blank" href="{style.id}">{style.id}</a></span><br />
+            <div style="font-size:90%">
+                <bib:CslRenderedPublication jsonSource="{example}" xmlSource="{style.xmlSource}" />
+            </div>
+            <br />
+        </li>
+    </f:for>
+
+    </ol>
+</f:section>

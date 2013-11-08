@@ -1,0 +1,20 @@
+<f:layout name="Backend" />
+This Template is responsible for creating a table of domain objects.
+
+If you modify this template, do not forget to change the overwrite settings
+in /Configuration/ExtensionBuilder/settings.yaml:
+  Resources:
+    Private:
+      Templates:
+        List.html: keep
+
+Otherwise your changes will be overwritten the next time you save the extension in the extension builder
+{namespace bib=Tx_ExtBibsonomyCsl_ViewHelpers}
+<f:section name="header"></f:section>
+<f:section name="menu"></f:section>
+<f:section name="title">Your imported CSL Style</f:section>
+<f:section name="main">
+    <f:flashMessages />
+    <p><strong>{stylesheet.title}</strong></p>
+    <f:form.textarea cols="50" rows="30" value="{stylesheet.xmlSource}" />
+</f:section>
