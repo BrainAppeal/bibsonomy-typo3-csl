@@ -1,5 +1,6 @@
 <?php
-/***************************************************************
+
+/* * *************************************************************
  *  Copyright notice
  *
  *  (c) 2012 
@@ -20,7 +21,7 @@
  *  GNU General Public License for more details.
  *
  *  This copyright notice MUST APPEAR in all copies of the script!
- ***************************************************************/
+ * ************************************************************* */
 
 /**
  * Helper Class
@@ -29,125 +30,121 @@
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger
  */
-
 class Tx_ExtBibsonomyCsl_Helper {
-	
-	/**
-	 * creates list of citation stylesheet items for the flexform in frontend 
-	 * plugin.
-	 * 
-	 * @param type $config
-	 * @return type 
-	 */
-    public function user_getLayouts($config){
 
-		
-		
+    /**
+     * creates list of citation stylesheet items for the flexform in frontend 
+     * plugin.
+     * 
+     * @param type $config
+     * @return type 
+     */
+    public function user_getLayouts($config) {
+
         $qry = $this->queryForLayouts();
 
-        $i = 0; 
+        $i = 0;
 
-        while($row = mysql_fetch_array($qry)){
-                $config['items'][$i++] = array($row['title'], $row['id']);
+        while ($row = mysql_fetch_array($qry)) {
+            $config['items'][$i++] = array($row['title'], $row['id']);
         }
 
         return $config;
     }
-	
-    private function queryForLayouts(){
-		
-		$userid = $GLOBALS["BE_USER"]->user["uid"];
-		
+
+    private function queryForLayouts() {
+        global $GLOBALS;
+        
+        $userid = $GLOBALS["BE_USER"]->user["uid"];
+
         $result = $GLOBALS['TYPO3_DB']->exec_SELECTquery(
-                'id,title',
-                'tx_extbibsonomycsl_domain_model_citationstylesheet',
-				'(`cruser_id` = 1 OR `cruser_id` = '.$userid.' OR `pid` = 0) AND `deleted` = 0','','title','');
+                'id,title', 'tx_extbibsonomycsl_domain_model_citationstylesheet', '(`cruser_id` = 1 OR `cruser_id` = ' . $userid . ' OR `pid` = 0) AND `deleted` = 0', '', 'title', '');
 
         return $result;
     }
-    
-        
+
     /**
      * Creates an object of type Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet
-	 * from the given xml code and PID. The xml code will be parsed for a
-	 * "title"-Tag and a "id"-Tag.
-	 * 
+     * from the given xml code and PID. The xml code will be parsed for a
+     * "title"-Tag and a "id"-Tag.
+     * 
      * @param string $xmlSource
-	 * @param integer $pid
+     * @param integer $pid
      * @return Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet 
      */
     public static function createStylesheetObject($xmlSource, $pid) {
-		
+
         $xml = new DOMDocument();
         $xml->loadXML($xmlSource);
         $title = $xml->getElementsByTagName("title")->item(0)->nodeValue;
         $id = $xml->getElementsByTagName("id")->item(0)->nodeValue;
-        
-		if($title == "" || $id == "") {
-			throw new Tx_ExtBibsonomyCsl_Domain_Exception_InvalidStylesheetException();
-		}
-		
+
+        if ($title == "" || $id == "") {
+            throw new Tx_ExtBibsonomyCsl_Domain_Exception_InvalidStylesheetException();
+        }
+
         $stylesheet = t3lib_div::makeInstance('Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet');
         $stylesheet->setTitle($title);
         $stylesheet->setId($id);
         $stylesheet->setXmlSource($xmlSource);
-		$stylesheet->setPid($pid);
+        $stylesheet->setPid($pid);
+        
         return $stylesheet;
     }
-	
-	/**
-	 * Opens and reads a file into a variable. Then, the charset will be checked 
-	 * and adjusted if necessary. It returns the variable.
-	 * 
-	 * @param string $filename name with path to the file
-	 * @param string $charset = 'UTF-8' 
-	 * @return string 
-	 */
-	public static function getDataFromCSLFile($filename, $charset = 'UTF-8') {
-		//debug($filename);
-		if(floatval(phpversion()) >= 4.3) {
-			$data = file_get_contents($filename);
-		} 
-		else {
-			if(!file_exists($filename)) {
-				return -3;
-			}
-			
-			$filehandle = fopen($filename, 'r');
-			
-			if(!$filehandle) { 
-				return -2;
-			}
-			
-			$data = '';
-			
-			while( ! feof($filehandle) ) {
-			
-				$data .= fread($filehandle, filesize($sFilename));
-			}
-			
-			fclose($filehandle);
-		}
-		
-		if( ( $encoding = mb_detect_encoding($data, 'auto', true) ) != $charset) {
-		
-			$data = mb_convert_encoding($data, $charset, $encoding);
-		}
-		
-		return $data;
-	}
-	
-	/**
-	 * replaces all characters that are not a-z, A-Z, 0-9 with 
-	 * underscore character _
-	 * 
-	 * @param string $string
-	 * @return string
-	 */
-	public static function replaceSpecialCharacters($string) {
-		
-		return preg_replace(array("![,./\ ]!", "![^a-zA-Z0-9]!"), "_", $string);  
-	}
+
+    /**
+     * Opens and reads a file into a variable. Then, the charset will be checked 
+     * and adjusted if necessary. It returns the variable.
+     * 
+     * @param string $filename name with path to the file
+     * @param string $charset = 'UTF-8' 
+     * @return string 
+     */
+    public static function getDataFromCSLFile($filename, $charset = 'UTF-8') {
+        //debug($filename);
+        if (floatval(phpversion()) >= 4.3) {
+            $data = file_get_contents($filename);
+        } else {
+            if (!file_exists($filename)) {
+                return -3;
+            }
+
+            $filehandle = fopen($filename, 'r');
+
+            if (!$filehandle) {
+                return -2;
+            }
+
+            $data = '';
+
+            while (!feof($filehandle)) {
+
+                $data .= fread($filehandle, filesize($sFilename));
+            }
+
+            fclose($filehandle);
+        }
+
+        if (( $encoding = mb_detect_encoding($data, 'auto', true) ) != $charset) {
+
+            $data = mb_convert_encoding($data, $charset, $encoding);
+        }
+
+        return $data;
+    }
+
+    /**
+     * replaces all characters that are not a-z, A-Z, 0-9 with 
+     * underscore character _
+     * 
+     * @param string $string
+     * @return string
+     */
+    public static function replaceSpecialCharacters($string) {
+
+        return preg_replace(array("![,./\ ]!", "![^a-zA-Z0-9]!"), "_", $string);
+    }
+
 }
 
 ?>

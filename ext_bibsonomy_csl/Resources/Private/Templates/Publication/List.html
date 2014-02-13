@@ -4,37 +4,58 @@ This Template is responsible for creating a table of domain objects.
 
 If you modify this template, do not forget to change the overwrite settings
 in /Configuration/ExtensionBuilder/settings.yaml:
-  Resources:
-    Private:
-      Templates:
-        List.html: keep
+Resources:
+Private:
+Templates:
+List.html: keep
 
 Otherwise your changes will be overwritten the next time you save the extension in the extension builder
 {namespace bib=Tx_ExtBibsonomyCsl_ViewHelpers}
+
 <f:section name="main">
 
-<f:flashMessages />
+    <script type="text/javascript">
+        function toggle(area, id) {
 
-<!-- css attribute for list -->
-<div class="bibsonomy_publications">
+            var show = area+'-'+id; // element to show
+            var hide = (area === 'bib') ? 'abs'+'-'+id : 'bib'+'-'+id; //element to hide
 
-    <!-- Citation Style: {citationStylesheet.title}, {citationStylesheet.id} -->
-    <f:if condition="{displayAnchors}">
-        <f:if condition="{grouping}">
-            <bib:CslYearAnchors publications="{publications}" />
+            if (document.getElementById(show)) {
+                
+                // hide the other one
+                if (document.getElementById(hide)) {
+                    document.getElementById(hide).style.display = "none"
+                }
+                
+                if (document.getElementById(show).style.display === 'none') {
+                        document.getElementById(show).style.display = 'block';
+                    }
+                    else {
+                        document.getElementById(show).style.display = 'none';
+                    }
+                }
+            }
+    </script>
+    
+    <f:flashMessages />
+    
+    <!-- css attribute for list -->
+    <div class="bibsonomy_publications">
+
+        <!-- Citation Style: {citationStylesheet.title}, {citationStylesheet.id} -->
+        <f:if condition="{displayAnchors}">
+            <f:if condition="{grouping}">
+                <bib:CslYearAnchors publications="{publications}" />
+            </f:if>
         </f:if>
-    </f:if>
-	<ul>
-	<f:for each="{publications}" as="publication">
-        <f:if condition="{grouping}">
-            <bib:CslGrouping year="{publication.year}" />
-        </f:if>
-		
-		<!-- css attribute for list item -->
-		<li class="tx-extbibsonomycsl-publication"><bib:CslRenderedPublication jsonSource="{publication.jsonSource}" xmlSource="{citationStylesheet.xmlSource}" host="{host}"/></li>
-		
-
-	</f:for>
-	</ul>
-</div>
+        <ul>
+            <f:for each="{publications}" as="publication">
+                <f:if condition="{grouping}">
+                    <bib:CslGrouping year="{publication.year}" />
+                </f:if>
+                <!-- css attribute for list item -->
+                <li class="tx-extbibsonomycsl-publication"><bib:CslRenderedPublication jsonSource="{publication.jsonSource}" xmlSource="{citationStylesheet.xmlSource}" host="{host}"/></li>
+            </f:for>
+        </ul>
+    </div>
 </f:section>

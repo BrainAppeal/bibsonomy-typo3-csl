@@ -214,15 +214,7 @@
                                     font-size: 1.1em !important;
                                     }
 
-                                    .bibsonomy_publications span.pdf {
-                                    display: block;
-                                    font-size: 1.1em;
-                                    line-height: 2em;
-                                    margin-right: 1.5em;
-                                    float: left;
-                                    }
-
-                                    .bibsonomy_publications span.bibtex {
+                                    .bibsonomy_publications span.biblink {
                                     display: block;
                                     font-size: 1.1em;
                                     line-height: 2em;

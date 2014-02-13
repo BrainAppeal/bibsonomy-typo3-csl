@@ -1,6 +1,6 @@
 <?php
 
-/***************************************************************
+/* * *************************************************************
  *  Copyright notice
  *
  *  (c) 2012 
@@ -21,7 +21,7 @@
  *  GNU General Public License for more details.
  *
  *  This copyright notice MUST APPEAR in all copies of the script!
- ***************************************************************/
+ * ************************************************************* */
 
 /**
  * Class for URL representation
@@ -31,168 +31,161 @@
  * @author Sebastian Böttger
  */
 class Tx_ExtBibsonomyCsl_Url {
-        
+
     /**
-	 * 
+     * 
      * 
      * @var array $components 
      */
     protected $components;
-    
+
     /**
      * Flexform settings arrays
-	 * 
+     * 
      * @var array $settings 
      */
     protected $settings;
-    
-	
-	/**
-	 * Builds an url from an associatice array like parse_url() returns.
-	 * This method is a reproduction from pecl_http method "http_build_url" (http://pecl.php.net/http)
-	 * 
-	 * The associative components array can have the following keys:
-	 * - schmeme (i.e. http)
-	 * - user 
-	 * - pass
-	 * - host (example.com)
-	 * - port 
-	 * - path (/the/path/)
-	 * - query (var1=value1&var2=value2)
-	 * - fragment (#chapter1)
-	 * 
-	 * @param array $components in form of an associative array like parse_url() returns 
-	 * @return string URL string
-	 */
-	public static function http_build_url($components) {
-		
-		
-		$url = $components["scheme"]."://";
-		
-		if($components["user"] && $components["pass"]) {
-			$url .= $components["user"].":".$components["pass"]."@";
-		}
-		$url .= $components["host"];
-		
-		if($components["port"]) {
-			$url .= ":".$components["port"];
-		}
-		if($components["path"]) {
-			$url .= $components["path"];
-		}
-		if($components["query"]) {
-			$url .= "?".$components["query"];
-		}
-		if($components["fragment"]) {
-			$url .= "#".$components["fragment"];
-		}
 
-		return $url;
-	}
-	
+    /**
+     * Builds an url from an associatice array like parse_url() returns.
+     * This method is a reproduction from pecl_http method "http_build_url" (http://pecl.php.net/http)
+     * 
+     * The associative components array can have the following keys:
+     * - schmeme (i.e. http)
+     * - user 
+     * - pass
+     * - host (example.com)
+     * - port 
+     * - path (/the/path/)
+     * - query (var1=value1&var2=value2)
+     * - fragment (#chapter1)
+     * 
+     * @param array $components in form of an associative array like parse_url() returns 
+     * @return string URL string
+     */
+    public static function http_build_url($components) {
+
+
+        $url = $components["scheme"] . "://";
+
+        if ($components["user"] && $components["pass"]) {
+            $url .= $components["user"] . ":" . $components["pass"] . "@";
+        }
+        $url .= $components["host"];
+
+        if ($components["port"]) {
+            $url .= ":" . $components["port"];
+        }
+        if ($components["path"]) {
+            $url .= $components["path"];
+        }
+        if ($components["query"]) {
+            $url .= "?" . $components["query"];
+        }
+        if ($components["fragment"]) {
+            $url .= "#" . $components["fragment"];
+        }
+
+        return $url;
+    }
+
     /**
      * Constructor
-	 * 
+     * 
      * @param mixed array for FlexForm settings or null when using url string
      * @param string $url 
      */
     public function __construct($settings, $url = null) {
-        
-        
-        if($settings != null) {
+
+
+        if ($settings != null) {
             $this->settings = $settings;
             $this->initForBibsonomyAPI();
-        }
-        else if($url != null) {
+        } else if ($url != null) {
             $this->components = parse_url($url);
+        } else {
+            throw new Tx_Extbase_Exception("Flexform settings or url needed.");
         }
-		else {
-			throw new Tx_Extbase_Exception("Flexform settings or url needed.");
-		}
     }
-    
-	/**
-	 * 
-	 */
-	public static function initInstanceWithComponents($components) {
-		return new self(null, self::http_build_url($components));
-	}
-	
+
     /**
-	 * Uses the settings array <code>$this->settings</code> with flexform input data sets up an url for
-	 * accessing Bibsonomy API. 
-	 * 
-	 * @throws Tx_ExtBibsonomyCsl_Domain_Exception_AuthenticationException 
-	 */
+     * 
+     */
+    public static function initInstanceWithComponents($components) {
+        return new self(null, self::http_build_url($components));
+    }
+
+    /**
+     * Uses the settings array <code>$this->settings</code> with flexform input data sets up an url for
+     * accessing Bibsonomy API. 
+     * 
+     * @throws Tx_ExtBibsonomyCsl_Domain_Exception_AuthenticationException 
+     */
     private function initForBibsonomyAPI() {
-        
+
         //parse baseUrl
         $components = parse_url($this->settings["bib_server"]);
-        
+
         //check authentication
-        if( $this->settings["bib_login_name"] == "" || $this->settings["bib_api_key"] == "" ) {
+        if ($this->settings["bib_login_name"] == "" || $this->settings["bib_api_key"] == "") {
             throw new Tx_ExtBibsonomyCsl_Domain_Exception_AuthenticationException("User name or API key for REST API was not set.");
         }
         /*
-        if( $this->settings["bib_api_key"] == "" ) {
-            throw new Exception("API key for REST API was not set.");
-        }
-        */
+          if( $this->settings["bib_api_key"] == "" ) {
+          throw new Exception("API key for REST API was not set.");
+          }
+         */
         //set user/pass for authentication
         $components["user"] = $this->settings["bib_login_name"];
         $components["pass"] = $this->settings["bib_api_key"];
-        
+
         //set path to api
         $components["path"] = "/api/posts";
-        
-        if(trim($this->settings["bib_custom_api_query"]) != "") {
-			$components["query"] = $this->settings["bib_custom_api_query"];
-		}
-		else {
-			//set get query parameters
-			$qry = array();
 
-			if($this->settings["bib_content_value"] != "" ) {
-				$qry[$this->settings["bib_content_key"]] = $this->settings["bib_content_value"];
-			}
+        if (trim($this->settings["bib_custom_api_query"]) != "") {
+            $components["query"] = $this->settings["bib_custom_api_query"];
+        } else {
+            //set get query parameters
+            $qry = array();
 
-			if($this->settings["bib_tags"] != "") {
-				$qry["tags"]   = $this->settings["bib_tags"];
-			}
+            if ($this->settings["bib_content_value"] != "") {
+                $qry[$this->settings["bib_content_key"]] = $this->settings["bib_content_value"];
+            }
 
-			if($this->settings["bib_search"] != "") {
-				$qry["search"] = $this->settings["bib_search"];
-			}
+            if ($this->settings["bib_tags"] != "") {
+                $qry["tags"] = $this->settings["bib_tags"];
+            }
 
-			$qry["end"] = $this->settings["bib_maxcount"];
+            if ($this->settings["bib_search"] != "") {
+                $qry["search"] = $this->settings["bib_search"];
+            }
 
-			$qry["format"] = "csl";
-			$qry["resourcetype"] = "bibtex";
-		
-			// build query
-			$components["query"] = http_build_query($qry);
-		}
-        
+            $qry["end"] = $this->settings["bib_maxcount"];
+
+            $qry["format"] = "csl";
+            $qry["resourcetype"] = "bibtex";
+
+            // build query
+            $components["query"] = http_build_query($qry);
+        }
+
         $this->components = $components;
-		
     }
-    
+
     /**
      * returns url string without user and passwort part
      * @return string 
      */
     public function getUrlWithoutAuth() {
         $components = $this->components;
-        
+
         unset($components["user"]);
         unset($components["pass"]);
-        
-        
+
         //TODO: replace  http_build_url with own implementation
         return self::http_build_url($components);
     }
-    
-    
+
     /**
      * returns user name for authentication
      * @return string 
@@ -200,7 +193,7 @@ class Tx_ExtBibsonomyCsl_Url {
     public function getAuthUser() {
         return $this->components["user"];
     }
-    
+
     /**
      * returns password for authentication
      * @return string 
@@ -208,22 +201,22 @@ class Tx_ExtBibsonomyCsl_Url {
     public function getAuthPass() {
         return $this->components["pass"];
     }
-    
+
     /**
-	 * returns whole url
+     * returns whole url
      * @return string
      */
     public function getUrl() {
         //TODO: replace  http_build_url with own implementation
         return self::http_build_url($this->components);
     }
-    
+
     /**
      *
      * @return string 
      */
     public function __toString() {
-        
+
         return $this->getUrl();
     }
 

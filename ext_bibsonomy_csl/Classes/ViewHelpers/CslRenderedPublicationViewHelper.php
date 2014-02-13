@@ -54,20 +54,36 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslRenderedPublicationViewHelper
         if($object == null) {
             throw new Tx_ExtBibsonomyCsl_Domain_Exception_JsonDecodeException();
         }
-        
+
         $out = $citeproc->render($object);
-		
+
+
+                if (!empty($object->abstract)) {
+                    $out .= '<span class="biblink abstract">[<a href="javascript:toggle(\'abs\', \''.$object->id.'\')">Abstract</a>]</span>';
+                }
+                
+		$out .= '<span class="biblink bibtex">[<a href="javascript:toggle(\'bib\', \''.$object->id.'\')">BibTeX</a>]</span>';
+                
+                		
 		if (!empty($object->URL)) {
 			$components = parse_url($object->URL);
 			$qry = $components["query"];
 			unset($components["query"]);
 			$url = Tx_ExtBibsonomyCsl_Url::http_build_url($components);
 			
-			$out .= '<span class="pdf">[<a href="' . $url . '?'.str_replace('&', '&amp;', $qry). '" target="_blank">URL</a>]</span> ';
+			$out .= '<span class="biblink pdf">[<a href="' . $url . '?'.str_replace('&', '&amp;', $qry). '" target="_blank">URL</a>]</span> ';
 		}
-
-		$out .= '<span class="bibtex">[<a href="'.$host.'bib/bibtex/2' . substr($object->id, 0, 32) . '?bibtex.entriesPerPage=1' . '" target="_blank">BibTeX</a>]</span>';
-		$out .= '<div style="clear: left"> </div>';
+                
+                $out .= '<div style="clear: left"> </div>';
+                
+                if (!empty($object->abstract)) {
+                    $out .= '<div style="margin-bottom: 1em; padding: 0.5em 0 1em 1em; border-left: #ccc 1px solid; display:none;" id="abs-'.$object->id.'">'.htmlspecialchars($object->abstract).'</div>';
+                }
+                
+                $out .= '<div style="margin-bottom: 1em; padding-left: 0.5em 0 1em 1em; border-left: #ccc 1px solid; display:none;" id="bib-'.$object->id.'"><iframe src="'.$host.'bib/bibtex/2' . substr($object->id, 0, 32) . '?bibtex.entriesPerPage=1" style="width: 100%; height: 100px; font-size: 0.7em;" src="../../../index.htm"></iframe></div>';
+                
+                
+                
 		return $out;/*preg_replace('!(.*)((https?):(//)+[\w\d:#@%/;$()~_?\+-=\\\.&]*)(([\.|,| |;]).*)!i', '$1<a href="$2" target="_blank">$2</a>$5', $out);*/
     }
 }
