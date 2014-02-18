@@ -82,7 +82,7 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
         global $GLOBALS;
         $publications = $this->publicationRepository->fetchPublications($this->settings);
         usort($publications, "self::cmp");
-
+        
         if (trim($this->settings["bib_ownstylesheet"]) == "") {
 
             $this->citationStylesheetRepository = & t3lib_div::makeInstance('Tx_ExtBibsonomyCsl_Domain_Repository_CitationStylesheetRepository');
@@ -94,12 +94,16 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
             $citationStylesheet = Tx_ExtBibsonomyCsl_Helper::createStylesheetObject($this->settings["bib_ownstylesheet"]);
         }
 
+        
+        
         $this->view->assign('grouping', $this->settings['bib_grouping']);
         $this->view->assign('displayAnchors', $this->settings['bib_display_anchors']);
 
         $this->view->assign('publications', $publications);
         $this->view->assign('citationStylesheet', $citationStylesheet);
         $this->view->assign('host', $this->settings["bib_server"]);
+       
+        
         $GLOBALS['TSFE']->additionalHeaderData['ext_bibsonomy_csl'] = '<style type="text/css">' . "\n" . $this->settings['bib_css_attribute_for_list_item'] . "\n" . '</style>';
     }
 

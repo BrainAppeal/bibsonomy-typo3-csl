@@ -17,28 +17,28 @@ Otherwise your changes will be overwritten the next time you save the extension 
     <script type="text/javascript">
         function toggle(area, id) {
 
-            var show = area+'-'+id; // element to show
-            var hide = (area === 'bib') ? 'abs'+'-'+id : 'bib'+'-'+id; //element to hide
+            var show = area + '-' + id; // element to show
+            var hide = (area === 'bib') ? 'abs' + '-' + id : 'bib' + '-' + id; //element to hide
 
             if (document.getElementById(show)) {
-                
+
                 // hide the other one
                 if (document.getElementById(hide)) {
                     document.getElementById(hide).style.display = "none"
                 }
-                
+
                 if (document.getElementById(show).style.display === 'none') {
-                        document.getElementById(show).style.display = 'block';
-                    }
-                    else {
-                        document.getElementById(show).style.display = 'none';
-                    }
+                    document.getElementById(show).style.display = 'block';
+                }
+                else {
+                    document.getElementById(show).style.display = 'none';
                 }
             }
+        }
     </script>
-    
+
     <f:flashMessages />
-    
+
     <!-- css attribute for list -->
     <div class="bibsonomy_publications">
 
@@ -54,7 +54,10 @@ Otherwise your changes will be overwritten the next time you save the extension 
                     <bib:CslGrouping year="{publication.year}" />
                 </f:if>
                 <!-- css attribute for list item -->
-                <li class="tx-extbibsonomycsl-publication"><bib:CslRenderedPublication jsonSource="{publication.jsonSource}" xmlSource="{citationStylesheet.xmlSource}" host="{host}"/></li>
+                <li class="tx-extbibsonomycsl-publication">
+                    <bib:CslRenderedPublication jsonSource="{publication.jsonSource}" xmlSource="{citationStylesheet.xmlSource}" host="{host}"/>
+                    
+                </li>
             </f:for>
         </ul>
     </div>

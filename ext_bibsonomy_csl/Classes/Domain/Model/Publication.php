@@ -50,6 +50,13 @@ class Tx_ExtBibsonomyCsl_Domain_Model_Publication
 	 */
 	protected $title;
 
+        /**
+         * Author names. Seperated by semicolon.
+         * Family1, Given1; Family2, Given2;
+         * @var string
+         */
+        protected $author;
+        
 	/**
 	 * year
 	 *
@@ -73,6 +80,20 @@ class Tx_ExtBibsonomyCsl_Domain_Model_Publication
 	 */
 	protected $jsonSource;
 
+        /**
+         * documents
+         * 
+         * @var array
+         */
+        protected $documents;
+        
+        
+        /**
+         *
+         * @var string $intraHash; 
+         */
+        protected $intraHash;
+        
 	/**
 	 * Returns the id
 	 *
@@ -111,6 +132,26 @@ class Tx_ExtBibsonomyCsl_Domain_Model_Publication
 		$this->title = $title;
 	}
 
+	/**
+	 * Returns the authors
+	 *
+	 * @return string $author
+	 */
+	public function getAuthor() {
+		return $this->author;
+	}
+
+	/**
+	 * Sets the author
+	 *
+	 * @param string $author
+	 * @return void
+	 */
+	public function setAuthor($author) {
+		$this->author = $author;
+	}        
+        
+        
 	/**
 	 * Returns the year
 	 *
@@ -165,6 +206,39 @@ class Tx_ExtBibsonomyCsl_Domain_Model_Publication
 		$this->jsonSource = $jsonSource;
 	}
 
+        /**
+         * 
+         * @return array $documents
+         */
+        public function getDocuments() {
+            return $this->documents;
+        }
+        
+        /**
+         * 
+         * @param array $documents
+         * @return void
+         */
+        public function setDocuments(array $documents) {
+            $this->documents = $documents;
+        } 
+        
+        /**
+         * 
+         * @param string $intraHash
+         */
+        public function setIntraHash($intraHash) {
+            $this->intraHash = $intraHash;
+        }
+        
+        /**
+         * 
+         * @return string $intraHash
+         */
+        public function getIntraHash() {
+            return $this->intraHash;
+        }
+        
 	/**
 	 * compares year for php sorting function
 	 * 

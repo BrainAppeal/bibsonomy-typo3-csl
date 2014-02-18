@@ -54,7 +54,7 @@ class Tx_ExtBibsonomyCsl_Helper {
 
     private function queryForLayouts() {
         global $GLOBALS;
-        
+
         $userid = $GLOBALS["BE_USER"]->user["uid"];
 
         $result = $GLOBALS['TYPO3_DB']->exec_SELECTquery(
@@ -88,7 +88,7 @@ class Tx_ExtBibsonomyCsl_Helper {
         $stylesheet->setId($id);
         $stylesheet->setXmlSource($xmlSource);
         $stylesheet->setPid($pid);
-        
+
         return $stylesheet;
     }
 
@@ -119,7 +119,7 @@ class Tx_ExtBibsonomyCsl_Helper {
 
             while (!feof($filehandle)) {
 
-                $data .= fread($filehandle, filesize($sFilename));
+                $data .= fread($filehandle, filesize($filename));
             }
 
             fclose($filehandle);
@@ -143,6 +143,23 @@ class Tx_ExtBibsonomyCsl_Helper {
     public static function replaceSpecialCharacters($string) {
 
         return preg_replace(array("![,./\ ]!", "![^a-zA-Z0-9]!"), "_", $string);
+    }
+
+    /**
+     * 
+     * expects author stdClass with attribute family (for lastname) and given for (given name)
+     * @param array<stdClass> $authors
+     * @return string
+     */
+    public static function concatAuthors(array $authors) {
+
+        $str = "";
+
+        foreach ($authors as $author) {
+            $str .= $author->family . ", " . $author->given . '; ';
+        }
+
+        return $str;
     }
 
 }

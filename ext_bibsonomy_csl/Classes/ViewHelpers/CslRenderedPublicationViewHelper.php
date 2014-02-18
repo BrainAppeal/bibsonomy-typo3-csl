@@ -1,7 +1,6 @@
 <?php
 
-
-/***************************************************************
+/* * *************************************************************
  *  Copyright notice
  *
  *  (c) 2012 
@@ -22,9 +21,10 @@
  *  GNU General Public License for more details.
  *
  *  This copyright notice MUST APPEAR in all copies of the script!
- ***************************************************************/
+ * ************************************************************* */
 
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl")."Classes/Lib/citeproc-php/CiteProc.php";
+require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/citeproc-php/CiteProc.php";
+require_once t3lib_extMgm::extPath("fluid") . "Classes/Core/ViewHelper/TagBuilder.php";
 
 /**
  *
@@ -33,59 +33,73 @@ require_once t3lib_extMgm::extPath("ext_bibsonomy_csl")."Classes/Lib/citeproc-ph
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger
  */
-class Tx_ExtBibsonomyCsl_ViewHelpers_CslRenderedPublicationViewHelper 
-                           extends Tx_Fluid_Core_ViewHelper_AbstractViewHelper {
-    
+class Tx_ExtBibsonomyCsl_ViewHelpers_CslRenderedPublicationViewHelper extends Tx_Fluid_Core_ViewHelper_AbstractViewHelper {
+
     /**
      *
      * @param string $jsonSource
      * @param string $xmlSource
-	 * @param string $host
+     * @param string $host
      * @return string 
      */
     public function render($jsonSource, $xmlSource, $host = "http://www.bibsonomy.org") {
-        
+
         $citeproc = citeproc::getInstance($xmlSource);
-        
-		//debug($xmlSource);
-		
+
         $object = json_decode($jsonSource);
         
-        if($object == null) {
+        if ($object == null) {
             throw new Tx_ExtBibsonomyCsl_Domain_Exception_JsonDecodeException();
         }
 
         $out = $citeproc->render($object);
+        
+        if (!empty($object->abstract)) {
+            $out .= '<span class="biblink abstract">[<a href="javascript:toggle(\'abs\', \'' . $object->id . '\')">Abstract</a>]</span>';
+        }
 
+        $out .= '<span class="biblink bibtex">[<a href="javascript:toggle(\'bib\', \'' . $object->id . '\')">BibTeX</a>]</span>';
 
-                if (!empty($object->abstract)) {
-                    $out .= '<span class="biblink abstract">[<a href="javascript:toggle(\'abs\', \''.$object->id.'\')">Abstract</a>]</span>';
-                }
-                
-		$out .= '<span class="biblink bibtex">[<a href="javascript:toggle(\'bib\', \''.$object->id.'\')">BibTeX</a>]</span>';
-                
-                		
-		if (!empty($object->URL)) {
-			$components = parse_url($object->URL);
-			$qry = $components["query"];
-			unset($components["query"]);
-			$url = Tx_ExtBibsonomyCsl_Url::http_build_url($components);
-			
-			$out .= '<span class="biblink pdf">[<a href="' . $url . '?'.str_replace('&', '&amp;', $qry). '" target="_blank">URL</a>]</span> ';
-		}
-                
-                $out .= '<div style="clear: left"> </div>';
-                
-                if (!empty($object->abstract)) {
-                    $out .= '<div style="margin-bottom: 1em; padding: 0.5em 0 1em 1em; border-left: #ccc 1px solid; display:none;" id="abs-'.$object->id.'">'.htmlspecialchars($object->abstract).'</div>';
-                }
-                
-                $out .= '<div style="margin-bottom: 1em; padding-left: 0.5em 0 1em 1em; border-left: #ccc 1px solid; display:none;" id="bib-'.$object->id.'"><iframe src="'.$host.'bib/bibtex/2' . substr($object->id, 0, 32) . '?bibtex.entriesPerPage=1" style="width: 100%; height: 100px; font-size: 0.7em;" src="../../../index.htm"></iframe></div>';
-                
-                
-                
-		return $out;/*preg_replace('!(.*)((https?):(//)+[\w\d:#@%/;$()~_?\+-=\\\.&]*)(([\.|,| |;]).*)!i', '$1<a href="$2" target="_blank">$2</a>$5', $out);*/
+        if (!empty($object->URL)) {
+            $components = parse_url($object->URL);
+            $qry = $components["query"];
+            unset($components["query"]);
+            $url = Tx_ExtBibsonomyCsl_Url::http_build_url($components);
+
+            $out .= '<span class="biblink pdf">[<a href="' . $url . '?' . str_replace('&', '&amp;', $qry) . '" target="_blank">URL</a>]</span> ';
+        }
+       
+        if (!empty($object->documents)) {
+            
+            $action = "download"; 
+            $arguments = array("intraHash" => substr($object->id, 0, 32), "fileName" => $object->documents[0]->fileName, "userName" => $object->documents[0]->userName);
+            $controller = "Document";
+            $extensionName = "extbibsonomycsl"; 
+            $pluginName = "publicationlist";
+
+            $uriBuilder = $this->controllerContext->getUriBuilder();
+            $uri = $uriBuilder->uriFor($action, $arguments, $controller, $extensionName, $pluginName);
+
+            $tag = new Tx_Fluid_Core_ViewHelper_TagBuilder('a');
+            $tag->addAttribute('href', $uri);
+            $tag->addAttribute('target', '_blank');
+            $tag->setContent('PDF');
+            $tag->forceClosingTag(TRUE);
+            $link = $tag->render();
+            $out .= '<span class="biblink pdf">['.$link.']</span> ';
+        }
+        
+        $out .= '<div style="clear: left"> </div>';
+
+        if (!empty($object->abstract)) {
+            $out .= '<div style="margin-bottom: 1em; padding: 0.5em 0 1em 1em; border-left: #ccc 1px solid; display:none;" id="abs-' . $object->id . '">' . htmlspecialchars($object->abstract) . '</div>';
+        }
+
+        $out .= '<div style="margin-bottom: 1em; padding-left: 0.5em 0 1em 1em; border-left: #ccc 1px solid; display:none;" id="bib-' . $object->id . '"><iframe src="' . $host . 'bib/bibtex/2' . substr($object->id, 0, 32) . '?bibtex.entriesPerPage=1" style="width: 100%; height: 100px; font-size: 0.7em;" src="../../../index.htm"></iframe></div>';
+
+        return $out;
     }
+
 }
 
 ?>

@@ -111,6 +111,15 @@ $TCA['tx_extbibsonomycsl_domain_model_publication'] = array(
 				'eval' => 'trim,required'
 			),
 		),
+                'title' => array(
+			'exclude' => 0,
+			'label' => 'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xml:tx_extbibsonomycsl_domain_model_publication.author',
+			'config' => array(
+				'type' => 'input',
+				'size' => 30,
+				'eval' => 'trim'
+			),
+		),
 		'year' => array(
 			'exclude' => 0,
 			'label' => 'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xml:tx_extbibsonomycsl_domain_model_publication.year',
