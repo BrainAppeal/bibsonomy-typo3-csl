@@ -80,6 +80,7 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
      */
     public function listAction() {
         global $GLOBALS;
+        
         $publications = $this->publicationRepository->fetchPublications($this->settings);
         usort($publications, "self::cmp");
         
