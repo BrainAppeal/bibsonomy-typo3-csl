@@ -143,7 +143,9 @@ class Tx_ExtBibsonomyCsl_Url {
         $components["path"] = "/api/posts";
 
         if (trim($this->settings["bib_custom_api_query"]) != "") {
+            
             $components["query"] = $this->settings["bib_custom_api_query"];
+            
         } else {
             //set get query parameters
             $qry = array();
@@ -153,7 +155,20 @@ class Tx_ExtBibsonomyCsl_Url {
             }
 
             if ($this->settings["bib_tags"] != "") {
-                $qry["tags"] = $this->settings["bib_tags"];
+                $qry["tags"] = $this->settings["bib_tags"]; 
+            }
+            
+            // exclude content with tags
+            // prepends sys:not: to the tags
+            if(trim($this->settings['bib_blacklist_tags']) != "") {
+                $blacklistTags = array();
+                $bTags = explode(" ", trim($this->settings['bib_blacklist_tags']));
+                foreach($bTags as $btag) {
+                    $btag = "sys:not:".$btag;
+                    $blacklistTags[] = $btag;
+                }
+
+                $qry["tags"] .= implode(" ", $blacklistTags);
             }
 
             if ($this->settings["bib_search"] != "") {
@@ -182,7 +197,6 @@ class Tx_ExtBibsonomyCsl_Url {
         unset($components["user"]);
         unset($components["pass"]);
 
-        //TODO: replace  http_build_url with own implementation
         return self::http_build_url($components);
     }
 
