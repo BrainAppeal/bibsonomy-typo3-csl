@@ -2,7 +2,7 @@
 <T3DataStructure>
     <meta>
         <langDisable>1</langDisable>
-	<!--  <langChildren>1</langChildren>!-->
+        <!--  <langChildren>1</langChildren>!-->
     </meta>
     <sheets>
         <bib_general>
@@ -46,6 +46,31 @@
                             </config>
                         </TCEforms>
                     </settings.bib_tag_content_value>
+                    <!--
+                    <settings.bib_tags>
+                        <TCEforms>
+                            <label>Show related tags of (space separated)</label>
+                            <config>
+                                <type>input</type>
+                                <size>30</size>
+                                <max>255</max>
+                                <default></default>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_tags>
+                    -->
+                    <settings.bib_blacklist_tags>
+                        <TCEforms>
+                            <label>List of tags that should be ignored (space separated).</label>
+                            <config>
+                                <type>input</type>
+                                <size>30</size>
+                                <max>255</max>
+                                <default></default>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_blacklist_tags>
+           
                     <settings.bib_tag_maxcount>
                         <TCEforms>
                             <label>Maximum number of Tags</label>
@@ -57,6 +82,20 @@
                             </config>
                         </TCEforms>
                     </settings.bib_tag_maxcount>
+                    
+                    <!--
+                    <settings.bib_custom_api_query>
+                        <TCEforms>
+                            <label>Alternatively, define your own BibSonomy/PUMA API query to fetch a set of tags.\n(Ignores previous settings!)</label>
+                            <config>
+                                <type>input</type>
+                                <size>55</size>
+                                <max>255</max>
+                                <default></default>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_custom_api_query>
+                    -->
                 </el>
             </ROOT>
         </bib_general>
@@ -72,26 +111,10 @@
                         <TCEforms>
                             <label>Insert the URL of Bibsonomy or PUMA server. (default: http://www.bibsonomy.org/)</label>
                             <config>
-                                
-								<type>input</type>
+                                <type>input</type>
                                 <size>30</size>
                                 <max>255</max>
                                 <default>http://www.bibsonomy.org/</default>
-								<!--
-								<type>select</type>
-                                <items type="array">
-                                    <numIndex index="0" type="array">
-                                        <numIndex index="0">Bibsonomy</numIndex>
-                                        <numIndex index="1">http://www.bibsonomy.org/</numIndex>
-                                    </numIndex>
-                                    <numIndex index="1" type="array">
-                                        <numIndex index="0">Puma</numIndex>
-                                        <numIndex index="1">http://puma.uni-kassel.de/</numIndex>
-                                    </numIndex>
-                                </items>
-                                <maxitems>1</maxitems>
-                                <size>1</size>
-								-->
                             </config>	       	
                         </TCEforms>
                     </settings.bib_tag_server>
@@ -106,6 +129,7 @@
                             </config>
                         </TCEforms>
                     </settings.bib_tag_login_name>
+                    
                     <settings.bib_tag_api_key>
                         <TCEforms>
                             <label>API-Key</label>
