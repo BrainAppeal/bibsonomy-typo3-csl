@@ -70,12 +70,16 @@ class Tx_ExtBibsonomyCsl_Controller_TagController extends Tx_Extbase_MVC_Control
     public function listAction() {
 
         $tags = $this->tagRepository->fetchTags($this->settings);
+        
+        $maxcount = 0;
+        
+        if(!empty($tags)) {
 
-        //$maxcount = 
-        $tag = $tags[0];
-        $maxcount = $tag->getUsercount();
-        usort($tags, "self::cmp");
+            $tag = $tags[0];
 
+            $maxcount = $tag->getUsercount();
+            usort($tags, "self::cmp");
+        }
 
         $this->view->assign('tags', $tags);
         $this->view->assign('maxcount', $maxcount);
