@@ -41,26 +41,26 @@ class Tx_ExtBibsonomyCsl_Helper {
      */
     public function user_getLayouts($config) {
 
-        $qry = $this->queryForLayouts();
-
-        $i = 0;
-
-        while ($row = mysql_fetch_array($qry)) {
-            $config['items'][$i++] = array($row['title'], $row['id']);
-        }
-
-        return $config;
-    }
-
-    private function queryForLayouts() {
         global $GLOBALS;
 
-        $userid = $GLOBALS["BE_USER"]->user["uid"];
-
         $result = $GLOBALS['TYPO3_DB']->exec_SELECTquery(
-                'id,title', 'tx_extbibsonomycsl_domain_model_citationstylesheet', '(`cruser_id` = 1 OR `cruser_id` = ' . $userid . ' OR `pid` = 0) AND `deleted` = 0', '', 'title', '');
-
-        return $result;
+                'id,title', 'tx_extbibsonomycsl_domain_model_citationstylesheet', '', '', '', '');
+        $i = 0;
+        
+        //is using mysqli interface instead of mysql
+        if(is_object($result) && $result instanceof mysqli_result) {
+            
+            while ($row = $result->fetch_row()) {
+                $config['items'][$i++] = array($row[1], $row[0]);
+            }
+            $result->close();
+            
+        } else {
+            while ($row = mysql_fetch_array($result)) {
+                $config['items'][$i++] = array($row['title'], $row['id']);
+            }
+        }
+        return $config;
     }
 
     /**
