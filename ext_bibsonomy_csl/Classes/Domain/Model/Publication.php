@@ -31,235 +31,232 @@
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger
  */
-class Tx_ExtBibsonomyCsl_Domain_Model_Publication 
-						extends Tx_Extbase_DomainObject_AbstractValueObject {
+class Tx_ExtBibsonomyCsl_Domain_Model_Publication extends Tx_Extbase_DomainObject_AbstractValueObject {
 
-	/**
-	 * id
-	 *
-	 * @var string
-	 * @validate NotEmpty
-	 */
-	protected $id;
+    /**
+     * id
+     *
+     * @var string
+     * @validate NotEmpty
+     */
+    protected $id;
 
-	/**
-	 * Publication Title
-	 *
-	 * @var string
-	 * @validate NotEmpty
-	 */
-	protected $title;
+    /**
+     * Publication Title
+     *
+     * @var string
+     * @validate NotEmpty
+     */
+    protected $title;
 
-        /**
-         * Author names. Seperated by semicolon.
-         * Family1, Given1; Family2, Given2;
-         * @var string
-         */
-        protected $author;
-        
-	/**
-	 * year
-	 *
-	 * @var string
-	 */
-	protected $year;
+    /**
+     * Author names. Seperated by semicolon.
+     * Family1, Given1; Family2, Given2;
+     * @var string
+     */
+    protected $author;
 
-	/**
-	 * url
-	 * 
-	 * @var string
-	 *  
-	 */
-	protected $url;
-	
-	/**
-	 * jsonSource
-	 *
-	 * @var string
-	 * @validate NotEmpty
-	 */
-	protected $jsonSource;
+    /**
+     * year
+     *
+     * @var string
+     */
+    protected $year;
 
-        /**
-         * documents
-         * 
-         * @var array
-         */
-        protected $documents;
-        
-        
-        /**
-         *
-         * @var string $intraHash; 
-         */
-        protected $intraHash;
-        
-	/**
-	 * Returns the id
-	 *
-	 * @return string $id
-	 */
-	public function getId() {
-		return $this->id;
-	}
+    /**
+     * url
+     * 
+     * @var string
+     *  
+     */
+    protected $url;
 
-	/**
-	 * Sets the id
-	 *
-	 * @param string $id
-	 * @return void
-	 */
-	public function setId($id) {
-		$this->id = $id;
-	}
+    /**
+     * jsonSource
+     *
+     * @var string
+     * @validate NotEmpty
+     */
+    protected $jsonSource;
 
-	/**
-	 * Returns the title
-	 *
-	 * @return string $title
-	 */
-	public function getTitle() {
-		return $this->title;
-	}
+    /**
+     * documents
+     * 
+     * @var array
+     */
+    protected $documents;
 
-	/**
-	 * Sets the title
-	 *
-	 * @param string $title
-	 * @return void
-	 */
-	public function setTitle($title) {
-		$this->title = $title;
-	}
+    /**
+     *
+     * @var string $intraHash; 
+     */
+    protected $intraHash;
 
-	/**
-	 * Returns the authors
-	 *
-	 * @return string $author
-	 */
-	public function getAuthor() {
-		return $this->author;
-	}
+    /**
+     * Returns the id
+     *
+     * @return string $id
+     */
+    public function getId() {
+        return $this->id;
+    }
 
-	/**
-	 * Sets the author
-	 *
-	 * @param string $author
-	 * @return void
-	 */
-	public function setAuthor($author) {
-		$this->author = $author;
-	}        
-        
-        
-	/**
-	 * Returns the year
-	 *
-	 * @return string $year
-	 */
-	public function getYear() {
-		return $this->year;
-	}
+    /**
+     * Sets the id
+     *
+     * @param string $id
+     * @return void
+     */
+    public function setId($id) {
+        $this->id = $id;
+    }
 
-	/**
-	 * Sets the year
-	 *
-	 * @param string $year
-	 * @return void
-	 */
-	public function setYear($year) {
-		$this->year = $year;
-	}
+    /**
+     * Returns the title
+     *
+     * @return string $title
+     */
+    public function getTitle() {
+        return $this->title;
+    }
 
-	/**
-	 *
-	 * @param string $url 
-	 */
-	public function setUrl($url) {
-		$this->url = $url;
-	}
-	
-	/**
-	 *
-	 * @return string 
-	 */
-	public function getUrl() {
-		return $this->url;
-	}
-	
-	/**
-	 * Returns the jsonSource
-	 *
-	 * @return string $jsonSource
-	 */
-	public function getJsonSource() {
-		return $this->jsonSource;
-	}
+    /**
+     * Sets the title
+     *
+     * @param string $title
+     * @return void
+     */
+    public function setTitle($title) {
+        $this->title = $title;
+    }
 
-	/**
-	 * Sets the jsonSource
-	 *
-	 * @param string $jsonSource
-	 * @return void
-	 */
-	public function setJsonSource($jsonSource) {
-		$this->jsonSource = $jsonSource;
-	}
+    /**
+     * Returns the authors
+     *
+     * @return string $author
+     */
+    public function getAuthor() {
+        return $this->author;
+    }
 
-        /**
-         * 
-         * @return array $documents
-         */
-        public function getDocuments() {
-            return $this->documents;
-        }
-        
-        /**
-         * 
-         * @param array $documents
-         * @return void
-         */
-        public function setDocuments(array $documents) {
-            $this->documents = $documents;
-        } 
-        
-        /**
-         * 
-         * @param string $intraHash
-         */
-        public function setIntraHash($intraHash) {
-            $this->intraHash = $intraHash;
-        }
-        
-        /**
-         * 
-         * @return string $intraHash
-         */
-        public function getIntraHash() {
-            return $this->intraHash;
-        }
-        
-	/**
-	 * compares year for php sorting function
-	 * 
-	 * @param Tx_ExtBibsonomyCsl_Domain_Model_Publication $b
-	 * @return integer
-	 */
-	public function cmpYear(Tx_ExtBibsonomyCsl_Domain_Model_Publication $b) {
-		return $this->getYear() > $b->getYear() ? 1 : -1;
-	}
+    /**
+     * Sets the author
+     *
+     * @param string $author
+     * @return void
+     */
+    public function setAuthor($author) {
+        $this->author = $author;
+    }
 
-	/**
-	 * compares extrytype for php sorting function
-	 * 
-	 * @todo: implement, if attribute entrytype is implemented in Bibsonomy API
-	 * 
-	 * @param Tx_ExtBibsonomyCsl_Domain_Model_Publication $b 
-	 * @return integer
-	 */
-	public function cmpEntrytype(Tx_ExtBibsonomyCsl_Domain_Model_Publication $b) {
-		return 0;
-	}
+    /**
+     * Returns the year
+     *
+     * @return string $year
+     */
+    public function getYear() {
+        return $this->year;
+    }
+
+    /**
+     * Sets the year
+     *
+     * @param string $year
+     * @return void
+     */
+    public function setYear($year) {
+        $this->year = $year;
+    }
+
+    /**
+     *
+     * @param string $url 
+     */
+    public function setUrl($url) {
+        $this->url = $url;
+    }
+
+    /**
+     *
+     * @return string 
+     */
+    public function getUrl() {
+        return $this->url;
+    }
+
+    /**
+     * Returns the jsonSource
+     *
+     * @return string $jsonSource
+     */
+    public function getJsonSource() {
+        return $this->jsonSource;
+    }
+
+    /**
+     * Sets the jsonSource
+     *
+     * @param string $jsonSource
+     * @return void
+     */
+    public function setJsonSource($jsonSource) {
+        $this->jsonSource = $jsonSource;
+    }
+
+    /**
+     * 
+     * @return array $documents
+     */
+    public function getDocuments() {
+        return $this->documents;
+    }
+
+    /**
+     * 
+     * @param array $documents
+     * @return void
+     */
+    public function setDocuments(array $documents) {
+        $this->documents = $documents;
+    }
+
+    /**
+     * 
+     * @param string $intraHash
+     */
+    public function setIntraHash($intraHash) {
+        $this->intraHash = $intraHash;
+    }
+
+    /**
+     * 
+     * @return string $intraHash
+     */
+    public function getIntraHash() {
+        return $this->intraHash;
+    }
+
+    /**
+     * compares year for php sorting function
+     * 
+     * @param Tx_ExtBibsonomyCsl_Domain_Model_Publication $b
+     * @return integer
+     */
+    public function cmpYear(Tx_ExtBibsonomyCsl_Domain_Model_Publication $b) {
+        return $this->getYear() > $b->getYear() ? 1 : -1;
+    }
+
+    /**
+     * compares extrytype for php sorting function
+     * 
+     * @todo: implement, if attribute entrytype is implemented in Bibsonomy API
+     * 
+     * @param Tx_ExtBibsonomyCsl_Domain_Model_Publication $b 
+     * @return integer
+     */
+    public function cmpEntrytype(Tx_ExtBibsonomyCsl_Domain_Model_Publication $b) {
+        return 0;
+    }
 
 }
 
