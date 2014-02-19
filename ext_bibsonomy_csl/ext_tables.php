@@ -181,10 +181,9 @@ $TCA['tx_extbibsonomycsl_domain_model_document'] = array(
 	),
 );
 
-$pluginSignature = str_replace("_", "", $_EXTKEY)."_".publicationlist;
+$pluginSignature = "extbibsonomycsl_publicationlist";
 
 t3lib_div::loadTCA('tt_content');
-
 
 $TCA['tt_content']['types']['list']['subtypes_addlist'][$pluginSignature] = 'pi_flexform';
 $TCA['tt_content']['types']['list']['subtypes_excludelist'][$pluginSignature]='layout,select_key';
@@ -193,8 +192,7 @@ t3lib_extMgm::addPiFlexFormValue(
         'FILE:EXT:'.$_EXTKEY.'/Configuration/FlexForms/setup.xml'
 );
 
-
-$pluginSignature = str_replace("_", "", $_EXTKEY)."_".tagcloud;
+$pluginSignature = "extbibsonomycsl_tagcloud";
 
 $TCA['tt_content']['types']['list']['subtypes_addlist'][$pluginSignature] = 'pi_flexform';
 $TCA['tt_content']['types']['list']['subtypes_excludelist'][$pluginSignature]='layout,select_key';
