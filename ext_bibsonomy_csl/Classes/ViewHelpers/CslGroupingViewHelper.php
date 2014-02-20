@@ -49,7 +49,7 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslGroupingViewHelper
             $this->oldYear = $year;
 			$anchor = Tx_ExtBibsonomyCsl_Helper::replaceSpecialCharacters($year);
 			$ret  = '</ul>';
-            $ret .= '<p style="font-weight: bold;padding-top:1em;"><a id="jmp_'.$anchor.'"></a>'.$year.'</p>';
+            $ret .= '<p><a id="jmp_'.$anchor.'"></a>'.$year.'</p>';
 			$ret .= '<ul>';
         }
         
