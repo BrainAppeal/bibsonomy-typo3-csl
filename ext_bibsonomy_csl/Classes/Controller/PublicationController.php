@@ -95,7 +95,10 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
             $citationStylesheet = Tx_ExtBibsonomyCsl_Helper::createStylesheetObject($this->settings["bib_ownstylesheet"]);
         }
 
-        
+        $this->view->assign('linkAbstract', $this->settings['bib_link_abstract']);
+        $this->view->assign('linkBibtex', $this->settings['bib_link_bibtex']);
+        $this->view->assign('linkUrl', $this->settings['bib_link_url']);
+        $this->view->assign('linkDocument', $this->settings['bib_link_document']);
         
         $this->view->assign('grouping', $this->settings['bib_grouping']);
         $this->view->assign('displayAnchors', $this->settings['bib_display_anchors']);
@@ -115,8 +118,7 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
      * @param Tx_ExtBibsonomyCsl_Domain_Model_Publication $b
      * @return int 
      */
-    public function cmp(
-    Tx_ExtBibsonomyCsl_Domain_Model_Publication $a, Tx_ExtBibsonomyCsl_Domain_Model_Publication $b) {
+    public function cmp(Tx_ExtBibsonomyCsl_Domain_Model_Publication $a, Tx_ExtBibsonomyCsl_Domain_Model_Publication $b) {
 
         if ($this->settings['bib_sorting'] == "") {
             return 0;
