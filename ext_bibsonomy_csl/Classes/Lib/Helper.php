@@ -45,8 +45,7 @@ class Tx_ExtBibsonomyCsl_Helper {
         $userid = $GLOBALS["BE_USER"]->user["uid"];
 
         $result = $GLOBALS['TYPO3_DB']->exec_SELECTquery(
-                'id,title', 'tx_extbibsonomycsl_domain_model_citationstylesheet', 
-                '(`cruser_id` = 1 OR `cruser_id` = ' . $userid . ' OR `pid` = 0) AND `deleted` = 0', '', 'title', '');
+                'id,title', 'tx_extbibsonomycsl_domain_model_citationstylesheet', '(`cruser_id` = 1 OR `cruser_id` = ' . $userid . ' OR `pid` = 0) AND `deleted` = 0', '', 'title', '');
         $i = 0;
 
         //is using mysqli interface instead of mysql
@@ -161,6 +160,16 @@ class Tx_ExtBibsonomyCsl_Helper {
         }
 
         return $str;
+    }
+
+    public static function encode_bas64_image($stream) {
+
+            if ($filename) {
+                $imgbinary = fread(fopen($filename, "r"), filesize($filename));
+                return 'data:image/' . $filetype . ';base64,' . base64_encode($imgbinary);
+            }
+
+
     }
 
 }

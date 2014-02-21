@@ -59,7 +59,7 @@
                     </settings.bib_tags>
                     <settings.bib_blacklist_tags>
                         <TCEforms>
-                            <label>Unselect content via tags (space separated), excludes all publications which has one of these tags.</label>
+                            <label>Unselect content via tags (space separated), excludes all publications which has at least one of these tags.</label>
                             <config>
                                 <type>input</type>
                                 <size>30</size>
@@ -182,6 +182,43 @@
                             </config>	       	
                         </TCEforms>
                     </settings.bib_sorting_order>
+                    
+                    <settings.bib_link_abstract>
+                        <TCEforms>
+                            <label>Show link for abstract, when abstract available</label>
+                            <config>
+                                <type>check</type>
+                            </config>                           	       	
+                        </TCEforms>
+                    </settings.bib_link_abstract>
+                    
+                    <settings.bib_link_bibtex>
+                        <TCEforms>
+                            <label>Show link for BibTeX</label>
+                            <config>
+                                <type>check</type>
+                            </config>                           	       	
+                        </TCEforms>
+                    </settings.bib_link_bibtex>
+                    
+                    <settings.bib_link_url>
+                        <TCEforms>
+                            <label>Show links to URL of the publications, when URL available</label>
+                            <config>
+                                <type>check</type>
+                            </config>                           	       	
+                        </TCEforms>
+                    </settings.bib_link_url>
+                    
+                    <settings.bib_link_doc>
+                        <TCEforms>
+                            <label>Show thumbnails and links of private documents of your publications, when documents available</label>
+                            <config>
+                                <type>check</type>
+                            </config>                           	       	
+                        </TCEforms>
+                    </settings.bib_link_doc>
+                    
                     <settings.bib_grouping>
                         <TCEforms>
                             <label>Group by year</label>
