@@ -24,7 +24,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
 
                 // hide the other one
                 if (document.getElementById(hide)) {
-                    document.getElementById(hide).style.display = "none"
+                    document.getElementById(hide).style.display = "none";
                 }
 
                 if (document.getElementById(show).style.display === 'none') {
@@ -55,18 +55,27 @@ Otherwise your changes will be overwritten the next time you save the extension 
                 </f:if>
                 <!-- css attribute for list item -->
                 <li class="tx-extbibsonomycsl-publication">
-                    <div>
-                        <bib:CslPublicationRenderer
-                            jsonSource="{publication.jsonSource}" 
-                            xmlSource="{citationStylesheet.xmlSource}" />
-                        <bib:CslPublicationLinkRenderer
-                            jsonSource="{publication.jsonSource}" 
-                            host="{host}" 
-                            linkAbstract="{linkAbstract}"
-                            linkBibtex="{linkBibtex}"
-                            linkUrl="{linkUrl}"
-                            linkDocument="{linkDocument}"/>
+
+                <f:if condition="{f:count(publication.documents) gt 0 AND linkDocument}">
+                    <div class="preview-thumb">
+                        <bib:CslThumbnailRenderer 
+                            pubHash="{publication.intraHash}"
+                            settings="{settings}"
+                            documents="{publication.documents}"/>
                     </div>
+                </f:if>
+                <div class="rendered-pub">
+                    <bib:CslPublicationRenderer
+                        jsonSource="{publication.jsonSource}" 
+                        xmlSource="{citationStylesheet.xmlSource}" />
+                    <bib:CslPublicationLinkRenderer
+                        jsonSource="{publication.jsonSource}" 
+                        host="{host}" 
+                        linkAbstract="{linkAbstract}"
+                        linkBibtex="{linkBibtex}"
+                        linkUrl="{linkUrl}"
+                        linkDocument="{linkDocument}"/>
+                </div>
                 </li>
             </f:for>
         </ul>

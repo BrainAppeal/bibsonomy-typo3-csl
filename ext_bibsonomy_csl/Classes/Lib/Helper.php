@@ -162,16 +162,6 @@ class Tx_ExtBibsonomyCsl_Helper {
         return $str;
     }
 
-    public static function encode_bas64_image($stream) {
-
-            if ($filename) {
-                $imgbinary = fread(fopen($filename, "r"), filesize($filename));
-                return 'data:image/' . $filetype . ';base64,' . base64_encode($imgbinary);
-            }
-
-
-    }
-
 }
 
 ?>

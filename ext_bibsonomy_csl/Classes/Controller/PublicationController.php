@@ -95,6 +95,8 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
             $citationStylesheet = Tx_ExtBibsonomyCsl_Helper::createStylesheetObject($this->settings["bib_ownstylesheet"]);
         }
 
+        $this->view->assign('settings', $this->settings);
+        
         $this->view->assign('linkAbstract', $this->settings['bib_link_abstract']);
         $this->view->assign('linkBibtex', $this->settings['bib_link_bibtex']);
         $this->view->assign('linkUrl', $this->settings['bib_link_url']);
