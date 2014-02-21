@@ -55,8 +55,18 @@ Otherwise your changes will be overwritten the next time you save the extension 
                 </f:if>
                 <!-- css attribute for list item -->
                 <li class="tx-extbibsonomycsl-publication">
-                    <bib:CslRenderedPublication jsonSource="{publication.jsonSource}" xmlSource="{citationStylesheet.xmlSource}" host="{host}"/>
-                    
+                    <div>
+                        <bib:CslPublicationRenderer
+                            jsonSource="{publication.jsonSource}" 
+                            xmlSource="{citationStylesheet.xmlSource}" />
+                        <bib:CslPublicationLinkRenderer
+                            jsonSource="{publication.jsonSource}" 
+                            host="{host}" 
+                            linkAbstract="{linkAbstract}"
+                            linkBibtex="{linkBibtex}"
+                            linkUrl="{linkUrl}"
+                            linkDocument="{linkDocument}"/>
+                    </div>
                 </li>
             </f:for>
         </ul>
