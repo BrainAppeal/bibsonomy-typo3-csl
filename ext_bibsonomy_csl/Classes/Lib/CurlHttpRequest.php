@@ -25,7 +25,7 @@
 
 /**
  * Represents a HTTP request. 
- * Needs CURL as a dependency.
+ * Dependency: cURL (PHP module)
  * @see http://php.net/book.curl.php
  * 
  * @uses Tx_ExtBibsonomyCsl_Url
@@ -38,7 +38,7 @@ class Tx_ExtBibsonomyCsl_CurlHttpRequest {
 
     /**
      * URL of request
-     * @var Tx_ExtBibsonomyCsl_BibsonomyApiUrl 
+     * @var Tx_ExtBibsonomyCsl_Url 
      */
     protected $url;
 
@@ -53,7 +53,7 @@ class Tx_ExtBibsonomyCsl_CurlHttpRequest {
     }
 
     /**
-     * Executes the request.
+     * Starting request process.
      * If pcntl_fork is available, it forks the request in an own process. 
      * 
      * @param boolean $fork
@@ -91,10 +91,11 @@ class Tx_ExtBibsonomyCsl_CurlHttpRequest {
     }
 
     /**
-     * Executes the an request with cURL.
+     * Executes the request with cURL, creates and returns a reponse object
+     * 
      * @return Tx_ExtBibsonomyCsl_CurlHttpResponse the response 
      */
-    private function curl() {
+    protected function curl() {
 
 
         $ch = curl_init();
@@ -122,7 +123,32 @@ class Tx_ExtBibsonomyCsl_CurlHttpRequest {
         return new Tx_ExtBibsonomyCsl_CurlHttpResponse(
                 $requestUrl, $responseBody, $responseHeader, $responseCode);
     }
+    
+    /**
+     * Executes cURL request and receives file header to determine Content-Type
+     * attribute.
+     * 
+     * @param Tx_ExtBibsonomyCsl_Url $url
+     * @return string
+     */
+    protected function getMimeType(Tx_ExtBibsonomyCsl_Url $url) {
+        $ret = "";
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_HEADER, 1);
+        curl_setopt($ch, CURLOPT_NOBODY, 1);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+
+        $results = split("\n", trim(curl_exec($ch)));
+        foreach ($results as $line) {
+            if (strtok($line, ':') == 'Content-Type') {
+                $parts = explode(":", $line);
+                $ret = trim($parts[1]);
+                break;
+            }
+        }
+        curl_close($ch);
+        return $ret;
+    }
 
 }
-
-?>
