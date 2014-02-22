@@ -244,33 +244,29 @@
                                 <cols>45</cols>
                                 <rows>15</rows>
                                 <default>							
-                                    .bibsonomy_publications li {
-                                    font-size: 1.0em;
-                                    line-height: 1.5em;
-                                    padding-bottom: 0.5em;
-                                    }
+                                    
 
                                     .bibsonomy_publications {
-                                    font-size: 1.0em;
+                                        font-size: 1.0em;
                                     }
 
                                     .bibsonomy_publications span.title { 
-                                    display: block;
-                                    text-decoration: none;
-                                    font-weight: bold;
-                                    font-size: 1.1em !important;
+                                        display: block;
+                                        text-decoration: none;
+                                        font-weight: bold;
+                                        font-size: 1.1em;
                                     }
 
                                     .bibsonomy_publications span.biblink {
-                                    display: block;
-                                    font-size: 1.1em;
-                                    line-height: 2em;
-                                    margin-right: 1.5em;
-                                    float: left;
+                                        display: block;
+                                        font-size: 1.1em;
+                                        line-height: 2em;
+                                        margin-right: 1.5em;
+                                        float: left;
                                     }
 
                                     .collection-title {
-                                    font-style:italic;
+                                        font-style:italic;
                                     }
                                 </default>
                             </config>
