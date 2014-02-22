@@ -13,30 +13,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
 {namespace bib=Tx_ExtBibsonomyCsl_ViewHelpers}
 
 <f:section name="main">
-
-    <script type="text/javascript">
-        function toggle(area, id) {
-
-            var show = area + '-' + id; // element to show
-            var hide = (area === 'bib') ? 'abs' + '-' + id : 'bib' + '-' + id; //element to hide
-
-            if (document.getElementById(show)) {
-
-                // hide the other one
-                if (document.getElementById(hide)) {
-                    document.getElementById(hide).style.display = "none";
-                }
-
-                if (document.getElementById(show).style.display === 'none') {
-                    document.getElementById(show).style.display = 'block';
-                }
-                else {
-                    document.getElementById(show).style.display = 'none';
-                }
-            }
-        }
-    </script>
-
+        
     <f:flashMessages />
 
     <!-- css attribute for list -->
@@ -57,11 +34,11 @@ Otherwise your changes will be overwritten the next time you save the extension 
                 <li class="tx-extbibsonomycsl-publication">
 
                 <f:if condition="{f:count(publication.documents) gt 0 AND linkDocument}">
-                    <div class="preview-thumb">
+                    <div class="preview-thumb" style="width: 65px; float: left; margin-right: 1em;">
                         <bib:CslThumbnailRenderer 
                             pubHash="{publication.intraHash}"
                             documents="{publication.documents}"
-                            preview="small"/>
+                            preview="SMALL" />
                     </div>
                 </f:if>
                 <div class="rendered-pub">

@@ -108,9 +108,22 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
         $this->view->assign('publications', $publications);
         $this->view->assign('citationStylesheet', $citationStylesheet);
         $this->view->assign('host', $this->settings["bib_server"]);
-       
+
         
-        $GLOBALS['TSFE']->additionalHeaderData['ext_bibsonomy_csl'] = '<style type="text/css">' . "\n" . $this->settings['bib_css_attribute_for_list_item'] . "\n" . '</style>';
+        $this->response->addAdditionalHeaderData('<script type="text/javascript">var loadingImg = "'.t3lib_extMgm::siteRelPath($this->request->getControllerExtensionKey()) .'Resources/Public/Icons/loading.gif";</script>');
+        
+        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . t3lib_extMgm::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/ajax.js" /></script>');
+        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . t3lib_extMgm::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tooltip.js" /></script>');
+        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . t3lib_extMgm::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/toggle.js" /></script>');
+        
+        //appending style in html head
+        $this->response->addAdditionalHeaderData('<link type="text/css" rel="stylesheet" href="' . t3lib_extMgm::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Styles/ext_bibsonomy_csl.css" />');
+
+        //appending custom style in html head
+        $this->response->addAdditionalHeaderData('<style type="text/css">' . "\n" . $this->settings['bib_css_attribute_for_list_item'] . "\n" . '</style>');
+        
+        //placeholder for popover
+        $GLOBALS['TSFE']->additionalFooterData['funkyJavascript'] .= '<div style="display: none; position: absolute;z-index: 999999999; left: 400; top: 100; width: 15px;height: 15px" id="preview_div"></div>';
     }
 
     /**
