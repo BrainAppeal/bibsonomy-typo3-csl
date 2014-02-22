@@ -133,5 +133,3 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
     }
 
 }
-
-?>
