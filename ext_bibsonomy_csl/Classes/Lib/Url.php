@@ -121,7 +121,7 @@ class Tx_ExtBibsonomyCsl_Url {
      * 
      * @throws Tx_ExtBibsonomyCsl_Domain_Exception_AuthenticationException 
      */
-    private function initForBibsonomyAPI() {
+    protected function initForBibsonomyAPI() {
 
         //parse baseUrl
         $components = parse_url($this->settings["bib_server"]);
@@ -130,11 +130,7 @@ class Tx_ExtBibsonomyCsl_Url {
         if ($this->settings["bib_login_name"] == "" || $this->settings["bib_api_key"] == "") {
             throw new Tx_ExtBibsonomyCsl_Domain_Exception_AuthenticationException("User name or API key for REST API was not set.");
         }
-        /*
-          if( $this->settings["bib_api_key"] == "" ) {
-          throw new Exception("API key for REST API was not set.");
-          }
-         */
+        
         //set user/pass for authentication
         $components["user"] = $this->settings["bib_login_name"];
         $components["pass"] = $this->settings["bib_api_key"];
@@ -235,5 +231,3 @@ class Tx_ExtBibsonomyCsl_Url {
     }
 
 }
-
-?>
