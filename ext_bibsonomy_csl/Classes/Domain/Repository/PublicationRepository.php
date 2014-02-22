@@ -85,9 +85,13 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_PublicationRepository extends Tx_Extb
             
             $pub->setId($jsonObject->id);
             $pub->setTitle($jsonObject->title);
-            $pub->setAuthor(Tx_ExtBibsonomyCsl_Helper::concatAuthors($jsonObject->author));
+            
+            if(is_array($jsonObject->author)) {
+                $pub->setAuthor(Tx_ExtBibsonomyCsl_Helper::concatAuthors($jsonObject->author));
+            }
+            
             $pub->setYear($jsonObject->issued->literal);
-            $pub->setDocuments( ($jsonObject->documents != null) ? $jsonObject->documents : array() );
+            $pub->setDocuments( is_array($jsonObject->documents) ? $jsonObject->documents : array() );
             $pub->setIntraHash($intraHash);
             
             if (!empty($jsonObject->URL)) {
