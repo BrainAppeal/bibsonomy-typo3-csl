@@ -25,7 +25,8 @@
  * ************************************************************* */
 
 require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/Helper.php';
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/Url.php';
+require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/DocumentUrl.php';
+require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/CurlHttpRequestProxy.php';
 
 /**
  * Action Controller for frontend plugin 'Bibsonomy Publication List'.
@@ -84,59 +85,44 @@ class Tx_ExtBibsonomyCsl_Controller_DocumentController extends Tx_ExtBibsonomyCs
 
     /**
      * 
+     * @global array $GLOBALS
+     * @param string $intraHash
+     * @param string $fileName
+     * @param string $userName
+     * @param string $preview
+     */
+    public function previewAction($intraHash, $fileName, $userName, $preview) {
+        global $GLOBALS;
+        
+        //create document preview url for REST API
+        $url = new Tx_ExtBibsonomyCsl_DocumentUrl($this->settings, $userName, $intraHash, $fileName, $preview);
+        
+        //create request proxy object
+        $request = new Tx_ExtBibsonomyCsl_CurlHttpRequestProxy($url);
+        
+        //start proxy request
+        $request->send();
+        die;
+    }
+    
+    /**
+     * 
      * @param string $intraHash
      * @param string $fileName
      * @param string $userName
      */
     public function downloadAction($intraHash, $fileName, $userName) {
         global $GLOBALS;
-
-        $components = parse_url($this->settings["bib_server"]);
-
-        //set path to api
-        $components["path"] = "/api/users/" .
-                urlencode(trim($userName)) .
-                "/posts/" .
-                urlencode(trim($intraHash)) .
-                "/documents/" .
-                urlencode(trim($fileName));
-
-        $url = Tx_ExtBibsonomyCsl_Url::http_build_url($components);
-        $mimeType = $this->getMimeType($url);
-        header("Content-Disposition: attachment; filename=" . $fileName);
-        header("Content-type: ".$mimeType);
-        header("Content-Transfer-Encoding: binary");
         
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_HEADER, 0);
-        curl_setopt($ch, CURLOPT_URL, $url);
-        curl_setopt($ch, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
-        curl_setopt($ch, CURLOPT_USERPWD, $this->settings["bib_login_name"] . ":" . $this->settings["bib_api_key"]);
+        //create document url for REST API without preview flag
+        $url = new Tx_ExtBibsonomyCsl_Controller_DocumentController($this->settings, $userName, $intraHash, $fileName, false);
+
+        //create request proxy object
+        $request = new Tx_ExtBibsonomyCsl_CurlHttpRequestProxy($url);
         
-        curl_exec($ch);
-        curl_close($ch);
-    }
-
-    private function getMimeType($url) {
-        $ret = "";
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, $url);
-        curl_setopt($ch, CURLOPT_HEADER, 1);
-        curl_setopt($ch, CURLOPT_NOBODY, 1);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-
-        $results = split("\n", trim(curl_exec($ch)));
-        foreach ($results as $line) {
-            if (strtok($line, ':') == 'Content-Type') {
-                $parts = explode(":", $line);
-                $ret = trim($parts[1]);
-                break;
-            }
-        }
-        curl_close($ch);
-        return $ret;
+        //start proxy request
+        $request->send();
+        die;
     }
 
 }
-
-?>
