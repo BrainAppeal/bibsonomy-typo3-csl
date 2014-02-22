@@ -57,10 +57,10 @@ Tx_Extbase_Utility_Extension::registerModule(
 */
 
 
-t3lib_extMgm::addPlugin(array('LLL:EXT:ext_bibsonomy/locallang_db.xml:tt_content.list_type_pi1', $_EXTKEY.'_pi1'),'list_type');
+//t3lib_extMgm::addPlugin(array('LLL:EXT:ext_bibsonomy/locallang_db.xml:tt_content.list_type_pi1', $_EXTKEY.'_pi1'),'list_type');
 
 
-t3lib_extMgm::addStaticFile($_EXTKEY, 'Configuration/TypoScript', 'Bibsonomy CSL');
+t3lib_extMgm::addStaticFile($_EXTKEY, 'Configuration/TypoScript', 'Setup');
 
 t3lib_extMgm::addLLrefForTCAdescr('tx_extbibsonomycsl_domain_model_publication', 'EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_csh_tx_extbibsonomycsl_domain_model_publication.xml');
 t3lib_extMgm::allowTableOnStandardPages('tx_extbibsonomycsl_domain_model_publication');
