@@ -9,14 +9,14 @@ Tx_Extbase_Utility_Extension::configurePlugin(
         'Publicationlist', 
         array(
             'Publication' => 'list',
-            'Document' => 'download',
+            'Document' => 'download, preview',
         ),
         // non-cacheable actions
         array(
             'Publication' => '',
             'Backend' => 'create, delete, ',
             'Tag' => '',
-            'Document' => 'download',
+            'Document' => 'download, preview',
         )
 );
 
