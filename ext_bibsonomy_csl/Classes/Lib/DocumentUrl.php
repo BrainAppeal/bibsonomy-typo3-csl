@@ -50,7 +50,7 @@ class Tx_ExtBibsonomyCsl_DocumentUrl extends Tx_ExtBibsonomyCsl_Url {
      * @param string $fileName
      * @param boolean|string $preview
      */
-    public function __construct($settings, $userName, $pubHash, $fileName, $preview) {
+    public function __construct($settings, $userName, $pubHash, $fileName, $preview = "SMALL") {
         
         $this->userName = $userName;
         $this->pubHash = $pubHash;
@@ -83,9 +83,10 @@ class Tx_ExtBibsonomyCsl_DocumentUrl extends Tx_ExtBibsonomyCsl_Url {
                                 "/posts/"     . $this->pubHash  .
                                 "/documents/" . $this->fileName;
         
+        //preview requested?
         if($this->preview !== false) {
-            $qry["preview"] = "small";
-            $components["query"] = http_build_query($qry);
+
+            $components["query"] = http_build_query(array('preview' => $this->preview));
         }
         
         $this->components = $components;
