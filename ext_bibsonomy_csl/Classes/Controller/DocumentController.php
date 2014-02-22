@@ -115,7 +115,7 @@ class Tx_ExtBibsonomyCsl_Controller_DocumentController extends Tx_ExtBibsonomyCs
         global $GLOBALS;
         
         //create document url for REST API without preview flag
-        $url = new Tx_ExtBibsonomyCsl_Controller_DocumentController($this->settings, $userName, $intraHash, $fileName, false);
+        $url = new Tx_ExtBibsonomyCsl_DocumentUrl($this->settings, $userName, $intraHash, $fileName, false);
 
         //create request proxy object
         $request = new Tx_ExtBibsonomyCsl_CurlHttpRequestProxy($url);
