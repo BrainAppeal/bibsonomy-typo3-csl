@@ -25,6 +25,9 @@
  ************************************************************** */
 
 require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/Helper.php';
+require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/Url.php';
+require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/citeproc-php/CiteProc.php';
+require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/BibTeXUtils.php';
 
 /**
  * Action Controller for frontend plugin 'Bibsonomy Publication List'.
@@ -51,7 +54,7 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
      * @var Tx_ExtBibsonomyCsl_Domain_Repository_CitationStylesheetRepository
      */
     protected $citationStylesheetRepository;
-
+    
     /**
      * injectPublicationRepository
      *
@@ -100,7 +103,7 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
         $this->view->assign('linkAbstract', $this->settings['bib_link_abstract']);
         $this->view->assign('linkBibtex', $this->settings['bib_link_bibtex']);
         $this->view->assign('linkUrl', $this->settings['bib_link_url']);
-        $this->view->assign('linkDocument', $this->settings['bib_link_document']);
+        $this->view->assign('linkDocument', $this->settings['bib_link_doc']);
         
         $this->view->assign('grouping', $this->settings['bib_grouping']);
         $this->view->assign('displayAnchors', $this->settings['bib_display_anchors']);
@@ -112,12 +115,11 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
         
         $this->response->addAdditionalHeaderData('<script type="text/javascript">var loadingImg = "'.t3lib_extMgm::siteRelPath($this->request->getControllerExtensionKey()) .'Resources/Public/Icons/loading.gif";</script>');
         
-        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . t3lib_extMgm::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/ajax.js" /></script>');
+        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . t3lib_extMgm::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tx_extbibsonomycsl.js" /></script>');
         $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . t3lib_extMgm::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tooltip.js" /></script>');
-        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . t3lib_extMgm::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/toggle.js" /></script>');
         
         //appending style in html head
-        $this->response->addAdditionalHeaderData('<link type="text/css" rel="stylesheet" href="' . t3lib_extMgm::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Styles/ext_bibsonomy_csl.css" />');
+        $this->response->addAdditionalHeaderData('<link type="text/css" rel="stylesheet" href="' . t3lib_extMgm::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Styles/tx_extbibsonomycsl.css" />');
 
         //appending custom style in html head
         $this->response->addAdditionalHeaderData('<style type="text/css">' . "\n" . $this->settings['bib_css_attribute_for_list_item'] . "\n" . '</style>');
@@ -126,6 +128,49 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
         $GLOBALS['TSFE']->additionalFooterData['funkyJavascript'] .= '<div style="display: none; position: absolute;z-index: 999999999; left: 400; top: 100; width: 15px;height: 15px" id="preview_div"></div>';
     }
 
+    /**
+     * for ajax request. renders and prints out BibTeX formatted style
+     * 
+     * @param string $userName
+     * @param string $intraHash
+     */
+    public function bibtexAction($userName, $intraHash) {
+        
+        $components = parse_url($this->settings["bib_server"]);
+        
+        //set user/pass for authentication
+        $components["user"] = $this->settings["bib_login_name"];
+        $components["pass"] = $this->settings["bib_api_key"];
+
+        //set path to api
+        $components["path"] = '/api/users/'.urldecode($userName).'/posts/'.$intraHash;
+        
+        $qry = array();
+        $qry["format"] = "json";
+        $qry["resourcetype"] = "bibtex";
+        
+        $components["query"] = http_build_query($qry);
+        
+        $url = Tx_ExtBibsonomyCsl_Url::initInstanceWithComponents($components);
+        
+        $json = $this->publicationRepository->getBibsonomyJsonString($url);
+        
+        $bibtex = json_decode($json);
+
+        
+        print '<textarea rows="10" style="width:100%;">'.BibTeXUtils::bibtexFormatter($bibtex->post->bibtex).'</textarea>';
+        
+        //$bibtexCslFile = t3lib_extMgm::extPath("ext_bibsonomy_csl")."Classes/Lib/citeproc-php/style/bibtex.csl";
+        
+        //$bibtexCsl = Tx_ExtBibsonomyCsl_Helper::getDataFromCSLFile($bibtexCslFile);
+
+        //$citeproc = citeproc::getInstance($bibtexCsl);
+        
+        //print $citeproc->render($json);
+
+        die;
+    }
+    
     /**
      * compare function for php sorting function
      *

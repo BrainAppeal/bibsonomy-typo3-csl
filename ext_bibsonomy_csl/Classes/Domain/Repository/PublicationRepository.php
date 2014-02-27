@@ -59,6 +59,7 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_PublicationRepository extends Tx_Extb
             //Builds Bibsonomy API URL using the flexform settings
             $this->url = new Tx_ExtBibsonomyCsl_Url($settings);
         }
+        
         //fetches the JSON string 
         $jsonString = $this->getBibsonomyJsonString($this->url);
 
@@ -107,13 +108,14 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_PublicationRepository extends Tx_Extb
 
     /**
      * Fetches the JSON string after running the request with the given URL.
-     * @param string $url
+     * @param Tx_ExtBibsonomyCsl_Url $url
      * @return String jsonString
      */
-    protected function getBibsonomyJsonString($url) {
+    public function getBibsonomyJsonString(Tx_ExtBibsonomyCsl_Url $url) {
 
         //creates request object
         $request = new Tx_ExtBibsonomyCsl_CurlHttpRequest($url);
+        
 
         //gets response object
         $response = $request->send();

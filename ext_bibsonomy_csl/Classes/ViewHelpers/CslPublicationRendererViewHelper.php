@@ -39,11 +39,10 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslPublicationRendererViewHelper extends Tx
      *
      * @param string $jsonSource
      * @param string $xmlSource
-     * @param string $host
      * @return string 
      */
     public function render($jsonSource, $xmlSource) {
-
+        
         $citeproc = citeproc::getInstance($xmlSource);
 
         $object = json_decode($jsonSource);
@@ -53,10 +52,7 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslPublicationRendererViewHelper extends Tx
         }
 
         $out = $citeproc->render($object);
-        
+
         return $out;
     }
-
 }
-
-?>

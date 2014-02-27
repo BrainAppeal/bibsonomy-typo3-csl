@@ -58,16 +58,13 @@ class Tx_ExtBibsonomyCsl_CurlHttpRequestProxy extends Tx_ExtBibsonomyCsl_CurlHtt
 
         $requestUrl = $this->url->getUrlWithoutAuth();
         
-        $mimeType = ($this->url->getPreview() !== false) ? 'image/jpg' : $this->getMimeType($this->url);
-        
-        $fileName = ($this->url->getPreview() !== false) ? $this->url->getFileName().'.jpg' : $this->url->getFileName();
-        
-        header("Content-Disposition: attachment; filename=" . $fileName);
-        header("Content-type: ".$mimeType);
-        header("Content-Transfer-Encoding: binary");
+        //Download ?
+        if($this->url->getPreview() === false) {
+            header("Content-Disposition: attachment; filename=" . $this->url->getFileName());
+        }
         
         $ch = curl_init();
-        curl_setopt($ch, CURLOPT_HEADER, 0);
+        //curl_setopt($ch, CURLOPT_HEADER, 0);
         curl_setopt($ch, CURLOPT_URL, $requestUrl);
         curl_setopt($ch, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
         curl_setopt($ch, CURLOPT_USERPWD, $this->url->getAuthUser() . ":" . $this->url->getAuthPass());

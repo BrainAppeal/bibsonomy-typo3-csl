@@ -55,22 +55,31 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslPublicationLinkRendererViewHelper extend
             throw new Tx_ExtBibsonomyCsl_Domain_Exception_JsonDecodeException();
         }
         
-        $out = "";
+        $out = '<div class="tx-extbibsonomycsl-bib-links">';
         
         if ($linkAbstract && !empty($object->abstract)) {
-            $out .= '<span class="biblink abstract">[<a href="javascript:toggle(\'abs\', \'' . $object->id . '\')">Abstract</a>]</span>';
+            $out .= '<span class="tx-extbibsonomycsl-bib-link abstract">[<a rel="abs-'.$object->id.'" href="#">Abstract</a>]</span>';
         }
-
+        
         if ($linkBibtex) {
-            $out .= '<span class="biblink bibtex">[<a href="javascript:toggle(\'bib\', \'' . $object->id . '\')">BibTeX</a>]</span>';
+            $uriBuilder = $this->controllerContext->getUriBuilder();
+            $uri = $uriBuilder->uriFor(
+                    'bibtex', 
+                    array("userName" => substr($object->id, 32), "intraHash" => substr($object->id, 0, 32)), 
+                    'Publication', 
+                    'extbibsonomycsl', 
+                    'publicationlist');
+            
+            $out .= '<span class="tx-extbibsonomycsl-bib-link bibtex">[<a rel="bib-'.$object->id.'" href="'.$uri.'">BibTeX</a>]</span>';
         }
+        
         if ($linkUrl && !empty($object->URL)) {
             $components = parse_url($object->URL);
             $qry = $components["query"];
             unset($components["query"]);
             $url = Tx_ExtBibsonomyCsl_Url::http_build_url($components);
 
-            $out .= '<span class="biblink url">[<a href="' . $url . '?' . urlencode($qry) . '" target="_blank">URL</a>]</span> ';
+            $out .= '<span class="tx-extbibsonomycsl-bib-link url">[<a href="' . $url . '?' . urlencode($qry) . '" target="_blank">URL</a>]</span> ';
         }
        
         if ($linkDocument && !empty($object->documents)) {
@@ -90,22 +99,23 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslPublicationLinkRendererViewHelper extend
             $tag->setContent('PDF');
             $tag->forceClosingTag(TRUE);
             $link = $tag->render();
-            $out .= '<span class="biblink doc">['.$link.']</span> ';
+            $out .= '<span class="tx-extbibsonomycsl-bib-link doc">['.$link.']</span> ';
         }
         
-        $out .= '<div style="clear: left"> </div>';
-
+        $out .= '</div><!-- /.tx-extbibsonomycsl-bib-links -->';
+        $out .= '<div class="clearfix">&nbsp;</div>';
         if ($linkAbstract && !empty($object->abstract)) {
-            $out .= '<div style="margin-bottom: 1em; padding: 0.5em 0 1em 1em; border-left: #ccc 1px solid; display:none;" id="abs-' . $object->id . '">' . htmlspecialchars($object->abstract) . '</div>';
+            $out .= '<div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-abstract" id="abs-' . $object->id . '">' . htmlspecialchars(nl2br($object->abstract)) . '</div>';
         }
 
         if($linkBibtex) {
-            $out .= '<div style="margin-bottom: 1em; padding-left: 0.5em 0 1em 1em; border-left: #ccc 1px solid; display:none;" id="bib-' . $object->id . '"><iframe src="' . $host . 'bib/bibtex/2' . substr($object->id, 0, 32) . '?bibtex.entriesPerPage=1" style="width: 100%; height: 100px; font-size: 0.7em;" src="../../../index.htm"></iframe></div>';
+            
+            $out .= '<div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-bibtex" id="bib-' . $object->id . '">' .
+                    '<textarea rows="10" style="width:100%;" class="tx_extbibsonomy_rendered_bibtex"><!-- KEEP ME --></textarea>'.
+                    '</div>';
         }
-        
         return $out;
     }
-    
 }
 
 ?>

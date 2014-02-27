@@ -65,7 +65,6 @@ class Tx_ExtBibsonomyCsl_Url {
      */
     public static function http_build_url($components) {
 
-
         $url = $components["scheme"] . "://";
 
         if ($components["user"] && $components["pass"]) {
@@ -76,9 +75,20 @@ class Tx_ExtBibsonomyCsl_Url {
         if ($components["port"]) {
             $url .= ":" . $components["port"];
         }
+        
         if ($components["path"]) {
-            $url .= $components["path"];
+                        
+            $pathParts = explode("/", $components["path"]);
+            
+            for($i = 0; $i < ($len = count($pathParts)); ++$i) {
+                 $url .= urlencode($pathParts[$i]);
+                 
+                 if( $i < ($len - 1) ) {
+                     $url .= "/";
+                 }
+            }
         }
+        
         if ($components["query"]) {
             $url .= "?" . $components["query"];
         }

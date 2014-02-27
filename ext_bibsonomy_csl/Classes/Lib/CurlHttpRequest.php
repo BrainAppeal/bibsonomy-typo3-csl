@@ -101,7 +101,7 @@ class Tx_ExtBibsonomyCsl_CurlHttpRequest {
         $ch = curl_init();
 
         $requestUrl = $this->url->getUrlWithoutAuth();
-
+        
         curl_setopt($ch, CURLOPT_URL, $requestUrl);
         curl_setopt($ch, CURLOPT_VERBOSE, 1);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);

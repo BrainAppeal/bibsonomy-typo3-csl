@@ -13,7 +13,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
 {namespace bib=Tx_ExtBibsonomyCsl_ViewHelpers}
 
 <f:section name="main">
-        
+
     <f:flashMessages />
 
     <!-- css attribute for list -->
@@ -32,27 +32,28 @@ Otherwise your changes will be overwritten the next time you save the extension 
                 </f:if>
                 <!-- css attribute for list item -->
                 <li class="tx-extbibsonomycsl-publication">
-
-                <f:if condition="{f:count(publication.documents) gt 0 AND linkDocument}">
-                    <div class="preview-thumb" style="width: 65px; float: left; margin-right: 1em;">
-                        <bib:CslThumbnailRenderer 
-                            pubHash="{publication.intraHash}"
-                            documents="{publication.documents}"
-                            preview="SMALL" />
+                    <f:if condition="{publication.documents -> f:count()} > 0">
+                        <f:if condition="{linkDocument}">
+                            <div class="tx-extbibsonomycsl-preview-thumb">
+                                <bib:CslThumbnailRenderer 
+                                    pubHash="{publication.intraHash}"
+                                    documents="{publication.documents}"
+                                    preview="SMALL" />
+                            </div>
+                        </f:if>
+                    </f:if>
+                    <div class="tx-extbibsonomycsl-rendered-pub clearfix">
+                        <bib:CslPublicationRenderer
+                            jsonSource="{publication.jsonSource}" 
+                            xmlSource="{citationStylesheet.xmlSource}" />
+                        <bib:CslPublicationLinkRenderer
+                            jsonSource="{publication.jsonSource}" 
+                            host="{host}" 
+                            linkAbstract="{linkAbstract}"
+                            linkBibtex="{linkBibtex}"
+                            linkUrl="{linkUrl}"
+                            linkDocument="{linkDocument}"/>
                     </div>
-                </f:if>
-                <div class="rendered-pub">
-                    <bib:CslPublicationRenderer
-                        jsonSource="{publication.jsonSource}" 
-                        xmlSource="{citationStylesheet.xmlSource}" />
-                    <bib:CslPublicationLinkRenderer
-                        jsonSource="{publication.jsonSource}" 
-                        host="{host}" 
-                        linkAbstract="{linkAbstract}"
-                        linkBibtex="{linkBibtex}"
-                        linkUrl="{linkUrl}"
-                        linkDocument="{linkDocument}"/>
-                </div>
                 </li>
             </f:for>
         </ul>

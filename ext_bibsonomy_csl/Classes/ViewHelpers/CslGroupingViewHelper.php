@@ -1,6 +1,6 @@
 <?php
 
-/***************************************************************
+/* * *************************************************************
  *  Copyright notice
  *
  *  (c) 2012 
@@ -21,7 +21,7 @@
  *  GNU General Public License for more details.
  *
  *  This copyright notice MUST APPEAR in all copies of the script!
- ***************************************************************/
+ * ************************************************************* */
 
 /**
  * @version 
@@ -30,11 +30,10 @@
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger
  */
-class Tx_ExtBibsonomyCsl_ViewHelpers_CslGroupingViewHelper 
-                    extends Tx_Fluid_Core_ViewHelper_AbstractViewHelper {
-    
+class Tx_ExtBibsonomyCsl_ViewHelpers_CslGroupingViewHelper extends Tx_Fluid_Core_ViewHelper_AbstractViewHelper {
+
     protected $oldYear = 0;
-    
+
     /**
      * render
      * 
@@ -42,19 +41,20 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslGroupingViewHelper
      * @return string 
      */
     public function render($year) {
-        
+
         $ret = '';
-        
-        if($year != $this->oldYear) {
+
+        if ($year != $this->oldYear) {
             $this->oldYear = $year;
-			$anchor = Tx_ExtBibsonomyCsl_Helper::replaceSpecialCharacters($year);
-			$ret  = '</ul>';
-            $ret .= '<p><a id="jmp_'.$anchor.'"></a>'.$year.'</p>';
-			$ret .= '<ul>';
+            $anchor = Tx_ExtBibsonomyCsl_Helper::replaceSpecialCharacters($year);
+            $ret = '</ul>';
+            $ret .= '<p class="tx-extbibsonomy-csl-year-group"><a id="jmp_' . $anchor . '"></a>' . $year . '</p>';
+            $ret .= '<ul>';
         }
-        
-        return $ret;            
+
+        return $ret;
     }
+
 }
 
 ?>
