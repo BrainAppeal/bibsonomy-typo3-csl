@@ -46,10 +46,10 @@
                             </config>
                         </TCEforms>
                     </settings.bib_tag_content_value>
-                    <!--
+                    
                     <settings.bib_tags>
                         <TCEforms>
-                            <label>Show related tags of (space separated)</label>
+                            <label>Show related tags of the following tags (space separated)</label>
                             <config>
                                 <type>input</type>
                                 <size>30</size>
@@ -58,7 +58,7 @@
                             </config>
                         </TCEforms>
                     </settings.bib_tags>
-                    -->
+                    
                     <settings.bib_blacklist_tags>
                         <TCEforms>
                             <label>List of tags that should be ignored (space separated).</label>

@@ -55,9 +55,28 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_TagRepository extends Tx_Extbase_Pers
         $components = parse_url($settings["bib_tag_server"]);
         $components["user"] = $settings["bib_tag_login_name"];
         $components["pass"] = $settings["bib_tag_api_key"];
+        
         $components["path"] = "/api/tags";
         $qry = array();
-
+        
+        //related?
+        $tags = trim($settings['bib_tags']);
+        if(!empty($tags)) {
+            
+            $tags_array = explode(" ", $tags);
+            $i = 0;
+            foreach($tags_array as $tag) {
+                $l .= trim($tag);
+                
+                if($i < count($tags_array)-1) {
+                    $l .= ' ';
+                }
+            } 
+            
+            $components["path"] .= "/$l";
+            $qry['relation'] = "related";  
+        }
+        
         if (!empty($settings["bib_tag_content_value"])) {
             $qry[$settings["bib_tag_content_key"]] = $settings["bib_tag_content_value"];
         } else {
@@ -71,7 +90,6 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_TagRepository extends Tx_Extbase_Pers
         $components["query"] = http_build_query($qry);
 
         $url = Tx_ExtBibsonomyCsl_Url::initInstanceWithComponents($components);
-
         //fetches the JSON string 
         $jsonString = $this->getBibsonomyJsonString($url);
 
