@@ -107,7 +107,7 @@ class Tx_ExtBibsonomyCsl_Controller_BackendController extends Tx_ExtBibsonomyCsl
 
         $this->citationStylesheetRepository->add($stylesheet);
 
-        $this->flashMessages->add('New style sheet "' . $stylesheet->getTitle() . '" successfully added.');
+        $this->flashMessageContainer->add('New style sheet "' . $stylesheet->getTitle() . '" successfully added.');
         $this->view->assign("stylesheet", $stylesheet);
     }
 
@@ -125,7 +125,7 @@ class Tx_ExtBibsonomyCsl_Controller_BackendController extends Tx_ExtBibsonomyCsl
         $stylesheet = Tx_ExtBibsonomyCsl_Helper::createStylesheetObject($xmlSource, $this->pageId);
 
         $this->citationStylesheetRepository->add($stylesheet);
-        $this->flashMessages->add('New style sheet "' . $stylesheet->getTitle() . '" successfully imported.');
+        $this->flashMessageContainer->add('New style sheet "' . $stylesheet->getTitle() . '" successfully imported.');
         $this->view->assign("stylesheet", $stylesheet);
     }
 
@@ -188,7 +188,7 @@ class Tx_ExtBibsonomyCsl_Controller_BackendController extends Tx_ExtBibsonomyCsl
         $stylesheet = Tx_ExtBibsonomyCsl_Helper::createStylesheetObject($xmlSource, $this->pageId);
 
         $this->citationStylesheetRepository->add($stylesheet);
-        $this->flashMessages->add('New style sheet "' . $stylesheet->getTitle() . '" successfully uploaded.');
+        $this->flashMessageContainer->add('New style sheet "' . $stylesheet->getTitle() . '" successfully uploaded.');
         $this->view->assign("stylesheet", $stylesheet);
     }
 
