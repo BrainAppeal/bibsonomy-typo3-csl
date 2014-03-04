@@ -17,7 +17,8 @@ Tx_Extbase_Utility_Extension::configurePlugin(
             'Backend' => 'create, delete, ',
             'Tag' => '',
             'Document' => 'download, preview',
-        )
+        ),
+        Tx_Extbase_Utility_Extension::PLUGIN_TYPE_PLUGIN
 );
 
 Tx_Extbase_Utility_Extension::configurePlugin(
@@ -31,6 +32,7 @@ Tx_Extbase_Utility_Extension::configurePlugin(
             'Publication' => '',
             'Backend' => 'create, delete, ',
             'Tag' => '',
-        )
+        ),
+        Tx_Extbase_Utility_Extension::PLUGIN_TYPE_PLUGIN
 );
 ?>
