@@ -87,6 +87,12 @@ class Tx_ExtBibsonomyCsl_Domain_Model_Publication extends Tx_Extbase_DomainObjec
     protected $documents;
 
     /**
+     * 
+     * @var string
+     */
+    protected $type;
+    
+    /**
      *
      * @var string $intraHash; 
      */
@@ -220,6 +226,22 @@ class Tx_ExtBibsonomyCsl_Domain_Model_Publication extends Tx_Extbase_DomainObjec
         $this->documents = $documents;
     }
 
+    /**
+     * 
+     * @return string $entrytype
+     */
+    public function getType() {
+        return $this->type;
+    }
+    
+    /**
+     * 
+     * @param string $entrytype
+     */
+    public function setType($type) {
+        $this->type = $type;
+    }
+    
     /**
      * 
      * @param string $intraHash
