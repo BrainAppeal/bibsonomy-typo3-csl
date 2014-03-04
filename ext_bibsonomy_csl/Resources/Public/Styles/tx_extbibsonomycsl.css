@@ -16,7 +16,7 @@
 }
 
 .bibsonomy_publications ul li {
-    margin-bottom: 1em;
+    margin-bottom: 1.5em;
 }
 
 .tx-extbibsonomycsl-bib-links {
@@ -60,7 +60,6 @@
 }
 
 .bibsonomy_publications ul {
-    float: left;
     width: 100%;
 }
 
@@ -68,25 +67,36 @@
     
 }
 
-div.tx-extbibsonomycsl-preview-thumb {
+div.tx-extbibsonomycsl-preview-thumb {
+    
+    position: absolute;
     width: 65px;
-    display: block;;
-    margin-right: 1em;
-    float: left;
+    min-height: 85px;
 }
+
 
 div.tx-extbibsonomycsl-rendered-pub {
     /*display: table-cell;*/
-    display: block;
+    
 }
 
-div.tx-extbibsonomycsl-preview-thumb a {
+.thumb-margin {
+    margin-left: 80px;
+    min-height: 90px;
+}
+
+div.tx-extbibsonomycsl-preview-thumb a,
+div.tx-extbibsonomycsl-preview-thumb span {
     background-color: #efefef;
     border: #ccc 1px solid;
     border-radius: 2px;
     padding: 3px 3px 0 3px;
     display: block;
     width: 57px;
-    float: left;
+    height: 83px;
     margin: 0 1em 0.5em 0;
+}
+
+div.tx-extbibsonomycsl-preview-thumb {
+    width: 65px;
 }
