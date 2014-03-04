@@ -32,28 +32,50 @@ Otherwise your changes will be overwritten the next time you save the extension 
                 </f:if>
                 <!-- css attribute for list item -->
                 <li class="tx-extbibsonomycsl-publication">
-                    <f:if condition="{publication.documents -> f:count()} > 0">
-                        <f:if condition="{linkDocument}">
-                            <div class="tx-extbibsonomycsl-preview-thumb">
-                                <bib:CslThumbnailRenderer 
-                                    pubHash="{publication.intraHash}"
-                                    documents="{publication.documents}"
-                                    preview="SMALL" />
-                            </div>
+                    <f:if condition="{linkDocument}">
+                        <f:if condition="{publication.documents -> f:count()} > 0">
+                            <f:then>
+                                <div class="tx-extbibsonomycsl-preview-thumb" style="width: 65px;">
+                                    <bib:CslThumbnailRenderer 
+                                        pubHash="{publication.intraHash}"
+                                        documents="{publication.documents}"
+                                        preview="SMALL" />
+                                </div>
+                            </f:then>
+                            <f:else>
+                                <div class="tx-extbibsonomycsl-preview-thumb" style="width: 65px;">
+                                    <span>
+                                        <bib:CslThumbnailRendererDummy type="{publication.type}" />
+                                    </span>
+                                </div>
+                            </f:else>
                         </f:if>
                     </f:if>
-                    <div class="tx-extbibsonomycsl-rendered-pub clearfix">
-                        <bib:CslPublicationRenderer
-                            jsonSource="{publication.jsonSource}" 
-                            xmlSource="{citationStylesheet.xmlSource}" />
-                        <bib:CslPublicationLinkRenderer
-                            jsonSource="{publication.jsonSource}" 
-                            host="{host}" 
-                            linkAbstract="{linkAbstract}"
-                            linkBibtex="{linkBibtex}"
-                            linkUrl="{linkUrl}"
-                            linkDocument="{linkDocument}"/>
-                    </div>
+                    <f:if condition="{linkDocument}">
+                        <f:then>
+                            <div class="tx-extbibsonomycsl-rendered-pub thumb-margin">
+                                <bib:CslPublicationRenderer
+                                    jsonSource="{publication.jsonSource}" 
+                                    xmlSource="{citationStylesheet.xmlSource}" />
+
+                            </div>
+                        </f:then>
+                        <f:else>
+                            <div class="tx-extbibsonomycsl-rendered-pub">
+                                <bib:CslPublicationRenderer
+                                    jsonSource="{publication.jsonSource}" 
+                                    xmlSource="{citationStylesheet.xmlSource}" />
+
+                            </div>
+                        </f:else>
+                    </f:if>
+                    <bib:CslPublicationLinkRenderer
+                                jsonSource="{publication.jsonSource}" 
+                                host="{host}" 
+                                linkAbstract="{linkAbstract}"
+                                linkBibtex="{linkBibtex}"
+                                linkUrl="{linkUrl}"
+                                linkDocument="{linkDocument}"/>
                 </li>
             </f:for>
         </ul>
