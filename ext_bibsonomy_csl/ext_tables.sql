@@ -8,8 +8,13 @@ CREATE TABLE tx_extbibsonomycsl_domain_model_publication (
 
 	id varchar(255) DEFAULT '' NOT NULL,
 	title varchar(255) DEFAULT '' NOT NULL,
-	year varchar(255) DEFAULT '' NOT NULL,
+        author varchar(255) DEFAULT '' NOT NULL,
+	`year` varchar(255) DEFAULT '' NOT NULL,
+        url varchar(255) DEFAULT '' NOT NULL,
 	json_source varchar(255) DEFAULT '' NOT NULL,
+        documents varchar(255) DEFAULT '' NOT NULL,
+        `type` varchar(255) DEFAULT '' NOT NULL,
+        intraHash  varchar(255) DEFAULT '' NOT NULL,
 
 	tstamp int(11) unsigned DEFAULT '0' NOT NULL,
 	crdate int(11) unsigned DEFAULT '0' NOT NULL,
@@ -92,7 +97,7 @@ CREATE TABLE tx_extbibsonomycsl_domain_model_tag (
 	pid int(11) DEFAULT '0' NOT NULL,
 
 	href varchar(255) DEFAULT '' NOT NULL,
-	name varchar(255) DEFAULT '' NOT NULL,
+	`name` varchar(255) DEFAULT '' NOT NULL,
 	usercount int(11) DEFAULT '0' NOT NULL,
 	globalcount int(11) DEFAULT '0' NOT NULL,
 

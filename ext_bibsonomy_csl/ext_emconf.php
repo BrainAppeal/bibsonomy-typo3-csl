@@ -11,7 +11,7 @@
 ########################################################################
 
 $EM_CONF[$_EXTKEY] = array(
-    'title' => 'Bibsonomy CSL',
+    'title' => 'BibSonomy CSL',
     'description' => '',
     'category' => 'plugin',
     'author' => 'Sebastian Boettger',
