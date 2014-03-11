@@ -121,7 +121,7 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_PublicationRepository extends Tx_Extb
 
         //gets response object
         $response = $request->send();
-        if ($response == null) {
+        if ($response === false) {
             throw new Tx_ExtBibsonomyCsl_Domain_Exception_HttpException(
             "HTTP Error. Maybe this happens because the server connection is blocked by a firewall.\n"
             . "Please contact your webmaster!", 14

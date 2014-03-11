@@ -40,12 +40,13 @@ class Tx_ExtBibsonomyCsl_Domain_Exception_AuthenticationException
      * @param Exception $previous 
      */
     public function __construct(
-            $message = "User name, API key or both not valid.", 
+            $message = "User name, API key is not valid.", 
             $code = 12, 
-            $previous = null) {
-    
+            $previous = NULL) {
+        
         parent::__construct($message, $code, $previous);
-        error_log("$message; $code; $previous");
+        $this->debug();
+        
     }
 }
 

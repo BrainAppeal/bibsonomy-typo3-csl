@@ -120,8 +120,11 @@ class Tx_ExtBibsonomyCsl_CurlHttpRequest {
 
         curl_close($ch);
 
-        return new Tx_ExtBibsonomyCsl_CurlHttpResponse(
+        if($responseCode !== 0) {
+            return new Tx_ExtBibsonomyCsl_CurlHttpResponse(
                 $requestUrl, $responseBody, $responseHeader, $responseCode);
+        }
+        return false;
     }
     
     /**

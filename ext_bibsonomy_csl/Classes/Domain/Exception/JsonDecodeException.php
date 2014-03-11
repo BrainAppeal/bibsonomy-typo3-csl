@@ -45,7 +45,7 @@ class Tx_ExtBibsonomyCsl_Domain_Exception_JsonDecodeException
             $previous = null) {
     
         parent::__construct($message, $code, $previous);
-        error_log("$message; $code; $previous");
+        $this->debug();
     }
 }
 

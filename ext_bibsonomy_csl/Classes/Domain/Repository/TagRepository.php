@@ -90,9 +90,12 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_TagRepository extends Tx_Extbase_Pers
         $components["query"] = http_build_query($qry);
 
         $url = Tx_ExtBibsonomyCsl_Url::initInstanceWithComponents($components);
-        //fetches the JSON string 
-        $jsonString = $this->getBibsonomyJsonString($url);
-
+        //fetches the JSON string
+        try {
+            $jsonString = $this->getBibsonomyJsonString($url);
+        } catch(Tx_ExtBibsonomyCsl_AbstractException $e) {
+            throw $e;
+        }
         //builds json object
         $tags_summit = json_decode($jsonString);
 
@@ -143,7 +146,7 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_TagRepository extends Tx_Extbase_Pers
         //gets response object
         $response = $request->send();
 
-        if ($response == null) {
+        if ($response === false) {
             throw new Tx_ExtBibsonomyCsl_Domain_Exception_HttpException(
             "HTTP Error. Maybe this happens because the server connection is blocked by a firewall.\n"
             . "Please contact your webmaster!", 14
@@ -152,6 +155,7 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_TagRepository extends Tx_Extbase_Pers
         //returns body message of response
         return $response->getBody();
     }
+        
 
     /**
      * returns url

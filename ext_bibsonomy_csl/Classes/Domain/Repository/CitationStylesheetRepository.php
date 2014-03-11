@@ -96,6 +96,7 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_CitationStylesheetRepository extends 
 
           $res = $query->statement($qry)->execute();
          */
+        
         //$query->statement($qry)->execute() doesn't work :(
         //so I'm using the old method to execute an insert statement...
 

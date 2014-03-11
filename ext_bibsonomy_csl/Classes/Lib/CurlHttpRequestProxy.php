@@ -61,8 +61,6 @@ class Tx_ExtBibsonomyCsl_CurlHttpRequestProxy extends Tx_ExtBibsonomyCsl_CurlHtt
         
         $mime = Tx_ExtBibsonomyCsl_MimeTypeMapper::getMimeType($this->url->getFileName());
         
-        error_log($mime.': '.$this->url->getFileName());
-        
         header("Content-Type: $mime");
         
         //Download ?

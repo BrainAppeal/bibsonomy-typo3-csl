@@ -44,7 +44,7 @@ class Tx_ExtBibsonomyCsl_Domain_Exception_HttpException
             Exception $previous = null) {
         
         parent::__construct($message, $code, $previous);
-        error_log("$message; $code; $previous");
+        $this->debug();
     }
 }
 

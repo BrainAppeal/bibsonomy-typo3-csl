@@ -207,7 +207,6 @@ class Tx_ExtBibsonomyCsl_Url {
 
         unset($components["user"]);
         unset($components["pass"]);
-        error_log(self::http_build_url($this->components));
         return self::http_build_url($components);
     }
 
@@ -232,8 +231,6 @@ class Tx_ExtBibsonomyCsl_Url {
      * @return string
      */
     public function getUrl() {
-        //TODO: replace  http_build_url with own implementation
-        error_log(self::http_build_url($this->components));
         return self::http_build_url($this->components);
     }
 

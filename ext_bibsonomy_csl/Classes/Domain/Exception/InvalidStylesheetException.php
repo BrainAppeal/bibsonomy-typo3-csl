@@ -43,7 +43,7 @@ class Tx_ExtBibsonomyCsl_Domain_Exception_InvalidStylesheetException
             $previous = null) {
     
         parent::__construct($message, $code, $previous);
-        error_log("$message; $code; $previous");
+        $this->debug();
     }
 }
 

@@ -32,7 +32,7 @@
  * @author Sebastian Böttger
  *
  */
-class Tx_ExtBibsonomyCsl_Controller_TagController extends Tx_Extbase_MVC_Controller_ActionController {
+class Tx_ExtBibsonomyCsl_Controller_TagController extends Tx_ExtBibsonomyCsl_Controller_AbstractActionController {
 
     /**
      * tagRepository
