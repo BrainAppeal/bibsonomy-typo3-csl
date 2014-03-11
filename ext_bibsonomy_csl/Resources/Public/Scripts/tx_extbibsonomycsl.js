@@ -41,7 +41,7 @@ window.addEventListener("load", function() {
 
         item.addEventListener('click', function(event) {
             
-            event = event || window.event;
+            //event = event || window.event;
 
             if (this.className.indexOf('bibtex') > -1 || this.className.indexOf('abstract') > -1) {
                 event.preventDefault();
