@@ -25,6 +25,7 @@
  ************************************************************** */
 
 require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/Helper.php';
+require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/PublicationTypeUtils.php';
 require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/Url.php';
 require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/citeproc-php/CiteProc.php';
 require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/BibTeXUtils.php';
@@ -41,6 +42,12 @@ require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/BibTeXUti
  */
 class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonomyCsl_Controller_AbstractActionController {
 
+    /**
+     *
+     * @var array 
+     */
+    private $userDefinedTypeOrder;
+    
     /**
      * publicationRepository
      *
@@ -74,18 +81,43 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
         if ($this->publicationRepository == null) {
             $this->publicationRepository = & t3lib_div::makeInstance('Tx_ExtBibsonomyCsl_Domain_Repository_PublicationRepository');
         }
+        
+
     }
 
-    /**
-     * Assigns fetched publications to view.
-     *
-     * @return void
-     */
-    public function listAction() {
-        global $GLOBALS;
+    private function prepareTypeOrder(array &$publications) {
         
-        $publications = $this->publicationRepository->fetchPublications($this->settings);
-        usort($publications, "self::cmp");
+        if($this->settings['bib_sorting'] === 'type') {
+            
+            if (empty($this->userDefinedTypeOrder)) {
+            
+                if (!empty($this->settings['bib_type_order'])) {
+                    $this->userDefinedTypeOrder = explode(',', $this->settings['bib_type_order']);
+                } else {
+                    $this->userDefinedTypeOrder = Tx_ExtBibsonomyCsl_PublicationTypeUtils::$defaultTypeOrder;
+                }
+            }
+        }
+    }
+    
+    private function filterPublications(array &$publications) {
+        
+        if($this->settings['bib_sorting'] === 'type') {
+            
+            $filteredPublications = array();
+            
+            for($i = 0; $i < count($publications); ++$i) {
+                $pub = $publications[$i];
+                if(in_array($pub->getType(), $this->userDefinedTypeOrder)) {
+                    $filteredPublications[] = $publications[$i];
+                }
+            }
+            
+            $publications = $filteredPublications;
+        }
+    }
+    
+    private function getCitationStylesheet() {
         
         if (trim($this->settings["bib_ownstylesheet"]) == "") {
 
@@ -95,23 +127,33 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
             
         } else {
 
-            $citationStylesheet = Tx_ExtBibsonomyCsl_Helper::createStylesheetObject($this->settings["bib_ownstylesheet"]);
+            $citationStylesheet = Tx_ExtBibsonomyCsl_Helper::createStylesheetObject($this->settings['bib_ownstylesheet']);
         }
-
+        
+        return $citationStylesheet;
+    }
+    
+    private function viewAssignments($publications, $citationStylesheet) {
+        
         $this->view->assign('settings', $this->settings);
         
         $this->view->assign('linkAbstract', $this->settings['bib_link_abstract']);
         $this->view->assign('linkBibtex', $this->settings['bib_link_bibtex']);
         $this->view->assign('linkUrl', $this->settings['bib_link_url']);
-        $this->view->assign('linkDocument', $this->settings['bib_link_doc']);
+        $this->view->assign('linkDocument', strpos($this->settings['bib_link_doc'], 'link') !== false);
+        $this->view->assign('thumbDocument', strpos($this->settings['bib_link_doc'], 'thumb') !== false);
         
-        $this->view->assign('grouping', $this->settings['bib_grouping']);
-        $this->view->assign('displayAnchors', $this->settings['bib_display_anchors']);
+        $this->view->assign('grouping', strpos($this->settings['bib_sorting'], 'year-group') !== false);
+        $this->view->assign('groupingType', strpos($this->settings['bib_sorting'], 'type') !== false);
+        $this->view->assign('displayJumpLabels', strpos($this->settings['bib_sorting'], 'year-group-jump') !== false);
 
         $this->view->assign('publications', $publications);
         $this->view->assign('citationStylesheet', $citationStylesheet);
-        $this->view->assign('host', $this->settings["bib_server"]);
+        $this->view->assign('host', $this->settings['bib_server']);
         $this->view->assign('extpath', t3lib_extMgm::siteRelPath($this->request->getControllerExtensionKey()));
+    }
+    
+    private function addAdditionalHeaderData() {
         
         $this->response->addAdditionalHeaderData('<script type="text/javascript">var loadingImg = "'.t3lib_extMgm::siteRelPath($this->request->getControllerExtensionKey()) .'Resources/Public/Icons/loading.gif";</script>');
         
@@ -123,9 +165,29 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
 
         //appending custom style in html head
         $this->response->addAdditionalHeaderData('<style type="text/css">' . "\n" . $this->settings['bib_css_attribute_for_list_item'] . "\n" . '</style>');
+    }
+    
+    /**
+     * Assigns fetched publications to view.
+     *
+     * @return void
+     */
+    public function listAction() {
+        global $GLOBALS;
         
-        //placeholder for popover
-        $GLOBALS['TSFE']->additionalFooterData['funkyJavascript'] .= '<div style="display: none; position: absolute;z-index: 999999999; left: 400; top: 100; width: 15px;height: 15px" id="preview_div"></div>';
+        $publications = $this->publicationRepository->fetchPublications($this->settings);
+        
+        $this->prepareTypeOrder($publications);
+        
+        $this->filterPublications($publications);
+        
+        usort($publications, 'self::cmp');
+        
+        $citationStylesheet = $this->getCitationStylesheet();
+
+        $this->viewAssignments($publications, $citationStylesheet);
+        
+        $this->addAdditionalHeaderData();
     }
 
     /**
@@ -136,37 +198,28 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
      */
     public function bibtexAction($userName, $intraHash) {
         
-        $components = parse_url($this->settings["bib_server"]);
+        $components = parse_url($this->settings['bib_server']);
         
         //set user/pass for authentication
-        $components["user"] = $this->settings["bib_login_name"];
-        $components["pass"] = $this->settings["bib_api_key"];
+        $components['user'] = $this->settings['bib_login_name'];
+        $components['pass'] = $this->settings['bib_api_key'];
 
         //set path to api
-        $components["path"] = '/api/users/'.urldecode($userName).'/posts/'.$intraHash;
+        $components['path'] = '/api/users/'.urldecode($userName).'/posts/'.$intraHash;
         
         $qry = array();
-        $qry["format"] = "json";
-        $qry["resourcetype"] = "bibtex";
+        $qry['format'] = 'json';
+        $qry['resourcetype'] = 'bibtex';
         
-        $components["query"] = http_build_query($qry);
+        $components['query'] = http_build_query($qry);
         
         $url = Tx_ExtBibsonomyCsl_Url::initInstanceWithComponents($components);
         
         $json = $this->publicationRepository->getBibsonomyJsonString($url);
         
         $bibtex = json_decode($json);
-
         
         print '<textarea rows="10" style="width:100%;">'.BibTeXUtils::bibtexFormatter($bibtex->post->bibtex).'</textarea>';
-        
-        //$bibtexCslFile = t3lib_extMgm::extPath("ext_bibsonomy_csl")."Classes/Lib/citeproc-php/style/bibtex.csl";
-        
-        //$bibtexCsl = Tx_ExtBibsonomyCsl_Helper::getDataFromCSLFile($bibtexCslFile);
-
-        //$citeproc = citeproc::getInstance($bibtexCsl);
-        
-        //print $citeproc->render($json);
 
         die;
     }
@@ -183,11 +236,27 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
         if ($this->settings['bib_sorting'] == "") {
             return 0;
         }
-        if ($this->settings['bib_sorting'] == "year") {
-            return ($this->settings['bib_sorting_order'] == "asc") ? $a->cmpYear($b) : (-1) * $a->cmpYear($b);
+        
+        //year / year-group / year-group-jump
+        if (strpos($this->settings['bib_sorting'], "year") !== false) {
+            return $this->cmpYear($a, $b);
+            
+        //author
+        } elseif ($this->settings['bib_sorting'] === "author") {
+            return ($this->settings['bib_sorting_order'] == "asc") ? $a->cmpAuthor($b) : (-1) * $a->cmpAuthor($b);
+            
+        //title
+        } elseif ($this->settings['bib_sorting'] === "title") {
+            return ($this->settings['bib_sorting_order'] == "asc") ? $a->cmpTitle($b) : (-1) * $a->cmpTitle($b);
+        
+        //else type
         } else {
-            //TODO: Implement for comparing entrytypes
+
+            return $a->cmpType($b, $this->userDefinedTypeOrder);
         }
     }
 
+    public function cmpYear(Tx_ExtBibsonomyCsl_Domain_Model_Publication $a, Tx_ExtBibsonomyCsl_Domain_Model_Publication $b) {
+        return ($this->settings['bib_sorting_order'] == "asc") ? $a->cmpYear($b) : (-1) * $a->cmpYear($b);
+    }
 }

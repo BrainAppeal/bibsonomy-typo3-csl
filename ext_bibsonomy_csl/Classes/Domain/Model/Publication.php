@@ -267,17 +267,42 @@ class Tx_ExtBibsonomyCsl_Domain_Model_Publication extends Tx_Extbase_DomainObjec
     public function cmpYear(Tx_ExtBibsonomyCsl_Domain_Model_Publication $b) {
         return $this->getYear() > $b->getYear() ? 1 : -1;
     }
+    
+    
+    /**
+     * compares author for php sorting function
+     * 
+     * @param Tx_ExtBibsonomyCsl_Domain_Model_Publication $b
+     * @return integer
+     */
+    public function cmpAuthor(Tx_ExtBibsonomyCsl_Domain_Model_Publication $b) {
+        return strcasecmp($this->getAuthor(), $b->getAuthor());
+    }
 
     /**
-     * compares extrytype for php sorting function
+     * compares title for php sorting function
+     * 
+     * @param Tx_ExtBibsonomyCsl_Domain_Model_Publication $b
+     * @return integer
+     */
+    public function cmpTitle(Tx_ExtBibsonomyCsl_Domain_Model_Publication $b) {
+        return strcasecmp($this->getTitle(), $b->getTitle());
+    }
+    
+    /**
+     * compares publication type for php sorting function
      * 
      * @todo: implement, if attribute entrytype is implemented in Bibsonomy API
      * 
      * @param Tx_ExtBibsonomyCsl_Domain_Model_Publication $b 
+     * @param array $typeOrder
      * @return integer
      */
-    public function cmpEntrytype(Tx_ExtBibsonomyCsl_Domain_Model_Publication $b) {
-        return 0;
+    public function cmpType(Tx_ExtBibsonomyCsl_Domain_Model_Publication $b, array $typeOrder) {
+        $key_a = array_keys($typeOrder, $this->getType());
+        $key_b = array_keys($typeOrder, $b->getType());
+        
+        return $key_a > $key_b ? 1 : -1;
     }
 
 }
