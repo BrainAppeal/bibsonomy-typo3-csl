@@ -20,26 +20,36 @@ Otherwise your changes will be overwritten the next time you save the extension 
     <div class="bibsonomy_publications">
 
         <!-- Citation Style: {citationStylesheet.title}, {citationStylesheet.id} -->
-        <f:if condition="{displayAnchors}">
+        <f:if condition="{displayJumpLabels}">
             <f:if condition="{grouping}">
-                <bib:CslYearAnchors publications="{publications}" />
+                <bib:CslYearJumpLabels publications="{publications}" />
             </f:if>
         </f:if>
         <ul>
             <f:for each="{publications}" as="publication">
                 <f:if condition="{grouping}">
-                    <bib:CslGrouping year="{publication.year}" />
+                    <f:then>
+                        <bib:CslGroupingYear year="{publication.year}" />
+                    </f:then>
+                    <f:else>
+                        <f:if condition="{groupingType}">
+                            <bib:CslGroupingType type="{publication.type}" />
+                        </f:if>
+                    </f:else>
                 </f:if>
                 <!-- css attribute for list item -->
                 <li class="tx-extbibsonomycsl-publication">
-                    <f:if condition="{linkDocument}">
+                    <f:if condition="{thumbDocument}">
                         <f:if condition="{publication.documents -> f:count()} > 0">
                             <f:then>
                                 <div class="tx-extbibsonomycsl-preview-thumb" style="width: 65px;">
                                     <bib:CslThumbnailRenderer 
                                         pubHash="{publication.intraHash}"
+                                        settings="{settings}"
                                         documents="{publication.documents}"
-                                        preview="SMALL" />
+                                        preview="SMALL"
+                                        width="57"
+                                        linkDocument="{linkDocument}" />
                                 </div>
                             </f:then>
                             <f:else>
@@ -51,7 +61,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                             </f:else>
                         </f:if>
                     </f:if>
-                    <f:if condition="{linkDocument}">
+                    <f:if condition="{thumbDocument}">
                         <f:then>
                             <div class="tx-extbibsonomycsl-rendered-pub thumb-margin">
                                 <bib:CslPublicationRenderer
