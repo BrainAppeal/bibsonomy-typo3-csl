@@ -57,7 +57,7 @@
                             </config>
                         </TCEforms>
                     </settings.bib_tags>
-                    <settings.bib_blacklist_tags>
+                    <settings.bib_unselect_tags>
                         <TCEforms>
                             <label>Unselect content via tags (space separated), excludes all publications which has at least one of these tags.</label>
                             <config>
@@ -67,7 +67,7 @@
                                 <default></default>
                             </config>
                         </TCEforms>
-                    </settings.bib_blacklist_tags>
+                    </settings.bib_unselect_tags>
                     <settings.bib_search>
                         <TCEforms>
                             <label>Select content fulltext search</label>
@@ -115,6 +115,143 @@
                 </el>
             </ROOT>
         </bib_general>
+        <bib_ordering>
+            <ROOT>
+                <TCEforms>
+                    <sheetTitle>Sorting and Ordering</sheetTitle>
+                    <cshFile>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_csh_flexform.xml</cshFile>
+                </TCEforms>
+                <type>array</type>
+                <el> 
+                    <settings.bib_sorting>
+                        <TCEforms>
+                            <label>Sorting by</label>
+                            <config>
+                                <type>select</type>
+                                <items>
+                                    <numIndex index="0" type="array">
+                                        <numIndex index="0">year</numIndex>
+                                        <numIndex index="1">year</numIndex>
+                                    </numIndex>
+                                    <numIndex index="1" type="array">
+                                        <numIndex index="0">year (group publications)</numIndex>
+                                        <numIndex index="1">year-group</numIndex>
+                                    </numIndex>
+                                    <numIndex index="2" type="array">
+                                        <numIndex index="0">year (group publications and add jump labels at the top)</numIndex>
+                                        <numIndex index="1">year-group-jump</numIndex>
+                                    </numIndex>
+                                    <numIndex index="3" type="array">
+                                        <numIndex index="0">title (alphabetical order)</numIndex>
+                                        <numIndex index="1">title</numIndex>                                            
+                                    </numIndex>
+                                    
+                                    <numIndex index="4" type="array">
+                                        <numIndex index="0">author (alphabetical order)</numIndex>
+                                        <numIndex index="1">author</numIndex>                                            
+                                    </numIndex>
+                                    
+                                    <numIndex index="5" type="array">
+                                        <numIndex index="0">publication type (define order at the bottom)</numIndex>
+                                        <numIndex index="1">type</numIndex>                                            
+                                    </numIndex>
+                                </items>
+                            </config>	       	
+                        </TCEforms>
+                    </settings.bib_sorting>
+                                        
+                    
+                    <settings.bib_sorting_order>
+                        <TCEforms>
+                            <label>Sorting order</label>
+                            <config>
+                                <type>select</type>
+                                <items>
+                                    <numIndex index="0" type="array">
+                                        <numIndex index="0">descending</numIndex>
+                                        <numIndex index="1">desc</numIndex>
+                                    </numIndex>
+                                    <numIndex index="1" type="array">
+                                        <numIndex index="0">ascending</numIndex>
+                                        <numIndex index="1">asc</numIndex>                                            
+                                    </numIndex>
+                                </items>
+                            </config>	       	
+                        </TCEforms>
+                    </settings.bib_sorting_order>
+                    
+                    <!-- startingpoint -->
+                    <settings.bib_type_order>
+                        <TCEforms>
+                            <label>Choose and order document types here if you have selected sorting by document type. Keep it empty to select all types and use the default order.</label>
+                            <config>
+                                <type>select</type>
+                                <size>7</size>
+                                <maxitems>20</maxitems>
+                                <items>
+                                    <numIndex index="0" type="array">
+                                        <numIndex index="0">article</numIndex>
+                                        <numIndex index="1">article</numIndex>
+                                    </numIndex>
+                                    <numIndex index="1" type="array">
+                                        <numIndex index="0">article-magazine</numIndex>
+                                        <numIndex index="1">article-magazine</numIndex>
+                                    </numIndex>
+                                    <numIndex index="2" type="array">
+                                        <numIndex index="0">article-newspaper</numIndex>
+                                        <numIndex index="1">article-newspaper</numIndex>
+                                    </numIndex>
+                                    <numIndex index="3" type="array">
+                                        <numIndex index="0">article-journal</numIndex>
+                                        <numIndex index="1">article-journal</numIndex>
+                                    </numIndex>
+                                    <numIndex index="4" type="array">
+                                         <numIndex index="0">book</numIndex>
+                                         <numIndex index="1">book</numIndex>
+                                    </numIndex>
+                                    <numIndex index="5" type="array">
+                                         <numIndex index="0">chapter</numIndex>
+                                         <numIndex index="1">chapter</numIndex>
+                                    </numIndex>
+                                    <numIndex index="6" type="array">
+                                         <numIndex index="0">entry</numIndex>
+                                         <numIndex index="1">entry</numIndex>
+                                    </numIndex>
+                                    <numIndex index="7" type="array">
+                                         <numIndex index="0">legislation</numIndex>
+                                         <numIndex index="1">legislation</numIndex>
+                                    </numIndex>
+                                    <numIndex index="8" type="array">
+                                         <numIndex index="0">manuscript</numIndex>
+                                         <numIndex index="1">manuscript</numIndex>
+                                    </numIndex>
+                                    <numIndex index="9" type="array">
+                                         <numIndex index="0">paper-conference</numIndex>
+                                         <numIndex index="1">paper-conference</numIndex>
+                                    </numIndex>
+                                    <numIndex index="10" type="array">
+                                         <numIndex index="0">patent</numIndex>
+                                         <numIndex index="1">patent</numIndex>
+                                    </numIndex>
+                                    <numIndex index="11" type="array">
+                                         <numIndex index="0">report</numIndex>
+                                         <numIndex index="1">report</numIndex>
+                                    </numIndex>
+                                    <numIndex index="12" type="array">
+                                         <numIndex index="0">thesis</numIndex>
+                                         <numIndex index="1">thesis</numIndex>
+                                    </numIndex>
+                                    <numIndex index="13" type="array">
+                                         <numIndex index="0">webpage</numIndex>
+                                         <numIndex index="1">webpage</numIndex>
+                                    </numIndex>
+                                </items>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_type_order>
+                </el>
+            </ROOT>
+        </bib_ordering>
         <bib_layout>
             <ROOT>
                 <TCEforms>
@@ -143,46 +280,7 @@
                                 <rows>15</rows>
                             </config>
                         </TCEforms>
-                    </settings.bib_ownstylesheet>
-                    <settings.bib_sorting>
-                        <TCEforms>
-                            <label>Sorting by</label>
-                            <config>
-                                <type>select</type>
-                                <items>
-                                    <numIndex index="0" type="array">
-                                        <numIndex index="0">year</numIndex>
-                                        <numIndex index="1">year</numIndex>
-                                    </numIndex>
-                                    
-                                    <numIndex index="1" type="array">
-                                        <numIndex index="0">title</numIndex>
-                                        <numIndex index="1">title</numIndex>                                            
-                                    </numIndex>
-                                    
-                                </items>
-                            </config>	       	
-                        </TCEforms>
-                    </settings.bib_sorting>
-                    <settings.bib_sorting_order>
-                        <TCEforms>
-                            <label>Sorting order</label>
-                            <config>
-                                <type>select</type>
-                                <items>
-                                    <numIndex index="0" type="array">
-                                        <numIndex index="0">descending</numIndex>
-                                        <numIndex index="1">desc</numIndex>
-                                    </numIndex>
-                                    <numIndex index="1" type="array">
-                                        <numIndex index="0">ascending</numIndex>
-                                        <numIndex index="1">asc</numIndex>                                            
-                                    </numIndex>
-                                </items>
-                            </config>	       	
-                        </TCEforms>
-                    </settings.bib_sorting_order>
-                    
+                    </settings.bib_ownstylesheet>                    
                     <settings.bib_link_abstract>
                         <TCEforms>
                             <label>Show link for abstract, when abstract available</label>
@@ -214,11 +312,30 @@
                         <TCEforms>
                             <label>Show thumbnails and links of private documents of your publications, when documents available</label>
                             <config>
-                                <type>check</type>
-                            </config>                           	       	
+                                <type>select</type>
+                                <items>
+                                    <numIndex index="0" type="array">
+                                        <numIndex index="0">No thumbnails/no document links</numIndex>
+                                        <numIndex index="1">nothing</numIndex>
+                                    </numIndex>
+                                    <numIndex index="1" type="array">
+                                        <numIndex index="0">Show thumbnails but do not link documents</numIndex>
+                                        <numIndex index="1">thumbs</numIndex>
+                                    </numIndex>
+                                    <numIndex index="2" type="array">
+                                        <numIndex index="0">Show thumbnails and link documents</numIndex>
+                                        <numIndex index="1">thumbs-links</numIndex>
+                                    </numIndex>
+                                    <numIndex index="3" type="array">
+                                        <numIndex index="0">Only show links to documents</numIndex>
+                                        <numIndex index="1">links</numIndex>
+                                    </numIndex>
+                                </items>
+                            </config>
                         </TCEforms>
                     </settings.bib_link_doc>
                     
+                    <!--
                     <settings.bib_grouping>
                         <TCEforms>
                             <label>Group by year</label>
@@ -228,6 +345,7 @@
                             </config>                           	       	
                         </TCEforms>
                     </settings.bib_grouping>
+                    
                     <settings.bib_display_anchors>
                         <TCEforms>
                             <label>Display year anchors on top of the list</label>
@@ -236,6 +354,7 @@
                             </config>                           	       	
                         </TCEforms>
                     </settings.bib_display_anchors>
+                    -->
                     <settings.bib_css_attribute_for_list_item>
                         <TCEforms>
                             <label>Define layout modifications with CSS</label>
@@ -247,26 +366,26 @@
                                     
 
                                     .bibsonomy_publications {
-                                        font-size: 1.0em;
+                                    font-size: 1.0em;
                                     }
 
                                     .bibsonomy_publications span.title { 
-                                        display: block;
-                                        text-decoration: none;
-                                        font-weight: bold;
-                                        font-size: 1.1em;
+                                    display: block;
+                                    text-decoration: none;
+                                    font-weight: bold;
+                                    font-size: 1.1em;
                                     }
 
                                     .bibsonomy_publications span.biblink {
-                                        display: block;
-                                        font-size: 1.1em;
-                                        line-height: 2em;
-                                        margin-right: 1.5em;
-                                        float: left;
+                                    display: block;
+                                    font-size: 1.1em;
+                                    line-height: 2em;
+                                    margin-right: 1.5em;
+                                    float: left;
                                     }
 
                                     .collection-title {
-                                        font-style:italic;
+                                    font-style:italic;
                                     }
                                 </default>
                             </config>
