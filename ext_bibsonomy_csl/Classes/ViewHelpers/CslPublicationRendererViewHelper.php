@@ -31,7 +31,7 @@ require_once t3lib_extMgm::extPath("fluid") . "Classes/Core/ViewHelper/TagBuilde
  *
  * @package ext_bibsonomy_csl
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
- * @author Sebastian Böttger
+ * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
 class Tx_ExtBibsonomyCsl_ViewHelpers_CslPublicationRendererViewHelper extends Tx_Fluid_Core_ViewHelper_AbstractViewHelper {
 

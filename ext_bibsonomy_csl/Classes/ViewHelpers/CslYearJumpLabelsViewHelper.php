@@ -1,7 +1,6 @@
 <?php
 
-
-/***************************************************************
+/* * *************************************************************
  *  Copyright notice
  *
  *  (c) 2012 
@@ -22,43 +21,44 @@
  *  GNU General Public License for more details.
  *
  *  This copyright notice MUST APPEAR in all copies of the script!
- ***************************************************************/
+ * ************************************************************* */
 
 /**
  *
  *
  * @package ext_bibsonomy_csl
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
- * @author Sebastian Böttger
+ * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
-class Tx_ExtBibsonomyCsl_ViewHelpers_CslYearAnchorsViewHelper
-                    extends Tx_Fluid_Core_ViewHelper_AbstractViewHelper {
-    
-    
+class Tx_ExtBibsonomyCsl_ViewHelpers_CslYearJumpLabelsViewHelper extends Tx_Fluid_Core_ViewHelper_AbstractViewHelper {
+
     /**
      *
-     * @param array $publications 
+     * @param array<Tx_ExtBibSonomyCsl_Domain_Model_Publication> $publications 
      * return string
      */
     public function render($publications) {
-        
+
         $year = 0;
         $ret = '';
-		if(count($publications) > 0 ) {
-			$ret = '<p>';
-		
-			foreach($publications as $publication) {
-				if($publication->getYear() != $year) {
-					$year = $publication->getYear();
-					$anchor = Tx_ExtBibsonomyCsl_Helper::replaceSpecialCharacters($year);
-					$ret .= '[<a href="#jmp_'.$anchor.'">'.$year.'</a>] ';
-				}
-			}
-			$ret .= '</p>';
-		}
+        if (count($publications) > 0) {
+            $ret = '<p>';
+            
+            $uriBuilder = $this->controllerContext->getUriBuilder();
+            
+            $uri = $uriBuilder->uriFor();
+            
+            foreach ($publications as $publication) {
+                if ($publication->getYear() != $year) {
+                    $year = $publication->getYear();
+                    $anchor = Tx_ExtBibsonomyCsl_Helper::replaceSpecialCharacters($year);
+                    
+                    $ret .= '[<a href="'.$uri.'#jmp_' . $anchor . '">' . $year . '</a>] ';
+                }
+            }
+            $ret .= '</p>';
+        }
         return $ret;
     }
-	
-}
 
-?>
+}

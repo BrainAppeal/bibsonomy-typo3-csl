@@ -1,7 +1,6 @@
 <?php
 
-
-/***************************************************************
+/* * *************************************************************
  *  Copyright notice
  *
  *  (c) 2012 
@@ -22,39 +21,39 @@
  *  GNU General Public License for more details.
  *
  *  This copyright notice MUST APPEAR in all copies of the script!
- ***************************************************************/
+ * ************************************************************* */
+
 
 /**
  *
  *
  * @package ext_bibsonomy_csl
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
- * @author Sebastian Böttger
+ * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
-class Tx_ExtBibsonomyCsl_ViewHelpers_CslTagCloudSimpleViewHelper
-                    extends Tx_Fluid_Core_ViewHelper_AbstractViewHelper {
-    
-    
+class Tx_ExtBibsonomyCsl_ViewHelpers_CslTagCloudSimpleViewHelper extends Tx_Fluid_Core_ViewHelper_AbstractViewHelper {
+
     /**
      * 
      * @param integer $maxcount
-	 * @param array<Tx_ExtBibsonomyCsl_Domain_Model_Tag> $tags
+     * @param array<Tx_ExtBibsonomyCsl_Domain_Model_Tag> $tags
      * return string
      */
     public function render($maxcount, array $tags) {
-        
-		$max = 2;
-		$min = 0.7;
-		$ret = '';
-		
-		foreach($tags as $tag) {
-			$count = $tag->getUsercount();
-			$size = ($count / $maxcount) * ($max - $min) + $min;
-			$ret .= '<span style="font-size:'.sprintf("%01.2f", $size).'em;"><a href="'.$tag->getUrl().'" target="_blank">'.$tag->getName().'</a></span>'."\n";
-		}
-		
-		return $ret;
+
+        $max = 2;
+        $min = 0.7;
+        $ret = '';
+
+        foreach ($tags as $tag) {
+            $count = $tag->getUsercount();
+            $size = ($count / $maxcount) * ($max - $min) + $min;
+            $ret .= '<span style="font-size:' . sprintf("%01.2f", $size) . 'em;"><a href="' . $tag->getUrl() . '" target="_blank">' . $tag->getName() . '</a></span>' . "\n";
+        }
+
+        return $ret;
     }
+
 }
 
 ?>

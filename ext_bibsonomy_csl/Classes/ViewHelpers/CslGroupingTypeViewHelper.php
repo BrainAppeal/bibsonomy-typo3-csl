@@ -3,7 +3,7 @@
 /* * *************************************************************
  *  Copyright notice
  *
- *  (c) 2012 
+ *  (c) 2014 
  *  All rights reserved
  *
  *  This script is part of the TYPO3 project. The TYPO3 project is
@@ -23,16 +23,18 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/PublicationTypeUtils.php";
+
 /**
- * @version 
- * 
+ *
+ *
  * @package ext_bibsonomy_csl
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
- * @author Sebastian Böttger
+ * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
-class Tx_ExtBibsonomyCsl_ViewHelpers_CslGroupingViewHelper extends Tx_Fluid_Core_ViewHelper_AbstractViewHelper {
+class Tx_ExtBibsonomyCsl_ViewHelpers_CslGroupingTypeViewHelper extends Tx_Fluid_Core_ViewHelper_AbstractViewHelper {
 
-    protected $oldYear = 0;
+    protected $oldType = "";
 
     /**
      * render
@@ -40,15 +42,16 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslGroupingViewHelper extends Tx_Fluid_Core
      * @param string $year
      * @return string 
      */
-    public function render($year) {
+    public function render($type) {
 
         $ret = '';
 
-        if ($year != $this->oldYear) {
-            $this->oldYear = $year;
-            $anchor = Tx_ExtBibsonomyCsl_Helper::replaceSpecialCharacters($year);
+        if ($type !== $this->oldType) {
+            
+            $this->oldType = $type;
+            $anchor = Tx_ExtBibsonomyCsl_Helper::replaceSpecialCharacters($type);
             $ret = '</ul>';
-            $ret .= '<p class="tx-extbibsonomy-csl-year-group"><a id="jmp_' . $anchor . '"></a>' . $year . '</p>';
+            $ret .= '<p class="tx-extbibsonomy-csl-group"><a id="jmp_' . $anchor . '"></a>' . Tx_ExtBibsonomyCsl_PublicationTypeUtils::getTypeTitle($type) . '</p>';
             $ret .= '<ul>';
         }
 
@@ -56,5 +59,3 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslGroupingViewHelper extends Tx_Fluid_Core
     }
 
 }
-
-?>
