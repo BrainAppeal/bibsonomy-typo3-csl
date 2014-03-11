@@ -62,7 +62,7 @@ class Tx_ExtBibsonomyCsl_Helper {
         }
         return $config;
     }
-
+    
     /**
      * Creates an object of type Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet
      * from the given xml code and PID. The xml code will be parsed for a

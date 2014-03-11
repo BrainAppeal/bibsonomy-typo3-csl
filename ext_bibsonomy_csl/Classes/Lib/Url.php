@@ -160,34 +160,39 @@ class Tx_ExtBibsonomyCsl_Url {
                 $qry[$this->settings["bib_content_key"]] = $this->settings["bib_content_value"];
             }
 
-            if ($this->settings["bib_tags"] != "") {
+            if (!empty($this->settings["bib_tags"])) {
                 $qry["tags"] = $this->settings["bib_tags"]; 
             }
             
             // exclude content with tags
             // prepends sys:not: to the tags
-            if(trim($this->settings['bib_blacklist_tags']) != "") {
+            if(trim($this->settings['bib_unselect_tags']) != '') {
                 $blacklistTags = array();
-                $bTags = explode(" ", trim($this->settings['bib_blacklist_tags']));
+                $bTags = explode(" ", trim($this->settings['bib_unselect_tags']));
                 foreach($bTags as $btag) {
-                    $btag = "sys:not:".$btag;
+                    $btag = 'sys:not:'.$btag;
                     $blacklistTags[] = $btag;
                 }
 
-                $qry["tags"] .= implode(" ", $blacklistTags);
+                $qry['tags'] = trim($qry['tags'] . ' ' . implode(' ', $blacklistTags));
             }
 
-            if ($this->settings["bib_search"] != "") {
+            if ($this->settings['bib_search'] != '') {
                 $qry["search"] = $this->settings["bib_search"];
             }
 
-            $qry["end"] = $this->settings["bib_maxcount"];
+            $qry['end'] = $this->settings['bib_maxcount'];
 
-            $qry["format"] = "csl";
-            $qry["resourcetype"] = "bibtex";
+            $qry['format'] = 'csl';
+            $qry['resourcetype'] = 'bibtex';
 
+            //exclude duplicates for groups
+            if($this->settings['bib_content_key'] === 'group') {
+                $qry['duplicates'] = 'no';
+            }
+            
             // build query
-            $components["query"] = http_build_query($qry);
+            $components['query'] = http_build_query($qry);
         }
 
         $this->components = $components;
@@ -202,7 +207,7 @@ class Tx_ExtBibsonomyCsl_Url {
 
         unset($components["user"]);
         unset($components["pass"]);
-
+        error_log(self::http_build_url($this->components));
         return self::http_build_url($components);
     }
 
@@ -228,6 +233,7 @@ class Tx_ExtBibsonomyCsl_Url {
      */
     public function getUrl() {
         //TODO: replace  http_build_url with own implementation
+        error_log(self::http_build_url($this->components));
         return self::http_build_url($this->components);
     }
 
@@ -236,7 +242,7 @@ class Tx_ExtBibsonomyCsl_Url {
      * @return string 
      */
     public function __toString() {
-
+        
         return $this->getUrl();
     }
 

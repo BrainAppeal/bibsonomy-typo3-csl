@@ -23,8 +23,9 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/CurlHttpRequest.php";
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/DocumentUrl.php";
+require_once t3lib_extMgm::extPath('ext_bibsonomy_csl') . 'Classes/Lib/CurlHttpRequest.php';
+require_once t3lib_extMgm::extPath('ext_bibsonomy_csl') . 'Classes/Lib/DocumentUrl.php';
+require_once t3lib_extMgm::extPath('ext_bibsonomy_csl') . 'Classes/Lib/MimeTypeMapper.php';
 
 /**
  * Represents a HTTP proxy request. 
@@ -57,6 +58,12 @@ class Tx_ExtBibsonomyCsl_CurlHttpRequestProxy extends Tx_ExtBibsonomyCsl_CurlHtt
     protected function curl() {
 
         $requestUrl = $this->url->getUrlWithoutAuth();
+        
+        $mime = Tx_ExtBibsonomyCsl_MimeTypeMapper::getMimeType($this->url->getFileName());
+        
+        error_log($mime.': '.$this->url->getFileName());
+        
+        header("Content-Type: $mime");
         
         //Download ?
         if($this->url->getPreview() === false) {
