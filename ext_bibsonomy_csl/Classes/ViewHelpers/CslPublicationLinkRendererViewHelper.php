@@ -105,13 +105,13 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslPublicationLinkRendererViewHelper extend
         $out .= '</div><!-- /.tx-extbibsonomycsl-bib-links -->';
         $out .= '<div class="clearfix">&nbsp;</div>';
         if ($linkAbstract && !empty($object->abstract)) {
-            $out .= '<div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-abstract" id="abs-' . $object->id . '">' . htmlspecialchars(nl2br($object->abstract)) . '</div>';
+            $out .= '<div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-abstract" style="display:none;" id="abs-' . $object->id . '">' . htmlspecialchars(nl2br($object->abstract)) . '</div>';
         }
 
         if($linkBibtex) {
             
-            $out .= '<div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-bibtex" id="bib-' . $object->id . '">' .
-                    '<textarea rows="10" style="width:100%;" class="tx_extbibsonomy_rendered_bibtex"><!-- KEEP ME --></textarea>'.
+            $out .= '<div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-bibtex" style="display:none;" id="bib-' . $object->id . '">' .
+                    '<img src="' . t3lib_extMgm::extRelPath('ext_bibsonomy_csl') . '/Resources/Public/Icons/loading.gif'.'" alt="loading" />' .
                     '</div>';
         }
         return $out;

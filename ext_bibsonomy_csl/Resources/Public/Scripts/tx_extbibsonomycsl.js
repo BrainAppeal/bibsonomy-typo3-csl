@@ -9,7 +9,7 @@ function bindEvent(element, type, handler) {
 
 function loadurl(dest, objnev) {
 
-    document.getElementById(objnev).innerHTML = "Processing...";
+    //document.getElementById(objnev).innerHTML = "Processing...";
 
     try {
         xmlhttp = window.XMLHttpRequest ? new XMLHttpRequest() : new ActiveXObject("Microsoft.XMLHTTP");
@@ -37,12 +37,12 @@ window.addEventListener("load", function() {
 
     for (i = 0; i < items.length; i++) {
         
-        item = items[i];
-
+        var item = items[i];
+        
         item.addEventListener('click', function(event) {
             
             //event = event || window.event;
-
+            
             if (this.className.indexOf('bibtex') > -1 || this.className.indexOf('abstract') > -1) {
                 event.preventDefault();
             }
@@ -59,21 +59,25 @@ window.addEventListener("load", function() {
             // toggle 
             var show = area + '-' + id; // element to show
             var hide = (area === 'bib') ? 'abs' + '-' + id : 'bib' + '-' + id; //element to hide
-
-            if (document.getElementById(show)) {
+            
+            var showVar = document.getElementById(show);
+            console.log(showVar);
+            
+            if (showVar) {
 
                 // hide the other one
                 if (document.getElementById(hide)) {
                     document.getElementById(hide).style.display = "none";
                 }
 
-                if (document.getElementById(show).style.display === 'none') {
-                    document.getElementById(show).style.display = 'block';
+                if (showVar.style.display === 'none') {
+                    console.log(showVar.style.display);
+                    showVar.style.display = 'block';
                 }
                 else {
-                    document.getElementById(show).style.display = 'none';
+                    showVar.style.display = 'none';
                 }
-            }
+            } 
 
             // if this container for link to bibtex
             if (this.className.indexOf('bibtex') > -1) {

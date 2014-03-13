@@ -213,11 +213,15 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
         
         $components['query'] = http_build_query($qry);
         
-        $url = Tx_ExtBibsonomyCsl_Url::initInstanceWithComponents($components);
-        
-        $json = $this->publicationRepository->getBibsonomyJsonString($url);
-        
-        $bibtex = json_decode($json);
+        try {
+            $url = Tx_ExtBibsonomyCsl_Url::initInstanceWithComponents($components);
+            $json = $this->publicationRepository->getBibsonomyJsonString($url);
+            $bibtex = json_decode($json);
+            
+        } catch(Tx_ExtBibsonomyCsl_Domain_Exception_AbstractException $e) {
+            
+            $e->debug();
+        }
         
         print '<textarea rows="10" style="width:100%;">'.BibTeXUtils::bibtexFormatter($bibtex->post->bibtex).'</textarea>';
 

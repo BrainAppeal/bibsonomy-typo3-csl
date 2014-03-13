@@ -6,7 +6,7 @@
 
 var w = 1;
 var h = 1;
-
+//
 if (document.getElementById || document.all)
     document.write('<div id="trailimageid"><img id="ttimg" src="'+loadingImg+'" /></div>')
 

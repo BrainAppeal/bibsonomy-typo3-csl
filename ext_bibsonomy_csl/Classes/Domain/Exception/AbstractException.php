@@ -36,7 +36,7 @@
 abstract class Tx_ExtBibsonomyCsl_Domain_Exception_AbstractException 
                                             extends Tx_Extbase_Exception { 
     
-    protected function debug() {
+    public function debug() {
 
         error_log('Exception in File '.$this->getFile().' on line ' . $this->getLine() . ' with error code ' . $this->getCode());
         error_log($this->getMessage());
