@@ -155,7 +155,7 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
     
     private function addAdditionalHeaderData() {
         
-        $this->response->addAdditionalHeaderData('<script type="text/javascript">var loadingImg = "'.t3lib_extMgm::siteRelPath($this->request->getControllerExtensionKey()) .'Resources/Public/Icons/loading.gif";</script>');
+        $this->response->addAdditionalHeaderData('<script type="text/javascript">loadingImg = "'.t3lib_extMgm::siteRelPath($this->request->getControllerExtensionKey()) .'Resources/Public/Icons/loading.gif";</script>');
         
         $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . t3lib_extMgm::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tx_extbibsonomycsl.js" /></script>');
         $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . t3lib_extMgm::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tooltip.js" /></script>');

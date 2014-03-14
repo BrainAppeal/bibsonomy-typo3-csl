@@ -6,10 +6,15 @@
 
 var w = 1;
 var h = 1;
-//
-if (document.getElementById || document.all)
-    document.write('<div id="trailimageid"><img id="ttimg" src="'+loadingImg+'" /></div>')
 
+if (document.getElementById || document.all) {
+    
+    /*
+     * loadingImg defined in 
+     * Tx_ExtBibsonomyCsl_Controller_PublicationController->addAdditionalHeaderData()
+     */
+    document.write('<div id="trailimageid"><img id="ttimg" src="'+loadingImg+'" /></div>');
+}
 function gettrailobj()
 {
     if (document.getElementById)

@@ -9,8 +9,7 @@ function bindEvent(element, type, handler) {
 
 function loadurl(dest, objnev) {
 
-    //document.getElementById(objnev).innerHTML = "Processing...";
-
+    
     try {
         xmlhttp = window.XMLHttpRequest ? new XMLHttpRequest() : new ActiveXObject("Microsoft.XMLHTTP");
     } catch (e) {
@@ -41,7 +40,7 @@ window.addEventListener("load", function() {
         
         item.addEventListener('click', function(event) {
             
-            //event = event || window.event;
+            event = event || window.event;
             
             if (this.className.indexOf('bibtex') > -1 || this.className.indexOf('abstract') > -1) {
                 event.preventDefault();
@@ -57,11 +56,13 @@ window.addEventListener("load", function() {
             var id = this.childNodes[1].getAttribute("rel").substr(4);
 
             // toggle 
-            var show = area + '-' + id; // element to show
-            var hide = (area === 'bib') ? 'abs' + '-' + id : 'bib' + '-' + id; //element to hide
+            var show = area + '-' + id; // element id to show
             
+            //hide bibtex or abstract?
+            var hide = (area === 'bib') ? 'abs' + '-' + id : 'bib' + '-' + id; 
+            
+            //element to show
             var showVar = document.getElementById(show);
-            console.log(showVar);
             
             if (showVar) {
 
@@ -71,18 +72,15 @@ window.addEventListener("load", function() {
                 }
 
                 if (showVar.style.display === 'none') {
-                    console.log(showVar.style.display);
                     showVar.style.display = 'block';
-                }
-                else {
+                } else {
                     showVar.style.display = 'none';
                 }
             } 
-
             // if this container for link to bibtex
             if (this.className.indexOf('bibtex') > -1) {
 
-                loadurl(href, area+"-"+id);
+                loadurl(href, area + "-" + id);
             }
 
             return false;

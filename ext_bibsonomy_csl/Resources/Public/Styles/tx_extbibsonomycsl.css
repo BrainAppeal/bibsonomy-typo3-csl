@@ -64,21 +64,11 @@
     width: 100%;
 }
 
-.bibsonomy_publications ul li {
-    
-}
-
 div.tx-extbibsonomycsl-preview-thumb {
     
     position: absolute;
     width: 65px;
     min-height: 85px;
-}
-
-
-div.tx-extbibsonomycsl-rendered-pub {
-    /*display: table-cell;*/
-    
 }
 
 .thumb-margin {
