@@ -61,7 +61,7 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_PublicationRepository extends Tx_Extb
         }
                 
         //fetches the JSON string 
-        $jsonString = $this->getBibsonomyJsonString($this->url);
+        $jsonString = $this->getBibsonomyResponseBody($this->url);
 
         //builds json object
         $jsonHashMap = json_decode($jsonString);
@@ -113,7 +113,7 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_PublicationRepository extends Tx_Extb
      * @param Tx_ExtBibsonomyCsl_Url $url
      * @return String jsonString
      */
-    public function getBibsonomyJsonString(Tx_ExtBibsonomyCsl_Url $url) {
+    public function getBibsonomyResponseBody(Tx_ExtBibsonomyCsl_Url $url) {
 
         //creates request object
         $request = new Tx_ExtBibsonomyCsl_CurlHttpRequest($url);

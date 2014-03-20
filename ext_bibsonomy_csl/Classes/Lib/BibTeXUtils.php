@@ -9,7 +9,7 @@
 /**
  * Description of BibTeXConverter
  *
- * @author sebastian
+ * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
 class BibTeXUtils {
     
@@ -87,7 +87,7 @@ class BibTeXUtils {
             $str = substr($str, 0, strlen($str)-2);
         }
         
-        //append closing }
+        //append closing bracket }
         $str .= "\n}";
         
         return $str;
