@@ -8,12 +8,12 @@ Tx_Extbase_Utility_Extension::configurePlugin(
         $_EXTKEY, 
         'Publicationlist', 
         array(
-            'Publication' => 'list,bibtex',
+            'Publication' => 'list,bibtex,endnote',
             'Document' => 'download, preview',
         ),
         // non-cacheable actions
         array(
-            'Publication' => 'bibtex',
+            'Publication' => 'bibtex,endnote',
             'Backend' => 'create, delete, ',
             'Tag' => '',
             'Document' => 'download, preview',

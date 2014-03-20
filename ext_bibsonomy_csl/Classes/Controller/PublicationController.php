@@ -133,12 +133,34 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
         return $citationStylesheet;
     }
     
+    
+    private function buildExportUrl($userName, $intraHash, $format) {
+        
+        $components = parse_url($this->settings['bib_server']);
+        
+        //set user/pass for authentication
+        $components['user'] = $this->settings['bib_login_name'];
+        $components['pass'] = $this->settings['bib_api_key'];
+
+        //set path to api
+        $components['path'] = '/api/users/'.urldecode($userName).'/posts/'.$intraHash;
+        
+        $qry = array();
+        $qry['format'] = $format;
+        $qry['resourcetype'] = 'bibtex';
+        
+        $components['query'] = http_build_query($qry);
+        
+        return Tx_ExtBibsonomyCsl_Url::initInstanceWithComponents($components);
+    }
+    
     private function viewAssignments($publications, $citationStylesheet) {
         
         $this->view->assign('settings', $this->settings);
         
         $this->view->assign('linkAbstract', $this->settings['bib_link_abstract']);
         $this->view->assign('linkBibtex', $this->settings['bib_link_bibtex']);
+        $this->view->assign('linkEndnote', $this->settings['bib_link_endnote']);
         $this->view->assign('linkUrl', $this->settings['bib_link_url']);
         $this->view->assign('linkDocument', strpos($this->settings['bib_link_doc'], 'link') !== false);
         $this->view->assign('thumbDocument', strpos($this->settings['bib_link_doc'], 'thumb') !== false);
@@ -189,42 +211,46 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
         
         $this->addAdditionalHeaderData();
     }
-
+    
     /**
-     * for ajax request. renders and prints out BibTeX formatted style
+     * for ajax request. renders and prints out BibTeX formatted style in a textarea
      * 
      * @param string $userName
      * @param string $intraHash
      */
     public function bibtexAction($userName, $intraHash) {
         
-        $components = parse_url($this->settings['bib_server']);
-        
-        //set user/pass for authentication
-        $components['user'] = $this->settings['bib_login_name'];
-        $components['pass'] = $this->settings['bib_api_key'];
-
-        //set path to api
-        $components['path'] = '/api/users/'.urldecode($userName).'/posts/'.$intraHash;
-        
-        $qry = array();
-        $qry['format'] = 'json';
-        $qry['resourcetype'] = 'bibtex';
-        
-        $components['query'] = http_build_query($qry);
-        
         try {
-            $url = Tx_ExtBibsonomyCsl_Url::initInstanceWithComponents($components);
-            $json = $this->publicationRepository->getBibsonomyJsonString($url);
-            $bibtex = json_decode($json);
+            $url = $this->buildExportUrl($userName, $intraHash, 'bibtex');
+            $bibtex = $this->publicationRepository->getBibsonomyResponseBody($url);
             
         } catch(Tx_ExtBibsonomyCsl_Domain_Exception_AbstractException $e) {
             
             $e->debug();
         }
         
-        print '<textarea rows="10" style="width:100%;">'.BibTeXUtils::bibtexFormatter($bibtex->post->bibtex).'</textarea>';
+        print '<textarea rows="10" style="width:100%;">'.$bibtex.'</textarea>';
+        die;
+    }
+    
+    /**
+     * for ajax request. renders and prints out Endnote formatted style in a textarea
+     * 
+     * @param string $userName
+     * @param string $intraHash
+     */
+    public function endnoteAction($userName, $intraHash) {
 
+        try {
+            $url = $this->buildExportUrl($userName, $intraHash, 'endnote');
+            $endnote = $this->publicationRepository->getBibsonomyResponseBody($url);
+            
+        } catch(Tx_ExtBibsonomyCsl_Domain_Exception_AbstractException $e) {
+            
+            $e->debug();
+        }
+        
+        print '<textarea rows="10" style="width:100%;">'.$endnote.'</textarea>';
         die;
     }
     

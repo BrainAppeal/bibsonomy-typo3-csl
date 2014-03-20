@@ -42,12 +42,13 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslPublicationLinkRendererViewHelper extend
      * @param string $host
      * @param boolean $linkAbstract
      * @param boolean $linkBibtex
+     * @param boolean $linkEndnote
      * @param boolean $linkUrl
      * @param boolean $linkDocument
      * @return string
      * @throws Tx_ExtBibsonomyCsl_Domain_Exception_JsonDecodeException
      */
-    public function render($jsonSource, $host = "http://www.bibsonomy.org", $linkAbstract = false, $linkBibtex = false, $linkUrl = false, $linkDocument = false) {
+    public function render($jsonSource, $host = "http://www.bibsonomy.org", $linkAbstract = false, $linkBibtex = false, $linkEndnote = false, $linkUrl = false, $linkDocument = false) {
         
         $object = json_decode($jsonSource);
         
@@ -71,6 +72,18 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslPublicationLinkRendererViewHelper extend
                     'publicationlist');
             
             $out .= '<span class="tx-extbibsonomycsl-bib-link bibtex">[<a rel="bib-'.$object->id.'" href="'.$uri.'">BibTeX</a>]</span>';
+        }
+        
+        if ($linkEndnote) {
+            $uriBuilder = $this->controllerContext->getUriBuilder();
+            $uri = $uriBuilder->uriFor(
+                    'endnote', 
+                    array("userName" => substr($object->id, 32), "intraHash" => substr($object->id, 0, 32)), 
+                    'Publication', 
+                    'extbibsonomycsl', 
+                    'publicationlist');
+            
+            $out .= '<span class="tx-extbibsonomycsl-bib-link endnote">[<a rel="end-'.$object->id.'" href="'.$uri.'">Endnote</a>]</span>';
         }
         
         if ($linkUrl && !empty($object->URL)) {
@@ -111,6 +124,13 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslPublicationLinkRendererViewHelper extend
         if($linkBibtex) {
             
             $out .= '<div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-bibtex" style="display:none;" id="bib-' . $object->id . '">' .
+                    '<img src="' . t3lib_extMgm::extRelPath('ext_bibsonomy_csl') . '/Resources/Public/Icons/loading.gif'.'" alt="loading" />' .
+                    '</div>';
+        }
+        
+        if($linkEndnote) {
+            
+            $out .= '<div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-endnote" style="display:none;" id="end-' . $object->id . '">' .
                     '<img src="' . t3lib_extMgm::extRelPath('ext_bibsonomy_csl') . '/Resources/Public/Icons/loading.gif'.'" alt="loading" />' .
                     '</div>';
         }

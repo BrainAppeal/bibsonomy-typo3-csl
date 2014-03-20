@@ -292,12 +292,21 @@
                     
                     <settings.bib_link_bibtex>
                         <TCEforms>
-                            <label>Show link for BibTeX</label>
+                            <label>Show link for BibTeX export</label>
                             <config>
                                 <type>check</type>
                             </config>                           	       	
                         </TCEforms>
                     </settings.bib_link_bibtex>
+                    
+                    <settings.bib_link_endnote>
+                        <TCEforms>
+                            <label>Show link for Endnote export</label>
+                            <config>
+                                <type>check</type>
+                            </config>                           	       	
+                        </TCEforms>
+                    </settings.bib_link_endnote>
                     
                     <settings.bib_link_url>
                         <TCEforms>

@@ -42,7 +42,10 @@ window.addEventListener("load", function() {
             
             event = event || window.event;
             
-            if (this.className.indexOf('bibtex') > -1 || this.className.indexOf('abstract') > -1) {
+            if (this.className.indexOf('bibtex')   > -1 || 
+                this.className.indexOf('endnote')  > -1 ||
+                this.className.indexOf('abstract') > -1)   {
+                
                 event.preventDefault();
             }
 
@@ -58,8 +61,19 @@ window.addEventListener("load", function() {
             // toggle 
             var show = area + '-' + id; // element id to show
             
+            var hide = new Array();
+            
             //hide bibtex or abstract?
-            var hide = (area === 'bib') ? 'abs' + '-' + id : 'bib' + '-' + id; 
+            if (area === 'bib') {
+                hide[0] = 'abs' + '-' + id;
+                hide[1] = 'end' + '-' + id;
+            } else if (area === 'abs') {
+                hide[0] = 'bib' + '-' + id;
+                hide[1] = 'end' + '-' + id;
+            } else if (area === 'end') {
+                hide[0] = 'abs' + '-' + id;
+                hide[1] = 'bib' + '-' + id;
+            }
             
             //element to show
             var showVar = document.getElementById(show);
@@ -67,8 +81,11 @@ window.addEventListener("load", function() {
             if (showVar) {
 
                 // hide the other one
-                if (document.getElementById(hide)) {
-                    document.getElementById(hide).style.display = "none";
+                if (document.getElementById(hide[0])) {
+                    document.getElementById(hide[0]).style.display = "none";
+                }
+                if (document.getElementById(hide[1])) {
+                    document.getElementById(hide[1]).style.display = "none";
                 }
 
                 if (showVar.style.display === 'none') {
@@ -78,7 +95,7 @@ window.addEventListener("load", function() {
                 }
             } 
             // if this container for link to bibtex
-            if (this.className.indexOf('bibtex') > -1) {
+            if (this.className.indexOf('bibtex') > -1 || this.className.indexOf('endnote') > -1) {
 
                 loadurl(href, area + "-" + id);
             }
