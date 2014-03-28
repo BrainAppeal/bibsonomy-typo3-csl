@@ -133,14 +133,6 @@
                                         <numIndex index="0">year</numIndex>
                                         <numIndex index="1">year</numIndex>
                                     </numIndex>
-                                    <numIndex index="1" type="array">
-                                        <numIndex index="0">year (group publications)</numIndex>
-                                        <numIndex index="1">year-group</numIndex>
-                                    </numIndex>
-                                    <numIndex index="2" type="array">
-                                        <numIndex index="0">year (group publications and add jump labels at the top)</numIndex>
-                                        <numIndex index="1">year-group-jump</numIndex>
-                                    </numIndex>
                                     <numIndex index="3" type="array">
                                         <numIndex index="0">title (alphabetical order)</numIndex>
                                         <numIndex index="1">title</numIndex>                                            
@@ -179,6 +171,23 @@
                             </config>	       	
                         </TCEforms>
                     </settings.bib_sorting_order>
+                    
+                    <settings.bib_grouping>
+                        <TCEforms>
+                            <label>Group by year (if sorting by year is selected)</label>
+                            <config>
+                                <type>check</type>
+                            </config>                           	       	
+                        </TCEforms>
+                    </settings.bib_grouping>
+                    <settings.bib_display_anchors>
+                        <TCEforms>
+                            <label>Display year anchors on top of the list (if sorting by year is selected)</label>
+                            <config>
+                                <type>check</type>
+                            </config>                           	       	
+                        </TCEforms>
+                    </settings.bib_display_anchors>
                     
                     <!-- startingpoint -->
                     <settings.bib_type_order>
