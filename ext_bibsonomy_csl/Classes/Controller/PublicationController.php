@@ -165,9 +165,24 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
         $this->view->assign('linkDocument', strpos($this->settings['bib_link_doc'], 'link') !== false);
         $this->view->assign('thumbDocument', strpos($this->settings['bib_link_doc'], 'thumb') !== false);
         
-        $this->view->assign('grouping', strpos($this->settings['bib_sorting'], 'year-group') !== false);
+        $this->view->assign(
+                'grouping', 
+                    strpos($this->settings['bib_sorting'], 'year') !== false && 
+                    (
+                        $this->settings['bib_grouping'] || 
+                        strpos($this->settings['bib_sorting'], 'group') //setup fall back hack, for users who used version 1.3.0
+                    )
+        );
         $this->view->assign('groupingType', strpos($this->settings['bib_sorting'], 'type') !== false);
-        $this->view->assign('displayJumpLabels', strpos($this->settings['bib_sorting'], 'year-group-jump') !== false);
+        
+        $this->view->assign(
+                'displayJumpLabels', 
+                    strpos($this->settings['bib_sorting'], 'year') !== false && 
+                    (
+                        $this->settings['bib_display_anchors'] || 
+                        strpos($this->settings['bib_sorting'], 'jump') //setup fall back hack, for users who used version 1.3.0
+                    )
+        );
 
         $this->view->assign('publications', $publications);
         $this->view->assign('citationStylesheet', $citationStylesheet);
