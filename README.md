@@ -7,7 +7,7 @@ Features
 --------
 * Display publication lists from BibSonomy/PUMA by using the [BibSonomy REST API](https://bitbucket.org/bibsonomy/bibsonomy/wiki/documentation/api/REST%20API)
 * Display publications from different sources in various styles (CSL Standard)
-* Display your BibSonomy/PUMA TagCloud
+* Display your BibSonomy/PUMA tag cloud
 * Layout bibliographies or publication lists with Citation Style Language (CSL) templates. See http://citationstyles.org/.
 * Add and manage different CSL styles within TYPO3.
 
