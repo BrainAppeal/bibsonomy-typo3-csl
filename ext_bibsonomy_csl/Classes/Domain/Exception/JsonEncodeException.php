@@ -30,7 +30,7 @@
  *
  * @author Sebastian Böttger
  */
-class Tx_ExtBibsonomyCsl_Domain_Exception_JsonDecodeException 
+class Tx_ExtBibsonomyCsl_Domain_Exception_JsonEncodeException 
                 extends Tx_ExtBibsonomyCsl_Domain_Exception_AbstractException {
         
     /**
