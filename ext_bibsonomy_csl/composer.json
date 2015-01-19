@@ -1,0 +1,15 @@
+{
+    "name": "bibsonomy/ext-bibsonomy-csl",
+    "description": "TYPO3 extension for BibSonomy using CSL",
+    "license": "GPL3",
+    "authors": [
+        {
+            "name": "Sebastian Boettger",
+            "email": "boettger@cs.uni-kassel.de"
+        }
+    ],
+    "require": {
+        "php": ">=5.3",
+        "academicpuma/citeproc-php": "dev-default"
+    }
+}
