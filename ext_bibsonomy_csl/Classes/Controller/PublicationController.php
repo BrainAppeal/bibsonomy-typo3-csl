@@ -27,7 +27,6 @@
 require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/Helper.php';
 require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/PublicationTypeUtils.php';
 require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/Url.php';
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/citeproc-php/CiteProc.php';
 require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/BibTeXUtils.php';
 
 /**
