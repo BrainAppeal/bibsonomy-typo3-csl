@@ -69,7 +69,7 @@ class Tx_ExtBibsonomyCsl_PublicationTypeUtils {
         'webpage'           => 'Webpage'
     );
     
-    public function getTypeTitle($type) {
+    public static function getTypeTitle($type) {
         return self::$typeMap[$type];
     }
 }

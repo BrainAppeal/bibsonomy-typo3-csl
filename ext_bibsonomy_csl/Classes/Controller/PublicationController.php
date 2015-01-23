@@ -224,9 +224,7 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
         $this->view->assign('linkDocument', strpos($this->settings['bib_link_doc'], 'link') !== false);
         $this->view->assign('thumbDocument', strpos($this->settings['bib_link_doc'], 'thumb') !== false);
         
-        $this->view->assign(
-            'grouping', $this->settings['bib_grouping']
-        );
+        $this->view->assign('grouping', $this->settings['bib_grouping']);
         
         $this->view->assign(
             'displayJumpLabels', ($this->settings['bib_display_anchors'] && $this->settings['bib_grouping'])

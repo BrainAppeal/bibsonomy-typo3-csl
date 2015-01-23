@@ -22,7 +22,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
         <!-- Citation Style: {citationStylesheet.title}, {citationStylesheet.id} -->
         <f:if condition="{displayJumpLabels}">
             <f:if condition="{grouping}">
-                <bib:CslYearJumpLabels publications="{publications}" />
+                <bib:CslYearJumpLabels publications="{publications}" groupType="{grouping}" />
             </f:if>
         </f:if>
         <ul>
