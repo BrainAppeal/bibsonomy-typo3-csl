@@ -26,16 +26,16 @@ Otherwise your changes will be overwritten the next time you save the extension 
             </f:if>
         </f:if>
         <ul>
-            <f:for each="{publications}" as="publication">
-                <f:if condition="{grouping}">
-                    <f:then>
-                        <bib:CslGroupingYear year="{publication.year}" />
-                    </f:then>
-                    <f:else>
-                        <f:if condition="{groupingType}">
-                            <bib:CslGroupingType type="{publication.type}" />
-                        </f:if>
-                    </f:else>
+        <f:for each="{publications}" as="group">
+            <f:for each="{group}" as="publication">
+                <f:if condition="{grouping} == 'year_asc'">
+                    <bib:CslGroupingYear year="{publication.year}" />
+                </f:if>    
+                <f:if condition="{grouping} == 'year_desc'">
+                    <bib:CslGroupingYear year="{publication.year}" />
+                </f:if>
+                <f:if condition="{grouping} == 'type'">
+                    <bib:CslGroupingType type="{publication.type}" />
                 </f:if>
                 <!-- css attribute for list item -->
                 <li class="tx-extbibsonomycsl-publication">
@@ -89,6 +89,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                 linkDocument="{linkDocument}"/>
                 </li>
             </f:for>
+        </f:for>
         </ul>
     </div>
 </f:section>
