@@ -35,7 +35,7 @@ class JsonUtils {
     public static function jsonEncode(stdClass $stdObject) {
         $jsonString = json_encode($stdObject);
         if(false === $jsonString) {
-            throw new Tx_ExtBibsonomyCsl_Domain_Exception_JsonEncodeException("Error while encoding object to json.");
+            throw new Tx_ExtBibsonomyCsl_Domain_Exception_JsonEncodeException("JSON error: Error while encoding object to json.");
         }
         return $jsonString;
     }
@@ -50,7 +50,7 @@ class JsonUtils {
         $stdObject = json_decode($jsonString, $assoc); 
         $msg = self::getJsonErrorMsg();
         if($msg !== false) {
-            throw new Tx_ExtBibsonomyCsl_Domain_Exception_JsonDecodeException($msg);
+            throw new Tx_ExtBibsonomyCsl_Domain_Exception_JsonDecodeException("JSON error: ".$msg);
         }
         return $stdObject;
     }
