@@ -43,5 +43,3 @@ abstract class Tx_ExtBibsonomyCsl_Domain_Exception_AbstractException
     }
     
 }
-
-?>

@@ -41,7 +41,7 @@ class Tx_ExtBibsonomyCsl_Domain_Exception_JsonEncodeException
      */
     public function __construct(
             $message = "Cannot encode CSL JSON string.", 
-            $code = 11, 
+            $code = 10, 
             $previous = null) {
     
         parent::__construct($message, $code, $previous);
