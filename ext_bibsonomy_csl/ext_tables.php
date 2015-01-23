@@ -215,5 +215,4 @@ t3lib_extMgm::addPageTSConfig('
     templavoila.wizards.newContentElement.wizardItems.plugins.elements.' . $pluginSignature . ' < mod.wizards.newContentElement.wizardItems.plugins.elements.' . $pluginSignature . '');
 
 include_once(t3lib_extMgm::extPath($_EXTKEY).'Classes/Lib/Helper.php');
-
-?>
+include_once(t3lib_extMgm::extPath($_EXTKEY).'vendor/autoload.php');

@@ -24,6 +24,8 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Domain/Model/ComparablePublication.php';
+
 /**
  *
  *
@@ -31,7 +33,7 @@
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger
  */
-class Tx_ExtBibsonomyCsl_Domain_Model_Publication extends Tx_Extbase_DomainObject_AbstractValueObject {
+class Tx_ExtBibsonomyCsl_Domain_Model_Publication extends Tx_Extbase_DomainObject_AbstractValueObject implements ComparablePublication {
 
     /**
      * id
@@ -91,7 +93,7 @@ class Tx_ExtBibsonomyCsl_Domain_Model_Publication extends Tx_Extbase_DomainObjec
      * @var string
      */
     protected $type;
-    
+
     /**
      *
      * @var string $intraHash; 
@@ -233,7 +235,7 @@ class Tx_ExtBibsonomyCsl_Domain_Model_Publication extends Tx_Extbase_DomainObjec
     public function getType() {
         return $this->type;
     }
-    
+
     /**
      * 
      * @param string $entrytype
@@ -241,7 +243,7 @@ class Tx_ExtBibsonomyCsl_Domain_Model_Publication extends Tx_Extbase_DomainObjec
     public function setType($type) {
         $this->type = $type;
     }
-    
+
     /**
      * 
      * @param string $intraHash
@@ -267,8 +269,7 @@ class Tx_ExtBibsonomyCsl_Domain_Model_Publication extends Tx_Extbase_DomainObjec
     public function cmpYear(Tx_ExtBibsonomyCsl_Domain_Model_Publication $b) {
         return $this->getYear() > $b->getYear() ? 1 : -1;
     }
-    
-    
+
     /**
      * compares author for php sorting function
      * 
@@ -288,7 +289,7 @@ class Tx_ExtBibsonomyCsl_Domain_Model_Publication extends Tx_Extbase_DomainObjec
     public function cmpTitle(Tx_ExtBibsonomyCsl_Domain_Model_Publication $b) {
         return strcasecmp($this->getTitle(), $b->getTitle());
     }
-    
+
     /**
      * compares publication type for php sorting function
      * 
@@ -298,13 +299,11 @@ class Tx_ExtBibsonomyCsl_Domain_Model_Publication extends Tx_Extbase_DomainObjec
      * @param array $typeOrder
      * @return integer
      */
-    public function cmpType(Tx_ExtBibsonomyCsl_Domain_Model_Publication $b, array $typeOrder) {
+    public function cmpType(Tx_ExtBibsonomyCsl_Domain_Model_Publication $b, $typeOrder) {
         $key_a = array_keys($typeOrder, $this->getType());
         $key_b = array_keys($typeOrder, $b->getType());
-        
+
         return $key_a > $key_b ? 1 : -1;
     }
 
 }
-
-?>

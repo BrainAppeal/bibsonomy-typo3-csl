@@ -27,6 +27,7 @@ require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/Helper.ph
 require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/Url.php";
 require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/CurlHttpRequest.php";
 require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/CurlHttpResponse.php";
+require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/JsonUtils.php";
 
 /**
  *
@@ -64,8 +65,9 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_PublicationRepository extends Tx_Extb
         $jsonString = $this->getBibsonomyResponseBody($this->url);
 
         //builds json object
-        $jsonHashMap = json_decode($jsonString);
-
+        //$jsonHashMap = json_decode($jsonString);
+        $jsonHashMap = JsonUtils::jsonDecode($jsonString);
+        
         if ($jsonHashMap == null) {
             throw new Tx_ExtBibsonomyCsl_Domain_Exception_JsonDecodeException();
         }
@@ -101,7 +103,7 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_PublicationRepository extends Tx_Extb
                 $pub->setUrl($jsonObject->URL);
             }
 
-            $pub->setJsonSource(json_encode($jsonObject));
+            $pub->setJsonSource(JsonUtils::jsonEncode($jsonObject));
             $publications[] = $pub;
         }
 

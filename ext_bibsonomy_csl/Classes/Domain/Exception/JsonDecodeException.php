@@ -49,4 +49,3 @@ class Tx_ExtBibsonomyCsl_Domain_Exception_JsonDecodeException
     }
 }
 
-?>

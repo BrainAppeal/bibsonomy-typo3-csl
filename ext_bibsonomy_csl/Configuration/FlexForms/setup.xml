@@ -118,11 +118,45 @@
         <bib_ordering>
             <ROOT>
                 <TCEforms>
-                    <sheetTitle>Sorting and Ordering</sheetTitle>
+                    <sheetTitle>Grouping and sorting</sheetTitle>
                     <cshFile>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_csh_flexform.xml</cshFile>
                 </TCEforms>
                 <type>array</type>
-                <el> 
+                <el>
+                    <settings.bib_grouping>
+                        <TCEforms>
+                            <label>Grouping by</label>
+                            <config>
+                                <type>select</type>
+                                <items>
+                                    <numIndex index="0" type="array">
+                                        <numIndex index="0">none</numIndex>
+                                        <numIndex index="1">none</numIndex>
+                                    </numIndex>
+                                    <numIndex index="1" type="array">
+                                        <numIndex index="0">year ascending</numIndex>
+                                        <numIndex index="1">year_asc</numIndex>                                            
+                                    </numIndex>
+                                    <numIndex index="2" type="array">
+                                        <numIndex index="0">year descending</numIndex>
+                                        <numIndex index="1">year_desc</numIndex>                                            
+                                    </numIndex>
+                                    <numIndex index="3" type="array">
+                                        <numIndex index="0">type (define a filter and a order at the bottom)</numIndex>
+                                        <numIndex index="1">type</numIndex>                                            
+                                    </numIndex>
+                                </items>
+                            </config>	       	
+                        </TCEforms>
+                    </settings.bib_grouping>
+                    <settings.bib_display_anchors>
+                        <TCEforms>
+                            <label>Display jump labels on top of the list (if grouping is selected)</label>
+                            <config>
+                                <type>check</type>
+                            </config>                           	       	
+                        </TCEforms>
+                    </settings.bib_display_anchors>
                     <settings.bib_sorting>
                         <TCEforms>
                             <label>Sorting by</label>
@@ -142,17 +176,10 @@
                                         <numIndex index="0">author (alphabetical order)</numIndex>
                                         <numIndex index="1">author</numIndex>                                            
                                     </numIndex>
-                                    
-                                    <numIndex index="5" type="array">
-                                        <numIndex index="0">publication type (define order at the bottom)</numIndex>
-                                        <numIndex index="1">type</numIndex>                                            
-                                    </numIndex>
                                 </items>
                             </config>	       	
                         </TCEforms>
                     </settings.bib_sorting>
-                                        
-                    
                     <settings.bib_sorting_order>
                         <TCEforms>
                             <label>Sorting order</label>
@@ -172,22 +199,7 @@
                         </TCEforms>
                     </settings.bib_sorting_order>
                     
-                    <settings.bib_grouping>
-                        <TCEforms>
-                            <label>Group by year (if sorting by year is selected)</label>
-                            <config>
-                                <type>check</type>
-                            </config>                           	       	
-                        </TCEforms>
-                    </settings.bib_grouping>
-                    <settings.bib_display_anchors>
-                        <TCEforms>
-                            <label>Display year anchors on top of the list (if sorting by year is selected)</label>
-                            <config>
-                                <type>check</type>
-                            </config>                           	       	
-                        </TCEforms>
-                    </settings.bib_display_anchors>
+
                     
                     <!-- startingpoint -->
                     <settings.bib_type_order>
@@ -353,26 +365,6 @@
                         </TCEforms>
                     </settings.bib_link_doc>
                     
-                    <!--
-                    <settings.bib_grouping>
-                        <TCEforms>
-                            <label>Group by year</label>
-                            
-                            <config>
-                                <type>check</type>
-                            </config>                           	       	
-                        </TCEforms>
-                    </settings.bib_grouping>
-                    
-                    <settings.bib_display_anchors>
-                        <TCEforms>
-                            <label>Display year anchors on top of the list</label>
-                            <config>
-                                <type>check</type>
-                            </config>                           	       	
-                        </TCEforms>
-                    </settings.bib_display_anchors>
-                    -->
                     <settings.bib_css_attribute_for_list_item>
                         <TCEforms>
                             <label>Define layout modifications with CSS</label>

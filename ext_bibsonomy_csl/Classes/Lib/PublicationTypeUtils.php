@@ -55,7 +55,7 @@ class Tx_ExtBibsonomyCsl_PublicationTypeUtils {
     private static $typeMap = array(
         'book'              => 'Book',
         'article'           => 'Article',
-        'article-jorunal'   => 'Article in journal',
+        'article-journal'   => 'Article in journal',
         'article-newspaper' => 'Article in newspaper',
         'article-magazine'  => 'Article in magazine',
         'paper-conference'  => 'Proceeding',
@@ -69,7 +69,7 @@ class Tx_ExtBibsonomyCsl_PublicationTypeUtils {
         'webpage'           => 'Webpage'
     );
     
-    public function getTypeTitle($type) {
+    public static function getTypeTitle($type) {
         return self::$typeMap[$type];
     }
 }

@@ -23,6 +23,8 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/PublicationTypeUtils.php";
+
 /**
  *
  *
@@ -34,12 +36,14 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslYearJumpLabelsViewHelper extends Tx_Flui
 
     /**
      *
-     * @param array<Tx_ExtBibSonomyCsl_Domain_Model_Publication> $publications 
-     * return string
+     * 
+     * @param array $publications
+     * @param string $groupType
+     * @return string
      */
-    public function render($publications) {
+    public function render($publications, $groupType) {
 
-        $year = 0;
+        $oldGroup = '';
         $ret = '';
         if (count($publications) > 0) {
             $ret = '<p>';
@@ -48,12 +52,12 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslYearJumpLabelsViewHelper extends Tx_Flui
             
             $uri = $uriBuilder->uriFor();
             
-            foreach ($publications as $publication) {
-                if ($publication->getYear() != $year) {
-                    $year = $publication->getYear();
-                    $anchor = Tx_ExtBibsonomyCsl_Helper::replaceSpecialCharacters($year);
-                    
-                    $ret .= '[<a href="'.$uri.'#jmp_' . $anchor . '">' . $year . '</a>] ';
+            foreach ($publications as $group => $list) {
+                if ($group != $oldGroup) {
+                    $oldGroup = $group;
+                    $anchor = Tx_ExtBibsonomyCsl_Helper::replaceSpecialCharacters($group);
+                    $groupName = ($groupType !== 'type') ? $group : Tx_ExtBibsonomyCsl_PublicationTypeUtils::getTypeTitle($group);
+                    $ret .= '[<a href="'.$uri.'#jmp_' . $anchor . '">' . $groupName . '</a>] ';
                 }
             }
             $ret .= '</p>';

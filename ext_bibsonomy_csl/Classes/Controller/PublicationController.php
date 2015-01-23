@@ -27,8 +27,9 @@
 require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/Helper.php';
 require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/PublicationTypeUtils.php';
 require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/Url.php';
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/citeproc-php/CiteProc.php';
 require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/BibTeXUtils.php';
+require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/PublicationComparator.php';
+require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Domain/Exception/InvalidSortingTypeException.php';
 
 /**
  * Action Controller for frontend plugin 'Bibsonomy Publication List'.
@@ -85,36 +86,94 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
 
     }
 
-    private function prepareTypeOrder(array &$publications) {
-        
-        if($this->settings['bib_sorting'] === 'type') {
+    private function prepareTypeOrder() {
             
-            if (empty($this->userDefinedTypeOrder)) {
-            
-                if (!empty($this->settings['bib_type_order'])) {
-                    $this->userDefinedTypeOrder = explode(',', $this->settings['bib_type_order']);
-                } else {
-                    $this->userDefinedTypeOrder = Tx_ExtBibsonomyCsl_PublicationTypeUtils::$defaultTypeOrder;
-                }
+        if (empty($this->userDefinedTypeOrder)) {
+
+            if (!empty($this->settings['bib_type_order'])) {
+                $this->userDefinedTypeOrder = explode(',', $this->settings['bib_type_order']);
+            } else {
+                $this->userDefinedTypeOrder = Tx_ExtBibsonomyCsl_PublicationTypeUtils::$defaultTypeOrder;
             }
         }
     }
     
-    private function filterPublications(array &$publications) {
+    /**
+     * prepares type order and filters publications (grouping by type) or does 
+     * pre-sorting (grouping by year). This function also transforms <code>$publicationlist</code> 
+     * to an grouped array.
+     * for instance:
+     * <pre>
+     * array(
+     *   [2010] => array(
+     *          [0] => pub1
+     *          [1] => pub2)
+     *   [2012] => array(
+     *          [0] => pub4)
+     *   [2014] => array(
+     *          [0] => pub3
+     *          [1] => pub5)
+     * )
+     * </pre>
+     * 
+     * @param array $publications un-grouped array
+     */
+    private function prepareGrouping(array &$publications) {
         
-        if($this->settings['bib_sorting'] === 'type') {
-            
-            $filteredPublications = array();
-            
-            for($i = 0; $i < count($publications); ++$i) {
-                $pub = $publications[$i];
-                if(in_array($pub->getType(), $this->userDefinedTypeOrder)) {
-                    $filteredPublications[] = $publications[$i];
-                }
-            }
-            
-            $publications = $filteredPublications;
+        switch($this->settings['bib_grouping']) {
+            case 'type':
+                $this->prepareTypeOrder();
+                //presorting type
+                $comparator = new PublicationComparator('type', null, $this->userDefinedTypeOrder);
+                usort($publications, array($comparator, "cmp"));
+                $this->filterPublicationsByType($publications);
+                break;
+            case 'year_asc': //pre-sorting (asc) for year grouping
+                $comparator = new PublicationComparator('year', PublicationComparator::ORDER_ASC);
+                usort($publications, array($comparator, 'cmp'));
+                $this->transformToYearGroupedArray($publications);
+                break;
+            case 'year_desc': //pre-sorting (desc) for year grouping
+            default:
+                $comparator = new PublicationComparator('year', PublicationComparator::ORDER_DESC);
+                usort($publications, array($comparator, 'cmp'));
+                $this->transformToYearGroupedArray($publications);
         }
+    }
+    
+    /**
+     * transforms publications list to multidimensional array:
+     * 1st dimension represents the year of the data content
+     * @param array $publications pre-sorted (by year) publication list
+     */
+    private function transformToYearGroupedArray(array &$publications) {
+        $pubs = array();
+        $year = $publications[0]->getYear();
+        foreach($publications as $pub) {
+            if($pub->getYear() !== $year) {
+                $year = $pub->getYear();
+            }
+            $pubs[$year][] = $pub;
+        }
+        $publications = $pubs;
+    }
+    
+    /**
+     * 
+     * @param array $publications
+     */
+    private function filterPublicationsByType(array &$publications) {
+            
+        $filteredPublications = array();
+        
+        for($i = 0; $i < count($publications); ++$i) {
+            $type = $publications[$i]->getType();
+            if(in_array($type, $this->userDefinedTypeOrder)) {
+                $filteredPublications[$type][] = $publications[$i];
+            }
+        }
+        $publications = $filteredPublications;
+        
     }
     
     private function getCitationStylesheet() {
@@ -165,23 +224,10 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
         $this->view->assign('linkDocument', strpos($this->settings['bib_link_doc'], 'link') !== false);
         $this->view->assign('thumbDocument', strpos($this->settings['bib_link_doc'], 'thumb') !== false);
         
-        $this->view->assign(
-                'grouping', 
-                    strpos($this->settings['bib_sorting'], 'year') !== false && 
-                    (
-                        $this->settings['bib_grouping'] || 
-                        strpos($this->settings['bib_sorting'], 'group') //setup fall back hack, for users who used version 1.3.0
-                    )
-        );
-        $this->view->assign('groupingType', strpos($this->settings['bib_sorting'], 'type') !== false);
+        $this->view->assign('grouping', $this->settings['bib_grouping']);
         
         $this->view->assign(
-                'displayJumpLabels', 
-                    strpos($this->settings['bib_sorting'], 'year') !== false && 
-                    (
-                        $this->settings['bib_display_anchors'] || 
-                        strpos($this->settings['bib_sorting'], 'jump') //setup fall back hack, for users who used version 1.3.0
-                    )
+            'displayJumpLabels', ($this->settings['bib_display_anchors'] && $this->settings['bib_grouping'])
         );
 
         $this->view->assign('publications', $publications);
@@ -214,12 +260,29 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
         
         $publications = $this->publicationRepository->fetchPublications($this->settings);
         
-        $this->prepareTypeOrder($publications);
+        //initialize sorter
+        $sorter = new PublicationComparator(
+                $this->settings['bib_sorting'], 
+                $this->settings['bib_sorting_order'] === 'asc' ? PublicationComparator::ORDER_ASC : PublicationComparator::ORDER_DESC
+        );
         
-        $this->filterPublications($publications);
-        
-        usort($publications, 'self::cmp');
-        
+        if($this->settings['bib_grouping'] !== 'none') {
+            $this->prepareGrouping($publications);
+            
+            // sort within sublists of groups
+            $groups = array_keys($publications); //get groups
+            foreach($groups as $group) {
+                $sublist = $publications[$group];
+                usort($sublist, array($sorter, 'cmp'));
+                $publications[$group] = $sublist;
+            }
+            
+        } else if($this->settings['bib_grouping'] === 'none'){
+            usort($publications, array($sorter, "cmp"));
+            $sublist = array();
+            $sublist[] = $publications; //create pseudo group
+            $publications = $sublist;
+        }
         $citationStylesheet = $this->getCitationStylesheet();
 
         $this->viewAssignments($publications, $citationStylesheet);
@@ -268,40 +331,5 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
         print '<textarea rows="10" style="width:100%;">'.$endnote.'</textarea>';
         die;
     }
-    
-    /**
-     * compare function for php sorting function
-     *
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_Publication $a
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_Publication $b
-     * @return int 
-     */
-    public function cmp(Tx_ExtBibsonomyCsl_Domain_Model_Publication $a, Tx_ExtBibsonomyCsl_Domain_Model_Publication $b) {
 
-        if ($this->settings['bib_sorting'] == "") {
-            return 0;
-        }
-        
-        //year / year-group / year-group-jump
-        if (strpos($this->settings['bib_sorting'], "year") !== false) {
-            return $this->cmpYear($a, $b);
-            
-        //author
-        } elseif ($this->settings['bib_sorting'] === "author") {
-            return ($this->settings['bib_sorting_order'] == "asc") ? $a->cmpAuthor($b) : (-1) * $a->cmpAuthor($b);
-            
-        //title
-        } elseif ($this->settings['bib_sorting'] === "title") {
-            return ($this->settings['bib_sorting_order'] == "asc") ? $a->cmpTitle($b) : (-1) * $a->cmpTitle($b);
-        
-        //else type
-        } else {
-
-            return $a->cmpType($b, $this->userDefinedTypeOrder);
-        }
-    }
-
-    public function cmpYear(Tx_ExtBibsonomyCsl_Domain_Model_Publication $a, Tx_ExtBibsonomyCsl_Domain_Model_Publication $b) {
-        return ($this->settings['bib_sorting_order'] == "asc") ? $a->cmpYear($b) : (-1) * $a->cmpYear($b);
-    }
 }

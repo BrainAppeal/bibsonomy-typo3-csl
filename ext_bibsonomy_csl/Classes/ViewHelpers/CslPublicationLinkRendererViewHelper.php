@@ -23,8 +23,8 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/citeproc-php/CiteProc.php";
 require_once t3lib_extMgm::extPath("fluid") . "Classes/Core/ViewHelper/TagBuilder.php";
+require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/JsonUtils.php";
 
 /**
  *
@@ -50,7 +50,7 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslPublicationLinkRendererViewHelper extend
      */
     public function render($jsonSource, $host = "http://www.bibsonomy.org", $linkAbstract = false, $linkBibtex = false, $linkEndnote = false, $linkUrl = false, $linkDocument = false) {
         
-        $object = json_decode($jsonSource);
+        $object = JsonUtils::jsonDecode($jsonSource);
         
         if ($object == null) {
             throw new Tx_ExtBibsonomyCsl_Domain_Exception_JsonDecodeException();
