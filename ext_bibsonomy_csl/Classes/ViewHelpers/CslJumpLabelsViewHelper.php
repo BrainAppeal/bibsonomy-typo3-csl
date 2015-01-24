@@ -32,21 +32,22 @@ require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/Publicati
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
-class Tx_ExtBibsonomyCsl_ViewHelpers_CslYearJumpLabelsViewHelper extends Tx_Fluid_Core_ViewHelper_AbstractViewHelper {
+class Tx_ExtBibsonomyCsl_ViewHelpers_CslJumpLabelsViewHelper extends Tx_Fluid_Core_ViewHelper_AbstractViewHelper {
 
     /**
      *
      * 
      * @param array $publications
      * @param string $groupType
+     * @param string $listHash list hash of publication list
      * @return string
      */
-    public function render($publications, $groupType) {
+    public function render($publications, $groupType, $listHash) {
 
         $oldGroup = '';
         $ret = '';
         if (count($publications) > 0) {
-            $ret = '<p>';
+            $ret = '<p id="tx-extbibsonomycsl-list-'.$listHash.'">';
             
             $uriBuilder = $this->controllerContext->getUriBuilder();
             

@@ -45,6 +45,13 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_PublicationRepository extends Tx_Extb
      */
     protected $url;
 
+    
+    /**
+     *
+     * @var string hash to identify the list 
+     */
+    protected $listHash;
+    
     /**
      * Fetches publications from Bibsonomy API, depending on the settings of the 
      * front-end plugin.
@@ -64,6 +71,8 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_PublicationRepository extends Tx_Extb
         //fetches the JSON string 
         $jsonString = $this->getBibsonomyResponseBody($this->url);
 
+        $this->listHash = md5($jsonString);
+        
         //builds json object
         //$jsonHashMap = json_decode($jsonString);
         $jsonHashMap = JsonUtils::jsonDecode($jsonString);
@@ -142,6 +151,7 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_PublicationRepository extends Tx_Extb
         return $this->url;
     }
 
+    public function getListHash() {
+        return $this->listHash;
+    }
 }
-
-?>

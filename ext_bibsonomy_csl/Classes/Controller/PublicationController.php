@@ -213,7 +213,13 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
         return Tx_ExtBibsonomyCsl_Url::initInstanceWithComponents($components);
     }
     
-    private function viewAssignments($publications, $citationStylesheet) {
+    /**
+     * 
+     * @param array $publications
+     * @param Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet $citationStylesheet
+     * @param string $listHash
+     */
+    private function viewAssignments($publications, $citationStylesheet, $listHash) {
         
         $this->view->assign('settings', $this->settings);
         
@@ -231,6 +237,7 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
         );
 
         $this->view->assign('publications', $publications);
+        $this->view->assign('listHash', $listHash);
         $this->view->assign('citationStylesheet', $citationStylesheet);
         $this->view->assign('host', $this->settings['bib_server']);
         $this->view->assign('extpath', t3lib_extMgm::siteRelPath($this->request->getControllerExtensionKey()));
@@ -260,6 +267,8 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
         
         $publications = $this->publicationRepository->fetchPublications($this->settings);
         
+        $listHash = $this->publicationRepository->getListHash();
+        
         //initialize sorter
         $sorter = new PublicationComparator(
                 $this->settings['bib_sorting'], 
@@ -285,7 +294,7 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
         }
         $citationStylesheet = $this->getCitationStylesheet();
 
-        $this->viewAssignments($publications, $citationStylesheet);
+        $this->viewAssignments($publications, $citationStylesheet, $listHash);
         
         $this->addAdditionalHeaderData();
     }

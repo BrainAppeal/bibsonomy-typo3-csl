@@ -22,21 +22,17 @@ Otherwise your changes will be overwritten the next time you save the extension 
         <!-- Citation Style: {citationStylesheet.title}, {citationStylesheet.id} -->
         <f:if condition="{displayJumpLabels}">
             <f:if condition="{grouping}">
-                <bib:CslYearJumpLabels publications="{publications}" groupType="{grouping}" />
+                <bib:CslJumpLabels listHash="{listHash}" publications="{publications}" groupType="{grouping}" />
             </f:if>
         </f:if>
         <ul>
         <f:for each="{publications}" as="group">
             <f:for each="{group}" as="publication">
-                <f:if condition="{grouping} == 'year_asc'">
-                    <bib:CslGroupingYear year="{publication.year}" />
-                </f:if>    
-                <f:if condition="{grouping} == 'year_desc'">
-                    <bib:CslGroupingYear year="{publication.year}" />
+                
+                <f:if condition="{grouping}">
+                    <bib:CslGrouping groupingType="{grouping}" publication="{publication}" listHash="{listHash}" toTopLinks="{displayJumpLabels}"/>
                 </f:if>
-                <f:if condition="{grouping} == 'type'">
-                    <bib:CslGroupingType type="{publication.type}" />
-                </f:if>
+                
                 <!-- css attribute for list item -->
                 <li class="tx-extbibsonomycsl-publication">
                     <f:if condition="{thumbDocument}">

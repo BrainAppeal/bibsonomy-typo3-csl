@@ -43,10 +43,14 @@
     border-bottom: 1px solid #ccc;
     font-size: 1.1em;
     text-align: left;
-    
+    margin-top: 2.5em;
 }
-/* CSS Document */
 
+p.tx-extbibsonomy-csl-group small {
+    float: right;
+}
+
+/* CSS Document */
 
 /* thumbs*/
 #trailimageid {
