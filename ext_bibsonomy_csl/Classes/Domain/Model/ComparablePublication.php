@@ -30,34 +30,34 @@ interface ComparablePublication {
     /**
      * compares year for php sorting function
      * 
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_Publication $b
+     * @param ComparablePublication $b
      * @return integer
      */
-    public function cmpYear(Tx_ExtBibsonomyCsl_Domain_Model_Publication $b);
+    public function cmpYear(ComparablePublication $b);
     
     /**
      * compares title for php sorting function
      * 
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_Publication $b
+     * @param ComparablePublication $b
      * @return integer
      */
-    public function cmpTitle(Tx_ExtBibsonomyCsl_Domain_Model_Publication $b);
+    public function cmpTitle(ComparablePublication $b);
     
     
     /**
      * compares author for php sorting function
      * 
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_Publication $b
+     * @param ComparablePublication $b
      * @return integer
      */
-    public function cmpAuthor(Tx_ExtBibsonomyCsl_Domain_Model_Publication $b);
+    public function cmpAuthor(ComparablePublication $b);
     
     /**
      * compares publication type for php sorting function
      *
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_Publication $b 
+     * @param ComparablePublication $b 
      * @param mixed $typeOrder
      * @return integer
      */
-    public function cmpType(Tx_ExtBibsonomyCsl_Domain_Model_Publication $b, $typeOrder);
+    public function cmpType(ComparablePublication $b, $typeOrder);
 }

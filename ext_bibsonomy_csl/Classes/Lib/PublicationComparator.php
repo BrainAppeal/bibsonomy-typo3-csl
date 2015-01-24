@@ -61,11 +61,11 @@ class PublicationComparator {
     /**
      * compare function for php sorting function
      *
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_Publication $a
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_Publication $b
+     * @param ComparablePublication $a
+     * @param ComparablePublication $b
      * @return int 
      */
-    public function cmp(Tx_ExtBibsonomyCsl_Domain_Model_Publication $a, Tx_ExtBibsonomyCsl_Domain_Model_Publication $b) {
+    public function cmp(ComparablePublication $a, ComparablePublication $b) {
 
         if (empty($this->sortingValue)) {
             return 0;
