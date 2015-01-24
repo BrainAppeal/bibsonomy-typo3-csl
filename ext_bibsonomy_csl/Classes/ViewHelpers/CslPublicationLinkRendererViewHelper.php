@@ -118,7 +118,7 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslPublicationLinkRendererViewHelper extend
         $out .= '</div><!-- /.tx-extbibsonomycsl-bib-links -->';
         $out .= '<div class="clearfix">&nbsp;</div>';
         if ($linkAbstract && !empty($object->abstract)) {
-            $out .= '<div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-abstract" style="display:none;" id="abs-' . $object->id . '">' . htmlspecialchars(nl2br($object->abstract)) . '</div>';
+            $out .= '<div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-abstract" style="display:none;" id="abs-' . $object->id . '">' . nl2br(htmlspecialchars($object->abstract)) . '</div>';
         }
 
         if($linkBibtex) {
