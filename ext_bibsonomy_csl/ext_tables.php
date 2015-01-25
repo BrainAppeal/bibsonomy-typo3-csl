@@ -4,6 +4,7 @@ if (!defined('TYPO3_MODE')) {
     die('Access denied.');
 }
 
+error_log($_EXTKEY);
 
 Tx_Extbase_Utility_Extension::registerPlugin(
         $_EXTKEY, 'Publicationlist', 'Publication List from BibSonomy/PUMA'
