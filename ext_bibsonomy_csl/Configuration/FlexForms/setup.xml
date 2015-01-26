@@ -101,17 +101,6 @@
                             </config>
                         </TCEforms>
                     </settings.bib_custom_api_query>
-                    <settings.bib_custom_csl_source>
-                        <TCEforms>
-                            <label>Or, if you want to use a different source (than BibSonomy) for publications, you can type in an custom url.\n(Ignores previous settings and settings in Login tab!)</label>
-                            <config>
-                                <type>input</type>
-                                <size>45</size>
-                                <max>255</max>
-                                <default>http://</default>
-                            </config>
-                        </TCEforms>
-                    </settings.bib_custom_csl_source>
                 </el>
             </ROOT>
         </bib_general>
