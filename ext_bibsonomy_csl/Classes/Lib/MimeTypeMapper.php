@@ -28,7 +28,7 @@
 class Tx_ExtBibsonomyCsl_MimeTypeMapper {
     //put your code here
     
-    private static $contentTypeMap = array(
+    public static $contentTypeMap = array(
         'pdf'   => 'application/pdf',
         'png'   => 'image/png',
         'jpg'   => 'image/jpg',
@@ -54,7 +54,7 @@ class Tx_ExtBibsonomyCsl_MimeTypeMapper {
         
         $match = array();
         
-        if(preg_match('/.+\.([a-zA-Z0-9]{2,3})$/i', $fileName, $match)) {
+        if(preg_match('/.+\.([a-zA-Z0-9]{2,4})$/i', $fileName, $match)) {
             return self::$contentTypeMap[$match[1]];
         } 
         
