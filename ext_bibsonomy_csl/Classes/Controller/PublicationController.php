@@ -288,7 +288,7 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
                 $publications[$group] = $sublist;
             }
             
-        } else if($this->settings['bib_grouping'] === 'none'){
+        } else {
             usort($publications, array($sorter, "cmp"));
             $sublist = array();
             $sublist[] = $publications; //create pseudo group

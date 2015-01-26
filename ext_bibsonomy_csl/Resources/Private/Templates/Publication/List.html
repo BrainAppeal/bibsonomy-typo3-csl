@@ -29,9 +29,9 @@ Otherwise your changes will be overwritten the next time you save the extension 
         <f:for each="{publications}" as="group">
             <f:for each="{group}" as="publication">
                 
-                <f:if condition="{grouping}">
-                    <bib:CslGrouping groupingType="{grouping}" publication="{publication}" listHash="{listHash}" toTopLinks="{displayJumpLabels}"/>
-                </f:if>
+
+                <bib:CslGrouping groupingType="{grouping}" publication="{publication}" listHash="{listHash}" toTopLinks="{displayJumpLabels}"/>
+                    
                 
                 <!-- css attribute for list item -->
                 <li class="tx-extbibsonomycsl-publication">

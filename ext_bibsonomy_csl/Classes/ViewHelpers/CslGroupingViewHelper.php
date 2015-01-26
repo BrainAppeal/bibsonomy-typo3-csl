@@ -46,8 +46,12 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslGroupingViewHelper extends Tx_Fluid_Core
      */
     public function render($groupingType, $publication, $listHash, $toTopLinks) {
 
-        $ret = '';
+        if ($groupingType === 'none') {
+            return '';
+        }
         
+        $ret = '';
+
         $grouping = (strpos($groupingType, 'year') !== false) ? 'year' : $groupingType;
         $groupingValue = (strpos($groupingType, 'year') !== false) ? $publication->getYear() : $publication->getType();
         
