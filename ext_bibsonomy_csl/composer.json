@@ -4,12 +4,15 @@
     "license": "GPL3",
     "authors": [
         {
-            "name": "Sebastian Boettger",
+            "name": "Sebastian Böttger",
             "email": "boettger@cs.uni-kassel.de"
         }
     ],
     "require": {
         "php": ">=5.3",
         "academicpuma/citeproc-php": "1.0.0-beta"
+    },
+    "require-dev": {
+        "apigen/apigen": "~4.0@dev"
     }
 }
