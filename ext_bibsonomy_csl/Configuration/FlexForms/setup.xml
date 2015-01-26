@@ -59,7 +59,7 @@
                     </settings.bib_tags>
                     <settings.bib_unselect_tags>
                         <TCEforms>
-                            <label>Unselect content via tags (space separated), excludes all publications which has at least one of these tags.</label>
+                            <label>Unselect content via tags (space separated), excludes all publications which have at least one of these tags.</label>
                             <config>
                                 <type>input</type>
                                 <size>30</size>
@@ -107,7 +107,7 @@
         <bib_ordering>
             <ROOT>
                 <TCEforms>
-                    <sheetTitle>Grouping and sorting</sheetTitle>
+                    <sheetTitle>Grouping and Sorting</sheetTitle>
                     <cshFile>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_csh_flexform.xml</cshFile>
                 </TCEforms>
                 <type>array</type>
