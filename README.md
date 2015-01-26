@@ -24,6 +24,16 @@ Before starting development of ext_bibsonomy_csl it is recommended to study the 
 Change log
 ----------
 
+### Version 1.4.0 ###
+
+1. Improvements in CSL processor "citeproc-php" for rendering CSL. Have a look at the [citeproc-php repo](https://bitbucket.org/seboettg/citeproc-php/issues?&milestone=1.0.0-beta)
+1. Enhanced grouping options: No confusing use of the terms "Sorting" and "Ordering" in the plugin settings. Now there are one field for grouping and one field for sorting
+1. It is possible to group your publications by year (ascending and descending) and by publication type. In addition you can sort your publications within this group by author, title and year (ascending and descending).
+1. HTML tags in abstract will be removed
+1. Missing headline "Article journal" will be displayed when you group your publications by type 
+1. Fixed wrong mime type for preview images. Therefore, thumbnails were not displayed in Safari.
+1. Removed typos in plugin setting forms
+
 ### Version 1.3.1 ###
 
 1. Fixed an javascript issue that occuring in some browsers: the BibTeX and abstract link opens only after the second click
