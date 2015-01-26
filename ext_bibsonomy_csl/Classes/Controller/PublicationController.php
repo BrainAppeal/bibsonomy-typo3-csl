@@ -148,14 +148,16 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
      */
     private function transformToYearGroupedArray(array &$publications) {
         $pubs = array();
-        $year = $publications[0]->getYear();
-        foreach($publications as $pub) {
-            if($pub->getYear() !== $year) {
-                $year = $pub->getYear();
+        if(!empty($publications)) {
+            $year = $publications[0]->getYear();
+            foreach($publications as $pub) {
+                if($pub->getYear() !== $year) {
+                    $year = $pub->getYear();
+                }
+                $pubs[$year][] = $pub;
             }
-            $pubs[$year][] = $pub;
+            $publications = $pubs;
         }
-        $publications = $pubs;
     }
     
     /**
