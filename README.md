@@ -24,6 +24,10 @@ Before starting development of ext_bibsonomy_csl it is recommended to study the 
 Change log
 ----------
 
+### Version 1.4.1 ###
+
+* Restored backwards compatibility for using stored plugin settings of extension version 1.3.1.
+
 ### Version 1.4.0 ###
 
 1. Improvements in CSL processor "citeproc-php" for rendering CSL. Have a look at the [citeproc-php repo](https://bitbucket.org/seboettg/citeproc-php/issues?&milestone=1.0.0-beta)
