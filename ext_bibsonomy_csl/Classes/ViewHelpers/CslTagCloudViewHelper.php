@@ -23,6 +23,10 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
+
+use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper as AbstractViewHelper;
+
 /**
  *
  *
@@ -30,8 +34,11 @@
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
-class Tx_ExtBibsonomyCsl_ViewHelpers_CslTagCloudViewHelper extends Tx_Fluid_Core_ViewHelper_AbstractViewHelper {
+class CslTagCloudViewHelper extends AbstractViewHelper {
 
+    const TAG_MAX_SIZE = 2;
+    const TAG_MIN_SIZE = 0.7;
+    
     /**
      * 
      * @param integer $maxcount
@@ -40,8 +47,9 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslTagCloudViewHelper extends Tx_Fluid_Core
      */
     public function render($maxcount, array $tags) {
 
-        $max = 2;
-        $min = 0.7;
+        $max = self::TAG_MAX_SIZE;
+        $min = self::TAG_MIN_SIZE;
+        
         $ret = '';
 
         foreach ($tags as $tag) {
@@ -54,5 +62,3 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslTagCloudViewHelper extends Tx_Fluid_Core
     }
 
 }
-
-?>

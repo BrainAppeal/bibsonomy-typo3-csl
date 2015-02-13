@@ -5,7 +5,10 @@
  * and open the template in the editor.
  */
 
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/Helper.php";
+namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
+
+use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper as AbstractViewHelper;
+use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility as ExtensionManagementUtility;
 
 /**
  *
@@ -14,7 +17,7 @@ require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/Helper.ph
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
-class Tx_ExtBibsonomyCsl_ViewHelpers_CslThumbnailRendererDummyViewHelper extends Tx_Fluid_Core_ViewHelper_AbstractViewHelper {
+class CslThumbnailRendererDummyViewHelper extends AbstractViewHelper {
 
     /**
      * 
@@ -22,7 +25,7 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslThumbnailRendererDummyViewHelper extends
      */
     public function render($type) {
 
-        return '<img style="z-index: 1;" src="'.t3lib_extMgm::extRelPath('ext_bibsonomy_csl').'Resources/Public/Images/'.$type.'.jpg" />';
+        return '<img style="z-index: 1;" src="'.  ExtensionManagementUtility::extRelPath('ext_bibsonomy_csl').'Resources/Public/Images/'.$type.'.jpg" />';
     }
 
 }

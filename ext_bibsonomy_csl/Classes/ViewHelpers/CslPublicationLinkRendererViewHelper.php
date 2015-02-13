@@ -23,8 +23,13 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-require_once t3lib_extMgm::extPath("fluid") . "Classes/Core/ViewHelper/TagBuilder.php";
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/JsonUtils.php";
+namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
+
+use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility as ExtensionManagementUtility;
+use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper as AbstractViewHelper;
+
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException as JsonDecodeException;
+use AcademicPuma\ExtBibsonomyCsl\Lib\Url as Url;
 
 /**
  *
@@ -33,7 +38,7 @@ require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/JsonUtils
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
-class Tx_ExtBibsonomyCsl_ViewHelpers_CslPublicationLinkRendererViewHelper extends Tx_Fluid_Core_ViewHelper_AbstractViewHelper {
+class CslPublicationLinkRendererViewHelper extends AbstractViewHelper {
     
 
     /**
@@ -53,7 +58,7 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslPublicationLinkRendererViewHelper extend
         $object = JsonUtils::jsonDecode($jsonSource);
         
         if ($object == null) {
-            throw new Tx_ExtBibsonomyCsl_Domain_Exception_JsonDecodeException();
+            throw new JsonDecodeException();
         }
         
         $out = '<div class="tx-extbibsonomycsl-bib-links">';
@@ -90,7 +95,7 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslPublicationLinkRendererViewHelper extend
             $components = parse_url($object->URL);
             $qry = $components["query"];
             unset($components["query"]);
-            $url = Tx_ExtBibsonomyCsl_Url::http_build_url($components);
+            $url = Url::http_build_url($components);
 
             $out .= '<span class="tx-extbibsonomycsl-bib-link url">[<a href="' . $url . '?' . urlencode($qry) . '" target="_blank">URL</a>]</span> ';
         }
@@ -106,7 +111,7 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslPublicationLinkRendererViewHelper extend
             $uriBuilder = $this->controllerContext->getUriBuilder();
             $uri = $uriBuilder->uriFor($action, $arguments, $controller, $extensionName, $pluginName);
 
-            $tag = new Tx_Fluid_Core_ViewHelper_TagBuilder('a');
+            $tag = new \TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder('a');
             $tag->addAttribute('href', $uri);
             $tag->addAttribute('target', '_blank');
             $tag->setContent('PDF');
@@ -124,14 +129,14 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslPublicationLinkRendererViewHelper extend
         if($linkBibtex) {
             
             $out .= '<div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-bibtex" style="display:none;" id="bib-' . $object->id . '">' .
-                    '<img src="' . t3lib_extMgm::extRelPath('ext_bibsonomy_csl') . '/Resources/Public/Icons/loading.gif'.'" alt="loading" />' .
+                    '<img src="' . ExtensionManagementUtility::extRelPath('ext_bibsonomy_csl') . '/Resources/Public/Icons/loading.gif'.'" alt="loading" />' .
                     '</div>';
         }
         
         if($linkEndnote) {
             
             $out .= '<div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-endnote" style="display:none;" id="end-' . $object->id . '">' .
-                    '<img src="' . t3lib_extMgm::extRelPath('ext_bibsonomy_csl') . '/Resources/Public/Icons/loading.gif'.'" alt="loading" />' .
+                    '<img src="' . ExtensionManagementUtility::extRelPath('ext_bibsonomy_csl') . '/Resources/Public/Icons/loading.gif'.'" alt="loading" />' .
                     '</div>';
         }
         return $out;

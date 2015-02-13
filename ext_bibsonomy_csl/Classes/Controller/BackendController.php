@@ -23,9 +23,16 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/Url.php";
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/CurlHttpRequest.php";
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/CurlHttpResponse.php";
+namespace AcademicPuma\ExtBibsonomyCsl\Controller;
+
+use \TYPO3\CMS\Core\Utility\GeneralUtility as GeneralUtility;
+use \TYPO3\CMS\Core\Utility\BasicFileUtility as BasicFileUtility;
+use AcademicPuma\ExtBibsonomyCsl\Controller\AbstractActionController as AbstractActionController;
+use AcademicPuma\ExtBibsonomyCsl\Lib\Helper as Helper;
+use AcademicPuma\ExtBibsonomyCsl\Lib\Url as Url;
+use AcademicPuma\ExtBibsonomyCsl\Lib\CurlHttpRequest as CurlHttpRequest;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository as CitationStylesheetRepository;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet as CitationStylesheet;
 
 /**
  * Controller for backend actions
@@ -34,7 +41,7 @@ require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/CurlHttpR
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger
  */
-class Tx_ExtBibsonomyCsl_Controller_BackendController extends Tx_ExtBibsonomyCsl_Controller_AbstractActionController {
+class BackendController extends AbstractActionController {
 
     protected $pageId;
 
@@ -52,7 +59,7 @@ class Tx_ExtBibsonomyCsl_Controller_BackendController extends Tx_ExtBibsonomyCsl
     /**
      * Repository for Citation Stylesheets
      * 
-     * @var Tx_ExtBibsonomyCsl_Domain_Repository_CitationStylesheetRepository 
+     * @var AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository $citationStylesheetRepository;
      */
     protected $citationStylesheetRepository;
 
@@ -60,18 +67,17 @@ class Tx_ExtBibsonomyCsl_Controller_BackendController extends Tx_ExtBibsonomyCsl
      * @return void 
      */
     protected function initializeAction() {
-        $this->citationStylesheetRepository = & t3lib_div::makeInstance('Tx_ExtBibsonomyCsl_Domain_Repository_CitationStylesheetRepository');
-        $this->pageId = intval(t3lib_div::_GP('id'));
+        $this->citationStylesheetRepository =& GeneralUtility::makeInstance('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Respository\\CitationStylesheetRepository');
+        $this->pageId = intval(GeneralUtility::_GP('id'));
     }
 
     /**
      * injectCitationStylesheetRepository
      *
-     * @param Tx_ExtBibsonomyCsl_Domain_Repository_CitationStylesheetRepository $citationStylesheetRepository
+     * @param AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository $citationStylesheetRepository
      * @return void
      */
-    public function injectCitationStylesheetRepository(
-    Tx_ExtBibsonomyCsl_Domain_Repository_CitationStylesheetRepository $citationStylesheetRepository) {
+    public function injectCitationStylesheetRepository(CitationStylesheetRepository $citationStylesheetRepository) {
         $this->citationStylesheetRepository = $citationStylesheetRepository;
     }
 
@@ -88,10 +94,9 @@ class Tx_ExtBibsonomyCsl_Controller_BackendController extends Tx_ExtBibsonomyCsl
 
     /**
      *
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet $stylesheet 
+     * @param CitationStylesheet $stylesheet 
      */
-    public function newAction(
-    Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet $stylesheet = null) {
+    public function newAction(CitationStylesheet $stylesheet = null) {
 
         $this->view->assign('stylesheet', $stylesheet);
     }
@@ -103,7 +108,7 @@ class Tx_ExtBibsonomyCsl_Controller_BackendController extends Tx_ExtBibsonomyCsl
      */
     public function createAction($xmlSource) {
 
-        $stylesheet = Tx_ExtBibsonomyCsl_Helper::createStylesheetObject($xmlSource, $this->pageId);
+        $stylesheet = Helper::createStylesheetObject($xmlSource, $this->pageId);
 
         $this->citationStylesheetRepository->add($stylesheet);
 
@@ -118,11 +123,11 @@ class Tx_ExtBibsonomyCsl_Controller_BackendController extends Tx_ExtBibsonomyCsl
      */
     public function importAction($url) {
 
-        $biburl = new Tx_ExtBibsonomyCsl_Url(null, $url);
-        $request = new Tx_ExtBibsonomyCsl_CurlHttpRequest($biburl);
+        $biburl = new Url(null, $url);
+        $request = new CurlHttpRequest($biburl);
 
         $xmlSource = $request->send()->getBody();
-        $stylesheet = Tx_ExtBibsonomyCsl_Helper::createStylesheetObject($xmlSource, $this->pageId);
+        $stylesheet = Helper::createStylesheetObject($xmlSource, $this->pageId);
 
         $this->citationStylesheetRepository->add($stylesheet);
         $this->flashMessageContainer->add('New style sheet "' . $stylesheet->getTitle() . '" successfully imported.');
@@ -131,31 +136,28 @@ class Tx_ExtBibsonomyCsl_Controller_BackendController extends Tx_ExtBibsonomyCsl
 
     /**
      * @todo implement when needed
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet $stylesheet 
+     * @param AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
      * @return void
      */
-    public function editAction(
-    Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet $stylesheet) {
+    public function editAction(CitationStylesheet $stylesheet) {
         
     }
 
     /**
      * @todo implement when needed
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet $stylesheet 
+     * @param AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
      * @return void
      */
-    public function updateAction(
-    Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet $stylesheet) {
+    public function updateAction(CitationStylesheet $stylesheet) {
         
     }
 
     /**
      * deletes the given stylesheet
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet $stylesheet 
+     * @param AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
      * @return void
      */
-    public function deleteAction(
-    Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet $stylesheet) {
+    public function deleteAction(CitationStylesheet $stylesheet) {
 
         $this->citationStylesheetRepository->remove($stylesheet);
         $this->flashMessageContainer->add('The style "' . $stylesheet->getTitle() . '" was removed.');
@@ -166,13 +168,11 @@ class Tx_ExtBibsonomyCsl_Controller_BackendController extends Tx_ExtBibsonomyCsl
         $fileName = "";
         if ($_FILES['tx_extbibsonomycsl_web_extbibsonomycslcslstyles']) {
 
-            $basicFileFunctions = t3lib_div::makeInstance('t3lib_basicFileFunctions');
-
-            $fileName = $basicFileFunctions->getUniqueName(
-                    $_FILES['tx_extbibsonomycsl_web_extbibsonomycslcslstyles']['name']['file'], t3lib_div::getFileAbsFileName('uploads/'), 1
+            $fileName = BasicFileUtility::getUniqueName(
+                $_FILES['tx_extbibsonomycsl_web_extbibsonomycslcslstyles']['name']['file'], GeneralUtility::getFileAbsFileName('uploads/'), 1
             );
-
-            t3lib_div::upload_copy_move(
+            
+            GeneralUtility::upload_copy_move(
                     $_FILES['tx_extbibsonomycsl_web_extbibsonomycslcslstyles']['tmp_name']['file'], $fileName
             );
             
@@ -181,11 +181,11 @@ class Tx_ExtBibsonomyCsl_Controller_BackendController extends Tx_ExtBibsonomyCsl
             throw new Tx_Extbase_Exception("Upload failed!");
         }
 
-        $xmlSource = Tx_ExtBibsonomyCsl_Helper::getDataFromCSLFile($fileName);
+        $xmlSource = Helper::getDataFromCSLFile($fileName);
 
 
 
-        $stylesheet = Tx_ExtBibsonomyCsl_Helper::createStylesheetObject($xmlSource, $this->pageId);
+        $stylesheet = Helper::createStylesheetObject($xmlSource, $this->pageId);
 
         $this->citationStylesheetRepository->add($stylesheet);
         $this->flashMessageContainer->add('New style sheet "' . $stylesheet->getTitle() . '" successfully uploaded.');
@@ -205,4 +205,3 @@ class Tx_ExtBibsonomyCsl_Controller_BackendController extends Tx_ExtBibsonomyCsl
 
 }
 
-?>

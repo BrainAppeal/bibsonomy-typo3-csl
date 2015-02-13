@@ -23,18 +23,18 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+namespace AcademicPuma\ExtBibsonomyCsl\Lib;
+
 /**
  * Represents a HTTP request. 
  * Dependency: cURL (PHP module)
  * @see http://php.net/book.curl.php
- * 
- * @uses Tx_ExtBibsonomyCsl_Url
  *
  * @package ext_bibsonomy_csl
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger
  */
-class Tx_ExtBibsonomyCsl_CurlHttpRequest {
+class CurlHttpRequest {
 
     /**
      * URL of request
@@ -45,9 +45,9 @@ class Tx_ExtBibsonomyCsl_CurlHttpRequest {
     /**
      * Constructor
      * 
-     * @param Tx_ExtBibsonomyCsl_BibsonomyApiUrl $url 
+     * @param AcademicPuma\ExtBibsonomyCsl\Lib\Url $url 
      */
-    public function __construct(Tx_ExtBibsonomyCsl_Url $url) {
+    public function __construct(Url $url) {
 
         $this->url = $url;
     }
@@ -121,7 +121,7 @@ class Tx_ExtBibsonomyCsl_CurlHttpRequest {
         curl_close($ch);
 
         if($responseCode !== 0) {
-            return new Tx_ExtBibsonomyCsl_CurlHttpResponse(
+            return new CurlHttpResponse(
                 $requestUrl, $responseBody, $responseHeader, $responseCode);
         }
         return false;

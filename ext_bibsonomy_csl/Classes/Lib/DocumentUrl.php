@@ -5,14 +5,14 @@
  * and open the template in the editor.
  */
 
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/Url.php';
+namespace AcademicPuma\ExtBibsonomyCsl\Lib;
 
 /**
  * Description of Tx_ExtBibsonomyCsl_ThumbnailUrl
  *
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
-class Tx_ExtBibsonomyCsl_DocumentUrl extends Tx_ExtBibsonomyCsl_Url {
+class DocumentUrl extends Url {
 
     /**
      * owner's userName of the publication

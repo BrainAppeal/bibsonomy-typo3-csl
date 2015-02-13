@@ -17,6 +17,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+namespace AcademicPuma\ExtBibsonomyCsl\Lib;
+
 /**
  * 08.03.2014 
  * 
@@ -28,7 +30,7 @@
  * @package ext_bibsonomy_csl
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de> 
  */
-class Tx_ExtBibsonomyCsl_PublicationTypeUtils {
+class PublicationTypeUtils {
     
     /**
      * disable constructor

@@ -5,12 +5,14 @@
  * and open the template in the editor.
  */
 
+namespace AcademicPuma\ExtBibsonomyCsl\Domain\Model;
+
 /**
  * Description of Document
  *
  * @author sebastian
  */
-class Tx_ExtBibSonomyCsl_Domain_Model_Document extends Tx_Extbase_DomainObject_AbstractValueObject {
+class Document extends \TYPO3\CMS\Extbase\DomainObject\AbstractValueObject {
 
     
     /**
@@ -143,4 +145,3 @@ class Tx_ExtBibSonomyCsl_Domain_Model_Document extends Tx_Extbase_DomainObject_A
 
 }
 
-?>

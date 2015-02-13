@@ -23,6 +23,10 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
+
+use TYPO3\CMS\Dbal\Database\DatabaseConnection as DatabaseConnection;
+
 /**
  *
  *
@@ -30,19 +34,21 @@
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger
  */
-class Tx_ExtBibsonomyCsl_Domain_Repository_CitationStylesheetRepository extends Tx_Extbase_Persistence_Repository {
+class CitationStylesheetRepository extends \TYPO3\CMS\Extbase\Persistence\Repository {
 
     /**
      * Fetches citation stylesheet from database by using given stylesheet ID, independent
      * from page ID (pid).
      * 
      * @param integer $citationStylesheetId
-     * @return Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet 
+     * @return CitationStylesheet 
      */
     public function findById($citationStylesheetId) {
 
         $query = $this->createQuery();
-        $GLOBALS['TYPO3_DB']->debugOutput = true;
+        
+//$GLOBALS['TYPO3_DB']->debugOutput = true;
+        
         $result = $query->matching($query->equals("id", $citationStylesheetId))->execute();
 
         if (($style = $result->getFirst()) == null) {
@@ -61,7 +67,7 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_CitationStylesheetRepository extends 
                 $st[$i++] = array($row['id'], $row['title'], $row['xml_source']);
             }
 
-            $style = $this->objectManager->create('Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet');
+            $style = $this->objectManager->create('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Model\\CitationStylesheet');
             $style->setId($st[0][0]);
             $style->setTitle($st[0][1]);
             $style->setXmlSource($st[0][2]);
@@ -72,7 +78,7 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_CitationStylesheetRepository extends 
     /**
      *
      * @global array $GLOBALS
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet $style 
+     * @param CitationStylesheet $style 
      */
     public function add($style) {
 
@@ -110,9 +116,6 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_CitationStylesheetRepository extends 
             'cruser_id' => $uid,
         );
 
-        $res = $GLOBALS['TYPO3_DB']->exec_INSERTquery('tx_extbibsonomycsl_domain_model_citationstylesheet', $record);
+        $res = DatabaseConnection::exec_INSERTquery('tx_extbibsonomycsl_domain_model_citationstylesheet', $record);
     }
-
 }
-
-?>

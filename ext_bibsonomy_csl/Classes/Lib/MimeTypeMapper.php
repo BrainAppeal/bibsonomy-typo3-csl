@@ -17,6 +17,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+namespace AcademicPuma\ExtBibsonomyCsl\Lib;
+
 /**
  * 11.03.2014 
  * 
@@ -25,7 +27,7 @@
  * @package ext_bibsonomy_csl
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de> 
  */
-class Tx_ExtBibsonomyCsl_MimeTypeMapper {
+class MimeTypeMapper {
     //put your code here
     
     public static $contentTypeMap = array(

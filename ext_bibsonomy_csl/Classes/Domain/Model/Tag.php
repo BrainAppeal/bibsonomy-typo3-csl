@@ -1,6 +1,6 @@
 <?php
 
-/***************************************************************
+/* * *************************************************************
  *  Copyright notice
  *
  *  (c) 2012 Sebastian Boettger <boettger@cs.uni-kassel.de>, Knowledge and Data Engineering Group (University of Kassel)
@@ -22,7 +22,9 @@
  *  GNU General Public License for more details.
  *
  *  This copyright notice MUST APPEAR in all copies of the script!
- ***************************************************************/
+ * ************************************************************* */
+
+namespace AcademicPuma\ExtBibsonomyCsl\Domain\Model;
 
 /**
  *
@@ -31,148 +33,144 @@
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  *
  */
-class Tx_ExtBibsonomyCsl_Domain_Model_Tag extends Tx_Extbase_DomainObject_AbstractEntity {
+class Tag extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity {
 
-	/**
-	 * href
-	 *
-	 * @var string
-	 */
-	protected $href;
+    /**
+     * href
+     *
+     * @var string
+     */
+    protected $href;
 
-	/**
-	 * name
-	 *
-	 * @var string
-	 * @validate NotEmpty
-	 */
-	protected $name;
+    /**
+     * name
+     *
+     * @var string
+     * @validate NotEmpty
+     */
+    protected $name;
 
-	/**
-	 * usercount
-	 *
-	 * @var integer
-	 * @validate NotEmpty
-	 */
-	protected $usercount;
+    /**
+     * usercount
+     *
+     * @var integer
+     * @validate NotEmpty
+     */
+    protected $usercount;
 
-	/**
-	 * globalcount
-	 *
-	 * @var integer
-	 * @validate NotEmpty
-	 */
-	protected $globalcount;
+    /**
+     * globalcount
+     *
+     * @var integer
+     * @validate NotEmpty
+     */
+    protected $globalcount;
 
-	/**
-	 * URL to BibSonomy/PUMA
-	 * @var string  
-	 */
-	protected $url;
-	
-	
-	/**
-	 * Returns the href
-	 *
-	 * @return string $href
-	 */
-	public function getHref() {
-		return $this->href;
-	}
+    /**
+     * URL to BibSonomy/PUMA
+     * @var string  
+     */
+    protected $url;
 
-	/**
-	 *
-	 * @param string $url 
-	 */
-	public function setUrl($url) {
-		$this->url = $url;
-	}
-	/**
-	 *
-	 * @return string $url 
-	 */
-	public function getUrl() {
-		return $this->url;
-	}
-	
-	
-	/**
-	 * Sets the href
-	 *
-	 * @param string $href
-	 * @return void
-	 */
-	public function setHref($href) {
-		$this->href = $href;
-	}
+    /**
+     * Returns the href
+     *
+     * @return string $href
+     */
+    public function getHref() {
+        return $this->href;
+    }
 
-	/**
-	 * Returns the name
-	 *
-	 * @return string $name
-	 */
-	public function getName() {
-		return $this->name;
-	}
+    /**
+     *
+     * @param string $url 
+     */
+    public function setUrl($url) {
+        $this->url = $url;
+    }
 
-	/**
-	 * Sets the name
-	 *
-	 * @param string $name
-	 * @return void
-	 */
-	public function setName($name) {
-		$this->name = $name;
-	}
+    /**
+     *
+     * @return string $url 
+     */
+    public function getUrl() {
+        return $this->url;
+    }
 
-	/**
-	 * Returns the usercount
-	 *
-	 * @return integer $usercount
-	 */
-	public function getUsercount() {
-		return $this->usercount;
-	}
+    /**
+     * Sets the href
+     *
+     * @param string $href
+     * @return void
+     */
+    public function setHref($href) {
+        $this->href = $href;
+    }
 
-	/**
-	 * Sets the usercount
-	 *
-	 * @param integer $usercount
-	 * @return void
-	 */
-	public function setUsercount($usercount) {
-		$this->usercount = $usercount;
-	}
+    /**
+     * Returns the name
+     *
+     * @return string $name
+     */
+    public function getName() {
+        return $this->name;
+    }
 
-	/**
-	 * Returns the globalcount
-	 *
-	 * @return integer $globalcount
-	 */
-	public function getGlobalcount() {
-		return $this->globalcount;
-	}
+    /**
+     * Sets the name
+     *
+     * @param string $name
+     * @return void
+     */
+    public function setName($name) {
+        $this->name = $name;
+    }
 
-	/**
-	 * Sets the globalcount
-	 *
-	 * @param integer $globalcount
-	 * @return void
-	 */
-	public function setGlobalcount($globalcount) {
-		$this->globalcount = $globalcount;
-	}
+    /**
+     * Returns the usercount
+     *
+     * @return integer $usercount
+     */
+    public function getUsercount() {
+        return $this->usercount;
+    }
 
-	/**
-	 *
-	 * @param Tx_ExtBibsonomyCsl_Domain_Model_Tag $tag
-	 * @return type 
-	 */
-	public function cmpName(Tx_ExtBibsonomyCsl_Domain_Model_Tag $tag) {
-		
-		return strcmp($this->getName(), $tag->getName());
-		
-	}
-	
+    /**
+     * Sets the usercount
+     *
+     * @param integer $usercount
+     * @return void
+     */
+    public function setUsercount($usercount) {
+        $this->usercount = $usercount;
+    }
+
+    /**
+     * Returns the globalcount
+     *
+     * @return integer $globalcount
+     */
+    public function getGlobalcount() {
+        return $this->globalcount;
+    }
+
+    /**
+     * Sets the globalcount
+     *
+     * @param integer $globalcount
+     * @return void
+     */
+    public function setGlobalcount($globalcount) {
+        $this->globalcount = $globalcount;
+    }
+
+    /**
+     *
+     * @param Tx_ExtBibsonomyCsl_Domain_Model_Tag $tag
+     * @return type 
+     */
+    public function cmpName(Tag $tag) {
+
+        return strcmp($this->getName(), $tag->getName());
+    }
 }
-?>

@@ -17,7 +17,9 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Domain/Exception/InvalidSortingTypeException.php';
+namespace AcademicPuma\ExtBibsonomyCsl\Lib;
+
+use AcademicPuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication as ComparablePublication;
 
 /**
  * Description of PublicationSorter
@@ -85,7 +87,7 @@ class PublicationComparator {
         //else type
         } else {
             if(is_null($this->userDefinedTypeOrder)) {
-                throw new Tx_ExtBibsonomyCsl_Domain_Exception_InvalidSortingTypeException('Sorting type is not set.');
+                throw new AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidSortingTypeException('Sorting type is not set.');
             }
             return $a->cmpType($b, $this->userDefinedTypeOrder);
         }

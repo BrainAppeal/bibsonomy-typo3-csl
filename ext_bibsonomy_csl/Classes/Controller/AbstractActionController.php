@@ -23,6 +23,10 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
+namespace AcademicPuma\ExtBibsonomyCsl\Controller;
+
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AbstractException as AbstractException;
+
 /**
  * Abstract Action Controller to handle errors/exceptions by using custom view
  * to display errors.
@@ -33,14 +37,14 @@
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * 
  */
-class Tx_ExtBibsonomyCsl_Controller_AbstractActionController extends Tx_Extbase_MVC_Controller_ActionController {
+class AbstractActionController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController {
 
     /**
      * Custom error view
      * 
-     * @param Tx_ExtBibsonomyCsl_Domain_Exception_AbstractException $e 
+     * @param AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AbstractException $e 
      */
-    protected function handleError(Tx_ExtBibsonomyCsl_Domain_Exception_AbstractException $e) {
+    protected function handleError(AbstractException $e) {
 
         $controllerContext = $this->buildControllerContext();
         $controllerContext->getRequest()->setControllerName('Default');
@@ -57,11 +61,9 @@ class Tx_ExtBibsonomyCsl_Controller_AbstractActionController extends Tx_Extbase_
     protected function callActionMethod() {
         try {
             parent::callActionMethod();
-        } catch (Tx_ExtBibsonomyCsl_Domain_Exception_AbstractException $e) {
+        } catch (AbstractException $e) {
             $this->handleError($e);
         }
     }
 
 }
-
-?>

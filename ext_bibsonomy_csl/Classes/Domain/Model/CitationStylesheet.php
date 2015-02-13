@@ -24,6 +24,8 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  ***************************************************************/
 
+namespace AcademicPuma\ExtBibsonomyCsl\Domain\Model;
+
 /**
  *
  *
@@ -31,7 +33,7 @@
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger
  */
-class Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet extends Tx_Extbase_DomainObject_AbstractEntity {
+class CitationStylesheet extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity {
 
 	/**
 	 * id
@@ -115,4 +117,3 @@ class Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet extends Tx_Extbase_Doma
 	}
 
 }
-?>

@@ -3,7 +3,7 @@
 /* * *************************************************************
  *  Copyright notice
  *
- *  (c) 2012 Sebastian Boettger <boettger@cs.uni-kassel.de>, Knowledge and Data Engineering Group (University of Kassel)
+ *  (c) 2014 Sebastian Boettger <boettger@cs.uni-kassel.de>, Knowledge and Data Engineering Group (University of Kassel)
  *  
  *  All rights reserved
  *
@@ -24,7 +24,7 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Domain/Model/ComparablePublication.php';
+namespace AcademicPuma\ExtBibsonomyCsl\Domain\Model;
 
 /**
  *
@@ -33,7 +33,8 @@ require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Domain/Model/
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger
  */
-class Tx_ExtBibsonomyCsl_Domain_Model_Publication extends Tx_Extbase_DomainObject_AbstractValueObject implements ComparablePublication {
+class Publication extends \TYPO3\CMS\Extbase\DomainObject\AbstractValueObject 
+                                               implements ComparablePublication {
 
     /**
      * id

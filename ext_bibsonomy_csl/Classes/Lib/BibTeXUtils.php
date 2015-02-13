@@ -6,14 +6,16 @@
  * and open the template in the editor.
  */
 
+namespace AcademicPuma\ExtBibsonomyCsl\Lib;
+
 /**
- * Description of BibTeXConverter
+ * Description of BibTeXUtils
  *
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
 class BibTeXUtils {
     
-    static $fields = array(
+    public static $fields = array(
         "address",
         "annote",
         "author",

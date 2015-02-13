@@ -24,10 +24,13 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/Helper.php';
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/DocumentUrl.php';
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/CurlHttpRequestProxy.php';
+namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
+use \TYPO3\CMS\Core\Utility\GeneralUtility as GeneralUtility;
+
+use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\DocumentRepository as DocumentRepository;
+use AcademicPuma\ExtBibsonomyCsl\Lib\DocumentUrl as DocumentUrl;
+use AcademicPuma\ExtBibsonomyCsl\Lib\CurlHttpRequestProxy as CurlHttpRequestProxy;
 /**
  * Action Controller for frontend plugin 'Bibsonomy Publication List'.
  * Contains an action to assign a list of publications and a compare method 
@@ -38,7 +41,7 @@ require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/CurlHttpR
  * @author Sebastian Böttger
  *
  */
-class Tx_ExtBibsonomyCsl_Controller_DocumentController extends Tx_ExtBibsonomyCsl_Controller_AbstractActionController {
+class DocumentController extends AbstractActionController {
 
     /**
      * publicationRepository
@@ -53,8 +56,7 @@ class Tx_ExtBibsonomyCsl_Controller_DocumentController extends Tx_ExtBibsonomyCs
      * @param Tx_ExtBibsonomyCsl_Domain_Repository_DocumentRepository $documentRepository
      * @return void
      */
-    public function injectDocumentRepository(
-    Tx_ExtBibsonomyCsl_Domain_Repository_PublicationRepository $documentRepository) {
+    public function injectDocumentRepository(DocumentRepository $documentRepository) {
 
         $this->documentRepository = $documentRepository;
     }
@@ -64,7 +66,7 @@ class Tx_ExtBibsonomyCsl_Controller_DocumentController extends Tx_ExtBibsonomyCs
      */
     public function initializeAction() {
         if ($this->documentRepository == null) {
-            $this->documentRepository = & t3lib_div::makeInstance('Tx_ExtBibsonomyCsl_Domain_Repository_DocumentRepository');
+            $this->documentRepository =& GeneralUtility::makeInstance('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Respository\\DocumentRepository');
         }
     }
 
@@ -95,10 +97,10 @@ class Tx_ExtBibsonomyCsl_Controller_DocumentController extends Tx_ExtBibsonomyCs
         global $GLOBALS;
         
         //create document preview url for REST API
-        $url = new Tx_ExtBibsonomyCsl_DocumentUrl($this->settings, $userName, $intraHash, $fileName, $preview);
+        $url = new DocumentUrl($this->settings, $userName, $intraHash, $fileName, $preview);
         
         //create request proxy object
-        $request = new Tx_ExtBibsonomyCsl_CurlHttpRequestProxy($url);
+        $request = new CurlHttpRequestProxy($url);
         
         //start proxy request
         $request->send();
@@ -115,10 +117,10 @@ class Tx_ExtBibsonomyCsl_Controller_DocumentController extends Tx_ExtBibsonomyCs
         global $GLOBALS;
         
         //create document url for REST API without preview flag
-        $url = new Tx_ExtBibsonomyCsl_DocumentUrl($this->settings, $userName, $intraHash, $fileName, false);
+        $url = new DocumentUrl($this->settings, $userName, $intraHash, $fileName, false);
 
         //create request proxy object
-        $request = new Tx_ExtBibsonomyCsl_CurlHttpRequestProxy($url);
+        $request = new CurlHttpRequestProxy($url);
         
         //start proxy request
         $request->send();

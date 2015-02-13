@@ -23,6 +23,8 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  ***************************************************************/
 
+namespace AcademicPuma\ExtBibsonomyCsl\Lib;
+
 /**
  * Represents the response message of a HTTP request
  * @see http://www.w3.org/Protocols/rfc2616/rfc2616-sec6.html
@@ -31,7 +33,7 @@
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger
  */
-class Tx_ExtBibsonomyCsl_CurlHttpResponse {
+class CurlHttpResponse {
     
     /**
 	 * body of http response message
@@ -116,5 +118,3 @@ class Tx_ExtBibsonomyCsl_CurlHttpResponse {
 
     
 }
-
-?>

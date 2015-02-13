@@ -23,8 +23,9 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/Helper.php";
+use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper as AbstractViewHelper;
 
 /**
  *
@@ -33,7 +34,7 @@ require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/Helper.ph
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
-class Tx_ExtBibsonomyCsl_ViewHelpers_CslThumbnailRendererViewHelper extends Tx_Fluid_Core_ViewHelper_AbstractViewHelper {
+class CslThumbnailRendererViewHelper extends AbstractViewHelper {
 
     /**
      * 
@@ -61,7 +62,7 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslThumbnailRendererViewHelper extends Tx_F
         $arguments['preview'] = "LARGE";
         $large = $uriBuilder->uriFor($action, $arguments, $controller, $extensionName, $pluginName);
         
-        $img = new Tx_Fluid_Core_ViewHelper_TagBuilder('img');
+        $img = new \TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder('img');
         $img->addAttribute('src', $src);
         $img->addAttribute('alt', $fileName);
         $img->addAttribute('style', 'width: '.$width.'px;');
@@ -72,7 +73,7 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslThumbnailRendererViewHelper extends Tx_F
         if($linkDocument) {
             unset($arguments['preview']);
             $href = $uriBuilder->uriFor("download", $arguments, $controller, $extensionName, $pluginName);
-            $a = new Tx_Fluid_Core_ViewHelper_TagBuilder('a');
+            $a = new \TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder('a');
             $a->addAttribute("href", $href);
             $a->addAttribute("title", "Download ".$fileName);
             $a->addAttribute("target", "_blank");

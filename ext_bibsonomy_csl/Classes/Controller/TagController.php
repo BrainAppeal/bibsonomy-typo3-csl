@@ -24,6 +24,13 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
+namespace AcademicPuma\ExtBibsonomyCsl\Controller;
+
+use \TYPO3\CMS\Core\Utility\GeneralUtility as GeneralUtility;
+
+use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\TagRepository as TagRepository;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Tag as Tag;
+
 /**
  *
  *
@@ -32,7 +39,7 @@
  * @author Sebastian Böttger
  *
  */
-class Tx_ExtBibsonomyCsl_Controller_TagController extends Tx_ExtBibsonomyCsl_Controller_AbstractActionController {
+class TagController extends AbstractActionController {
 
     /**
      * tagRepository
@@ -47,8 +54,7 @@ class Tx_ExtBibsonomyCsl_Controller_TagController extends Tx_ExtBibsonomyCsl_Con
      * @param Tx_ExtBibsonomyCsl_Domain_Repository_TagRepository $tagRepository
      * @return void
      */
-    public function injectTagRepository(
-    Tx_ExtBibsonomyCsl_Domain_Repository_TagRepository $tagRepository) {
+    public function injectTagRepository(TagRepository $tagRepository) {
 
         $this->tagRepository = $tagRepository;
     }
@@ -58,7 +64,7 @@ class Tx_ExtBibsonomyCsl_Controller_TagController extends Tx_ExtBibsonomyCsl_Con
      */
     public function initializeAction() {
         if ($this->tagRepository == null) {
-            $this->tagRepository = & t3lib_div::makeInstance('Tx_ExtBibsonomyCsl_Domain_Repository_TagRepository');
+            $this->tagRepository =& GeneralUtility::makeInstance('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Respository\\TagRepository');
         }
     }
 
@@ -86,17 +92,14 @@ class Tx_ExtBibsonomyCsl_Controller_TagController extends Tx_ExtBibsonomyCsl_Con
     }
 
     /**
-     * Compare function, compages by name
+     * Compare function, compares by name
      * @param Tx_ExtBibsonomyCsl_Domain_Model_Tag $a
      * @param Tx_ExtBibsonomyCsl_Domain_Model_Tag $b
      * @return integer 
      */
-    public function cmp(
-    Tx_ExtBibsonomyCsl_Domain_Model_Tag $a, Tx_ExtBibsonomyCsl_Domain_Model_Tag $b) {
+    public function cmp(Tag $a, Tag $b) {
 
         return $a->cmpName($b);
     }
 
 }
-
-?>

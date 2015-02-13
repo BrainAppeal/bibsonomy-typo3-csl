@@ -397,7 +397,7 @@
             <ROOT>
                 <TCEforms>
                     <sheetTitle>Login</sheetTitle>
-                    <cshFile>LLL:EXT:ext_bibsonomy/pi1/locallang_csh_flexform.xml</cshFile>
+                    <cshFile>LLL:EXT:ext_bibsonomy_csl/Configuration/FlexForms/locallang_csh_flexform.xml</cshFile>
                 </TCEforms>
                 <type>array</type>
                 <el>

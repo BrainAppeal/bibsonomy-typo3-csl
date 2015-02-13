@@ -23,6 +23,8 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+namespace AcademicPuma\ExtBibsonomyCsl\Lib;
+
 /**
  * Class for URL representation
  *
@@ -30,7 +32,7 @@
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger
  */
-class Tx_ExtBibsonomyCsl_Url {
+class Url {
 
     /**
      * 
@@ -114,7 +116,7 @@ class Tx_ExtBibsonomyCsl_Url {
         } else if ($url != null) {
             $this->components = parse_url($url);
         } else {
-            throw new Tx_Extbase_Exception("Flexform settings or url needed.");
+            throw new \TYPO3\CMS\Extbase\Exception("Flexform settings or url needed.");
         }
     }
 
@@ -138,7 +140,7 @@ class Tx_ExtBibsonomyCsl_Url {
 
         //check authentication
         if ($this->settings["bib_login_name"] == "" || $this->settings["bib_api_key"] == "") {
-            throw new Tx_ExtBibsonomyCsl_Domain_Exception_AuthenticationException("User name or API key for REST API was not set.");
+            throw new AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException("User name or API key for REST API was not set.");
         }
         
         //set user/pass for authentication

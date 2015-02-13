@@ -23,8 +23,12 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-require_once t3lib_extMgm::extPath("fluid") . "Classes/Core/ViewHelper/TagBuilder.php";
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/JsonUtils.php";
+namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
+
+use AcademicPuma\ExtBibsonomyCsl\Lib\JsonUtils as JsonUtils;
+
+use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper as AbstractViewHelper;
+
 /**
  *
  *
@@ -32,7 +36,7 @@ require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/JsonUtils
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
-class Tx_ExtBibsonomyCsl_ViewHelpers_CslPublicationRendererViewHelper extends Tx_Fluid_Core_ViewHelper_AbstractViewHelper {
+class CslPublicationRendererViewHelper extends AbstractViewHelper {
 
     /**
      *
@@ -42,7 +46,7 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslPublicationRendererViewHelper extends Tx
      */
     public function render($jsonSource, $xmlSource) {
         
-        $citeproc = academicpuma\citeproc\CiteProc::getInstance($xmlSource);
+        $citeproc = \academicpuma\citeproc\CiteProc::getInstance($xmlSource);
 
         $object = JsonUtils::jsonDecode($jsonSource);
 
