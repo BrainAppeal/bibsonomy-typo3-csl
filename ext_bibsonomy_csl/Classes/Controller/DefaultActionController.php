@@ -24,6 +24,8 @@ namespace Academicpuma\ExtBibsonomyCsl\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
+use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility as ExtensionManagementUtility;
+
 /**
  * Abstract Action Controller to handle errors/exceptions by using custom view
  * to display errors.
@@ -45,8 +47,8 @@ class DefaultActionController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionCo
         $controllerContext->getRequest()->setControllerName('Default');
         $controllerContext->getRequest()->setControllerActionName('error');
         $this->view->setControllerContext($controllerContext);
-
         $content = $this->view->assign('exception', $e)->render('error');
+        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tx_extbibsonomycsl.js" /></script>');
         $this->response->appendContent($content);
     }
 
