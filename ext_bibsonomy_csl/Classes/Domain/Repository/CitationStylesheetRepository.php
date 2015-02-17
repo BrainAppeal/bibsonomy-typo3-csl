@@ -24,10 +24,6 @@ namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-
-
-use TYPO3\CMS\Dbal\Database\DatabaseConnection as DatabaseConnection;
-
 /**
  *
  *
@@ -48,7 +44,7 @@ class CitationStylesheetRepository extends \TYPO3\CMS\Extbase\Persistence\Reposi
 
         $query = $this->createQuery();
         
-        $result = $query->matching($query->equals("id", $citationStylesheetId, true))->execute();
+        $result = $query->matching($query->equals("id", $citationStylesheetId))->execute();
 
         if (($style = $result->getFirst()) == null) {
             $result = $GLOBALS['TYPO3_DB']->exec_SELECTquery(
@@ -62,7 +58,7 @@ class CitationStylesheetRepository extends \TYPO3\CMS\Extbase\Persistence\Reposi
             $i = 0;
             $st = array();
 
-            while ($row = mysql_fetch_array($result)) {
+            while ($row = $result->fetch_array()) {
                 $st[$i++] = array($row['id'], $row['title'], $row['xml_source']);
             }
             
@@ -76,34 +72,11 @@ class CitationStylesheetRepository extends \TYPO3\CMS\Extbase\Persistence\Reposi
 
     /**
      *
-     * @global array $GLOBALS
      * @param Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $style 
      */
     public function add($style) {
 
-        global $GLOBALS;
-
         $uid = $GLOBALS["BE_USER"]->user["uid"];
-
-        /*
-          $query = $this->createQuery();
-          $qry = "INSERT " .
-          "INTO `tx_extbibsonomycsl_domain_model_citationstylesheet` " .
-          "(`pid`, `id`, `title`, `xml_source`, `tstamp`, `crdate`, `cruser_id`) ".
-          "VALUES('".$style->getPid()."',
-          '".$style->getId()."',
-          '".$style->getTitle()."',
-          '".$style->getXmlSource()."',
-          now(),
-          now(),
-          $uid)";
-
-
-          $res = $query->statement($qry)->execute();
-         */
-        
-        //$query->statement($qry)->execute() doesn't work :(
-        //so I'm using the old method to execute an insert statement...
 
         $record = array(
             'pid' => $style->getPid(),
@@ -114,7 +87,7 @@ class CitationStylesheetRepository extends \TYPO3\CMS\Extbase\Persistence\Reposi
             'crdate' => mktime(),
             'cruser_id' => $uid,
         );
-
-        $res = DatabaseConnection::exec_INSERTquery('tx_extbibsonomycsl_domain_model_citationstylesheet', $record);
+        
+        $res = $GLOBALS['TYPO3_DB']->exec_INSERTquery('tx_extbibsonomycsl_domain_model_citationstylesheet', $record);
     }
 }
