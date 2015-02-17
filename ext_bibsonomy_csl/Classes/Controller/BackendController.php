@@ -25,7 +25,6 @@ namespace Academicpuma\ExtBibsonomyCsl\Controller;
  ************************************************************** */
 
 use \TYPO3\CMS\Core\Utility\GeneralUtility as GeneralUtility;
-use \TYPO3\CMS\Core\Utility\BasicFileUtility as BasicFileUtility;
 use Academicpuma\ExtBibsonomyCsl\Lib\Helper as Helper;
 use Academicpuma\ExtBibsonomyCsl\Lib\Url as Url;
 use Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpRequest as CurlHttpRequest;
@@ -166,8 +165,8 @@ class BackendController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControll
     public function uploadAction() {
         $fileName = "";
         if ($_FILES['tx_extbibsonomycsl_web_extbibsonomycslcslstyles']) {
-
-            $fileName = BasicFileUtility::getUniqueName(
+            $fileUtility = $this->objectManager->get('\\TYPO3\\CMS\\Core\\Utility\\File\\BasicFileUtility');
+            $fileName = $fileUtility->getUniqueName(
                 $_FILES['tx_extbibsonomycsl_web_extbibsonomycslcslstyles']['name']['file'], GeneralUtility::getFileAbsFileName('uploads/'), 1
             );
             
@@ -181,8 +180,6 @@ class BackendController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControll
         }
 
         $xmlSource = Helper::getDataFromCSLFile($fileName);
-
-
 
         $stylesheet = Helper::createStylesheetObject($xmlSource, $this->pageId);
 
