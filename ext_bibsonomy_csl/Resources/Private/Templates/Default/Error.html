@@ -1,8 +1,9 @@
 <div style="background-color: #fdd; padding: 12px;">
-    <div style="font-weight: bold;">Bibsonomy CSL Error #{exception.code}!</div>
+    <div style="font-weight: bold;">Error in extension PUMA/BibSonomy CSL (#{exception.code})!</div>
     <div>{exception.message}</div>
-    <!--    <div style="color: #666; font-size: 10px; margin: 12px;">
+    <a onclick="toggleTrace();">[show more]</a>
+    <div id="academicpuma_bibsonomyerror" style="display: none; color: #666; font-size: 10px; margin: 12px;">
         <f:format.nl2br>{exception.traceAsString}</f:format.nl2br>
-        </div>-->
-    <strong>Don't forget to clear the TYPO3 cache when the BibSonomy (or PUMA) host is reachable again.</strong>
+    </div>
+    
 </div>
