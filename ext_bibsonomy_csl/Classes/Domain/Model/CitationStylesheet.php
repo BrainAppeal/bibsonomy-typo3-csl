@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Domain\Model;
 
 /***************************************************************
  *  Copyright notice
@@ -23,8 +24,6 @@
  *
  *  This copyright notice MUST APPEAR in all copies of the script!
  ***************************************************************/
-
-namespace AcademicPuma\ExtBibsonomyCsl\Domain\Model;
 
 /**
  *

@@ -17,7 +17,7 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-namespace AcademicPuma\ExtBibsonomyCsl\Lib;
+namespace Academicpuma\ExtBibsonomyCsl\Lib;
 
 /**
  * 08.03.2014 

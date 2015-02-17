@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Controller;
 
 /***************************************************************
  *  Copyright notice
@@ -24,20 +25,17 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
-namespace AcademicPuma\ExtBibsonomyCsl\Controller;
-
 use \TYPO3\CMS\Core\Utility\GeneralUtility as GeneralUtility;
 use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility as ExtensionManagementUtility;
 
-use AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet as CitationStylesheet;
-use AcademicPuma\ExtBibsonomyCsl\Domain\Respository\PublicationRepository as PublicationRepository;
-use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AbstractException as AbstractException;
+use Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet as CitationStylesheet;
+use Academicpuma\ExtBibsonomyCsl\Domain\Exception\AbstractException as AbstractException;
 
-use AcademicPuma\ExtBibsonomyCsl\Lib\Helper as Helper;
-use AcademicPuma\ExtBibsonomyCsl\Lib\Url as Url;
+use Academicpuma\ExtBibsonomyCsl\Lib\Helper as Helper;
+use Academicpuma\ExtBibsonomyCsl\Lib\Url as Url;
 
-use AcademicPuma\ExtBibsonomyCsl\Lib\PublicationComparator as PublicationComparator;
-use AcademicPuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils as PublicationTypeUtils;
+use Academicpuma\ExtBibsonomyCsl\Lib\PublicationComparator as PublicationComparator;
+use Academicpuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils as PublicationTypeUtils;
 /**
  * Action Controller for frontend plugin 'Bibsonomy Publication List'.
  * Contains an action to assign a list of publications and a compare method 
@@ -48,7 +46,7 @@ use AcademicPuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils as PublicationTypeUtil
  * @author Sebastian Böttger
  *
  */
-class PublicationController extends AbstractActionController {
+class PublicationController extends \Academicpuma\ExtBibsonomyCsl\Controller\DefaultActionController {
 
     /**
      *
@@ -59,34 +57,45 @@ class PublicationController extends AbstractActionController {
     /**
      * publicationRepository
      *
-     * @var AcademicPuma\ExtBibsonomyCsl\Domain\Respository\PublicationRepository
+     * @var \Academicpuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository
      */
     protected $publicationRepository;
 
     /**
      * citationStylesheetRepository
      *
-     * @var AcademicPuma\ExtBibsonomyCsl\Domain\Respository\CitationStylesheetRepository
+     * @var \Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository
      */
     protected $citationStylesheetRepository;
     
     /**
      * injectPublicationRepository
      *
-     * @param AcademicPuma\ExtBibsonomyCsl\Domain\Respository\PublicationRepository $publicationRepository
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository $publicationRepository
      * @return void
      */
-    public function injectPublicationRepository(PublicationRepository $publicationRepository) {
+    public function injectPublicationRepository(\Academicpuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository $publicationRepository) {
 
         $this->publicationRepository = $publicationRepository;
     }
 
     /**
-     * @return void 
+     * 
      */
     public function initializeAction() {
         if ($this->publicationRepository == null) {
-            $this->publicationRepository = & GeneralUtility::makeInstance('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Respository\\PublicationRepository');
+            try {
+                /** 
+                 * @var \Academicpuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository
+                 */
+                $this->publicationRepository = GeneralUtility::makeInstance('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Repository\\PublicationRepository');
+                
+            } catch(\Exception $e) {
+                echo $e->getMessage().'<br />';
+                echo "<pre>";
+                $e->getTraceAsString();
+                echo "</pre>";
+            }
         }
         
 
@@ -227,9 +236,10 @@ class PublicationController extends AbstractActionController {
     
     private function getCitationStylesheet() {
         
-        if (trim($this->settings["bib_ownstylesheet"]) == "") {
+        if (empty($this->settings["bib_ownstylesheet"])) {
 
-            $this->citationStylesheetRepository = & GeneralUtility::makeInstance('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Respository\\CitationStylesheetRepository');
+            //$this->citationStylesheetRepository = GeneralUtility::makeInstance('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
+            $this->citationStylesheetRepository = $this->objectManager->get('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
             $stylesheetId = $this->settings['bib_stylesheet'];
             $citationStylesheet = $this->citationStylesheetRepository->findById($stylesheetId);
             
@@ -265,7 +275,7 @@ class PublicationController extends AbstractActionController {
     /**
      * 
      * @param array $publications
-     * @param AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $citationStylesheet
+     * @param Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $citationStylesheet
      * @param string $listHash
      */
     private function viewAssignments($publications, CitationStylesheet $citationStylesheet, $listHash) {

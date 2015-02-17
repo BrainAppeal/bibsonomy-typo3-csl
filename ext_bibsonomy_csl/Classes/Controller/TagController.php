@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Controller;
 
 /***************************************************************
  *  Copyright notice
@@ -24,12 +25,11 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
-namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 use \TYPO3\CMS\Core\Utility\GeneralUtility as GeneralUtility;
 
-use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\TagRepository as TagRepository;
-use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Tag as Tag;
+use Academicpuma\ExtBibsonomyCsl\Domain\Repository\TagRepository as TagRepository;
+use Academicpuma\ExtBibsonomyCsl\Domain\Model\Tag as Tag;
 
 /**
  *
@@ -39,7 +39,7 @@ use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Tag as Tag;
  * @author Sebastian Böttger
  *
  */
-class TagController extends AbstractActionController {
+class TagController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController {
 
     /**
      * tagRepository
@@ -64,7 +64,7 @@ class TagController extends AbstractActionController {
      */
     public function initializeAction() {
         if ($this->tagRepository == null) {
-            $this->tagRepository =& GeneralUtility::makeInstance('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Respository\\TagRepository');
+            $this->tagRepository =& GeneralUtility::makeInstance('Academicpuma\\ExtBibsonomyCsl\\Domain\\Repository\\TagRepository');
         }
     }
 

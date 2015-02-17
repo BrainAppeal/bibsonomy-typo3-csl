@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Lib;
 
 /* * *************************************************************
  *  Copyright notice
@@ -23,7 +24,7 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-namespace AcademicPuma\ExtBibsonomyCsl\Lib;
+use \TYPO3\CMS\Core\Utility\GeneralUtility as GeneralUtility;
 
 /**
  * Helper Class
@@ -38,15 +39,15 @@ class Helper {
      * creates list of citation stylesheet items for the flexform in frontend 
      * plugin.
      * 
-     * @param type $config
-     * @return type 
+     * @param array $config
+     * @return array 
      */
     public function user_getLayouts($config) {
 
         global $GLOBALS;
         $userid = $GLOBALS["BE_USER"]->user["uid"];
 
-        $result = \TYPO3\CMS\Dbal\Database\DatabaseConnection::exec_SELECTquery(
+        $result = $GLOBALS['TYPO3_DB']->exec_SELECTquery(
                 'id,title', 'tx_extbibsonomycsl_domain_model_citationstylesheet', '(`cruser_id` = 1 OR `cruser_id` = ' . $userid . ' OR `pid` = 0) AND `deleted` = 0', '', 'title', '');
         $i = 0;
 
@@ -67,9 +68,9 @@ class Helper {
      * @param integer $pid
      * @return Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet 
      */
-    public static function createStylesheetObject($xmlSource, $pid) {
+    public static function createStylesheetObject($xmlSource, $pid = 0) {
 
-        $xml = new DOMDocument();
+        $xml = new \DOMDocument();
         $xml->loadXML($xmlSource);
         $title = $xml->getElementsByTagName("title")->item(0)->nodeValue;
         $id = $xml->getElementsByTagName("id")->item(0)->nodeValue;
@@ -78,7 +79,7 @@ class Helper {
             throw new InvalidStylesheetException();
         }
 
-        $stylesheet = t3lib_div::makeInstance('Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet');
+        $stylesheet = GeneralUtility::makeInstance('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Model\\CitationStylesheet');
         $stylesheet->setTitle($title);
         $stylesheet->setId($id);
         $stylesheet->setXmlSource($xmlSource);

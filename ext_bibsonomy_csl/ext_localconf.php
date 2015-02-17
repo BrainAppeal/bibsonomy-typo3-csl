@@ -5,7 +5,7 @@ if (!defined('TYPO3_MODE')) {
 }
 
 \TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin(
-        'AcademicPuma.'.$_EXTKEY, 
+        'Academicpuma.'.$_EXTKEY, 
         'Publicationlist', 
         array(
             'Publication' => 'list,bibtex,endnote',
@@ -22,7 +22,7 @@ if (!defined('TYPO3_MODE')) {
 );
 
 \TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin(
-        'AcademicPuma.'.$_EXTKEY,
+        'Academicpuma.'.$_EXTKEY,
         'Tagcloud', 
         array(
             'Tag' => 'list',

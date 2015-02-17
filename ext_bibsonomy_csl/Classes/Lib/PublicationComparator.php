@@ -17,9 +17,9 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-namespace AcademicPuma\ExtBibsonomyCsl\Lib;
+namespace Academicpuma\ExtBibsonomyCsl\Lib;
 
-use AcademicPuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication as ComparablePublication;
+use Academicpuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication as ComparablePublication;
 
 /**
  * Description of PublicationSorter
@@ -87,7 +87,7 @@ class PublicationComparator {
         //else type
         } else {
             if(is_null($this->userDefinedTypeOrder)) {
-                throw new AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidSortingTypeException('Sorting type is not set.');
+                throw new Academicpuma\ExtBibsonomyCsl\Domain\Exception\InvalidSortingTypeException('Sorting type is not set.');
             }
             return $a->cmpType($b, $this->userDefinedTypeOrder);
         }

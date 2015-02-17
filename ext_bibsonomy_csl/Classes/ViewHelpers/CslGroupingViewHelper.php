@@ -23,10 +23,10 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
+namespace Academicpuma\ExtBibsonomyCsl\ViewHelpers;
 
-use AcademicPuma\ExtBibsonomyCsl\Lib\Helper as Helper;
-use AcademicPuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils as PublicationTypeUtils;
+use Academicpuma\ExtBibsonomyCsl\Lib\Helper as Helper;
+use Academicpuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils as PublicationTypeUtils;
 
 use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper as AbstractViewHelper;
 

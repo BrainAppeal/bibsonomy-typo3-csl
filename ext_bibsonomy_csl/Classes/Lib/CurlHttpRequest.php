@@ -23,7 +23,7 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-namespace AcademicPuma\ExtBibsonomyCsl\Lib;
+namespace Academicpuma\ExtBibsonomyCsl\Lib;
 
 /**
  * Represents a HTTP request. 
@@ -45,7 +45,7 @@ class CurlHttpRequest {
     /**
      * Constructor
      * 
-     * @param AcademicPuma\ExtBibsonomyCsl\Lib\Url $url 
+     * @param Academicpuma\ExtBibsonomyCsl\Lib\Url $url 
      */
     public function __construct(Url $url) {
 

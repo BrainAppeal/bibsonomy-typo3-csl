@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Lib;
 
 /* * *************************************************************
  *  Copyright notice
@@ -22,8 +23,6 @@
  *
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
-
-namespace AcademicPuma\ExtBibsonomyCsl\Lib;
 
 /**
  * Class for URL representation
@@ -140,7 +139,7 @@ class Url {
 
         //check authentication
         if ($this->settings["bib_login_name"] == "" || $this->settings["bib_api_key"] == "") {
-            throw new AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException("User name or API key for REST API was not set.");
+            throw new \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException("User name or API key for REST API was not set.");
         }
         
         //set user/pass for authentication

@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
 
 /* * *************************************************************
  *  Copyright notice
@@ -23,12 +24,11 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
 
-use AcademicPuma\ExtBibsonomyCsl\Lib\Url as Url;
-use AcademicPuma\ExtBibsonomyCsl\Lib\CurlHttpRequest as CurlHttpRequest;
-use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\HttpException as HttpException;
-use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException as JsonDecodeException;
+use Academicpuma\ExtBibsonomyCsl\Lib\Url as Url;
+use Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpRequest as CurlHttpRequest;
+use Academicpuma\ExtBibsonomyCsl\Domain\Exception\HttpException as HttpException;
+use Academicpuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException as JsonDecodeException;
 
 /**
  *
@@ -118,7 +118,7 @@ class TagRepository extends \TYPO3\CMS\Extbase\Persistence\Repository {
             if( ! in_array($jsonObject->name, $blacklist)) {
                 
                 try {
-                    $tag = $this->objectManager->create('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Model\\Tag');
+                    $tag = $this->objectManager->create('Academicpuma\\ExtBibsonomyCsl\\Domain\\Model\\Tag');
                 } catch (\TYPO3\CMS\Extbase\Object\Exception\WrongScopeException $e) {
                     $tag = new Tag();
                 }

@@ -199,12 +199,10 @@ $TCA['tt_content']['types']['list']['subtypes_excludelist'][$pluginSignature] = 
     mod.wizards.newContentElement.wizardItems.plugins.elements.' . $pluginSignature . ' {
             icon = '.\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extRelPath($_EXTKEY).'Resources/Public/Icons/plugin.png
             title = BibSonomy/PUMA Tag Cloud
-            description = Renders a Tag Cloud from BibSonomy or PUMA
+            description = Renders a Tag Cloud from PUMA or BibSonomy
             tt_content_defValues {
                 CType = list
                 list_type = ' . $pluginSignature . '
             }
     }
     templavoila.wizards.newContentElement.wizardItems.plugins.elements.' . $pluginSignature . ' < mod.wizards.newContentElement.wizardItems.plugins.elements.' . $pluginSignature . '');
-
-include_once(\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath($_EXTKEY).'vendor/autoload.php');

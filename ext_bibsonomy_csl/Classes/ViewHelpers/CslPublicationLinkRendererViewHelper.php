@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\ViewHelpers;
 
 /* * *************************************************************
  *  Copyright notice
@@ -23,13 +24,14 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
-
 use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility as ExtensionManagementUtility;
 use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper as AbstractViewHelper;
 
-use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException as JsonDecodeException;
-use AcademicPuma\ExtBibsonomyCsl\Lib\Url as Url;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException as JsonDecodeException;
+use \Academicpuma\ExtBibsonomyCsl\Lib\Url as Url;
+use \Academicpuma\ExtBibsonomyCsl\Lib\JsonUtils as JsonUtils;
+
+include_once(\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php');
 
 /**
  *
@@ -55,10 +57,10 @@ class CslPublicationLinkRendererViewHelper extends AbstractViewHelper {
      */
     public function render($jsonSource, $host = "http://www.bibsonomy.org", $linkAbstract = false, $linkBibtex = false, $linkEndnote = false, $linkUrl = false, $linkDocument = false) {
         
-        $object = JsonUtils::jsonDecode($jsonSource);
-        
-        if ($object == null) {
-            throw new JsonDecodeException();
+        try {
+            $object = JsonUtils::jsonDecode($jsonSource);
+        } catch(\Academicpuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException $e) {
+            echo $e->getMessage();
         }
         
         $out = '<div class="tx-extbibsonomycsl-bib-links">';

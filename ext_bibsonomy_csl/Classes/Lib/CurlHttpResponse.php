@@ -23,7 +23,7 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  ***************************************************************/
 
-namespace AcademicPuma\ExtBibsonomyCsl\Lib;
+namespace Academicpuma\ExtBibsonomyCsl\Lib;
 
 /**
  * Represents the response message of a HTTP request

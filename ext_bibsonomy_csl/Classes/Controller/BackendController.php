@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Controller;
 
 /***************************************************************
  *  Copyright notice
@@ -23,16 +24,12 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
-namespace AcademicPuma\ExtBibsonomyCsl\Controller;
-
 use \TYPO3\CMS\Core\Utility\GeneralUtility as GeneralUtility;
 use \TYPO3\CMS\Core\Utility\BasicFileUtility as BasicFileUtility;
-use AcademicPuma\ExtBibsonomyCsl\Controller\AbstractActionController as AbstractActionController;
-use AcademicPuma\ExtBibsonomyCsl\Lib\Helper as Helper;
-use AcademicPuma\ExtBibsonomyCsl\Lib\Url as Url;
-use AcademicPuma\ExtBibsonomyCsl\Lib\CurlHttpRequest as CurlHttpRequest;
-use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository as CitationStylesheetRepository;
-use AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet as CitationStylesheet;
+use Academicpuma\ExtBibsonomyCsl\Lib\Helper as Helper;
+use Academicpuma\ExtBibsonomyCsl\Lib\Url as Url;
+use Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpRequest as CurlHttpRequest;
+use Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet as CitationStylesheet;
 
 /**
  * Controller for backend actions
@@ -41,7 +38,7 @@ use AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet as CitationStyl
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger
  */
-class BackendController extends AbstractActionController {
+class BackendController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController {
 
     protected $pageId;
 
@@ -59,7 +56,7 @@ class BackendController extends AbstractActionController {
     /**
      * Repository for Citation Stylesheets
      * 
-     * @var AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository $citationStylesheetRepository;
+     * @var \Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository $citationStylesheetRepository;
      */
     protected $citationStylesheetRepository;
 
@@ -67,17 +64,19 @@ class BackendController extends AbstractActionController {
      * @return void 
      */
     protected function initializeAction() {
-        $this->citationStylesheetRepository =& GeneralUtility::makeInstance('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Respository\\CitationStylesheetRepository');
+        
+        $this->citationStylesheetRepository =& GeneralUtility::makeInstance('Academicpuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
+        
         $this->pageId = intval(GeneralUtility::_GP('id'));
     }
 
     /**
      * injectCitationStylesheetRepository
      *
-     * @param AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository $citationStylesheetRepository
+     * @param Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository $citationStylesheetRepository
      * @return void
      */
-    public function injectCitationStylesheetRepository(CitationStylesheetRepository $citationStylesheetRepository) {
+    public function injectCitationStylesheetRepository(\Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository $citationStylesheetRepository) {
         $this->citationStylesheetRepository = $citationStylesheetRepository;
     }
 
@@ -94,7 +93,7 @@ class BackendController extends AbstractActionController {
 
     /**
      *
-     * @param CitationStylesheet $stylesheet 
+     * @param Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
      */
     public function newAction(CitationStylesheet $stylesheet = null) {
 
@@ -136,7 +135,7 @@ class BackendController extends AbstractActionController {
 
     /**
      * @todo implement when needed
-     * @param AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
+     * @param Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
      * @return void
      */
     public function editAction(CitationStylesheet $stylesheet) {
@@ -145,7 +144,7 @@ class BackendController extends AbstractActionController {
 
     /**
      * @todo implement when needed
-     * @param AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
+     * @param Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
      * @return void
      */
     public function updateAction(CitationStylesheet $stylesheet) {
@@ -154,7 +153,7 @@ class BackendController extends AbstractActionController {
 
     /**
      * deletes the given stylesheet
-     * @param AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
+     * @param Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
      * @return void
      */
     public function deleteAction(CitationStylesheet $stylesheet) {

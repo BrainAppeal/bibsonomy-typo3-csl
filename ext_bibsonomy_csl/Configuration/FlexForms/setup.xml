@@ -275,7 +275,7 @@
                             <label>Select citation style...</label>
                             <config>
                                 <type>select</type>
-                                <itemsProcFunc>Tx_ExtBibsonomyCsl_Helper->user_getLayouts</itemsProcFunc>
+                                <itemsProcFunc>Academicpuma\ExtBibsonomyCsl\Lib\Helper->user_getLayouts</itemsProcFunc>
                                 <maxitems>1</maxitems>
                                 <size>1</size>
                             </config>	       	

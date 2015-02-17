@@ -1,11 +1,11 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Domain\Model;
 
 /*
  * To change this template, choose Tools | Templates
  * and open the template in the editor.
  */
 
-namespace AcademicPuma\ExtBibsonomyCsl\Domain\Model;
 
 /**
  * Description of Document

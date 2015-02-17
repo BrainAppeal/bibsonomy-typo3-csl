@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
 
 /* * *************************************************************
  *  Copyright notice
@@ -23,11 +24,12 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
 
-use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Publication as Publication;
-use AcademicPuma\ExtBibsonomyCsl\Lib\Url as Url;
-use AcademicPuma\ExtBibsonomyCsl\Lib\JsonUtils as JsonUtils;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Model\Publication as Publication;
+use \Academicpuma\ExtBibsonomyCsl\Lib\Url as Url;
+use \Academicpuma\ExtBibsonomyCsl\Lib\JsonUtils as JsonUtils;
+use \Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpRequest as CurlHttpRequest;
+use \Academicpuma\ExtBibsonomyCsl\Lib\Helper as Helper;
 
 /**
  *
@@ -78,7 +80,7 @@ class PublicationRepository extends \TYPO3\CMS\Extbase\Persistence\Repository {
         $jsonHashMap = JsonUtils::jsonDecode($jsonString);
         
         if ($jsonHashMap == null) {
-            throw new AcademicPuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException();
+            throw new \Academicpuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException();
         }
 
         $publications = array();
@@ -87,7 +89,7 @@ class PublicationRepository extends \TYPO3\CMS\Extbase\Persistence\Repository {
 
             try {
                 
-                $pub = $this->objectManager->create('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Model\\Publication');
+                $pub = $this->objectManager->create('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Model\\Publication');
             } catch (\TYPO3\CMS\Extbase\Object\Exception\WrongScopeException $e) {
 
                 $pub = new Publication();
@@ -121,7 +123,7 @@ class PublicationRepository extends \TYPO3\CMS\Extbase\Persistence\Repository {
 
     /**
      * Fetches the JSON string after running the request with the given URL.
-     * @param AcademicPuma\ExtBibsonomyCsl\Lib\Url $url
+     * @param \Academicpuma\ExtBibsonomyCsl\Lib\Url $url
      * @return String jsonString
      */
     public function getBibsonomyResponseBody(Url $url) {
@@ -133,7 +135,7 @@ class PublicationRepository extends \TYPO3\CMS\Extbase\Persistence\Repository {
         //gets response object
         $response = $request->send();
         if ($response === false) {
-            throw new AcademicPuma\ExtBibsonomyCsl\Domain\Exception\HttpException(
+            throw new \Academicpuma\ExtBibsonomyCsl\Domain\Exception\HttpException(
                 "HTTP Error. Maybe this happens because the server connection is blocked by a firewall.\n"
                 . "Please contact your webmaster!", 14
             );
@@ -144,7 +146,7 @@ class PublicationRepository extends \TYPO3\CMS\Extbase\Persistence\Repository {
 
     /**
      * returns url
-     * @return AcademicPuma\ExtBibsonomyCsl\Lib\Url
+     * @return \Academicpuma\ExtBibsonomyCsl\Lib\Url
      */
     public function getUrl() {
         

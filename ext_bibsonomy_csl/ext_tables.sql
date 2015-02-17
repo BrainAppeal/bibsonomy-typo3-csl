@@ -56,8 +56,7 @@ CREATE TABLE tx_extbibsonomycsl_domain_model_citationstylesheet (
 
 	id varchar(255) DEFAULT '' NOT NULL,
 	title varchar(255) DEFAULT '' NOT NULL,
-	xml_source varchar(255) DEFAULT '' NOT NULL,
-
+        xml_source text,
 	tstamp int(11) unsigned DEFAULT '0' NOT NULL,
 	crdate int(11) unsigned DEFAULT '0' NOT NULL,
 	cruser_id int(11) unsigned DEFAULT '0' NOT NULL,

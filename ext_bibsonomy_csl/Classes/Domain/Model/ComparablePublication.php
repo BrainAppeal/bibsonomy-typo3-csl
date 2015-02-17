@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Domain\Model;
 
 /*
  * Copyright (C) 2015 Sebastian Böttger
@@ -17,7 +18,6 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-namespace AcademicPuma\ExtBibsonomyCsl\Domain\Model;
 
 /**
  * Defines functions for comparing a <code>Publication</code> object by year,

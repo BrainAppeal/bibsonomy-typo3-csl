@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Controller;
 
 /***************************************************************
  *  Copyright notice
@@ -23,28 +24,22 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
-namespace AcademicPuma\ExtBibsonomyCsl\Controller;
-
-use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AbstractException as AbstractException;
-
 /**
  * Abstract Action Controller to handle errors/exceptions by using custom view
  * to display errors.
- * 
- * @see http://www.mittwald.de/typo3-dokumentation/
  * 
  * @package ext_bibsonomy_csl
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * 
  */
-class AbstractActionController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController {
+class DefaultActionController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController {
 
     /**
      * Custom error view
      * 
-     * @param AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AbstractException $e 
+     * @param Academicpuma\ExtBibsonomyCsl\Domain\Exception\AbstractException $e 
      */
-    protected function handleError(AbstractException $e) {
+    protected function handleError(\Academicpuma\ExtBibsonomyCsl\Domain\Exception\AbstractException $e) {
 
         $controllerContext = $this->buildControllerContext();
         $controllerContext->getRequest()->setControllerName('Default');
@@ -61,7 +56,7 @@ class AbstractActionController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionC
     protected function callActionMethod() {
         try {
             parent::callActionMethod();
-        } catch (AbstractException $e) {
+        } catch (\Academicpuma\ExtBibsonomyCsl\Domain\Exception\AbstractException $e) {
             $this->handleError($e);
         }
     }

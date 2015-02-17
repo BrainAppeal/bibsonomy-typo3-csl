@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
 
 /* * *************************************************************
  *  Copyright notice
@@ -23,7 +24,7 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
+
 
 use TYPO3\CMS\Dbal\Database\DatabaseConnection as DatabaseConnection;
 
@@ -41,15 +42,13 @@ class CitationStylesheetRepository extends \TYPO3\CMS\Extbase\Persistence\Reposi
      * from page ID (pid).
      * 
      * @param integer $citationStylesheetId
-     * @return CitationStylesheet 
+     * @return \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet 
      */
     public function findById($citationStylesheetId) {
 
         $query = $this->createQuery();
         
-//$GLOBALS['TYPO3_DB']->debugOutput = true;
-        
-        $result = $query->matching($query->equals("id", $citationStylesheetId))->execute();
+        $result = $query->matching($query->equals("id", $citationStylesheetId, true))->execute();
 
         if (($style = $result->getFirst()) == null) {
             $result = $GLOBALS['TYPO3_DB']->exec_SELECTquery(
@@ -66,8 +65,8 @@ class CitationStylesheetRepository extends \TYPO3\CMS\Extbase\Persistence\Reposi
             while ($row = mysql_fetch_array($result)) {
                 $st[$i++] = array($row['id'], $row['title'], $row['xml_source']);
             }
-
-            $style = $this->objectManager->create('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Model\\CitationStylesheet');
+            
+            $style = $this->objectManager->create('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Model\\CitationStylesheet');
             $style->setId($st[0][0]);
             $style->setTitle($st[0][1]);
             $style->setXmlSource($st[0][2]);
@@ -78,7 +77,7 @@ class CitationStylesheetRepository extends \TYPO3\CMS\Extbase\Persistence\Reposi
     /**
      *
      * @global array $GLOBALS
-     * @param CitationStylesheet $style 
+     * @param Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $style 
      */
     public function add($style) {
 

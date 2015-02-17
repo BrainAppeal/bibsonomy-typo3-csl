@@ -5,7 +5,7 @@
  * and open the template in the editor.
  */
 
-namespace AcademicPuma\ExtBibsonomyCsl\Lib;
+namespace Academicpuma\ExtBibsonomyCsl\Lib;
 
 /**
  * Description of Tx_ExtBibsonomyCsl_ThumbnailUrl

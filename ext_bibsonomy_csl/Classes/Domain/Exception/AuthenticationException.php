@@ -19,7 +19,7 @@
  *  This copyright notice MUST APPEAR in all copies of the script!      *
  *                                                                      */
 
-namespace AcademicPuma\ExtBibsonomyCsl\Domain\Exception;
+namespace Academicpuma\ExtBibsonomyCsl\Domain\Exception;
 
 /**
  * AuthenticationException
