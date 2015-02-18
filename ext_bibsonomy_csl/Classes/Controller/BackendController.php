@@ -38,7 +38,7 @@ use \Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger
  */
-class BackendController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController {
+class BackendController extends DefaultActionController {
 
     protected $pageId;
 
@@ -129,7 +129,7 @@ class BackendController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControll
         $stylesheet = Helper::createStylesheetObject($xmlSource, $this->pageId);
 
         $this->citationStylesheetRepository->add($stylesheet);
-        $this->flashMessageContainer->add('New style sheet "' . $stylesheet->getTitle() . '" has been imported.');
+        $this->flashMessageContainer->add('New stylesheet "' . $stylesheet->getTitle() . '" has been imported.');
         $this->view->assign("stylesheet", $stylesheet);
     }
 
@@ -159,7 +159,7 @@ class BackendController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControll
     public function deleteAction(CitationStylesheet $stylesheet) {
 
         $this->citationStylesheetRepository->remove($stylesheet);
-        $this->flashMessageContainer->add('The style "' . $stylesheet->getTitle() . '" has been removed.');
+        $this->flashMessageContainer->add('The stylesheet "' . $stylesheet->getTitle() . '" has been removed.');
         $this->redirect('list');
     }
 
