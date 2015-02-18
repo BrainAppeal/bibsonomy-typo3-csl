@@ -11,13 +11,13 @@ in /Configuration/ExtensionBuilder/settings.yaml:
 
 Otherwise your changes will be overwritten the next time you save the extension in the extension builder
 
-{namespace bib = Academicpuma\PumaBibSonomyCsl\ViewHelpers}
+{namespace bib = Academicpuma\ExtBibsonomyCsl\ViewHelpers}
 <f:section name="main">
 
 <f:flashMessages />
 
 <div class="tx-extbibsonomycsl-tagcloud" style="text-align: center;margin-bottom:1em;">
-		<bib:CslTagCloudSimple maxcount="{maxcount}" tags="{tags}" />
+		<bib:CslTagCloud maxcount="{maxcount}" tags="{tags}" />
 		<div style="clear: left;"></div>
 </div>
 

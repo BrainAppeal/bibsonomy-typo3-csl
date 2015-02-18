@@ -106,6 +106,12 @@ class TagRepository extends \TYPO3\CMS\Extbase\Persistence\Repository {
             throw new JsonDecodeException("No valid JSON string to render tag cloud.");
         }
 
+        if ($tags_summit->error) {
+            if (strpos($tags_summit->error, 'Authentication failure') !== false) {
+                throw new \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException();
+            }
+        }
+        
         $tags = array();
         $taglist = $tags_summit->tags->tag;
         

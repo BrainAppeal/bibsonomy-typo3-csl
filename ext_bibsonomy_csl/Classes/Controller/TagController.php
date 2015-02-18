@@ -39,7 +39,7 @@ use Academicpuma\ExtBibsonomyCsl\Domain\Model\Tag as Tag;
  * @author Sebastian Böttger
  *
  */
-class TagController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController {
+class TagController extends DefaultActionController {
 
     /**
      * tagRepository
@@ -64,7 +64,7 @@ class TagController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController {
      */
     public function initializeAction() {
         if ($this->tagRepository == null) {
-            $this->tagRepository =& GeneralUtility::makeInstance('Academicpuma\\ExtBibsonomyCsl\\Domain\\Repository\\TagRepository');
+            $this->tagRepository = $this->objectManager->get('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Repository\\TagRepository');
         }
     }
 
@@ -85,7 +85,7 @@ class TagController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController {
 
             $maxcount = $tag->getUsercount();
             usort($tags, "self::cmp");
-        }
+        } 
 
         $this->view->assign('tags', $tags);
         $this->view->assign('maxcount', $maxcount);
