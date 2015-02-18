@@ -24,6 +24,8 @@ namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+use \TYPO3\CMS\Extbase\Persistence\Repository as Repository;
+
 /**
  *
  *
@@ -31,7 +33,7 @@ namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger
  */
-class CitationStylesheetRepository extends \TYPO3\CMS\Extbase\Persistence\Repository {
+class CitationStylesheetRepository extends Repository {
 
     /**
      * Fetches citation stylesheet from database by using given stylesheet ID, independent
@@ -72,7 +74,7 @@ class CitationStylesheetRepository extends \TYPO3\CMS\Extbase\Persistence\Reposi
 
     /**
      *
-     * @param Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $style 
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $style 
      */
     public function add($style) {
 

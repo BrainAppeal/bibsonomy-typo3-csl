@@ -24,6 +24,7 @@ namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+use \TYPO3\CMS\Extbase\Persistence\Repository as Repository;
 
 use \Academicpuma\ExtBibsonomyCsl\Domain\Model\Publication as Publication;
 use \Academicpuma\ExtBibsonomyCsl\Lib\Url as Url;
@@ -39,7 +40,7 @@ use \Academicpuma\ExtBibsonomyCsl\Lib\Helper as Helper;
  * @author Sebastian Böttger
  * 
  */
-class PublicationRepository extends \TYPO3\CMS\Extbase\Persistence\Repository {
+class PublicationRepository extends Repository {
 
     /**
      *

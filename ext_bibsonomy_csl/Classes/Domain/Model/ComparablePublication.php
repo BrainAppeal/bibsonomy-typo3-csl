@@ -18,7 +18,6 @@ namespace Academicpuma\ExtBibsonomyCsl\Domain\Model;
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-
 /**
  * Defines functions for comparing a <code>Publication</code> object by year,
  * title, author and type

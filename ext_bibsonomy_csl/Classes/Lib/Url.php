@@ -24,6 +24,9 @@ namespace Academicpuma\ExtBibsonomyCsl\Lib;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+use \TYPO3\CMS\Extbase\Exception as Exception;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException as AuthenticationException;
+
 /**
  * Class for URL representation
  *
@@ -115,7 +118,7 @@ class Url {
         } else if ($url != null) {
             $this->components = parse_url($url);
         } else {
-            throw new \TYPO3\CMS\Extbase\Exception("Flexform settings or url needed.");
+            throw new Exception("Flexform settings or url needed.");
         }
     }
 
@@ -130,7 +133,7 @@ class Url {
      * Uses the settings array <code>$this->settings</code> with flexform input data sets up an url for
      * accessing Bibsonomy API. 
      * 
-     * @throws Tx_ExtBibsonomyCsl_Domain_Exception_AuthenticationException 
+     * @throws \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException
      */
     protected function initForBibsonomyAPI() {
 
@@ -139,7 +142,7 @@ class Url {
 
         //check authentication
         if ($this->settings["bib_login_name"] == "" || $this->settings["bib_api_key"] == "") {
-            throw new \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException("User name or API key for REST API was not set.");
+            throw new AuthenticationException("User name or API key for REST API was not set.");
         }
         
         //set user/pass for authentication

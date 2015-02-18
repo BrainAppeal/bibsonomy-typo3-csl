@@ -1,11 +1,10 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\ViewHelpers;
 
 /*
  * To change this template, choose Tools | Templates
  * and open the template in the editor.
  */
-
-namespace Academicpuma\ExtBibsonomyCsl\ViewHelpers;
 
 use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper as AbstractViewHelper;
 use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility as ExtensionManagementUtility;

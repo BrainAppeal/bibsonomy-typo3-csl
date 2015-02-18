@@ -24,6 +24,7 @@ namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+use \TYPO3\CMS\Extbase\Persistence\Repository as Repository;
 
 use \Academicpuma\ExtBibsonomyCsl\Lib\DocumentUrl as DocumentUrl;
 use \Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpRequestProxy as CurlHttpRequestProxy;
@@ -36,7 +37,7 @@ use \Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpRequestProxy as CurlHttpRequestPro
  * @author Sebastian Böttger
  * 
  */
-class DocumentRepository extends \TYPO3\CMS\Extbase\Persistence\Repository {
+class DocumentRepository extends Repository {
 
     /**
      *
@@ -74,7 +75,7 @@ class DocumentRepository extends \TYPO3\CMS\Extbase\Persistence\Repository {
     public function getDownload($settings, $userName, $intraHash, $fileName) {
         
         //create document url for REST API without preview flag
-        $url = new DocumentUrl($this->settings, $userName, $intraHash, $fileName, false);
+        $url = new DocumentUrl($settings, $userName, $intraHash, $fileName, false);
 
         //create request proxy object
         $request = new CurlHttpRequestProxy($url);

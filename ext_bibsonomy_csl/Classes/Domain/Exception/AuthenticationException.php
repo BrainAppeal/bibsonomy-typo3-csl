@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Domain\Exception;
 
 /*                                                                      *                                   *
  *                                                                      *
@@ -18,8 +19,6 @@
  *                                                                      *
  *  This copyright notice MUST APPEAR in all copies of the script!      *
  *                                                                      */
-
-namespace Academicpuma\ExtBibsonomyCsl\Domain\Exception;
 
 /**
  * AuthenticationException

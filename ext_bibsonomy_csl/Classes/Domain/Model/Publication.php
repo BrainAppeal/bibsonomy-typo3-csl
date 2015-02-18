@@ -25,6 +25,7 @@ namespace Academicpuma\ExtBibsonomyCsl\Domain\Model;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+use TYPO3\CMS\Extbase\DomainObject\AbstractEntity as AbstractEntity;
 
 /**
  *
@@ -33,8 +34,7 @@ namespace Academicpuma\ExtBibsonomyCsl\Domain\Model;
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger
  */
-class Publication extends \TYPO3\CMS\Extbase\DomainObject\AbstractValueObject 
-                                               implements ComparablePublication {
+class Publication extends AbstractEntity implements ComparablePublication {
 
     /**
      * id
@@ -264,7 +264,7 @@ class Publication extends \TYPO3\CMS\Extbase\DomainObject\AbstractValueObject
     /**
      * compares year for php sorting function
      * 
-     * @param ComparablePublication $b
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication $b
      * @return integer
      */
     public function cmpYear(ComparablePublication $b) {
@@ -274,7 +274,7 @@ class Publication extends \TYPO3\CMS\Extbase\DomainObject\AbstractValueObject
     /**
      * compares author for php sorting function
      * 
-     * @param ComparablePublication $b
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication $b
      * @return integer
      */
     public function cmpAuthor(ComparablePublication $b) {
@@ -284,7 +284,7 @@ class Publication extends \TYPO3\CMS\Extbase\DomainObject\AbstractValueObject
     /**
      * compares title for php sorting function
      * 
-     * @param ComparablePublication $b
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication $b
      * @return integer
      */
     public function cmpTitle(ComparablePublication $b) {
@@ -294,9 +294,7 @@ class Publication extends \TYPO3\CMS\Extbase\DomainObject\AbstractValueObject
     /**
      * compares publication type for php sorting function
      * 
-     * @todo: implement, if attribute entrytype is implemented in Bibsonomy API
-     * 
-     * @param ComparablePublication $b 
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication $b 
      * @param array $typeOrder
      * @return integer
      */

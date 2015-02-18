@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Lib;
 
 /*
  * Copyright (C) 2014 Sebastian Böttger <boettger@cs.uni-kassel.de>
@@ -17,12 +18,10 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-namespace Academicpuma\ExtBibsonomyCsl\Lib;
-
 /**
  * 11.03.2014 
  * 
- * Description of Tx_ExtBibsonomyCsl_MimeTypeMapper
+ * Description of MimeTypeMapper
  *
  * @package ext_bibsonomy_csl
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de> 
@@ -51,7 +50,11 @@ class MimeTypeMapper {
         'odp'   => 'application/vnd.oasis.opendocument.presentation'
     );
     
-    
+    /**
+     * 
+     * @param string $fileName
+     * @return string
+     */
     public function getMimeType($fileName) {
         
         $match = array();

@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Lib;
 
 /*
  * Copyright (C) 2015 sebastian
@@ -17,10 +18,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-namespace Academicpuma\ExtBibsonomyCsl\Lib;
-
-use Academicpuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication as ComparablePublication;
-
+use \Academicpuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication as ComparablePublication;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\InvalidSortingTypeException as InvalidSortingTypeException;
 /**
  * Description of PublicationSorter
  *
@@ -63,8 +62,8 @@ class PublicationComparator {
     /**
      * compare function for php sorting function
      *
-     * @param ComparablePublication $a
-     * @param ComparablePublication $b
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication $a
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication $b
      * @return int 
      */
     public function cmp(ComparablePublication $a, ComparablePublication $b) {
@@ -87,7 +86,7 @@ class PublicationComparator {
         //else type
         } else {
             if(is_null($this->userDefinedTypeOrder)) {
-                throw new Academicpuma\ExtBibsonomyCsl\Domain\Exception\InvalidSortingTypeException('Sorting type is not set.');
+                throw new InvalidSortingTypeException('Sorting type is not set.');
             }
             return $a->cmpType($b, $this->userDefinedTypeOrder);
         }

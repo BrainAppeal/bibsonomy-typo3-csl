@@ -24,12 +24,14 @@ namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+use \TYPO3\CMS\Extbase\Persistence\Repository as Repository;
+use \TYPO3\CMS\Extbase\Object\Exception\WrongScopeException as WrongScopeException;
 
-use Academicpuma\ExtBibsonomyCsl\Lib\Url as Url;
-use Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpRequest as CurlHttpRequest;
-use Academicpuma\ExtBibsonomyCsl\Domain\Exception\HttpException as HttpException;
-use Academicpuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException as JsonDecodeException;
-
+use \Academicpuma\ExtBibsonomyCsl\Lib\Url as Url;
+use \Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpRequest as CurlHttpRequest;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\HttpException as HttpException;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException as JsonDecodeException;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException as AuthenticationException;
 /**
  *
  *
@@ -38,7 +40,7 @@ use Academicpuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException as JsonDec
  * @author Sebastian Böttger
  * 
  */
-class TagRepository extends \TYPO3\CMS\Extbase\Persistence\Repository {
+class TagRepository extends Repository {
 
     /**
      *
@@ -51,7 +53,7 @@ class TagRepository extends \TYPO3\CMS\Extbase\Persistence\Repository {
      * front-end plugin.
      * 
      * @param array $settings
-     * @return array<Tx_ExtBibsonomyCsl_Domain_Model_Publication>
+     * @return array<\Academicpuma\ExtBibsonomyCsl\Domain\Model\Tag>
      */
     public function fetchTags($settings) {
 
@@ -108,7 +110,7 @@ class TagRepository extends \TYPO3\CMS\Extbase\Persistence\Repository {
 
         if ($tags_summit->error) {
             if (strpos($tags_summit->error, 'Authentication failure') !== false) {
-                throw new \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException();
+                throw new AuthenticationException();
             }
         }
         
@@ -125,7 +127,7 @@ class TagRepository extends \TYPO3\CMS\Extbase\Persistence\Repository {
                 
                 try {
                     $tag = $this->objectManager->create('Academicpuma\\ExtBibsonomyCsl\\Domain\\Model\\Tag');
-                } catch (\TYPO3\CMS\Extbase\Object\Exception\WrongScopeException $e) {
+                } catch (WrongScopeException $e) {
                     $tag = new Tag();
                 }
                 

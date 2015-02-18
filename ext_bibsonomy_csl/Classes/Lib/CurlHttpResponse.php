@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Lib;
 
 /***************************************************************
  *  Copyright notice
@@ -22,8 +23,6 @@
  *
  *  This copyright notice MUST APPEAR in all copies of the script!
  ***************************************************************/
-
-namespace Academicpuma\ExtBibsonomyCsl\Lib;
 
 /**
  * Represents the response message of a HTTP request
@@ -116,5 +115,4 @@ class CurlHttpResponse {
         return $this->responseCode;
     }
 
-    
 }

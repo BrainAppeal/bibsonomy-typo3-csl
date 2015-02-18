@@ -26,12 +26,11 @@ namespace Academicpuma\ExtBibsonomyCsl\ViewHelpers;
 
 use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility as ExtensionManagementUtility;
 use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper as AbstractViewHelper;
+use \TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder as TagBuilder;
 
 use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException as JsonDecodeException;
 use \Academicpuma\ExtBibsonomyCsl\Lib\Url as Url;
 use \Academicpuma\ExtBibsonomyCsl\Lib\JsonUtils as JsonUtils;
-
-include_once(\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php');
 
 /**
  *
@@ -59,7 +58,7 @@ class CslPublicationLinkRendererViewHelper extends AbstractViewHelper {
         
         try {
             $object = JsonUtils::jsonDecode($jsonSource);
-        } catch(\Academicpuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException $e) {
+        } catch(JsonDecodeException $e) {
             echo $e->getMessage();
         }
         
@@ -113,7 +112,7 @@ class CslPublicationLinkRendererViewHelper extends AbstractViewHelper {
             $uriBuilder = $this->controllerContext->getUriBuilder();
             $uri = $uriBuilder->uriFor($action, $arguments, $controller, $extensionName, $pluginName);
 
-            $tag = new \TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder('a');
+            $tag = new TagBuilder('a');
             $tag->addAttribute('href', $uri);
             $tag->addAttribute('target', '_blank');
             $tag->setContent('PDF');

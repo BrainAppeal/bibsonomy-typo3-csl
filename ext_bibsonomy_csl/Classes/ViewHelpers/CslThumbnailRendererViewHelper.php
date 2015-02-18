@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\ViewHelpers;
 
 /* * *************************************************************
  *  Copyright notice
@@ -23,9 +24,8 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-namespace Academicpuma\ExtBibsonomyCsl\ViewHelpers;
-
 use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper as AbstractViewHelper;
+use \TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder as TagBuilder;
 
 /**
  *
@@ -42,7 +42,7 @@ class CslThumbnailRendererViewHelper extends AbstractViewHelper {
      * @param array $settings
      * @param array $documents
      * @param string $preview
-     * @param string $width;
+     * @param string $width
      * @param boolean $linkDocument
      */
     public function render($pubHash, array $settings, array $documents = array(), $preview = "SMALL", $width = "57", $linkDocument = true) {
@@ -62,7 +62,7 @@ class CslThumbnailRendererViewHelper extends AbstractViewHelper {
         $arguments['preview'] = "LARGE";
         $large = $uriBuilder->uriFor($action, $arguments, $controller, $extensionName, $pluginName);
         
-        $img = new \TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder('img');
+        $img = new TagBuilder('img');
         $img->addAttribute('src', $src);
         $img->addAttribute('alt', $fileName);
         $img->addAttribute('style', 'width: '.$width.'px;');
@@ -73,7 +73,7 @@ class CslThumbnailRendererViewHelper extends AbstractViewHelper {
         if($linkDocument) {
             unset($arguments['preview']);
             $href = $uriBuilder->uriFor("download", $arguments, $controller, $extensionName, $pluginName);
-            $a = new \TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder('a');
+            $a = new TagBuilder('a');
             $a->addAttribute("href", $href);
             $a->addAttribute("title", "Download ".$fileName);
             $a->addAttribute("target", "_blank");
@@ -83,5 +83,4 @@ class CslThumbnailRendererViewHelper extends AbstractViewHelper {
             return '<span>'.$img->render().'</span>';
         }
     }
-
 }

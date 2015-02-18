@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Lib;
 
 /* * *************************************************************
  *  Copyright notice
@@ -23,14 +24,12 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-namespace Academicpuma\ExtBibsonomyCsl\Lib;
-
 /**
  * Represents a HTTP proxy request. 
  * Dependency: cURL
  * @see http://php.net/book.curl.php
  * 
- * @uses Tx_ExtBibsonomyCsl_Url
+ * @uses \Academicpuma\ExtBibsonomyCsl\Lib\Url
  *
  * @package ext_bibsonomy_csl
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
@@ -51,7 +50,7 @@ class CurlHttpRequestProxy extends CurlHttpRequest {
     
     /**
      * Executes the an request with cURL.
-     * @return Tx_ExtBibsonomyCsl_CurlHttpResponse the response 
+     * @return \Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpResponse the response 
      */
     protected function curl() {
 

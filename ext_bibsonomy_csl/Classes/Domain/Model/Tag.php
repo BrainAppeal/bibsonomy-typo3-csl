@@ -25,6 +25,7 @@ namespace Academicpuma\ExtBibsonomyCsl\Domain\Model;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+use \TYPO3\CMS\Extbase\DomainObject\AbstractEntity as AbstractEntity;
 
 /**
  *
@@ -33,7 +34,7 @@ namespace Academicpuma\ExtBibsonomyCsl\Domain\Model;
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  *
  */
-class Tag extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity {
+class Tag extends AbstractEntity {
 
     /**
      * href
@@ -166,7 +167,7 @@ class Tag extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity {
 
     /**
      *
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_Tag $tag
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\Tag
      * @return type 
      */
     public function cmpName(Tag $tag) {

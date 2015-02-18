@@ -66,7 +66,7 @@ class Helper {
      * 
      * @param string $xmlSource
      * @param integer $pid
-     * @return Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet 
+     * @return \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet 
      */
     public static function createStylesheetObject($xmlSource, $pid = 0) {
 
