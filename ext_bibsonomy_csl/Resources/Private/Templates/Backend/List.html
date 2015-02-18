@@ -44,7 +44,11 @@ Otherwise your changes will be overwritten the next time you save the extension 
             </f:if>
             <strong>{style.title}</strong> <span style="font-style: italic;"><a target="_blank" href="{style.id}">{style.id}</a></span><br />
             <div style="font-size:90%">
-                <bib:CslPublicationRenderer jsonSource="{example}" xmlSource="{style.xmlSource}" />
+                <ul>
+                    <f:for each="{examples}" as="example">
+                        <li><bib:CslPublicationRenderer jsonSource="{example}" xmlSource="{style.xmlSource}" /></li>
+                    </f:for>
+                </ul>
             </div>
             <br />
         </li>
