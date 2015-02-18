@@ -1,6 +1,7 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Domain\Model;
 
-/***************************************************************
+/* * *************************************************************
  *  Copyright notice
  *
  *  (c) 2012 Sebastian Boettger <boettger@cs.uni-kassel.de>, Knowledge and Data Engineering Group (University of Kassel)
@@ -22,7 +23,9 @@
  *  GNU General Public License for more details.
  *
  *  This copyright notice MUST APPEAR in all copies of the script!
- ***************************************************************/
+ * ************************************************************* */
+
+use \TYPO3\CMS\Extbase\DomainObject\AbstractEntity as AbstractEntity;
 
 /**
  *
@@ -31,88 +34,87 @@
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger
  */
-class Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet extends Tx_Extbase_DomainObject_AbstractEntity {
+class CitationStylesheet extends AbstractEntity {
 
-	/**
-	 * id
-	 *
-	 * @var string
-	 * @validate NotEmpty
-	 */
-	protected $id;
+    /**
+     * id
+     *
+     * @var string
+     * @validate NotEmpty
+     */
+    protected $id;
 
-	/**
-	 * title
-	 *
-	 * @var string
-	 * @validate NotEmpty
-	 */
-	protected $title;
+    /**
+     * title
+     *
+     * @var string
+     * @validate NotEmpty
+     */
+    protected $title;
 
-	/**
-	 * source of style
-	 *
-	 * @var string
-	 * @validate NotEmpty
-	 */
-	protected $xmlSource;
+    /**
+     * source of style
+     *
+     * @var string
+     * @validate NotEmpty
+     */
+    protected $xmlSource;
 
-	/**
-	 * Returns the id
-	 *
-	 * @return string $id
-	 */
-	public function getId() {
-		return $this->id;
-	}
+    /**
+     * Returns the id
+     *
+     * @return string $id
+     */
+    public function getId() {
+        return $this->id;
+    }
 
-	/**
-	 * Sets the id
-	 *
-	 * @param string $id
-	 * @return void
-	 */
-	public function setId($id) {
-		$this->id = $id;
-	}
+    /**
+     * Sets the id
+     *
+     * @param string $id
+     * @return void
+     */
+    public function setId($id) {
+        $this->id = $id;
+    }
 
-	/**
-	 * Returns the title
-	 *
-	 * @return string $title
-	 */
-	public function getTitle() {
-		return $this->title;
-	}
+    /**
+     * Returns the title
+     *
+     * @return string $title
+     */
+    public function getTitle() {
+        return $this->title;
+    }
 
-	/**
-	 * Sets the title
-	 *
-	 * @param string $title
-	 * @return void
-	 */
-	public function setTitle($title) {
-		$this->title = $title;
-	}
+    /**
+     * Sets the title
+     *
+     * @param string $title
+     * @return void
+     */
+    public function setTitle($title) {
+        $this->title = $title;
+    }
 
-	/**
-	 * Returns the xmlSource
-	 *
-	 * @return string $xmlSource
-	 */
-	public function getXmlSource() {
-		return $this->xmlSource;
-	}
+    /**
+     * Returns the xmlSource
+     *
+     * @return string $xmlSource
+     */
+    public function getXmlSource() {
+        return $this->xmlSource;
+    }
 
-	/**
-	 * Sets the xmlSource
-	 *
-	 * @param string $xmlSource
-	 * @return void
-	 */
-	public function setXmlSource($xmlSource) {
-		$this->xmlSource = $xmlSource;
-	}
+    /**
+     * Sets the xmlSource
+     *
+     * @param string $xmlSource
+     * @return void
+     */
+    public function setXmlSource($xmlSource) {
+        $this->xmlSource = $xmlSource;
+    }
 
 }
-?>

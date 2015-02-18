@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Lib;
 
 /*
  * Copyright (C) 2015 sebastian
@@ -17,8 +18,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Domain/Exception/InvalidSortingTypeException.php';
-
+use \Academicpuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication as ComparablePublication;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\InvalidSortingTypeException as InvalidSortingTypeException;
 /**
  * Description of PublicationSorter
  *
@@ -61,8 +62,8 @@ class PublicationComparator {
     /**
      * compare function for php sorting function
      *
-     * @param ComparablePublication $a
-     * @param ComparablePublication $b
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication $a
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication $b
      * @return int 
      */
     public function cmp(ComparablePublication $a, ComparablePublication $b) {
@@ -85,7 +86,7 @@ class PublicationComparator {
         //else type
         } else {
             if(is_null($this->userDefinedTypeOrder)) {
-                throw new Tx_ExtBibsonomyCsl_Domain_Exception_InvalidSortingTypeException('Sorting type is not set.');
+                throw new InvalidSortingTypeException('Sorting type is not set.');
             }
             return $a->cmpType($b, $this->userDefinedTypeOrder);
         }

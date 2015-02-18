@@ -1,18 +1,19 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Lib;
 
 /*
  * To change this template, choose Tools | Templates
  * and open the template in the editor.
  */
 
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/Url.php';
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException as AuthenticationException;
 
 /**
- * Description of Tx_ExtBibsonomyCsl_ThumbnailUrl
+ * Description of DocumentUrl
  *
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
-class Tx_ExtBibsonomyCsl_DocumentUrl extends Tx_ExtBibsonomyCsl_Url {
+class DocumentUrl extends Url {
 
     /**
      * owner's userName of the publication
@@ -62,7 +63,7 @@ class Tx_ExtBibsonomyCsl_DocumentUrl extends Tx_ExtBibsonomyCsl_Url {
     
     /**
      * initializes the url for a document request
-     * @throws Tx_ExtBibsonomyCsl_Domain_Exception_AuthenticationException
+     * @throws \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException
      */
     protected function initForBibsonomyAPI() {
 
@@ -71,7 +72,7 @@ class Tx_ExtBibsonomyCsl_DocumentUrl extends Tx_ExtBibsonomyCsl_Url {
 
         //check authentication
         if (empty($this->settings["bib_login_name"]) || empty($this->settings["bib_api_key"])) {
-            throw new Tx_ExtBibsonomyCsl_Domain_Exception_AuthenticationException("User name or API key for REST API was not set.");
+            throw new AuthenticationException("User name or API key for REST API was not set.");
         }
         
         //set user/pass for authentication

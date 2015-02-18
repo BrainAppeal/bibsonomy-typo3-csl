@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
 
 /* * *************************************************************
  *  Copyright notice
@@ -23,11 +24,13 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/Helper.php";
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/Url.php";
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/CurlHttpRequest.php";
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/CurlHttpResponse.php";
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/JsonUtils.php";
+use \TYPO3\CMS\Extbase\Persistence\Repository as Repository;
+
+use \Academicpuma\ExtBibsonomyCsl\Domain\Model\Publication as Publication;
+use \Academicpuma\ExtBibsonomyCsl\Lib\Url as Url;
+use \Academicpuma\ExtBibsonomyCsl\Lib\JsonUtils as JsonUtils;
+use \Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpRequest as CurlHttpRequest;
+use \Academicpuma\ExtBibsonomyCsl\Lib\Helper as Helper;
 
 /**
  *
@@ -37,11 +40,11 @@ require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/JsonUtils
  * @author Sebastian Böttger
  * 
  */
-class Tx_ExtBibsonomyCsl_Domain_Repository_PublicationRepository extends Tx_Extbase_Persistence_Repository {
+class PublicationRepository extends Repository {
 
     /**
      *
-     * @var Tx_ExtBibsonomyCsl_Url 
+     * @var AcdemicPuma\ExtBibsonomyCsl\Lib\Url 
      */
     protected $url;
 
@@ -57,15 +60,15 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_PublicationRepository extends Tx_Extb
      * front-end plugin.
      * 
      * @param array $settings
-     * @return array<Tx_ExtBibsonomyCsl_Domain_Model_Publication>
+     * @return array
      */
     public function fetchPublications($settings) {
 
         if (trim($settings["bib_custom_csl_source"]) != "http://" && trim($settings["bib_custom_csl_source"]) != "") {
-            $this->url = new Tx_ExtBibsonomyCsl_Url(null, $settings["bib_custom_csl_source"]);
+            $this->url = new Url(null, $settings["bib_custom_csl_source"]);
         } else {
             //Builds Bibsonomy API URL using the flexform settings
-            $this->url = new Tx_ExtBibsonomyCsl_Url($settings);
+            $this->url = new Url($settings);
         }
                 
         //fetches the JSON string 
@@ -78,7 +81,7 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_PublicationRepository extends Tx_Extb
         $jsonHashMap = JsonUtils::jsonDecode($jsonString);
         
         if ($jsonHashMap == null) {
-            throw new Tx_ExtBibsonomyCsl_Domain_Exception_JsonDecodeException();
+            throw new \Academicpuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException();
         }
 
         $publications = array();
@@ -87,10 +90,10 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_PublicationRepository extends Tx_Extb
 
             try {
                 
-                $pub = $this->objectManager->create('Tx_ExtBibsonomyCsl_Domain_Model_Publication');
-            } catch (Tx_Extbase_Object_Exception_WrongScopeException $e) {
+                $pub = $this->objectManager->create('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Model\\Publication');
+            } catch (\TYPO3\CMS\Extbase\Object\Exception\WrongScopeException $e) {
 
-                $pub = new Tx_ExtBibsonomyCsl_Domain_Model_Publication();
+                $pub = new Publication();
             }
 
             $intraHash = substr($jsonObject->id, 0, 32);
@@ -101,7 +104,7 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_PublicationRepository extends Tx_Extb
             $pub->setTitle($jsonObject->title);
             
             if(is_array($jsonObject->author)) {
-                $pub->setAuthor(Tx_ExtBibsonomyCsl_Helper::concatAuthors($jsonObject->author));
+                $pub->setAuthor(Helper::concatAuthors($jsonObject->author));
             }
             
             $pub->setYear($jsonObject->issued->literal);
@@ -121,21 +124,21 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_PublicationRepository extends Tx_Extb
 
     /**
      * Fetches the JSON string after running the request with the given URL.
-     * @param Tx_ExtBibsonomyCsl_Url $url
+     * @param \Academicpuma\ExtBibsonomyCsl\Lib\Url $url
      * @return String jsonString
      */
-    public function getBibsonomyResponseBody(Tx_ExtBibsonomyCsl_Url $url) {
+    public function getBibsonomyResponseBody(Url $url) {
 
         //creates request object
-        $request = new Tx_ExtBibsonomyCsl_CurlHttpRequest($url);
+        $request = new CurlHttpRequest($url);
         
 
         //gets response object
         $response = $request->send();
         if ($response === false) {
-            throw new Tx_ExtBibsonomyCsl_Domain_Exception_HttpException(
-            "HTTP Error. Maybe this happens because the server connection is blocked by a firewall.\n"
-            . "Please contact your webmaster!", 14
+            throw new \Academicpuma\ExtBibsonomyCsl\Domain\Exception\HttpException(
+                "HTTP Error. Maybe this happens because the server connection is blocked by a firewall.\n"
+                . "Please contact your webmaster!", 14
             );
         }
         //returns body message of response
@@ -144,7 +147,7 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_PublicationRepository extends Tx_Extb
 
     /**
      * returns url
-     * @return Tx_ExtBibsonomyCsl_Url
+     * @return \Academicpuma\ExtBibsonomyCsl\Lib\Url
      */
     public function getUrl() {
         

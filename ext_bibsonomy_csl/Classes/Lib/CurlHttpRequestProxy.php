@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Lib;
 
 /* * *************************************************************
  *  Copyright notice
@@ -23,22 +24,18 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-require_once t3lib_extMgm::extPath('ext_bibsonomy_csl') . 'Classes/Lib/CurlHttpRequest.php';
-require_once t3lib_extMgm::extPath('ext_bibsonomy_csl') . 'Classes/Lib/DocumentUrl.php';
-require_once t3lib_extMgm::extPath('ext_bibsonomy_csl') . 'Classes/Lib/MimeTypeMapper.php';
-
 /**
  * Represents a HTTP proxy request. 
  * Dependency: cURL
  * @see http://php.net/book.curl.php
  * 
- * @uses Tx_ExtBibsonomyCsl_Url
+ * @uses \Academicpuma\ExtBibsonomyCsl\Lib\Url
  *
  * @package ext_bibsonomy_csl
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger
  */
-class Tx_ExtBibsonomyCsl_CurlHttpRequestProxy extends Tx_ExtBibsonomyCsl_CurlHttpRequest {
+class CurlHttpRequestProxy extends CurlHttpRequest {
 
     
     /**
@@ -46,23 +43,23 @@ class Tx_ExtBibsonomyCsl_CurlHttpRequestProxy extends Tx_ExtBibsonomyCsl_CurlHtt
      * 
      * @param Tx_ExtBibsonomyCsl_BibsonomyDocumentUrl $url 
      */
-    public function __construct(Tx_ExtBibsonomyCsl_DocumentUrl $url) {
+    public function __construct(DocumentUrl $url) {
         
         parent::__construct($url);
     }
     
     /**
      * Executes the an request with cURL.
-     * @return Tx_ExtBibsonomyCsl_CurlHttpResponse the response 
+     * @return \Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpResponse the response 
      */
     protected function curl() {
 
         $requestUrl = $this->url->getUrlWithoutAuth();
         
         if($this->url->getPreview() === false) {
-            $mime = Tx_ExtBibsonomyCsl_MimeTypeMapper::getMimeType($this->url->getFileName());
+            $mime = MimeTypeMapper::getMimeType($this->url->getFileName());
         } else {
-            $mime = Tx_ExtBibsonomyCsl_MimeTypeMapper::$contentTypeMap['jpg'];
+            $mime = MimeTypeMapper::$contentTypeMap['jpg'];
         }
 
         header("Content-Type: $mime");

@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Controller;
 
 /***************************************************************
  *  Copyright notice
@@ -24,13 +25,16 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/Helper.php';
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/PublicationTypeUtils.php';
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/Url.php';
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/BibTeXUtils.php';
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Lib/PublicationComparator.php';
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Domain/Exception/InvalidSortingTypeException.php';
+use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility as ExtensionManagementUtility;
 
+use \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet as CitationStylesheet;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AbstractException as AbstractException;
+
+use \Academicpuma\ExtBibsonomyCsl\Lib\Helper as Helper;
+use \Academicpuma\ExtBibsonomyCsl\Lib\Url as Url;
+
+use \Academicpuma\ExtBibsonomyCsl\Lib\PublicationComparator as PublicationComparator;
+use \Academicpuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils as PublicationTypeUtils;
 /**
  * Action Controller for frontend plugin 'Bibsonomy Publication List'.
  * Contains an action to assign a list of publications and a compare method 
@@ -41,7 +45,7 @@ require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . 'Classes/Domain/Except
  * @author Sebastian Böttger
  *
  */
-class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonomyCsl_Controller_AbstractActionController {
+class PublicationController extends \Academicpuma\ExtBibsonomyCsl\Controller\DefaultActionController {
 
     /**
      *
@@ -52,38 +56,39 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
     /**
      * publicationRepository
      *
-     * @var Tx_ExtBibsonomyCsl_Domain_Repository_PublicationRepository
+     * @var \Academicpuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository
      */
     protected $publicationRepository;
 
     /**
      * citationStylesheetRepository
      *
-     * @var Tx_ExtBibsonomyCsl_Domain_Repository_CitationStylesheetRepository
+     * @var \Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository
      */
     protected $citationStylesheetRepository;
     
     /**
      * injectPublicationRepository
      *
-     * @param Tx_ExtBibsonomyCsl_Domain_Repository_PublicationRepository $publicationRepository
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository $publicationRepository
      * @return void
      */
-    public function injectPublicationRepository(
-    Tx_ExtBibsonomyCsl_Domain_Repository_PublicationRepository $publicationRepository) {
+    public function injectPublicationRepository(\Academicpuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository $publicationRepository) {
 
         $this->publicationRepository = $publicationRepository;
     }
 
     /**
-     * @return void 
+     * 
      */
     public function initializeAction() {
         if ($this->publicationRepository == null) {
-            $this->publicationRepository = & t3lib_div::makeInstance('Tx_ExtBibsonomyCsl_Domain_Repository_PublicationRepository');
+            /** 
+             * @var \Academicpuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository
+             */
+            $this->publicationRepository = $this->objectManager->get('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Repository\\PublicationRepository');
+            
         }
-        
-
     }
 
     private function prepareTypeOrder() {
@@ -93,7 +98,7 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
             if (!empty($this->settings['bib_type_order'])) {
                 $this->userDefinedTypeOrder = explode(',', $this->settings['bib_type_order']);
             } else {
-                $this->userDefinedTypeOrder = Tx_ExtBibsonomyCsl_PublicationTypeUtils::$defaultTypeOrder;
+                $this->userDefinedTypeOrder = PublicationTypeUtils::$defaultTypeOrder;
             }
         }
     }
@@ -221,15 +226,16 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
     
     private function getCitationStylesheet() {
         
-        if (trim($this->settings["bib_ownstylesheet"]) == "") {
+        if (empty($this->settings["bib_ownstylesheet"])) {
 
-            $this->citationStylesheetRepository = & t3lib_div::makeInstance('Tx_ExtBibsonomyCsl_Domain_Repository_CitationStylesheetRepository');
+            //$this->citationStylesheetRepository = GeneralUtility::makeInstance('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
+            $this->citationStylesheetRepository = $this->objectManager->get('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
             $stylesheetId = $this->settings['bib_stylesheet'];
             $citationStylesheet = $this->citationStylesheetRepository->findById($stylesheetId);
             
         } else {
 
-            $citationStylesheet = Tx_ExtBibsonomyCsl_Helper::createStylesheetObject($this->settings['bib_ownstylesheet']);
+            $citationStylesheet = Helper::createStylesheetObject($this->settings['bib_ownstylesheet']);
         }
         
         return $citationStylesheet;
@@ -253,16 +259,16 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
         
         $components['query'] = http_build_query($qry);
         
-        return Tx_ExtBibsonomyCsl_Url::initInstanceWithComponents($components);
+        return Url::initInstanceWithComponents($components);
     }
     
     /**
      * 
      * @param array $publications
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet $citationStylesheet
+     * @param Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $citationStylesheet
      * @param string $listHash
      */
-    private function viewAssignments($publications, $citationStylesheet, $listHash) {
+    private function viewAssignments($publications, CitationStylesheet $citationStylesheet, $listHash) {
         
         $this->view->assign('settings', $this->settings);
         
@@ -294,18 +300,18 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
         $this->view->assign('listHash', $listHash);
         $this->view->assign('citationStylesheet', $citationStylesheet);
         $this->view->assign('host', $this->settings['bib_server']);
-        $this->view->assign('extpath', t3lib_extMgm::siteRelPath($this->request->getControllerExtensionKey()));
+        $this->view->assign('extpath', ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()));
     }
     
     private function addAdditionalHeaderData() {
         
-        $this->response->addAdditionalHeaderData('<script type="text/javascript">loadingImg = "'.t3lib_extMgm::siteRelPath($this->request->getControllerExtensionKey()) .'Resources/Public/Icons/loading.gif";</script>');
+        $this->response->addAdditionalHeaderData('<script type="text/javascript">loadingImg = "'.ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) .'Resources/Public/Icons/loading.gif";</script>');
         
-        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . t3lib_extMgm::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tx_extbibsonomycsl.js" /></script>');
-        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . t3lib_extMgm::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tooltip.js" /></script>');
+        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tx_extbibsonomycsl.js" /></script>');
+        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tooltip.js" /></script>');
         
         //appending style in html head
-        $this->response->addAdditionalHeaderData('<link type="text/css" rel="stylesheet" href="' . t3lib_extMgm::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Styles/tx_extbibsonomycsl.css" />');
+        $this->response->addAdditionalHeaderData('<link type="text/css" rel="stylesheet" href="' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Styles/tx_extbibsonomycsl.css" />');
 
         //appending custom style in html head
         $this->response->addAdditionalHeaderData('<style type="text/css">' . "\n" . $this->settings['bib_css_attribute_for_list_item'] . "\n" . '</style>');
@@ -365,7 +371,7 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
             $url = $this->buildExportUrl($userName, $intraHash, 'bibtex');
             $bibtex = $this->publicationRepository->getBibsonomyResponseBody($url);
             
-        } catch(Tx_ExtBibsonomyCsl_Domain_Exception_AbstractException $e) {
+        } catch(AbstractException $e) {
             
             $e->debug();
         }
@@ -386,7 +392,7 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
             $url = $this->buildExportUrl($userName, $intraHash, 'endnote');
             $endnote = $this->publicationRepository->getBibsonomyResponseBody($url);
             
-        } catch(Tx_ExtBibsonomyCsl_Domain_Exception_AbstractException $e) {
+        } catch(AbstractException $e) {
             
             $e->debug();
         }

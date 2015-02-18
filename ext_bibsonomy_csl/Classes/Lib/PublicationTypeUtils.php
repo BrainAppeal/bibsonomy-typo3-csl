@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Lib;
 
 /*
  * Copyright (C) 2014 Sebastian Böttger <boettger@cs.uni-kassel.de>
@@ -20,7 +21,7 @@
 /**
  * 08.03.2014 
  * 
- * Description of Tx_ExtBibsonomyCsl_PublicationTypeUtils:
+ * Description of PublicationTypeUtils:
  * 
  * - Mapping for Entrytype (BibTeX) <=> Type (CSL)
  * - Default order for csl types
@@ -28,7 +29,7 @@
  * @package ext_bibsonomy_csl
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de> 
  */
-class Tx_ExtBibsonomyCsl_PublicationTypeUtils {
+class PublicationTypeUtils {
     
     /**
      * disable constructor

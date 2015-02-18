@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Lib;
 
 /* * *************************************************************
  *  Copyright notice
@@ -23,6 +24,8 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+use \TYPO3\CMS\Core\Utility\GeneralUtility as GeneralUtility;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException as InvalidStylesheetException;
 /**
  * Helper Class
  *
@@ -30,14 +33,14 @@
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger
  */
-class Tx_ExtBibsonomyCsl_Helper {
+class Helper {
 
     /**
      * creates list of citation stylesheet items for the flexform in frontend 
      * plugin.
      * 
-     * @param type $config
-     * @return type 
+     * @param array $config
+     * @return array 
      */
     public function user_getLayouts($config) {
 
@@ -48,18 +51,11 @@ class Tx_ExtBibsonomyCsl_Helper {
                 'id,title', 'tx_extbibsonomycsl_domain_model_citationstylesheet', '(`cruser_id` = 1 OR `cruser_id` = ' . $userid . ' OR `pid` = 0) AND `deleted` = 0', '', 'title', '');
         $i = 0;
 
-        //is using mysqli interface instead of mysql
-        if (is_object($result) && $result instanceof mysqli_result) {
-
-            while ($row = $result->fetch_row()) {
-                $config['items'][$i++] = array($row[1], $row[0]);
-            }
-            $result->close();
-        } else {
-            while ($row = mysql_fetch_array($result)) {
-                $config['items'][$i++] = array($row['title'], $row['id']);
-            }
+        while ($row = $result->fetch_row()) {
+            $config['items'][$i++] = array($row[1], $row[0]);
         }
+        $result->close();
+
         return $config;
     }
     
@@ -70,20 +66,20 @@ class Tx_ExtBibsonomyCsl_Helper {
      * 
      * @param string $xmlSource
      * @param integer $pid
-     * @return Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet 
+     * @return \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet 
      */
-    public static function createStylesheetObject($xmlSource, $pid) {
+    public static function createStylesheetObject($xmlSource, $pid = 0) {
 
-        $xml = new DOMDocument();
+        $xml = new \DOMDocument();
         $xml->loadXML($xmlSource);
         $title = $xml->getElementsByTagName("title")->item(0)->nodeValue;
         $id = $xml->getElementsByTagName("id")->item(0)->nodeValue;
 
         if ($title == "" || $id == "") {
-            throw new Tx_ExtBibsonomyCsl_Domain_Exception_InvalidStylesheetException();
+            throw new InvalidStylesheetException();
         }
 
-        $stylesheet = t3lib_div::makeInstance('Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet');
+        $stylesheet = GeneralUtility::makeInstance('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Model\\CitationStylesheet');
         $stylesheet->setTitle($title);
         $stylesheet->setId($id);
         $stylesheet->setXmlSource($xmlSource);
@@ -163,5 +159,3 @@ class Tx_ExtBibsonomyCsl_Helper {
     }
 
 }
-
-?>

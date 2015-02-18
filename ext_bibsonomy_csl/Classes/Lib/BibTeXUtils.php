@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Lib;
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -7,13 +8,13 @@
  */
 
 /**
- * Description of BibTeXConverter
+ * Description of BibTeXUtils
  *
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
 class BibTeXUtils {
     
-    static $fields = array(
+    public static $fields = array(
         "address",
         "annote",
         "author",

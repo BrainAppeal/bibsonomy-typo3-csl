@@ -11,7 +11,7 @@
  ***************************************************************/
 
 $EM_CONF[$_EXTKEY] = array(
-	'title' => 'BibSonomy/PUMA CSL',
+	'title' => 'PUMA/BibSonomy CSL',
 	'description' => 'Add a list of publications and tag clouds from BibSonomy or PUMA to your TYPO3 pages. Style your publication lists using CSL stylesheets (http://citationstyles.org).',
 	'category' => 'plugin',
 	'author' => 'Sebastian Böttger',
@@ -32,7 +32,7 @@ $EM_CONF[$_EXTKEY] = array(
 		'depends' => array(
 			'extbase' => '1.3',
 			'fluid' => '1.3',
-			'typo3' => '4.5.0-6.1.99',
+			'typo3' => '6.2.0-6.2.99',
 		),
 		'conflicts' => array(
 		),

@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Controller;
 
 /***************************************************************
  *  Copyright notice
@@ -23,9 +24,12 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/Url.php";
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/CurlHttpRequest.php";
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/CurlHttpResponse.php";
+use \TYPO3\CMS\Core\Utility\GeneralUtility as GeneralUtility;
+use \Academicpuma\ExtBibsonomyCsl\Lib\Helper as Helper;
+use \Academicpuma\ExtBibsonomyCsl\Lib\Url as Url;
+use \Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpRequest as CurlHttpRequest;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet as CitationStylesheet;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository as CitationStylesheetRepository;
 
 /**
  * Controller for backend actions
@@ -34,7 +38,7 @@ require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/CurlHttpR
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger
  */
-class Tx_ExtBibsonomyCsl_Controller_BackendController extends Tx_ExtBibsonomyCsl_Controller_AbstractActionController {
+class BackendController extends DefaultActionController {
 
     protected $pageId;
 
@@ -42,17 +46,16 @@ class Tx_ExtBibsonomyCsl_Controller_BackendController extends Tx_ExtBibsonomyCsl
      * json formatted data for rendering an example
      */
 
-    const EXAMPLE_CITE = '{"DOI":"","ISBN":"","URL":"","abstract":"",
-        "author":[{"family":"Einstein","given":"Albert"},{"family":"Grossmann",
-        "given":"Marcel"}],"citation-label":"Einstein1913","collection-title":"",
-        "container-title":"","editor":[],"event-place":"",
-        "id":"76b6a8740eec04a155f846436c8fb2a9marco.giovanell",
-        "issued":{"date-parts":[["1913"]],"literal":"1913"},"note":"CPAE 4, 13","page":"225-244, 245-261","publisher":"","title":"Entwurf einer verallgemeinerten Relativitätstheorie und eine Theorie\n\tder Gravitation. I. Physikalischer Teil von A. Einstein II. Mathematischer\n\tTeil von M. Grossmann","volume":"62"}';
+    public static $examplePubs = array(
+        '{"DOI":"","ISBN":"","URL":"","abstract":"","author":[{"family":"Heisenberg","given":"Werner"}],"citation-label":"heisenberg1985quantentheoretische","container-title":"Original Scientific Papers Wissenschaftliche Originalarbeiten","documents":[],"edition":"","editor":[],"event-place":"","id":"f61f868916df2dedc6444af6bc65433eseboettg","issue":"","issued":{"date-parts":[["1985"]],"literal":"1985"},"note":"","number":"","number-of-pages":"382--396","page":"382--396","page-first":"382--396","publisher":"Springer","publisher-place":"","title":"Über quantentheoretische Umdeutung kinematischer und mechanischer Beziehungen","type":"chapter","volume":""}',
+        '{"DOI":"","ISBN":"","URL":"","abstract":"","author":[{"family":"Habermas","given":"Jürgen"},{"family":"Luhmann","given":"Niklas"}],"citation-label":"habermas1971theorie","container-title":"","documents":[],"edition":"","editor":[],"event-place":"","id":"e57618e9ec4529a20cf77e932698b02bseboettg","issue":"","issued":{"date-parts":[["1971"]],"literal":"1971"},"note":"","number":"","page":"","publisher":"Suhrkamp","publisher-place":"","title":"Theorie der Gesellschaft oder Sozialtechnologie","type":"book","volume":"1"}',
+        '{"DOI":"","ISBN":"","URL":"","abstract":"","author":[{"family":"Page","given":"Lawrence"},{"family":"Brin","given":"Sergey"},{"family":"Motwani","given":"Rajeev"},{"family":"Winograd","given":"Terry"}],"citation-label":"page1999pagerank","container-title":"","documents":[],"edition":"","editor":[],"event-place":"","id":"4ea699c23cf83d0ddfe6832c93745f46seboettg","issue":"","issued":{"date-parts":[["1999"]],"literal":"1999"},"note":"","number":"","page":"","publisher":"Stanford InfoLab","publisher-place":"","title":"The PageRank citation ranking: Bringing order to the web.","type":"article-journal","volume":""}'
+    );
 
     /**
      * Repository for Citation Stylesheets
      * 
-     * @var Tx_ExtBibsonomyCsl_Domain_Repository_CitationStylesheetRepository 
+     * @var \Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository $citationStylesheetRepository;
      */
     protected $citationStylesheetRepository;
 
@@ -60,18 +63,19 @@ class Tx_ExtBibsonomyCsl_Controller_BackendController extends Tx_ExtBibsonomyCsl
      * @return void 
      */
     protected function initializeAction() {
-        $this->citationStylesheetRepository = & t3lib_div::makeInstance('Tx_ExtBibsonomyCsl_Domain_Repository_CitationStylesheetRepository');
-        $this->pageId = intval(t3lib_div::_GP('id'));
+        
+        $this->citationStylesheetRepository =& $this->objectManager->get('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
+        
+        $this->pageId = intval(GeneralUtility::_GP('id'));
     }
 
     /**
      * injectCitationStylesheetRepository
      *
-     * @param Tx_ExtBibsonomyCsl_Domain_Repository_CitationStylesheetRepository $citationStylesheetRepository
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository $citationStylesheetRepository
      * @return void
      */
-    public function injectCitationStylesheetRepository(
-    Tx_ExtBibsonomyCsl_Domain_Repository_CitationStylesheetRepository $citationStylesheetRepository) {
+    public function injectCitationStylesheetRepository(CitationStylesheetRepository $citationStylesheetRepository) {
         $this->citationStylesheetRepository = $citationStylesheetRepository;
     }
 
@@ -83,15 +87,14 @@ class Tx_ExtBibsonomyCsl_Controller_BackendController extends Tx_ExtBibsonomyCsl
 
         $result = $this->citationStylesheetRepository->findAll();
         $this->view->assign('styles', $result);
-        $this->view->assign('example', self::EXAMPLE_CITE);
+        $this->view->assign('examples', self::$examplePubs);
     }
 
     /**
      *
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet $stylesheet 
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
      */
-    public function newAction(
-    Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet $stylesheet = null) {
+    public function newAction(CitationStylesheet $stylesheet = null) {
 
         $this->view->assign('stylesheet', $stylesheet);
     }
@@ -103,11 +106,11 @@ class Tx_ExtBibsonomyCsl_Controller_BackendController extends Tx_ExtBibsonomyCsl
      */
     public function createAction($xmlSource) {
 
-        $stylesheet = Tx_ExtBibsonomyCsl_Helper::createStylesheetObject($xmlSource, $this->pageId);
+        $stylesheet = Helper::createStylesheetObject($xmlSource, $this->pageId);
 
         $this->citationStylesheetRepository->add($stylesheet);
 
-        $this->flashMessageContainer->add('New style sheet "' . $stylesheet->getTitle() . '" successfully added.');
+        $this->flashMessageContainer->add('New style sheet "' . $stylesheet->getTitle() . '" has been added.');
         $this->view->assign("stylesheet", $stylesheet);
     }
 
@@ -118,61 +121,56 @@ class Tx_ExtBibsonomyCsl_Controller_BackendController extends Tx_ExtBibsonomyCsl
      */
     public function importAction($url) {
 
-        $biburl = new Tx_ExtBibsonomyCsl_Url(null, $url);
-        $request = new Tx_ExtBibsonomyCsl_CurlHttpRequest($biburl);
+        $biburl = new Url(null, $url);
+        $request = new CurlHttpRequest($biburl);
 
         $xmlSource = $request->send()->getBody();
-        $stylesheet = Tx_ExtBibsonomyCsl_Helper::createStylesheetObject($xmlSource, $this->pageId);
+        $stylesheet = Helper::createStylesheetObject($xmlSource, $this->pageId);
 
         $this->citationStylesheetRepository->add($stylesheet);
-        $this->flashMessageContainer->add('New style sheet "' . $stylesheet->getTitle() . '" successfully imported.');
+        $this->flashMessageContainer->add('New stylesheet "' . $stylesheet->getTitle() . '" has been imported.');
         $this->view->assign("stylesheet", $stylesheet);
     }
 
     /**
      * @todo implement when needed
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet $stylesheet 
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
      * @return void
      */
-    public function editAction(
-    Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet $stylesheet) {
-        
+    public function editAction(CitationStylesheet $stylesheet) {
+        //TODO: implement
     }
 
     /**
      * @todo implement when needed
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet $stylesheet 
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
      * @return void
      */
-    public function updateAction(
-    Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet $stylesheet) {
-        
+    public function updateAction(CitationStylesheet $stylesheet) {
+        //TODO: implement
     }
 
     /**
      * deletes the given stylesheet
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet $stylesheet 
+     * @param Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
      * @return void
      */
-    public function deleteAction(
-    Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet $stylesheet) {
+    public function deleteAction(CitationStylesheet $stylesheet) {
 
         $this->citationStylesheetRepository->remove($stylesheet);
-        $this->flashMessageContainer->add('The style "' . $stylesheet->getTitle() . '" was removed.');
+        $this->flashMessageContainer->add('The stylesheet "' . $stylesheet->getTitle() . '" has been removed.');
         $this->redirect('list');
     }
 
     public function uploadAction() {
         $fileName = "";
         if ($_FILES['tx_extbibsonomycsl_web_extbibsonomycslcslstyles']) {
-
-            $basicFileFunctions = t3lib_div::makeInstance('t3lib_basicFileFunctions');
-
-            $fileName = $basicFileFunctions->getUniqueName(
-                    $_FILES['tx_extbibsonomycsl_web_extbibsonomycslcslstyles']['name']['file'], t3lib_div::getFileAbsFileName('uploads/'), 1
+            $fileUtility = $this->objectManager->get('\\TYPO3\\CMS\\Core\\Utility\\File\\BasicFileUtility');
+            $fileName = $fileUtility->getUniqueName(
+                $_FILES['tx_extbibsonomycsl_web_extbibsonomycslcslstyles']['name']['file'], GeneralUtility::getFileAbsFileName('uploads/'), 1
             );
-
-            t3lib_div::upload_copy_move(
+            
+            GeneralUtility::upload_copy_move(
                     $_FILES['tx_extbibsonomycsl_web_extbibsonomycslcslstyles']['tmp_name']['file'], $fileName
             );
             
@@ -181,14 +179,12 @@ class Tx_ExtBibsonomyCsl_Controller_BackendController extends Tx_ExtBibsonomyCsl
             throw new Tx_Extbase_Exception("Upload failed!");
         }
 
-        $xmlSource = Tx_ExtBibsonomyCsl_Helper::getDataFromCSLFile($fileName);
+        $xmlSource = Helper::getDataFromCSLFile($fileName);
 
-
-
-        $stylesheet = Tx_ExtBibsonomyCsl_Helper::createStylesheetObject($xmlSource, $this->pageId);
+        $stylesheet = Helper::createStylesheetObject($xmlSource, $this->pageId);
 
         $this->citationStylesheetRepository->add($stylesheet);
-        $this->flashMessageContainer->add('New style sheet "' . $stylesheet->getTitle() . '" successfully uploaded.');
+        $this->flashMessageContainer->add('New stylesheet "' . $stylesheet->getTitle() . '" has been added.');
         $this->view->assign("stylesheet", $stylesheet);
     }
 
@@ -205,4 +201,3 @@ class Tx_ExtBibsonomyCsl_Controller_BackendController extends Tx_ExtBibsonomyCsl
 
 }
 
-?>

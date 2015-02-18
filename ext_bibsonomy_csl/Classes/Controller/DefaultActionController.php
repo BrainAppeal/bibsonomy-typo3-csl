@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Controller;
 
 /***************************************************************
  *  Copyright notice
@@ -23,31 +24,33 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
+use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility as ExtensionManagementUtility;
+
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AbstractException as AbstractException;
+
 /**
  * Abstract Action Controller to handle errors/exceptions by using custom view
  * to display errors.
- * 
- * @see http://www.mittwald.de/typo3-dokumentation/
  * 
  * @package ext_bibsonomy_csl
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * 
  */
-class Tx_ExtBibsonomyCsl_Controller_AbstractActionController extends Tx_Extbase_MVC_Controller_ActionController {
+class DefaultActionController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController {
 
     /**
      * Custom error view
      * 
-     * @param Tx_ExtBibsonomyCsl_Domain_Exception_AbstractException $e 
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AbstractException $e 
      */
-    protected function handleError(Tx_ExtBibsonomyCsl_Domain_Exception_AbstractException $e) {
+    protected function handleError(AbstractException $e) {
 
         $controllerContext = $this->buildControllerContext();
         $controllerContext->getRequest()->setControllerName('Default');
         $controllerContext->getRequest()->setControllerActionName('error');
         $this->view->setControllerContext($controllerContext);
-
         $content = $this->view->assign('exception', $e)->render('error');
+        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tx_extbibsonomycsl.js" /></script>');
         $this->response->appendContent($content);
     }
 
@@ -57,11 +60,9 @@ class Tx_ExtBibsonomyCsl_Controller_AbstractActionController extends Tx_Extbase_
     protected function callActionMethod() {
         try {
             parent::callActionMethod();
-        } catch (Tx_ExtBibsonomyCsl_Domain_Exception_AbstractException $e) {
+        } catch (AbstractException $e) {
             $this->handleError($e);
         }
     }
 
 }
-
-?>

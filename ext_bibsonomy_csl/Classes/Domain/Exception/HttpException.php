@@ -1,11 +1,7 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Domain\Exception;
 
-/*                                                                      *
- *  COPYRIGHT NOTICE                                                    *
- *                                                                      *
- *  (c) 2010 Martin Helmich <m.helmich@mittwald.de>                     *
- *           Mittwald CM Service GmbH & Co KG                           *
- *           All rights reserved                                        *
+/*                                                                      *                                       *
  *                                                                      *
  *  This script is part of the TYPO3 project. The TYPO3 project is      *
  *  free software; you can redistribute it and/or modify                *
@@ -29,8 +25,7 @@
  * 
  * @author Sebastian Böttger
  */
-class Tx_ExtBibsonomyCsl_Domain_Exception_HttpException 
-            extends Tx_ExtBibsonomyCsl_Domain_Exception_AbstractException {
+class HttpException extends AbstractException {
     
     /**
      *

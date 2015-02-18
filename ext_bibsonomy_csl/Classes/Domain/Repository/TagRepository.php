@@ -1,4 +1,5 @@
 <?php
+namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
 
 /* * *************************************************************
  *  Copyright notice
@@ -23,10 +24,14 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/Url.php";
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/CurlHttpRequest.php";
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/CurlHttpResponse.php";
+use \TYPO3\CMS\Extbase\Persistence\Repository as Repository;
+use \TYPO3\CMS\Extbase\Object\Exception\WrongScopeException as WrongScopeException;
 
+use \Academicpuma\ExtBibsonomyCsl\Lib\Url as Url;
+use \Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpRequest as CurlHttpRequest;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\HttpException as HttpException;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException as JsonDecodeException;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException as AuthenticationException;
 /**
  *
  *
@@ -35,7 +40,7 @@ require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/CurlHttpR
  * @author Sebastian Böttger
  * 
  */
-class Tx_ExtBibsonomyCsl_Domain_Repository_TagRepository extends Tx_Extbase_Persistence_Repository {
+class TagRepository extends Repository {
 
     /**
      *
@@ -48,7 +53,7 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_TagRepository extends Tx_Extbase_Pers
      * front-end plugin.
      * 
      * @param array $settings
-     * @return array<Tx_ExtBibsonomyCsl_Domain_Model_Publication>
+     * @return array<\Academicpuma\ExtBibsonomyCsl\Domain\Model\Tag>
      */
     public function fetchTags($settings) {
 
@@ -80,7 +85,7 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_TagRepository extends Tx_Extbase_Pers
         if (!empty($settings["bib_tag_content_value"])) {
             $qry[$settings["bib_tag_content_key"]] = $settings["bib_tag_content_value"];
         } else {
-            throw new Tx_ExtBibsonomyCsl_Domain_Exception_HttpException("Inaccurate API request: missing user name in API request.", 13);
+            throw new HttpException("Inaccurate API request: missing user name in API request.", 13);
         }
 
         $qry["end"] = $settings["bib_tag_maxcount"];
@@ -89,20 +94,26 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_TagRepository extends Tx_Extbase_Pers
 
         $components["query"] = http_build_query($qry);
 
-        $url = Tx_ExtBibsonomyCsl_Url::initInstanceWithComponents($components);
+        $url = Url::initInstanceWithComponents($components);
         //fetches the JSON string
         try {
             $jsonString = $this->getBibsonomyJsonString($url);
-        } catch(Tx_ExtBibsonomyCsl_AbstractException $e) {
+        } catch(AbstractException $e) {
             throw $e;
         }
         //builds json object
         $tags_summit = json_decode($jsonString);
 
         if ($tags_summit == null) {
-            throw new Tx_ExtBibsonomyCsl_Domain_Exception_JsonDecodeException("No valid JSON string to render tag cloud.");
+            throw new JsonDecodeException("No valid JSON string to render tag cloud.");
         }
 
+        if ($tags_summit->error) {
+            if (strpos($tags_summit->error, 'Authentication failure') !== false) {
+                throw new AuthenticationException();
+            }
+        }
+        
         $tags = array();
         $taglist = $tags_summit->tags->tag;
         
@@ -115,9 +126,9 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_TagRepository extends Tx_Extbase_Pers
             if( ! in_array($jsonObject->name, $blacklist)) {
                 
                 try {
-                    $tag = $this->objectManager->create('Tx_ExtBibsonomyCsl_Domain_Model_Tag');
-                } catch (Tx_Extbase_Object_Exception_WrongScopeException $e) {
-                    $tag = new Tx_ExtBibsonomyCsl_Domain_Model_Tag();
+                    $tag = $this->objectManager->create('Academicpuma\\ExtBibsonomyCsl\\Domain\\Model\\Tag');
+                } catch (WrongScopeException $e) {
+                    $tag = new Tag();
                 }
                 
                 $tag->setHref($jsonObject->href);
@@ -141,13 +152,13 @@ class Tx_ExtBibsonomyCsl_Domain_Repository_TagRepository extends Tx_Extbase_Pers
     protected function getBibsonomyJsonString($url) {
 
         //creates request object
-        $request = new Tx_ExtBibsonomyCsl_CurlHttpRequest($url);
+        $request = new CurlHttpRequest($url);
 
         //gets response object
         $response = $request->send();
 
         if ($response === false) {
-            throw new Tx_ExtBibsonomyCsl_Domain_Exception_HttpException(
+            throw new HttpException(
             "HTTP Error. Maybe this happens because the server connection is blocked by a firewall.\n"
             . "Please contact your webmaster!", 14
             );

@@ -143,4 +143,3 @@ $TCA['tx_extbibsonomycsl_domain_model_document'] = array(
 	),
 );
 
-?>
