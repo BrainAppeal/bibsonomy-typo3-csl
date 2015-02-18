@@ -25,7 +25,7 @@ namespace Academicpuma\ExtBibsonomyCsl\Lib;
  * ************************************************************* */
 
 use \TYPO3\CMS\Core\Utility\GeneralUtility as GeneralUtility;
-
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException as InvalidStylesheetException;
 /**
  * Helper Class
  *
