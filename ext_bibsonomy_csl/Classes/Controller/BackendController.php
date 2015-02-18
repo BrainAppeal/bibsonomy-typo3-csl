@@ -29,6 +29,7 @@ use \Academicpuma\ExtBibsonomyCsl\Lib\Helper as Helper;
 use \Academicpuma\ExtBibsonomyCsl\Lib\Url as Url;
 use \Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpRequest as CurlHttpRequest;
 use \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet as CitationStylesheet;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository as CitationStylesheetRepository;
 
 /**
  * Controller for backend actions
