@@ -1,7 +1,7 @@
-BibSonomy CSL
+BibSonomy/PUMA CSL
 =============
 
-[BibSonomy CSL](http://typo3.org/extensions/repository/view/ext_bibsonomy_csl) is a TYPO3 extension to include publication lists from the social bookmarking and publication sharing systems [BibSonomy](http://www.bibsonomy.org), (academic) [PUMA](http://www.academic-puma.de) or from other sources. 
+[BibSonomy/PUMA CSL](http://typo3.org/extensions/repository/view/ext_bibsonomy_csl) is a TYPO3 extension to include publication lists from the social bookmarking and publication sharing systems [BibSonomy](http://www.bibsonomy.org), (academic) [PUMA](http://www.academic-puma.de) or from other sources. 
 
 Features
 --------
@@ -23,6 +23,20 @@ Before starting development of ext_bibsonomy_csl it is recommended to study the 
 
 Change log
 ----------
+
+### Version 1.4.1 ###
+
+* Restored backwards compatibility for using stored plugin settings of extension version 1.3.1.
+
+### Version 1.4.0 ###
+
+1. Improvements in CSL processor "citeproc-php" for rendering CSL. Have a look at the [citeproc-php repo](https://bitbucket.org/seboettg/citeproc-php/issues?&milestone=1.0.0-beta)
+1. Enhanced grouping options: No confusing use of the terms "Sorting" and "Ordering" in the plugin settings. Now there are one field for grouping and one field for sorting
+1. It is possible to group your publications by year (ascending and descending) and by publication type. In addition you can sort your publications within this group by author, title and year (ascending and descending).
+1. HTML tags in abstract will be removed
+1. Missing headline "Article journal" will be displayed when you group your publications by type 
+1. Fixed wrong mime type for preview images. Therefore, thumbnails were not displayed in Safari.
+1. Removed typos in plugin setting forms
 
 ### Version 1.3.1 ###
 

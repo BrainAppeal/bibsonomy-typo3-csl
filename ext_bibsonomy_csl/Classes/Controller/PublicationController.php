@@ -120,24 +120,65 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
      */
     private function prepareGrouping(array &$publications) {
         
-        switch($this->settings['bib_grouping']) {
-            case 'type':
+        //backward compatibility 
+        if ( ! is_numeric($this->settings['bib_grouping'])) {
+        
+            switch ($this->settings['bib_grouping']) {
+                case 'type':
+                    $this->prepareTypeOrder();
+                    //presorting type
+                    $comparator = new PublicationComparator('type', null, $this->userDefinedTypeOrder);
+                    usort($publications, array($comparator, "cmp"));
+                    $this->filterPublicationsByType($publications);
+                    break;
+                case 'year_asc': //pre-sorting (asc) for year grouping
+                    $comparator = new PublicationComparator('year', PublicationComparator::ORDER_ASC);
+                    usort($publications, array($comparator, 'cmp'));
+                    $this->transformToYearGroupedArray($publications);
+                    break;
+                case 'year_desc': //pre-sorting (desc) for year grouping
+                default:
+                    $comparator = new PublicationComparator('year', PublicationComparator::ORDER_DESC);
+                    usort($publications, array($comparator, 'cmp'));
+                    $this->transformToYearGroupedArray($publications);
+            }
+        } else { //transform old setting style to new setting style
+            if ($this->settings['bib_sorting'] === 'type') {
                 $this->prepareTypeOrder();
                 //presorting type
                 $comparator = new PublicationComparator('type', null, $this->userDefinedTypeOrder);
                 usort($publications, array($comparator, "cmp"));
                 $this->filterPublicationsByType($publications);
-                break;
-            case 'year_asc': //pre-sorting (asc) for year grouping
-                $comparator = new PublicationComparator('year', PublicationComparator::ORDER_ASC);
-                usort($publications, array($comparator, 'cmp'));
-                $this->transformToYearGroupedArray($publications);
-                break;
-            case 'year_desc': //pre-sorting (desc) for year grouping
-            default:
-                $comparator = new PublicationComparator('year', PublicationComparator::ORDER_DESC);
-                usort($publications, array($comparator, 'cmp'));
-                $this->transformToYearGroupedArray($publications);
+            } else if ($this->settings['bib_sorting'] === 'year') {
+                
+                if ($this->settings['bib_sorting_order'] === 'asc') {
+                    $comparator = new PublicationComparator('year', PublicationComparator::ORDER_ASC);
+                    usort($publications, array($comparator, 'cmp'));
+                } else {
+                    $comparator = new PublicationComparator('year', PublicationComparator::ORDER_DESC);
+                    usort($publications, array($comparator, 'cmp'));
+                }
+                
+                if($this->settings['bib_grouping']) {
+                    $this->transformToYearGroupedArray($publications);
+                } else {
+                    $sublist = array();
+                    $sublist[] = $publications; //create pseudo group
+                    $publications = $sublist;
+                }
+            } else { //author and title
+                if ($this->settings['bib_sorting_order'] === 'asc') {
+                    $comparator = new PublicationComparator($this->settings['bib_sorting'], PublicationComparator::ORDER_ASC);
+                    usort($publications, array($comparator, 'cmp'));
+                } else {
+                    $comparator = new PublicationComparator($this->settings['bib_sorting'], PublicationComparator::ORDER_DESC);
+                    usort($publications, array($comparator, 'cmp'));
+                }
+                $sublist = array();
+                $sublist[] = $publications; //create pseudo group
+                $publications = $sublist;
+            }
+            
         }
     }
     
@@ -148,14 +189,16 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
      */
     private function transformToYearGroupedArray(array &$publications) {
         $pubs = array();
-        $year = $publications[0]->getYear();
-        foreach($publications as $pub) {
-            if($pub->getYear() !== $year) {
-                $year = $pub->getYear();
+        if(!empty($publications)) {
+            $year = $publications[0]->getYear();
+            foreach($publications as $pub) {
+                if($pub->getYear() !== $year) {
+                    $year = $pub->getYear();
+                }
+                $pubs[$year][] = $pub;
             }
-            $pubs[$year][] = $pub;
+            $publications = $pubs;
         }
-        $publications = $pubs;
     }
     
     /**
@@ -230,7 +273,18 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
         $this->view->assign('linkDocument', strpos($this->settings['bib_link_doc'], 'link') !== false);
         $this->view->assign('thumbDocument', strpos($this->settings['bib_link_doc'], 'thumb') !== false);
         
-        $this->view->assign('grouping', $this->settings['bib_grouping']);
+        $sr = $this->settings['bib_sorting'];
+        $gr = $this->settings['bib_grouping'];
+        
+        if( ! is_numeric($gr)) {
+            $this->view->assign('grouping', $this->settings['bib_grouping']);
+        } else if ( ($gr == 1 || $sr === 'type') ) {
+            $this->view->assign('oldGrouping', 1);
+            
+            if($sr != 'title' && $sr != 'author') {
+                $this->view->assign('oldGroupingType', $sr);
+            }
+        }
         
         $this->view->assign(
             'displayJumpLabels', ($this->settings['bib_display_anchors'] && $this->settings['bib_grouping'])
@@ -286,7 +340,7 @@ class Tx_ExtBibsonomyCsl_Controller_PublicationController extends Tx_ExtBibsonom
                 $publications[$group] = $sublist;
             }
             
-        } else if($this->settings['bib_grouping'] === 'none'){
+        } else {
             usort($publications, array($sorter, "cmp"));
             $sublist = array();
             $sublist[] = $publications; //create pseudo group
