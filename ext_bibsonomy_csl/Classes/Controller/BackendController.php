@@ -46,12 +46,11 @@ class BackendController extends DefaultActionController {
      * json formatted data for rendering an example
      */
 
-    const EXAMPLE_CITE = '{"DOI":"","ISBN":"","URL":"","abstract":"",
-        "author":[{"family":"Einstein","given":"Albert"},{"family":"Grossmann",
-        "given":"Marcel"}],"citation-label":"Einstein1913","collection-title":"",
-        "container-title":"","editor":[],"event-place":"",
-        "id":"76b6a8740eec04a155f846436c8fb2a9marco.giovanell",
-        "issued":{"date-parts":[["1913"]],"literal":"1913"},"note":"CPAE 4, 13","page":"225-244, 245-261","publisher":"","title":"Entwurf einer verallgemeinerten Relativitätstheorie und eine Theorie\n\tder Gravitation. I. Physikalischer Teil von A. Einstein II. Mathematischer\n\tTeil von M. Grossmann","volume":"62"}';
+    public static $examplePubs = array(
+        '{"DOI":"","ISBN":"","URL":"","abstract":"","author":[{"family":"Heisenberg","given":"Werner"}],"citation-label":"heisenberg1985quantentheoretische","container-title":"Original Scientific Papers Wissenschaftliche Originalarbeiten","documents":[],"edition":"","editor":[],"event-place":"","id":"f61f868916df2dedc6444af6bc65433eseboettg","issue":"","issued":{"date-parts":[["1985"]],"literal":"1985"},"note":"","number":"","number-of-pages":"382--396","page":"382--396","page-first":"382--396","publisher":"Springer","publisher-place":"","title":"Über quantentheoretische Umdeutung kinematischer und mechanischer Beziehungen","type":"chapter","volume":""}',
+        '{"DOI":"","ISBN":"","URL":"","abstract":"","author":[{"family":"Habermas","given":"Jürgen"},{"family":"Luhmann","given":"Niklas"}],"citation-label":"habermas1971theorie","container-title":"","documents":[],"edition":"","editor":[],"event-place":"","id":"e57618e9ec4529a20cf77e932698b02bseboettg","issue":"","issued":{"date-parts":[["1971"]],"literal":"1971"},"note":"","number":"","page":"","publisher":"Suhrkamp","publisher-place":"","title":"Theorie der Gesellschaft oder Sozialtechnologie","type":"book","volume":"1"}',
+        '{"DOI":"","ISBN":"","URL":"","abstract":"","author":[{"family":"Page","given":"Lawrence"},{"family":"Brin","given":"Sergey"},{"family":"Motwani","given":"Rajeev"},{"family":"Winograd","given":"Terry"}],"citation-label":"page1999pagerank","container-title":"","documents":[],"edition":"","editor":[],"event-place":"","id":"4ea699c23cf83d0ddfe6832c93745f46seboettg","issue":"","issued":{"date-parts":[["1999"]],"literal":"1999"},"note":"","number":"","page":"","publisher":"Stanford InfoLab","publisher-place":"","title":"The PageRank citation ranking: Bringing order to the web.","type":"article-journal","volume":""}'
+    );
 
     /**
      * Repository for Citation Stylesheets
@@ -88,7 +87,7 @@ class BackendController extends DefaultActionController {
 
         $result = $this->citationStylesheetRepository->findAll();
         $this->view->assign('styles', $result);
-        $this->view->assign('example', self::EXAMPLE_CITE);
+        $this->view->assign('examples', self::$examplePubs);
     }
 
     /**
