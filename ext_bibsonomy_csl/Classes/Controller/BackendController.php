@@ -111,7 +111,7 @@ class BackendController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControll
 
         $this->citationStylesheetRepository->add($stylesheet);
 
-        $this->flashMessageContainer->add('New style sheet "' . $stylesheet->getTitle() . '" successfully added.');
+        $this->flashMessageContainer->add('New style sheet "' . $stylesheet->getTitle() . '" has been added.');
         $this->view->assign("stylesheet", $stylesheet);
     }
 
@@ -129,7 +129,7 @@ class BackendController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControll
         $stylesheet = Helper::createStylesheetObject($xmlSource, $this->pageId);
 
         $this->citationStylesheetRepository->add($stylesheet);
-        $this->flashMessageContainer->add('New style sheet "' . $stylesheet->getTitle() . '" successfully imported.');
+        $this->flashMessageContainer->add('New style sheet "' . $stylesheet->getTitle() . '" has been imported.');
         $this->view->assign("stylesheet", $stylesheet);
     }
 
@@ -159,7 +159,7 @@ class BackendController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControll
     public function deleteAction(CitationStylesheet $stylesheet) {
 
         $this->citationStylesheetRepository->remove($stylesheet);
-        $this->flashMessageContainer->add('The style "' . $stylesheet->getTitle() . '" was removed.');
+        $this->flashMessageContainer->add('The style "' . $stylesheet->getTitle() . '" has been removed.');
         $this->redirect('list');
     }
 
@@ -185,7 +185,7 @@ class BackendController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControll
         $stylesheet = Helper::createStylesheetObject($xmlSource, $this->pageId);
 
         $this->citationStylesheetRepository->add($stylesheet);
-        $this->flashMessageContainer->add('New style sheet "' . $stylesheet->getTitle() . '" successfully uploaded.');
+        $this->flashMessageContainer->add('New stylesheet "' . $stylesheet->getTitle() . '" has been added.');
         $this->view->assign("stylesheet", $stylesheet);
     }
 
