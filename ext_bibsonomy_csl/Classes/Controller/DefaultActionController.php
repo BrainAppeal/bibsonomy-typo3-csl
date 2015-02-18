@@ -26,6 +26,8 @@ namespace Academicpuma\ExtBibsonomyCsl\Controller;
 
 use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility as ExtensionManagementUtility;
 
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AbstractException as AbstractException;
+
 /**
  * Abstract Action Controller to handle errors/exceptions by using custom view
  * to display errors.
@@ -39,9 +41,9 @@ class DefaultActionController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionCo
     /**
      * Custom error view
      * 
-     * @param Academicpuma\ExtBibsonomyCsl\Domain\Exception\AbstractException $e 
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AbstractException $e 
      */
-    protected function handleError(\Academicpuma\ExtBibsonomyCsl\Domain\Exception\AbstractException $e) {
+    protected function handleError(AbstractException $e) {
 
         $controllerContext = $this->buildControllerContext();
         $controllerContext->getRequest()->setControllerName('Default');
@@ -58,7 +60,7 @@ class DefaultActionController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionCo
     protected function callActionMethod() {
         try {
             parent::callActionMethod();
-        } catch (\Academicpuma\ExtBibsonomyCsl\Domain\Exception\AbstractException $e) {
+        } catch (AbstractException $e) {
             $this->handleError($e);
         }
     }

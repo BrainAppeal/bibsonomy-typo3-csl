@@ -25,10 +25,10 @@ namespace Academicpuma\ExtBibsonomyCsl\Controller;
  ************************************************************** */
 
 use \TYPO3\CMS\Core\Utility\GeneralUtility as GeneralUtility;
-use Academicpuma\ExtBibsonomyCsl\Lib\Helper as Helper;
-use Academicpuma\ExtBibsonomyCsl\Lib\Url as Url;
-use Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpRequest as CurlHttpRequest;
-use Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet as CitationStylesheet;
+use \Academicpuma\ExtBibsonomyCsl\Lib\Helper as Helper;
+use \Academicpuma\ExtBibsonomyCsl\Lib\Url as Url;
+use \Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpRequest as CurlHttpRequest;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet as CitationStylesheet;
 
 /**
  * Controller for backend actions
@@ -64,7 +64,7 @@ class BackendController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControll
      */
     protected function initializeAction() {
         
-        $this->citationStylesheetRepository =& GeneralUtility::makeInstance('Academicpuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
+        $this->citationStylesheetRepository =& $this->objectManager->get('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
         
         $this->pageId = intval(GeneralUtility::_GP('id'));
     }
@@ -72,10 +72,10 @@ class BackendController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControll
     /**
      * injectCitationStylesheetRepository
      *
-     * @param Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository $citationStylesheetRepository
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository $citationStylesheetRepository
      * @return void
      */
-    public function injectCitationStylesheetRepository(\Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository $citationStylesheetRepository) {
+    public function injectCitationStylesheetRepository(CitationStylesheetRepository $citationStylesheetRepository) {
         $this->citationStylesheetRepository = $citationStylesheetRepository;
     }
 
@@ -92,7 +92,7 @@ class BackendController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControll
 
     /**
      *
-     * @param Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
      */
     public function newAction(CitationStylesheet $stylesheet = null) {
 
@@ -134,20 +134,20 @@ class BackendController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionControll
 
     /**
      * @todo implement when needed
-     * @param Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
      * @return void
      */
     public function editAction(CitationStylesheet $stylesheet) {
-        
+        //TODO: implement
     }
 
     /**
      * @todo implement when needed
-     * @param Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
      * @return void
      */
     public function updateAction(CitationStylesheet $stylesheet) {
-        
+        //TODO: implement
     }
 
     /**

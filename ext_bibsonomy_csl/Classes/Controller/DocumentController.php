@@ -25,9 +25,6 @@ namespace Academicpuma\ExtBibsonomyCsl\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-
-use \TYPO3\CMS\Core\Utility\GeneralUtility as GeneralUtility;
-
 use \Academicpuma\ExtBibsonomyCsl\Domain\Repository\DocumentRepository as DocumentRepository;
 
 /**

@@ -25,11 +25,8 @@ namespace Academicpuma\ExtBibsonomyCsl\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
-
-use \TYPO3\CMS\Core\Utility\GeneralUtility as GeneralUtility;
-
-use Academicpuma\ExtBibsonomyCsl\Domain\Repository\TagRepository as TagRepository;
-use Academicpuma\ExtBibsonomyCsl\Domain\Model\Tag as Tag;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Repository\TagRepository as TagRepository;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Model\Tag as Tag;
 
 /**
  *
@@ -44,14 +41,14 @@ class TagController extends DefaultActionController {
     /**
      * tagRepository
      *
-     * @var Tx_ExtBibsonomyCsl_Domain_Repository_TagRepository
+     * @var \Academicpuma\ExtBibsonomyCsl\Domain\Repository\TagRepository 
      */
     protected $tagRepository;
 
     /**
      * injectPublicationRepository
      *
-     * @param Tx_ExtBibsonomyCsl_Domain_Repository_TagRepository $tagRepository
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Repository\TagRepository $tagRepository
      * @return void
      */
     public function injectTagRepository(TagRepository $tagRepository) {
@@ -93,8 +90,8 @@ class TagController extends DefaultActionController {
 
     /**
      * Compare function, compares by name
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_Tag $a
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_Tag $b
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\Tag $a
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\Tag $b
      * @return integer 
      */
     public function cmp(Tag $a, Tag $b) {

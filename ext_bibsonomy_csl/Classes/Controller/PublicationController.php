@@ -25,17 +25,16 @@ namespace Academicpuma\ExtBibsonomyCsl\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
-use \TYPO3\CMS\Core\Utility\GeneralUtility as GeneralUtility;
 use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility as ExtensionManagementUtility;
 
-use Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet as CitationStylesheet;
-use Academicpuma\ExtBibsonomyCsl\Domain\Exception\AbstractException as AbstractException;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet as CitationStylesheet;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AbstractException as AbstractException;
 
-use Academicpuma\ExtBibsonomyCsl\Lib\Helper as Helper;
-use Academicpuma\ExtBibsonomyCsl\Lib\Url as Url;
+use \Academicpuma\ExtBibsonomyCsl\Lib\Helper as Helper;
+use \Academicpuma\ExtBibsonomyCsl\Lib\Url as Url;
 
-use Academicpuma\ExtBibsonomyCsl\Lib\PublicationComparator as PublicationComparator;
-use Academicpuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils as PublicationTypeUtils;
+use \Academicpuma\ExtBibsonomyCsl\Lib\PublicationComparator as PublicationComparator;
+use \Academicpuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils as PublicationTypeUtils;
 /**
  * Action Controller for frontend plugin 'Bibsonomy Publication List'.
  * Contains an action to assign a list of publications and a compare method 
@@ -84,21 +83,12 @@ class PublicationController extends \Academicpuma\ExtBibsonomyCsl\Controller\Def
      */
     public function initializeAction() {
         if ($this->publicationRepository == null) {
-            try {
-                /** 
-                 * @var \Academicpuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository
-                 */
-                $this->publicationRepository = GeneralUtility::makeInstance('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Repository\\PublicationRepository');
-                
-            } catch(\Exception $e) {
-                echo $e->getMessage().'<br />';
-                echo "<pre>";
-                $e->getTraceAsString();
-                echo "</pre>";
-            }
+            /** 
+             * @var \Academicpuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository
+             */
+            $this->publicationRepository = $this->objectManager->get('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Repository\\PublicationRepository');
+            
         }
-        
-
     }
 
     private function prepareTypeOrder() {

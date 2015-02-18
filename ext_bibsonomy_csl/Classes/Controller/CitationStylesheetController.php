@@ -24,11 +24,8 @@ namespace Academicpuma\ExtBibsonomyCsl\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-
-use \TYPO3\CMS\Core\Utility\GeneralUtility as GeneralUtility;
-
-use Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository as CitationStylesheetRepository;
-use Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet as CitationStylesheet;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository as CitationStylesheetRepository;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet as CitationStylesheet;
 
 /**
  *
@@ -45,14 +42,14 @@ class CitationStylesheetController extends DefaultActionController {
     /**
      * citationStylesheetRepository
      *
-     * @var Tx_ExtBibsonomyCsl_Domain_Repository_CitationStylesheetRepository
+     * @var \Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository
      */
     protected $citationStylesheetRepository;
 
     /**
      * injectCitationStylesheetRepository
      *
-     * @param Tx_ExtBibsonomyCsl_Domain_Repository_CitationStylesheetRepository $citationStylesheetRepository
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository $citationStylesheetRepository
      * @return void
      */
     public function injectCitationStylesheetRepository(CitationStylesheetRepository $citationStylesheetRepository) {
@@ -63,8 +60,8 @@ class CitationStylesheetController extends DefaultActionController {
      * @return void
      */
     public function initializeAction() {
-
-        $this->citationStylesheetRepository =& GeneralUtility::makeInstance('Academicpuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
+        
+        $this->citationStylesheetRepository = $this->objectManager->get('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
     }
 
     /**
@@ -80,7 +77,7 @@ class CitationStylesheetController extends DefaultActionController {
 
     /**
      *
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet $stylesheet 
+     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
      */
     public function newAction(CitationStylesheet $stylesheet = null) {
 
