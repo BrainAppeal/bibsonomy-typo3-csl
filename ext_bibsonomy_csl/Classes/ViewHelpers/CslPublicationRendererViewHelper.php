@@ -38,13 +38,15 @@ class CslPublicationRendererViewHelper extends AbstractViewHelper {
 
     /**
      *
-     * @param string $jsonSource
-     * @param string $xmlSource
+     * @param string $jsonSource JSON CSL source
+     * @param string $xmlSource Stylesheet
+     * @param string $lang Language
+     * 
      * @return string 
      */
-    public function render($jsonSource, $xmlSource) {
+    public function render($jsonSource, $xmlSource, $lang) {
         
-        $citeproc = new \academicpuma\citeproc\CiteProc($xmlSource, 'en');
+        $citeproc = new \academicpuma\citeproc\CiteProc($xmlSource, $lang);
 
         $object = JsonUtils::jsonDecode($jsonSource);
 

@@ -73,7 +73,9 @@ Otherwise your changes will be overwritten the next time you save the extension 
                             <div class="tx-extbibsonomycsl-rendered-pub thumb-margin">
                                 <bib:CslPublicationRenderer
                                     jsonSource="{publication.jsonSource}" 
-                                    xmlSource="{citationStylesheet.xmlSource}" />
+                                    xmlSource="{citationStylesheet.xmlSource}" 
+                                    lang="{renderLanguage}"
+                                    />
 
                             </div>
                         </f:then>
@@ -81,7 +83,9 @@ Otherwise your changes will be overwritten the next time you save the extension 
                             <div class="tx-extbibsonomycsl-rendered-pub">
                                 <bib:CslPublicationRenderer
                                     jsonSource="{publication.jsonSource}" 
-                                    xmlSource="{citationStylesheet.xmlSource}" />
+                                    xmlSource="{citationStylesheet.xmlSource}"
+                                    lang="{renderLanguage}"
+                                    />
 
                             </div>
                         </f:else>

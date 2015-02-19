@@ -60,6 +60,28 @@ class Helper {
     }
     
     /**
+     * 
+     * @param type $config
+     */
+    public function user_getLocales($config) {
+        
+        $path = \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/academicpuma/citeproc-php/locale';
+        $handle = opendir($path);
+        if ($handle) {
+
+            while (false !== ($file = readdir($handle))) {
+                if (false !== strpos($file, 'xml')) {
+                    $lang = substr($file, 8, 5);
+                    $lang_short = substr($lang, 0, 2);
+                    $config['items'][$i++] = array($lang, $lang_short);
+                }
+            }
+            closedir($handle);
+        }
+        return $config;
+    }
+    
+    /**
      * Creates an object of type Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet
      * from the given xml code and PID. The xml code will be parsed for a
      * "title"-Tag and a "id"-Tag.

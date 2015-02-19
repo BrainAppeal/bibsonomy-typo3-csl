@@ -301,6 +301,7 @@ class PublicationController extends \Academicpuma\ExtBibsonomyCsl\Controller\Def
         $this->view->assign('citationStylesheet', $citationStylesheet);
         $this->view->assign('host', $this->settings['bib_server']);
         $this->view->assign('extpath', ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()));
+        $this->view->assign('renderLanguage', $this->settings['bib_language'] ? $this->settings['bib_language'] : 'en');
     }
     
     private function addAdditionalHeaderData() {

@@ -281,6 +281,17 @@
                             </config>	       	
                         </TCEforms>
                     </settings.bib_stylesheet>
+                    <settings.bib_language>                        
+                        <TCEforms>
+                            <label>Select language...</label>
+                            <config>
+                                <type>select</type>
+                                <itemsProcFunc>Academicpuma\ExtBibsonomyCsl\Lib\Helper->user_getLocales</itemsProcFunc>
+                                <maxitems>1</maxitems>
+                                <size>1</size>
+                            </config>	       	
+                        </TCEforms>
+                    </settings.bib_language>
                     <settings.bib_ownstylesheet>
                         <TCEforms>
                             <label>...or insert your own citation style</label>
