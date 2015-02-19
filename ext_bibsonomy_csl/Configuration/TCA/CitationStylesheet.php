@@ -98,7 +98,7 @@ $TCA['tx_extbibsonomycsl_domain_model_citationstylesheet'] = array(
 			'label' => 'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xml:tx_extbibsonomycsl_domain_model_citationstylesheet.id',
 			'config' => array(
 				'type' => 'input',
-				'size' => 30,
+				'size' => 50,
 				'eval' => 'trim,required'
 			),
 		),
@@ -107,7 +107,7 @@ $TCA['tx_extbibsonomycsl_domain_model_citationstylesheet'] = array(
 			'label' => 'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xml:tx_extbibsonomycsl_domain_model_citationstylesheet.title',
 			'config' => array(
 				'type' => 'input',
-				'size' => 30,
+				'size' => 50,
 				'eval' => 'trim,required'
 			),
 		),
@@ -115,9 +115,10 @@ $TCA['tx_extbibsonomycsl_domain_model_citationstylesheet'] = array(
 			'exclude' => 0,
 			'label' => 'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xml:tx_extbibsonomycsl_domain_model_citationstylesheet.xml_source',
 			'config' => array(
-				'type' => 'input',
-				'size' => 30,
-				'eval' => 'trim,required'
+				'type' => 'text',
+                                'cols' => '40',
+                                'rows' => '15',
+                                'wrap' => 'off',
 			),
 		),
 	),
