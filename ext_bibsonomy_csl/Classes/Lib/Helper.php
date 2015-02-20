@@ -81,6 +81,32 @@ class Helper {
         return $config;
     }
     
+    public function user_getHosts($config) {
+
+        $serverListUrl = 'http://www.bibsonomy.org/resources_puma/addons/list.json';
+        $ch = curl_init();
+        $header[] = 'Cache-Control: no-transform,public,max-age=86400,s-maxage=259200';
+        
+        curl_setopt($ch, CURLOPT_URL, $serverListUrl);
+        curl_setopt($ch, CURLOPT_VERBOSE, 1);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, $header); 
+        $responseBody = curl_exec($ch);
+        
+        curl_close($ch);
+        
+        $serverList = json_decode($responseBody);
+        
+        $i = 0;
+        $config['items'][$i] = array('BibSonomy', 'http://www.bibsonomy.org/api');
+        
+        foreach($serverList->server as $server) {
+            $config['items'][++$i] = array($server->instanceName, $server->instanceUrl);
+        }
+        
+        return $config;
+    }
+    
     /**
      * Creates an object of type Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet
      * from the given xml code and PID. The xml code will be parsed for a

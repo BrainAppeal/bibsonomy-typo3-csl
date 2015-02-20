@@ -414,14 +414,13 @@
                 <el>
                     <settings.bib_server>
                         <TCEforms>
-                            <label>Insert the URL of BibSonomy or PUMA server. (default: http://www.bibsonomy.org/)</label>
+                            <label>Select your PUMA instance or BibSonomy.</label>
                             <config>
-                                
-                                <type>input</type>
-                                <size>30</size>
-                                <max>255</max>
-                                <default>http://www.bibsonomy.org/</default>
-                            </config>	       	
+                                <type>select</type>
+                                <itemsProcFunc>Academicpuma\ExtBibsonomyCsl\Lib\Helper->user_getHosts</itemsProcFunc>
+                                <maxitems>1</maxitems>
+                                <size>1</size>
+                            </config>    	
                         </TCEforms>
                     </settings.bib_server>
                     

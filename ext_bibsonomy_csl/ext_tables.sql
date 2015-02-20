@@ -9,7 +9,7 @@ CREATE TABLE `tx_extbibsonomycsl_domain_model_citationstylesheet` (
   `pid` int(11) NOT NULL DEFAULT '0',
   `id` varchar(255) NOT NULL DEFAULT '',
   `title` varchar(255) NOT NULL DEFAULT '',
-  `xml_source` text,
+  `xml_source` text NOT NULL,
   `tstamp` int(11) unsigned NOT NULL DEFAULT '0',
   `crdate` int(11) unsigned NOT NULL DEFAULT '0',
   `cruser_id` int(11) unsigned NOT NULL DEFAULT '0',
