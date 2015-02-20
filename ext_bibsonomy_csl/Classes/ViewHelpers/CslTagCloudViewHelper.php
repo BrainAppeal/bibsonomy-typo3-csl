@@ -25,7 +25,7 @@ namespace Academicpuma\ExtBibsonomyCsl\ViewHelpers;
  * ************************************************************* */
 
 
-use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper as AbstractViewHelper;
+use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 /**
  *

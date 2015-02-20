@@ -24,12 +24,12 @@ namespace Academicpuma\ExtBibsonomyCsl\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
-use \TYPO3\CMS\Core\Utility\GeneralUtility as GeneralUtility;
-use \Academicpuma\ExtBibsonomyCsl\Lib\Helper as Helper;
-use \Academicpuma\ExtBibsonomyCsl\Lib\Url as Url;
-use \Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpRequest as CurlHttpRequest;
-use \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet as CitationStylesheet;
-use \Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository as CitationStylesheetRepository;
+use \TYPO3\CMS\Core\Utility\GeneralUtility;
+use \Academicpuma\ExtBibsonomyCsl\Lib\Helper;
+use \Academicpuma\ExtBibsonomyCsl\Lib\Url;
+use \Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpRequest;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
 
 /**
  * Controller for backend actions

@@ -25,16 +25,16 @@ namespace Academicpuma\ExtBibsonomyCsl\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
-use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility as ExtensionManagementUtility;
+use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
-use \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet as CitationStylesheet;
-use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AbstractException as AbstractException;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AbstractException;
 
-use \Academicpuma\ExtBibsonomyCsl\Lib\Helper as Helper;
-use \Academicpuma\ExtBibsonomyCsl\Lib\Url as Url;
+use \Academicpuma\ExtBibsonomyCsl\Lib\Helper;
+use \Academicpuma\ExtBibsonomyCsl\Lib\Url;
 
-use \Academicpuma\ExtBibsonomyCsl\Lib\PublicationComparator as PublicationComparator;
-use \Academicpuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils as PublicationTypeUtils;
+use \Academicpuma\ExtBibsonomyCsl\Lib\PublicationComparator;
+use \Academicpuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils;
 /**
  * Action Controller for frontend plugin 'Bibsonomy Publication List'.
  * Contains an action to assign a list of publications and a compare method 

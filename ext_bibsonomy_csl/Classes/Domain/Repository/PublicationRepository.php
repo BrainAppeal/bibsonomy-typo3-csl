@@ -24,13 +24,13 @@ namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-use \TYPO3\CMS\Extbase\Persistence\Repository as Repository;
+use \TYPO3\CMS\Extbase\Persistence\Repository;
 
-use \Academicpuma\ExtBibsonomyCsl\Domain\Model\Publication as Publication;
-use \Academicpuma\ExtBibsonomyCsl\Lib\Url as Url;
-use \Academicpuma\ExtBibsonomyCsl\Lib\JsonUtils as JsonUtils;
-use \Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpRequest as CurlHttpRequest;
-use \Academicpuma\ExtBibsonomyCsl\Lib\Helper as Helper;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Model\Publication;
+use \Academicpuma\ExtBibsonomyCsl\Lib\Url;
+use \Academicpuma\ExtBibsonomyCsl\Lib\JsonUtils;
+use \Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpRequest;
+use \Academicpuma\ExtBibsonomyCsl\Lib\Helper;
 
 /**
  *

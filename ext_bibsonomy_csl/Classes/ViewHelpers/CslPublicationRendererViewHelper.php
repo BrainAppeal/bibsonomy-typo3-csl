@@ -24,8 +24,8 @@ namespace Academicpuma\ExtBibsonomyCsl\ViewHelpers;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper as AbstractViewHelper;
-use \Academicpuma\ExtBibsonomyCsl\Lib\JsonUtils as JsonUtils;
+use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use \Academicpuma\ExtBibsonomyCsl\Lib\JsonUtils;
 include_once(\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php');
 /**
  *

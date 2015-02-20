@@ -24,8 +24,8 @@ namespace Academicpuma\ExtBibsonomyCsl\Lib;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-use \TYPO3\CMS\Extbase\Exception as Exception;
-use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException as AuthenticationException;
+use \TYPO3\CMS\Extbase\Exception;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
 
 /**
  * Class for URL representation

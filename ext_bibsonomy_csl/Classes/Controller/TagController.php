@@ -25,8 +25,8 @@ namespace Academicpuma\ExtBibsonomyCsl\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
-use \Academicpuma\ExtBibsonomyCsl\Domain\Repository\TagRepository as TagRepository;
-use \Academicpuma\ExtBibsonomyCsl\Domain\Model\Tag as Tag;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Repository\TagRepository;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Model\Tag;
 
 /**
  *

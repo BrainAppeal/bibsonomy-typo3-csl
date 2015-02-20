@@ -18,8 +18,8 @@ namespace Academicpuma\ExtBibsonomyCsl\Lib;
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-use Academicpuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException as JsonDecodeException;
-use Academicpuma\ExtBibsonomyCsl\Domain\Exception\JsonEncodeException as JsonEncodeException;
+use Academicpuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException;
+use Academicpuma\ExtBibsonomyCsl\Domain\Exception\JsonEncodeException;
 
 /**
  * JsonUtils helps to decode JSON and encode stdClass objects into JSON

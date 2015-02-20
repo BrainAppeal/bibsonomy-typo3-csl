@@ -24,8 +24,8 @@ namespace Academicpuma\ExtBibsonomyCsl\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-use \Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository as CitationStylesheetRepository;
-use \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet as CitationStylesheet;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
 
 /**
  *

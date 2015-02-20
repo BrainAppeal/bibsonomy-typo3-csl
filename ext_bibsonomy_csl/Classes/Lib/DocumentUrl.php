@@ -6,7 +6,7 @@ namespace Academicpuma\ExtBibsonomyCsl\Lib;
  * and open the template in the editor.
  */
 
-use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException as AuthenticationException;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
 
 /**
  * Description of DocumentUrl

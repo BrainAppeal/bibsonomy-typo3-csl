@@ -25,10 +25,10 @@ namespace Academicpuma\ExtBibsonomyCsl\ViewHelpers;
  * ************************************************************* */
 
 
-use \Academicpuma\ExtBibsonomyCsl\Lib\Helper as Helper;
-use \Academicpuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils as PublicationTypeUtils;
+use \Academicpuma\ExtBibsonomyCsl\Lib\Helper;
+use \Academicpuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils;
 
-use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper as AbstractViewHelper;
+use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 /**
  *

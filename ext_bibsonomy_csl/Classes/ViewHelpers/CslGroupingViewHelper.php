@@ -24,11 +24,11 @@ namespace Academicpuma\ExtBibsonomyCsl\ViewHelpers;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper as AbstractViewHelper;
+use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 
-use \Academicpuma\ExtBibsonomyCsl\Domain\Model\Publication as Publication;
-use \Academicpuma\ExtBibsonomyCsl\Lib\Helper as Helper;
-use \Academicpuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils as PublicationTypeUtils;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Model\Publication;
+use \Academicpuma\ExtBibsonomyCsl\Lib\Helper;
+use \Academicpuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils;
 
 /**
  *

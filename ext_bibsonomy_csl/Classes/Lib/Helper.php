@@ -24,8 +24,8 @@ namespace Academicpuma\ExtBibsonomyCsl\Lib;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-use \TYPO3\CMS\Core\Utility\GeneralUtility as GeneralUtility;
-use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException as InvalidStylesheetException;
+use \TYPO3\CMS\Core\Utility\GeneralUtility;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
 /**
  * Helper Class
  *

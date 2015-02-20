@@ -24,10 +24,10 @@ namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-use \TYPO3\CMS\Extbase\Persistence\Repository as Repository;
+use \TYPO3\CMS\Extbase\Persistence\Repository;
 
-use \Academicpuma\ExtBibsonomyCsl\Lib\DocumentUrl as DocumentUrl;
-use \Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpRequestProxy as CurlHttpRequestProxy;
+use \Academicpuma\ExtBibsonomyCsl\Lib\DocumentUrl;
+use \Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpRequestProxy;
 
 /**
  *

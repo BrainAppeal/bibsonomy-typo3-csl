@@ -24,8 +24,8 @@ namespace Academicpuma\ExtBibsonomyCsl\ViewHelpers;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper as AbstractViewHelper;
-use \TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder as TagBuilder;
+use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use \TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder;
 
 /**
  *

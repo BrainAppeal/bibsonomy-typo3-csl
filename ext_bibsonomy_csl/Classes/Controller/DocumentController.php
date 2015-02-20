@@ -25,7 +25,7 @@ namespace Academicpuma\ExtBibsonomyCsl\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-use \Academicpuma\ExtBibsonomyCsl\Domain\Repository\DocumentRepository as DocumentRepository;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Repository\DocumentRepository;
 
 /**
  * Action Controller for frontend plugin 'Bibsonomy Publication List'.

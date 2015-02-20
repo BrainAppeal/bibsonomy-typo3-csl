@@ -18,8 +18,8 @@ namespace Academicpuma\ExtBibsonomyCsl\Lib;
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-use \Academicpuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication as ComparablePublication;
-use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\InvalidSortingTypeException as InvalidSortingTypeException;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\InvalidSortingTypeException;
 /**
  * Description of PublicationSorter
  *

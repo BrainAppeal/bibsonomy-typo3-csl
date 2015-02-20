@@ -24,13 +24,13 @@ namespace Academicpuma\ExtBibsonomyCsl\ViewHelpers;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility as ExtensionManagementUtility;
-use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper as AbstractViewHelper;
-use \TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder as TagBuilder;
+use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
+use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use \TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder;
 
-use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException as JsonDecodeException;
-use \Academicpuma\ExtBibsonomyCsl\Lib\Url as Url;
-use \Academicpuma\ExtBibsonomyCsl\Lib\JsonUtils as JsonUtils;
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException;
+use \Academicpuma\ExtBibsonomyCsl\Lib\Url;
+use \Academicpuma\ExtBibsonomyCsl\Lib\JsonUtils;
 
 /**
  *

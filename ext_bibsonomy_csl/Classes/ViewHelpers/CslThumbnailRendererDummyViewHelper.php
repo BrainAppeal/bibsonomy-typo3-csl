@@ -6,8 +6,8 @@ namespace Academicpuma\ExtBibsonomyCsl\ViewHelpers;
  * and open the template in the editor.
  */
 
-use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper as AbstractViewHelper;
-use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility as ExtensionManagementUtility;
+use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
 /**
  *
