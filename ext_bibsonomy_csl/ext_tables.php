@@ -114,7 +114,7 @@ $TCA['tt_content']['types']['list']['subtypes_excludelist'][$pluginSignature] = 
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPageTSConfig('
     mod.wizards.newContentElement.wizardItems.plugins.elements.' . $pluginSignature . ' {
             icon = '.\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extRelPath($_EXTKEY).'Resources/Public/Icons/plugin.png
-            title = BibSonomy/PUMA Tag Cloud
+            title = PUMA/BibSonomy Tag Cloud
             description = Renders a Tag Cloud from PUMA or BibSonomy
             tt_content_defValues {
                 CType = list

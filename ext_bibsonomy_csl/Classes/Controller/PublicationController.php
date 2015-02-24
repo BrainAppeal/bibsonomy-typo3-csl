@@ -45,7 +45,7 @@ use \Academicpuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils;
  * @author Sebastian Böttger
  *
  */
-class PublicationController extends \Academicpuma\ExtBibsonomyCsl\Controller\DefaultActionController {
+class PublicationController extends DefaultActionController {
 
     /**
      *

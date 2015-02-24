@@ -26,6 +26,8 @@ namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
 
 use \TYPO3\CMS\Extbase\Persistence\Repository;
 
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
+
 /**
  *
  *
@@ -47,8 +49,8 @@ class CitationStylesheetRepository extends Repository {
         $query = $this->createQuery();
         
         $result = $query->matching($query->equals("id", $citationStylesheetId))->execute();
-
-        if (($style = $result->getFirst()) == null) {
+        $style = $result->getFirst();
+        if ($style == null) {
             $result = $GLOBALS['TYPO3_DB']->exec_SELECTquery(
                     'id,title,xml_source', //col selection
                     'tx_extbibsonomycsl_domain_model_citationstylesheet', //table
@@ -56,19 +58,24 @@ class CitationStylesheetRepository extends Repository {
                     '', //order
                     'title', //sort
                     '');               //limit
-
             $i = 0;
             $st = array();
+            if($result->num_rows > 0) {
+                while ($row = $result->fetch_array()) {
+                    $st[$i++] = $row;
+                }
 
-            while ($row = $result->fetch_array()) {
-                $st[$i++] = array($row['id'], $row['title'], $row['xml_source']);
+                $style = $this->objectManager->create('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Model\\CitationStylesheet');
+                $style->setId($st[0]['id']);
+                $style->setTitle($st[0]['title']);
+                $style->setXmlSource($st[0]['xml_source']);
             }
-            
-            $style = $this->objectManager->create('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Model\\CitationStylesheet');
-            $style->setId($st[0][0]);
-            $style->setTitle($st[0][1]);
-            $style->setXmlSource($st[0][2]);
         }
+        
+        if (empty($style)) {
+            throw new InvalidStylesheetException("CSL style '".$citationStylesheetId."' not found. Import the missing style, clear the cache, and reload this page");
+        }
+        
         return $style;
     }
 
