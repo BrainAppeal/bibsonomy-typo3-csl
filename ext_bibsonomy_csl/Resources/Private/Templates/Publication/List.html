@@ -49,7 +49,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                     <f:if condition="{thumbDocument}">
                         <f:if condition="{publication.documents -> f:count()} > 0">
                             <f:then>
-                                <div class="tx-extbibsonomycsl-preview-thumb" style="width: 65px;">
+                                <div class="tx-extbibsonomycsl-preview-thumb">
                                     <bib:CslThumbnailRenderer 
                                         pubHash="{publication.intraHash}"
                                         settings="{settings}"
@@ -60,7 +60,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                 </div>
                             </f:then>
                             <f:else>
-                                <div class="tx-extbibsonomycsl-preview-thumb" style="width: 65px;">
+                                <div class="tx-extbibsonomycsl-preview-thumb">
                                     <span>
                                         <bib:CslThumbnailRendererDummy type="{publication.type}" />
                                     </span>
