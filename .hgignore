@@ -1,1 +1,10 @@
-ext_bibsonomy_csl/vendor
+^ext_bibsonomy_csl/vendor$
+^ext_bibsonomy_csl/composer\.lock$
+syntax: glob
+.hgignore
+ext_bibsonomy_csl/nbproject/private/config.properties
+ext_bibsonomy_csl/nbproject/private/phpcsmd.xml
+ext_bibsonomy_csl/nbproject/private/private.properties
+ext_bibsonomy_csl/nbproject/private/private.xml
+ext_bibsonomy_csl/nbproject/private/retriever/catalog.xml
+ext_bibsonomy_csl/nbproject/private/retriever/citationstyles.org/index

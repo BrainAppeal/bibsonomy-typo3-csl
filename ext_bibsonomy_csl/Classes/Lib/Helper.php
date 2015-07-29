@@ -82,8 +82,10 @@ class Helper {
     }
     
     public function user_getHosts($config) {
+	$confArray = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl']);
 
-        $serverListUrl = 'http://www.bibsonomy.org/resources_puma/addons/list.json';
+        $serverListUrl = $confArray['instanceListUrl'];
+
         $ch = curl_init();
         $header[] = 'Cache-Control: no-transform,public,max-age=86400,s-maxage=259200';
         
@@ -94,6 +96,12 @@ class Helper {
         $responseBody = curl_exec($ch);
         
         curl_close($ch);
+
+        \TYPO3\CMS\Core\Utility\GeneralUtility::devLog( $message,
+                                                        'ext_bibsonomy',
+                                                         1,
+                                                         array($responseBody));
+
         
         $serverList = json_decode($responseBody);
         
