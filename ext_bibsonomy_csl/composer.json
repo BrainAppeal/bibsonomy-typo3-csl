@@ -1,6 +1,6 @@
 {
     "name": "bibsonomy/ext-bibsonomy-csl",
-    "description": "TYPO3 extension for BibSonomy using CSL",
+    "description": "TYPO3 extension for PUMA and BibSonomy using CSL",
     "license": "GPL3",
     "authors": [
         {
@@ -10,7 +10,7 @@
     ],
     "require": {
         "php": ">=5.3",
-        "academicpuma/citeproc-php": "1.0.0-beta"
+        "academicpuma/citeproc-php": "1.0.0-beta3"
     },
     "require-dev": {
         "apigen/apigen": "~4.0@dev"
