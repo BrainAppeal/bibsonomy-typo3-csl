@@ -1,0 +1,2 @@
+# cat=basic; type=string; label=Puma instances list url
+instanceListUrl = http://www.bibsonomy.org/resources_puma/addons/list.json
