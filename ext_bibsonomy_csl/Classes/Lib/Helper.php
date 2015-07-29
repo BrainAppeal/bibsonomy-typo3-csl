@@ -82,7 +82,7 @@ class Helper {
     }
     
     public function user_getHosts($config) {
-	$confArray = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl']);
+	    $confArray = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl']);
 
         $serverListUrl = $confArray['instanceListUrl'];
 
