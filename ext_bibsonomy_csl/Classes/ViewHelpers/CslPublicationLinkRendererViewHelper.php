@@ -105,7 +105,7 @@ class CslPublicationLinkRendererViewHelper extends AbstractViewHelper {
         if ($linkDocument && !empty($documents)) {
             
             $action = "download"; 
-            $arguments = array("intraHash" => substr($id, 0, 32), "fileName" => $post->getDocuments()[0]->fileName, "userName" => $post->getDocuments()[0]->userName);
+            $arguments = array("intraHash" => substr($id, 0, 32), "fileName" => $post->getDocuments()[0]->getFileName(), "userName" => $post->getUser()->getName());
             $controller = "Document";
             $extensionName = "extbibsonomycsl"; 
             $pluginName = "publicationlist";

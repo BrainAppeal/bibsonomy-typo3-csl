@@ -53,9 +53,8 @@ class CslThumbnailRendererViewHelper extends AbstractViewHelper {
 
         $documents = $post->getDocuments();
 
-        $userName = $documents[0]->userName;
-        $fileName = $documents[0]->fileName;
-
+        $userName = $post->getUser()->getName();
+        $fileName = $documents[0]->getFileName();
         $action = "preview";
         $arguments = array("intraHash" => $post->getResource()->getIntraHash(), "fileName" => $fileName, "userName" => $userName, "preview" => $preview);
         $controller = "Document";

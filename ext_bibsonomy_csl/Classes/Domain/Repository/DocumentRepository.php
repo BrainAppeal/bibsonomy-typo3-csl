@@ -24,6 +24,10 @@ namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
+use AcademicPuma\RestClient\Accessor\BasicAuthAccessor;
+use AcademicPuma\RestClient\Config\DocumentType;
+use AcademicPuma\RestClient\RESTClient;
 use \TYPO3\CMS\Extbase\Persistence\Repository;
 
 use \AcademicPuma\ExtBibsonomyCsl\Lib\DocumentUrl;
@@ -41,47 +45,54 @@ class DocumentRepository extends Repository {
 
     /**
      *
-     * @var \AcdemicPuma\ExtBibsonomyCsl\Lib\Url 
-     */
-    protected $url;
-
-    /**
-     * 
      * @param array $settings
      * @param string $userName
      * @param string $intraHash
      * @param string $fileName
      * @param string $preview
+     *
+     * @throws AuthenticationException
+     * @throws \AcademicPuma\RestClient\Exceptions\UnsupportedOperationException
      */
     public function getImage($settings, $userName, $intraHash, $fileName, $preview) {
-        //create document preview url for REST API
-        $url = new DocumentUrl($settings, $userName, $intraHash, $fileName, $preview);
-        
-        //create request proxy object
-        $request = new CurlHttpRequestProxy($url);
-        
-        //start proxy request
-        $request->send();
+
+        if ($settings["bib_login_name"] == "" || $settings["bib_api_key"] == "") {
+            throw new AuthenticationException("User name or API key for REST API was not set.");
+        }
+
+        // Initialize RESTClient
+        $accessor = new BasicAuthAccessor($settings["bib_server"], $settings["bib_login_name"], $settings["bib_api_key"]);
+        $restClient = new RESTClient($accessor);
+
+        header("Content-Disposition: attachment; filename=" . basename($fileName).".jpg");
+        print $restClient->getDocumentFile($userName, $intraHash, $fileName, $preview)->file();
+
         exit();
     }
 
     /**
-     * 
+     *
      * @param array $settings
      * @param string $userName
      * @param string $intraHash
      * @param string $fileName
+     *
+     * @throws AuthenticationException
+     * @throws \AcademicPuma\RestClient\Exceptions\UnsupportedOperationException
      */
     public function getDownload($settings, $userName, $intraHash, $fileName) {
-        
-        //create document url for REST API without preview flag
-        $url = new DocumentUrl($settings, $userName, $intraHash, $fileName, false);
 
-        //create request proxy object
-        $request = new CurlHttpRequestProxy($url);
-        
-        //start proxy request
-        $request->send();
+        if ($settings["bib_login_name"] == "" || $settings["bib_api_key"] == "") {
+            throw new AuthenticationException("User name or API key for REST API was not set.");
+        }
+
+        // Initialize RESTClient
+        $accessor = new BasicAuthAccessor($settings["bib_server"], $settings["bib_login_name"], $settings["bib_api_key"]);
+        $restClient = new RESTClient($accessor);
+
+        header("Content-Disposition: attachment; filename=" . $fileName);
+        print $restClient->getDocumentFile($userName, $intraHash, $fileName, DocumentType::FILE)->file();
+
         exit();
     }
 }
