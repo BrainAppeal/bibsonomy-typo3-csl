@@ -122,3 +122,5 @@ $TCA['tt_content']['types']['list']['subtypes_excludelist'][$pluginSignature] = 
             }
     }
     templavoila.wizards.newContentElement.wizardItems.plugins.elements.' . $pluginSignature . ' < mod.wizards.newContentElement.wizardItems.plugins.elements.' . $pluginSignature . '');
+
+require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php';

@@ -25,6 +25,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
+use \AcademicPuma\RestClient\Model\Posts;
 use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
 use \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
@@ -261,14 +262,16 @@ class PublicationController extends DefaultActionController {
         
         return Url::initInstanceWithComponents($components);
     }
-    
+
     /**
-     * 
-     * @param array $publications
-     * @param AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $citationStylesheet
+     *
+     * @param \AcademicPuma\RestClient\Model\Posts $posts
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet|CitationStylesheet $citationStylesheet
      * @param string $listHash
+     *
+     * @internal param array $publications
      */
-    private function viewAssignments($publications, CitationStylesheet $citationStylesheet, $listHash) {
+    private function viewAssignments(\AcademicPuma\RestClient\Model\Posts $posts, CitationStylesheet $citationStylesheet, $listHash) {
         
         $this->view->assign('settings', $this->settings);
         
@@ -296,7 +299,7 @@ class PublicationController extends DefaultActionController {
             'displayJumpLabels', ($this->settings['bib_display_anchors'] && $this->settings['bib_grouping'])
         );
 
-        $this->view->assign('publications', $publications);
+        $this->view->assign('posts', $posts);
         $this->view->assign('listHash', $listHash);
         $this->view->assign('citationStylesheet', $citationStylesheet);
         $this->view->assign('host', $this->settings['bib_server']);
@@ -325,12 +328,14 @@ class PublicationController extends DefaultActionController {
      */
     public function listAction() {
         global $GLOBALS;
-        
-        $publications = $this->publicationRepository->fetchPublications($this->settings);
+
+        /** @var Posts $posts $posts */
+        $posts = $this->publicationRepository->fetchPosts($this->settings);
         
         $listHash = $this->publicationRepository->getListHash();
-        
+
         //initialize sorter
+        /*
         $sorter = new PublicationComparator(
                 $this->settings['bib_sorting'], 
                 $this->settings['bib_sorting_order'] === 'asc' ? PublicationComparator::ORDER_ASC : PublicationComparator::ORDER_DESC
@@ -353,9 +358,10 @@ class PublicationController extends DefaultActionController {
             $sublist[] = $publications; //create pseudo group
             $publications = $sublist;
         }
+        */
         $citationStylesheet = $this->getCitationStylesheet();
 
-        $this->viewAssignments($publications, $citationStylesheet, $listHash);
+        $this->viewAssignments($posts, $citationStylesheet, $listHash);
         
         $this->addAdditionalHeaderData();
     }

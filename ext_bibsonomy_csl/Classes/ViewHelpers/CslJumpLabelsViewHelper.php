@@ -28,6 +28,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 use \AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use \AcademicPuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils;
 
+use \AcademicPuma\RestClient\Model\Posts;
 use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 /**
@@ -41,24 +42,26 @@ class CslJumpLabelsViewHelper extends AbstractViewHelper {
 
     /**
      *
-     * 
-     * @param array $publications
+     *
+     * @param Posts $posts
      * @param string $groupType
      * @param string $listHash list hash of publication list
+     *
      * @return string
+     * @internal param array $publications
      */
-    public function render($publications, $groupType, $listHash) {
+    public function render(Posts $posts, $groupType, $listHash) {
 
         $oldGroup = '';
         $ret = '';
-        if (count($publications) > 0) {
+        if ($posts->count() > 0) {
             $ret = '<p id="tx-extbibsonomycsl-list-'.$listHash.'">';
             
             $uriBuilder = $this->controllerContext->getUriBuilder();
             
             $uri = $uriBuilder->uriFor();
             
-            foreach ($publications as $group => $list) {
+            foreach ($posts as $group => $list) {
                 if ($group != $oldGroup) {
                     $oldGroup = $group;
                     $anchor = Helper::replaceSpecialCharacters($group);

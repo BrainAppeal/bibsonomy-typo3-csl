@@ -24,9 +24,9 @@ namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+use AcademicPuma\RestClient\Model\Post;
 use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 
-use \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Publication;
 use \AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use \AcademicPuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils;
 
@@ -42,14 +42,15 @@ class CslGroupingViewHelper extends AbstractViewHelper {
     protected $groupingValue = "";
 
     /**
-     * 
+     *
      * @param string $groupingType
-     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Publication $publication
+     * @param Post $post
      * @param string $listHash
      * @param boolean $toTopLinks true if to-top-links should be rendered.
+     *
      * @return string
      */
-    public function render($groupingType, Publication $publication, $listHash, $toTopLinks) {
+    public function render($groupingType, Post $post, $listHash, $toTopLinks) {
 
         if ($groupingType === 'none') {
             return '';
@@ -58,7 +59,7 @@ class CslGroupingViewHelper extends AbstractViewHelper {
         $ret = '';
 
         $grouping = (strpos($groupingType, 'year') !== false) ? 'year' : $groupingType;
-        $groupingValue = (strpos($groupingType, 'year') !== false) ? $publication->getYear() : $publication->getType();
+        $groupingValue = (strpos($groupingType, 'year') !== false) ? $post->getResource()->getYear() : $post->getResource()->getType();
         
         if ($groupingValue !== $this->groupingValue) { //new group?
             

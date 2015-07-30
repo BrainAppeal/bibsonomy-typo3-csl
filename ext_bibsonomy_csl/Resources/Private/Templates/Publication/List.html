@@ -22,38 +22,44 @@ Otherwise your changes will be overwritten the next time you save the extension 
         <!-- Citation Style: {citationStylesheet.title}, {citationStylesheet.id} -->
         <f:if condition="{displayJumpLabels}">
             <f:if condition="{grouping}">
-                <bib:CslJumpLabels listHash="{listHash}" publications="{publications}" groupType="{grouping}" />
+                <bib:CslJumpLabels listHash="{listHash}" posts="{posts}" groupType="{grouping}" />
             </f:if>
         </f:if>
         <ul>
-        <f:for each="{publications}" as="group">
-            <f:for each="{group}" as="publication">
-                
+            <f:for each="{posts}" as="post">
+
+                <div class="tx-extbibsonomycsl-rendered-pub thumb-margin">
+                    <bib:CslPublicationRenderer
+                            post="{post}"
+                            xmlSource="{citationStylesheet.xmlSource}"
+                            lang="{renderLanguage}"
+                            />
+
+                </div>
+
                 <f:if condition="{oldGrouping}">
                     <f:then>
                         <f:if condition="{oldGroupingType}">
-                            <bib:CslGrouping groupingType="{oldGroupingType}" publication="{publication}" listHash="{listHash}" toTopLinks="{displayJumpLabels}"/>
+                            <bib:CslGrouping groupingType="{oldGroupingType}" post="{post}" listHash="{listHash}" toTopLinks="{displayJumpLabels}"/>
                         </f:if>
                     </f:then>
                     <f:else>
                         <f:if condition="{grouping}">
-                            <bib:CslGrouping groupingType="{grouping}" publication="{publication}" listHash="{listHash}" toTopLinks="{displayJumpLabels}"/>
+                            <bib:CslGrouping groupingType="{grouping}" post="{post}" listHash="{listHash}" toTopLinks="{displayJumpLabels}"/>
                         </f:if>
                     </f:else>
                 </f:if>
-                
-                    
-                
+
+
+
                 <!-- css attribute for list item -->
                 <li class="tx-extbibsonomycsl-publication">
                     <f:if condition="{thumbDocument}">
-                        <f:if condition="{publication.documents -> f:count()} > 0">
+                        <f:if condition="{post.documents -> f:count()} > 0">
                             <f:then>
                                 <div class="tx-extbibsonomycsl-preview-thumb">
-                                    <bib:CslThumbnailRenderer 
-                                        pubHash="{publication.intraHash}"
-                                        settings="{settings}"
-                                        documents="{publication.documents}"
+                                    <bib:CslThumbnailRenderer
+                                        post="{post}"
                                         preview="SMALL"
                                         width="57"
                                         linkDocument="{linkDocument}" />
@@ -62,7 +68,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                             <f:else>
                                 <div class="tx-extbibsonomycsl-preview-thumb">
                                     <span>
-                                        <bib:CslThumbnailRendererDummy type="{publication.type}" />
+                                        <bib:CslThumbnailRendererDummy type="{post.resource.type}" />
                                     </span>
                                 </div>
                             </f:else>
@@ -72,8 +78,8 @@ Otherwise your changes will be overwritten the next time you save the extension 
                         <f:then>
                             <div class="tx-extbibsonomycsl-rendered-pub thumb-margin">
                                 <bib:CslPublicationRenderer
-                                    jsonSource="{publication.jsonSource}" 
-                                    xmlSource="{citationStylesheet.xmlSource}" 
+                                    post="{post}"
+                                    xmlSource="{citationStylesheet.xmlSource}"
                                     lang="{renderLanguage}"
                                     />
 
@@ -82,7 +88,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                         <f:else>
                             <div class="tx-extbibsonomycsl-rendered-pub">
                                 <bib:CslPublicationRenderer
-                                    jsonSource="{publication.jsonSource}" 
+                                    post="{post}"
                                     xmlSource="{citationStylesheet.xmlSource}"
                                     lang="{renderLanguage}"
                                     />
@@ -90,17 +96,18 @@ Otherwise your changes will be overwritten the next time you save the extension 
                             </div>
                         </f:else>
                     </f:if>
+
                     <bib:CslPublicationLinkRenderer
-                                jsonSource="{publication.jsonSource}" 
-                                host="{host}" 
+                                post="{post}"
+                                host="{host}"
                                 linkAbstract="{linkAbstract}"
                                 linkBibtex="{linkBibtex}"
                                 linkEndnote="{linkEndnote}"
                                 linkUrl="{linkUrl}"
                                 linkDocument="{linkDocument}"/>
+
                 </li>
             </f:for>
-        </f:for>
         </ul>
     </div>
 </f:section>

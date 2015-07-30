@@ -24,6 +24,9 @@ namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+use AcademicPuma\CiteProc\CiteProc;
+use AcademicPuma\RestClient\Model\Post;
+use AcademicPuma\RestClient\Renderer\CSLModelRenderer;
 use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 use \AcademicPuma\ExtBibsonomyCsl\Lib\JsonUtils;
 
@@ -40,20 +43,22 @@ class CslPublicationRendererViewHelper extends AbstractViewHelper {
 
     /**
      *
-     * @param string $jsonSource JSON CSL source
+     * @param Post $post JSON CSL source
      * @param string $xmlSource Stylesheet
      * @param string $lang Language
      * 
      * @return string 
      */
-    public function render($jsonSource, $xmlSource, $lang) {
+    public function render(Post $post, $xmlSource, $lang) {
 
-        $citeproc = new \AcademicPuma\CiteProc\CiteProc($xmlSource, $lang);
+        $renderer = new CSLModelRenderer();
+        $csl = $renderer->render($post->getResource());
 
-        $object = JsonUtils::jsonDecode($jsonSource);
+        $citeproc = new CiteProc($xmlSource, $lang);
 
-        $out = $citeproc->render($object);
+        $out = $citeproc->render($csl);
 
         return $out;
+
     }
 }

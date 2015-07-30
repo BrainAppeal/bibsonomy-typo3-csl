@@ -24,6 +24,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+use AcademicPuma\RestClient\Model\Post;
 use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 use \TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder;
 
@@ -37,21 +38,26 @@ use \TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder;
 class CslThumbnailRendererViewHelper extends AbstractViewHelper {
 
     /**
-     * 
-     * @param string $pubHash
-     * @param array $settings
-     * @param array $documents
+     *
+     * @param Post $post
      * @param string $preview
      * @param string $width
      * @param boolean $linkDocument
+     *
+     * @return string
+     * @internal param string $pubHash
+     * @internal param array $settings
+     * @internal param array $documents
      */
-    public function render($pubHash, array $settings, array $documents = array(), $preview = "SMALL", $width = "57", $linkDocument = true) {
+    public function render(Post $post, $preview = "SMALL", $width = "57", $linkDocument = true) {
+
+        $documents = $post->getDocuments();
 
         $userName = $documents[0]->userName;
         $fileName = $documents[0]->fileName;
 
         $action = "preview";
-        $arguments = array("intraHash" => $pubHash, "fileName" => $fileName, "userName" => $userName, "preview" => $preview);
+        $arguments = array("intraHash" => $post->getResource()->getIntraHash(), "fileName" => $fileName, "userName" => $userName, "preview" => $preview);
         $controller = "Document";
         $extensionName = "extbibsonomycsl";
         $pluginName = "publicationlist";
