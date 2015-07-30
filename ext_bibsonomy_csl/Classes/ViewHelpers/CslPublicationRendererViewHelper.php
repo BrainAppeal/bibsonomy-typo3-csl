@@ -26,7 +26,9 @@ namespace Academicpuma\ExtBibsonomyCsl\ViewHelpers;
 
 use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 use \Academicpuma\ExtBibsonomyCsl\Lib\JsonUtils;
-include_once(\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php');
+
+require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php';
+
 /**
  *
  *
@@ -45,8 +47,8 @@ class CslPublicationRendererViewHelper extends AbstractViewHelper {
      * @return string 
      */
     public function render($jsonSource, $xmlSource, $lang) {
-        
-        $citeproc = new \academicpuma\citeproc\CiteProc($xmlSource, $lang);
+
+        $citeproc = new \AcademicPuma\CiteProc\CiteProc($xmlSource, $lang);
 
         $object = JsonUtils::jsonDecode($jsonSource);
 
