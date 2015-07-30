@@ -60,8 +60,8 @@ class ext_update {
         $this->installTool = $this->objectManager->get('TYPO3\\CMS\\ExtensionManager\\Utility\\InstallUtility');
 
         // Clear the class cache
-        $classCacheManager = $this->objectManager->get('SJBR\\StaticInfoTables\\Cache\\ClassCacheManager');
-        $classCacheManager->reBuild();
+        //$classCacheManager = $this->objectManager->get('SJBR\\StaticInfoTables\\Cache\\ClassCacheManager');
+        //$classCacheManager->reBuild();
 
         $extensionSitePath = ExtensionManagementUtility::extPath(self::EXTKEY);
         $content .= '<p>Importing static table data...</p>';
@@ -77,8 +77,21 @@ class ext_update {
      * @return void
      */
     protected function processDatabaseUpdates($extensionKey) {
+
         $extensionSitePath = ExtensionManagementUtility::extPath($extensionKey);
+
+        /*
         $extTablesSqlFile = $extensionSitePath . 'ext_tables.sql';
+        $extTablesSqlContent = '';
+        if (file_exists($extTablesSqlFile)) {
+            $extTablesSqlContent .= GeneralUtility::getUrl($extTablesSqlFile);
+        }
+        if ($extTablesSqlContent !== '') {
+            $this->installTool->updateDbWithExtTablesSql($extTablesSqlContent);
+        }
+        */
+
+        $extTablesSqlFile = $extensionSitePath . 'ext_tables_update-1.5.1.sql';
         $extTablesSqlContent = '';
         if (file_exists($extTablesSqlFile)) {
             $extTablesSqlContent .= GeneralUtility::getUrl($extTablesSqlFile);
