@@ -10,9 +10,9 @@
     ],
     "require": {
         "php": ">=5.3",
-        "academicpuma/citeproc-php": "1.0.0-beta3"
+        "academicpuma/citeproc-php": "1.0.0-beta2"
     },
-    "require-dev": {
-        "apigen/apigen": "~4.0@dev"
+    "autoload": {
+      "psr-4": {"AcademicPuma\\CiteProc\\": "src/"}
     }
 }
