@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\Controller;
+namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 /***************************************************************
  *  Copyright notice
@@ -27,14 +27,14 @@ namespace Academicpuma\ExtBibsonomyCsl\Controller;
 
 use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
-use \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
-use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AbstractException;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AbstractException;
 
-use \Academicpuma\ExtBibsonomyCsl\Lib\Helper;
-use \Academicpuma\ExtBibsonomyCsl\Lib\Url;
+use \AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
+use \AcademicPuma\ExtBibsonomyCsl\Lib\Url;
 
-use \Academicpuma\ExtBibsonomyCsl\Lib\PublicationComparator;
-use \Academicpuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils;
+use \AcademicPuma\ExtBibsonomyCsl\Lib\PublicationComparator;
+use \AcademicPuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils;
 /**
  * Action Controller for frontend plugin 'Bibsonomy Publication List'.
  * Contains an action to assign a list of publications and a compare method 
@@ -56,24 +56,24 @@ class PublicationController extends DefaultActionController {
     /**
      * publicationRepository
      *
-     * @var \Academicpuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository
+     * @var \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository
      */
     protected $publicationRepository;
 
     /**
      * citationStylesheetRepository
      *
-     * @var \Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository
+     * @var \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository
      */
     protected $citationStylesheetRepository;
     
     /**
      * injectPublicationRepository
      *
-     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository $publicationRepository
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository $publicationRepository
      * @return void
      */
-    public function injectPublicationRepository(\Academicpuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository $publicationRepository) {
+    public function injectPublicationRepository(\AcademicPuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository $publicationRepository) {
 
         $this->publicationRepository = $publicationRepository;
     }
@@ -84,9 +84,9 @@ class PublicationController extends DefaultActionController {
     public function initializeAction() {
         if ($this->publicationRepository == null) {
             /** 
-             * @var \Academicpuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository
+             * @var \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository
              */
-            $this->publicationRepository = $this->objectManager->get('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Repository\\PublicationRepository');
+            $this->publicationRepository = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\PublicationRepository');
             
         }
     }
@@ -228,8 +228,8 @@ class PublicationController extends DefaultActionController {
         
         if (empty($this->settings["bib_ownstylesheet"])) {
 
-            //$this->citationStylesheetRepository = GeneralUtility::makeInstance('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
-            $this->citationStylesheetRepository = $this->objectManager->get('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
+            //$this->citationStylesheetRepository = GeneralUtility::makeInstance('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
+            $this->citationStylesheetRepository = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
             $stylesheetId = $this->settings['bib_stylesheet'];
             $citationStylesheet = $this->citationStylesheetRepository->findById($stylesheetId);
             
@@ -265,7 +265,7 @@ class PublicationController extends DefaultActionController {
     /**
      * 
      * @param array $publications
-     * @param Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $citationStylesheet
+     * @param AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $citationStylesheet
      * @param string $listHash
      */
     private function viewAssignments($publications, CitationStylesheet $citationStylesheet, $listHash) {

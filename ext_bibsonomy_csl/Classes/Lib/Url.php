@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\Lib;
+namespace AcademicPuma\ExtBibsonomyCsl\Lib;
 
 /* * *************************************************************
  *  Copyright notice
@@ -25,7 +25,7 @@ namespace Academicpuma\ExtBibsonomyCsl\Lib;
  * ************************************************************* */
 
 use \TYPO3\CMS\Extbase\Exception;
-use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
 
 /**
  * Class for URL representation
@@ -133,7 +133,7 @@ class Url {
      * Uses the settings array <code>$this->settings</code> with flexform input data sets up an url for
      * accessing Bibsonomy API. 
      * 
-     * @throws \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException
+     * @throws \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException
      */
     protected function initForBibsonomyAPI() {
 

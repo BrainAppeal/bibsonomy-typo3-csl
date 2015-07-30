@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\ViewHelpers;
+namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 /*
  * To change this template, choose Tools | Templates

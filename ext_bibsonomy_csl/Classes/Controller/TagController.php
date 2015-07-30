@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\Controller;
+namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 /***************************************************************
  *  Copyright notice
@@ -25,8 +25,8 @@ namespace Academicpuma\ExtBibsonomyCsl\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
-use \Academicpuma\ExtBibsonomyCsl\Domain\Repository\TagRepository;
-use \Academicpuma\ExtBibsonomyCsl\Domain\Model\Tag;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\TagRepository;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Tag;
 
 /**
  *
@@ -41,14 +41,14 @@ class TagController extends DefaultActionController {
     /**
      * tagRepository
      *
-     * @var \Academicpuma\ExtBibsonomyCsl\Domain\Repository\TagRepository 
+     * @var \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\TagRepository
      */
     protected $tagRepository;
 
     /**
      * injectPublicationRepository
      *
-     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Repository\TagRepository $tagRepository
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\TagRepository $tagRepository
      * @return void
      */
     public function injectTagRepository(TagRepository $tagRepository) {
@@ -61,7 +61,7 @@ class TagController extends DefaultActionController {
      */
     public function initializeAction() {
         if ($this->tagRepository == null) {
-            $this->tagRepository = $this->objectManager->get('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Repository\\TagRepository');
+            $this->tagRepository = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\TagRepository');
         }
     }
 
@@ -90,8 +90,8 @@ class TagController extends DefaultActionController {
 
     /**
      * Compare function, compares by name
-     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\Tag $a
-     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\Tag $b
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Tag $a
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Tag $b
      * @return integer 
      */
     public function cmp(Tag $a, Tag $b) {

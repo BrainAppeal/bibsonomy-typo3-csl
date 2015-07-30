@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\ViewHelpers;
+namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 /* * *************************************************************
  *  Copyright notice
@@ -25,7 +25,7 @@ namespace Academicpuma\ExtBibsonomyCsl\ViewHelpers;
  * ************************************************************* */
 
 use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
-use \Academicpuma\ExtBibsonomyCsl\Lib\JsonUtils;
+use \AcademicPuma\ExtBibsonomyCsl\Lib\JsonUtils;
 
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php';
 

@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\ViewHelpers;
+namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 /* * *************************************************************
  *  Copyright notice
@@ -26,9 +26,9 @@ namespace Academicpuma\ExtBibsonomyCsl\ViewHelpers;
 
 use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 
-use \Academicpuma\ExtBibsonomyCsl\Domain\Model\Publication;
-use \Academicpuma\ExtBibsonomyCsl\Lib\Helper;
-use \Academicpuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Publication;
+use \AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
+use \AcademicPuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils;
 
 /**
  *
@@ -44,7 +44,7 @@ class CslGroupingViewHelper extends AbstractViewHelper {
     /**
      * 
      * @param string $groupingType
-     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\Publication $publication 
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Publication $publication
      * @param string $listHash
      * @param boolean $toTopLinks true if to-top-links should be rendered.
      * @return string

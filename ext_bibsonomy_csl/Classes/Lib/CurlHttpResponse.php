@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\Lib;
+namespace AcademicPuma\ExtBibsonomyCsl\Lib;
 
 /***************************************************************
  *  Copyright notice

@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
+namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
 
 /* * *************************************************************
  *  Copyright notice
@@ -27,11 +27,11 @@ namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
 use \TYPO3\CMS\Extbase\Persistence\Repository;
 use \TYPO3\CMS\Extbase\Object\Exception\WrongScopeException;
 
-use \Academicpuma\ExtBibsonomyCsl\Lib\Url;
-use \Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpRequest;
-use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\HttpException;
-use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException;
-use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
+use \AcademicPuma\ExtBibsonomyCsl\Lib\Url;
+use \AcademicPuma\ExtBibsonomyCsl\Lib\CurlHttpRequest;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\HttpException;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
 /**
  *
  *
@@ -53,7 +53,7 @@ class TagRepository extends Repository {
      * front-end plugin.
      * 
      * @param array $settings
-     * @return array<\Academicpuma\ExtBibsonomyCsl\Domain\Model\Tag>
+     * @return array<\AcademicPuma\ExtBibsonomyCsl\Domain\Model\Tag>
      */
     public function fetchTags($settings) {
 
@@ -126,7 +126,7 @@ class TagRepository extends Repository {
             if( ! in_array($jsonObject->name, $blacklist)) {
                 
                 try {
-                    $tag = $this->objectManager->create('Academicpuma\\ExtBibsonomyCsl\\Domain\\Model\\Tag');
+                    $tag = $this->objectManager->create('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Model\\Tag');
                 } catch (WrongScopeException $e) {
                     $tag = new Tag();
                 }

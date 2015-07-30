@@ -10,9 +10,7 @@
     ],
     "require": {
         "php": ">=5.3",
-        "academicpuma/citeproc-php": "1.0.0-beta2"
-    },
-    "autoload": {
-      "psr-4": {"AcademicPuma\\CiteProc\\": "src/"}
+        "academicpuma/citeproc-php": "1.0.0-beta2",
+        "academicpuma/restclient-php": "1.0.0-beta2"
     }
 }

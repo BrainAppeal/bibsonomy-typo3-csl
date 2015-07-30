@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\ViewHelpers;
+namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 /* * *************************************************************
  *  Copyright notice
@@ -28,9 +28,9 @@ use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 use \TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder;
 
-use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException;
-use \Academicpuma\ExtBibsonomyCsl\Lib\Url;
-use \Academicpuma\ExtBibsonomyCsl\Lib\JsonUtils;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException;
+use \AcademicPuma\ExtBibsonomyCsl\Lib\Url;
+use \AcademicPuma\ExtBibsonomyCsl\Lib\JsonUtils;
 
 /**
  *

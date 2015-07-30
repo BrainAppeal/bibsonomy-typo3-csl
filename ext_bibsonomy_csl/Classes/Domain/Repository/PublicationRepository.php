@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
+namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
 
 /* * *************************************************************
  *  Copyright notice
@@ -26,11 +26,11 @@ namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
 
 use \TYPO3\CMS\Extbase\Persistence\Repository;
 
-use \Academicpuma\ExtBibsonomyCsl\Domain\Model\Publication;
-use \Academicpuma\ExtBibsonomyCsl\Lib\Url;
-use \Academicpuma\ExtBibsonomyCsl\Lib\JsonUtils;
-use \Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpRequest;
-use \Academicpuma\ExtBibsonomyCsl\Lib\Helper;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Publication;
+use \AcademicPuma\ExtBibsonomyCsl\Lib\Url;
+use \AcademicPuma\ExtBibsonomyCsl\Lib\JsonUtils;
+use \AcademicPuma\ExtBibsonomyCsl\Lib\CurlHttpRequest;
+use \AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 
 /**
  *
@@ -81,7 +81,7 @@ class PublicationRepository extends Repository {
         $jsonHashMap = JsonUtils::jsonDecode($jsonString);
         
         if ($jsonHashMap == null) {
-            throw new \Academicpuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException();
+            throw new \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException();
         }
 
         $publications = array();
@@ -90,7 +90,7 @@ class PublicationRepository extends Repository {
 
             try {
                 
-                $pub = $this->objectManager->create('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Model\\Publication');
+                $pub = $this->objectManager->create('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Model\\Publication');
             } catch (\TYPO3\CMS\Extbase\Object\Exception\WrongScopeException $e) {
 
                 $pub = new Publication();
@@ -124,7 +124,7 @@ class PublicationRepository extends Repository {
 
     /**
      * Fetches the JSON string after running the request with the given URL.
-     * @param \Academicpuma\ExtBibsonomyCsl\Lib\Url $url
+     * @param \AcademicPuma\ExtBibsonomyCsl\Lib\Url $url
      * @return String jsonString
      */
     public function getBibsonomyResponseBody(Url $url) {
@@ -136,7 +136,7 @@ class PublicationRepository extends Repository {
         //gets response object
         $response = $request->send();
         if ($response === false) {
-            throw new \Academicpuma\ExtBibsonomyCsl\Domain\Exception\HttpException(
+            throw new \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\HttpException(
                 "HTTP Error. Maybe this happens because the server connection is blocked by a firewall.\n"
                 . "Please contact your webmaster!", 14
             );
@@ -147,7 +147,7 @@ class PublicationRepository extends Repository {
 
     /**
      * returns url
-     * @return \Academicpuma\ExtBibsonomyCsl\Lib\Url
+     * @return \AcademicPuma\ExtBibsonomyCsl\Lib\Url
      */
     public function getUrl() {
         

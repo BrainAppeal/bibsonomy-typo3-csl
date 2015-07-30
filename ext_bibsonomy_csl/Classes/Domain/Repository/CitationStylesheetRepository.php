@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
+namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
 
 /* * *************************************************************
  *  Copyright notice
@@ -26,7 +26,7 @@ namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
 
 use \TYPO3\CMS\Extbase\Persistence\Repository;
 
-use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
 
 /**
  *
@@ -42,7 +42,7 @@ class CitationStylesheetRepository extends Repository {
      * from page ID (pid).
      * 
      * @param integer $citationStylesheetId
-     * @return \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet 
+     * @return \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet
      */
     public function findById($citationStylesheetId) {
 
@@ -65,7 +65,7 @@ class CitationStylesheetRepository extends Repository {
                     $st[$i++] = $row;
                 }
 
-                $style = $this->objectManager->create('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Model\\CitationStylesheet');
+                $style = $this->objectManager->create('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Model\\CitationStylesheet');
                 $style->setId($st[0]['id']);
                 $style->setTitle($st[0]['title']);
                 $style->setXmlSource($st[0]['xml_source']);
@@ -81,7 +81,7 @@ class CitationStylesheetRepository extends Repository {
 
     /**
      *
-     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $style 
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $style
      */
     public function add($style) {
 

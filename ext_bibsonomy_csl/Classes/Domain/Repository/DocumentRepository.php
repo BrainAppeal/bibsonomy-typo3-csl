@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
+namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
 
 /* * *************************************************************
  *  Copyright notice
@@ -26,8 +26,8 @@ namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
 
 use \TYPO3\CMS\Extbase\Persistence\Repository;
 
-use \Academicpuma\ExtBibsonomyCsl\Lib\DocumentUrl;
-use \Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpRequestProxy;
+use \AcademicPuma\ExtBibsonomyCsl\Lib\DocumentUrl;
+use \AcademicPuma\ExtBibsonomyCsl\Lib\CurlHttpRequestProxy;
 
 /**
  *

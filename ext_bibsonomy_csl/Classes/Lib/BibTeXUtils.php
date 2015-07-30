@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\Lib;
+namespace AcademicPuma\ExtBibsonomyCsl\Lib;
 
 /*
  * To change this license header, choose License Headers in Project Properties.

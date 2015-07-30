@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\Controller;
+namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 /* * *************************************************************
  *  Copyright notice
@@ -25,7 +25,7 @@ namespace Academicpuma\ExtBibsonomyCsl\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-use \Academicpuma\ExtBibsonomyCsl\Domain\Repository\DocumentRepository;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\DocumentRepository;
 
 /**
  * Action Controller for frontend plugin 'Bibsonomy Publication List'.
@@ -42,14 +42,14 @@ class DocumentController extends DefaultActionController {
     /**
      * publicationRepository
      *
-     * @var \Academicpuma\ExtBibsonomyCsl\Domain\Repository\DocumentRepository
+     * @var \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\DocumentRepository
      */
     protected $documentRepository;
 
     /**
      * injectDocumentRepository
      *
-     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Repository\DocumentRepository $documentRepository
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\DocumentRepository $documentRepository
      * @return void
      */
     public function injectDocumentRepository(DocumentRepository $documentRepository) {
@@ -62,7 +62,7 @@ class DocumentController extends DefaultActionController {
      */
     public function initializeAction() {
         if ($this->documentRepository == null) {
-            $this->documentRepository = $this->objectManager->get('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Repository\\DocumentRepository');
+            $this->documentRepository = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\DocumentRepository');
         }
     }
 

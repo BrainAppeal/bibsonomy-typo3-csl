@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\Controller;
+namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 /***************************************************************
  *  Copyright notice
@@ -25,11 +25,11 @@ namespace Academicpuma\ExtBibsonomyCsl\Controller;
  ************************************************************** */
 
 use \TYPO3\CMS\Core\Utility\GeneralUtility;
-use \Academicpuma\ExtBibsonomyCsl\Lib\Helper;
-use \Academicpuma\ExtBibsonomyCsl\Lib\Url;
-use \Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpRequest;
-use \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
-use \Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
+use \AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
+use \AcademicPuma\ExtBibsonomyCsl\Lib\Url;
+use \AcademicPuma\ExtBibsonomyCsl\Lib\CurlHttpRequest;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
 
 /**
  * Controller for backend actions
@@ -55,7 +55,7 @@ class BackendController extends DefaultActionController {
     /**
      * Repository for Citation Stylesheets
      * 
-     * @var \Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository $citationStylesheetRepository;
+     * @var \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository $citationStylesheetRepository;
      */
     protected $citationStylesheetRepository;
 
@@ -64,7 +64,7 @@ class BackendController extends DefaultActionController {
      */
     protected function initializeAction() {
         
-        $this->citationStylesheetRepository =& $this->objectManager->get('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
+        $this->citationStylesheetRepository =& $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
         
         $this->pageId = intval(GeneralUtility::_GP('id'));
     }
@@ -72,7 +72,7 @@ class BackendController extends DefaultActionController {
     /**
      * injectCitationStylesheetRepository
      *
-     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository $citationStylesheetRepository
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository $citationStylesheetRepository
      * @return void
      */
     public function injectCitationStylesheetRepository(CitationStylesheetRepository $citationStylesheetRepository) {
@@ -92,7 +92,7 @@ class BackendController extends DefaultActionController {
 
     /**
      *
-     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet
      */
     public function newAction(CitationStylesheet $stylesheet = null) {
 
@@ -134,7 +134,7 @@ class BackendController extends DefaultActionController {
 
     /**
      * @todo implement when needed
-     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet
      * @return void
      */
     public function editAction(CitationStylesheet $stylesheet) {
@@ -143,7 +143,7 @@ class BackendController extends DefaultActionController {
 
     /**
      * @todo implement when needed
-     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet
      * @return void
      */
     public function updateAction(CitationStylesheet $stylesheet) {
@@ -152,7 +152,7 @@ class BackendController extends DefaultActionController {
 
     /**
      * deletes the given stylesheet
-     * @param Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
+     * @param AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet
      * @return void
      */
     public function deleteAction(CitationStylesheet $stylesheet) {

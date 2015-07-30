@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\Domain\Model;
+namespace AcademicPuma\ExtBibsonomyCsl\Domain\Model;
 
 /* * *************************************************************
  *  Copyright notice
@@ -167,7 +167,7 @@ class Tag extends AbstractEntity {
 
     /**
      *
-     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\Tag
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Tag
      * @return type 
      */
     public function cmpName(Tag $tag) {

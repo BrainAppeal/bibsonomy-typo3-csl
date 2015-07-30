@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\ViewHelpers;
+namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 /* * *************************************************************
  *  Copyright notice
@@ -42,7 +42,7 @@ class CslTagCloudViewHelper extends AbstractViewHelper {
     /**
      * 
      * @param integer $maxcount
-     * @param array<\Academicpuma\ExtBibsonomyCsl\Domain\Model\Tag> $tags
+     * @param array<\AcademicPuma\ExtBibsonomyCsl\Domain\Model\Tag> $tags
      * return string
      */
     public function render($maxcount, array $tags) {

@@ -275,7 +275,7 @@
                             <label>Select citation style...</label>
                             <config>
                                 <type>select</type>
-                                <itemsProcFunc>Academicpuma\ExtBibsonomyCsl\Lib\Helper->user_getLayouts</itemsProcFunc>
+                                <itemsProcFunc>AcademicPuma\ExtBibsonomyCsl\Lib\Helper->user_getLayouts</itemsProcFunc>
                                 <maxitems>1</maxitems>
                                 <size>1</size>
                             </config>	       	
@@ -286,7 +286,7 @@
                             <label>Select language...</label>
                             <config>
                                 <type>select</type>
-                                <itemsProcFunc>Academicpuma\ExtBibsonomyCsl\Lib\Helper->user_getLocales</itemsProcFunc>
+                                <itemsProcFunc>AcademicPuma\ExtBibsonomyCsl\Lib\Helper->user_getLocales</itemsProcFunc>
                                 <maxitems>1</maxitems>
                                 <size>1</size>
                             </config>	       	
@@ -417,7 +417,7 @@
                             <label>Select your PUMA instance or BibSonomy.</label>
                             <config>
                                 <type>select</type>
-                                <itemsProcFunc>Academicpuma\ExtBibsonomyCsl\Lib\Helper->user_getHosts</itemsProcFunc>
+                                <itemsProcFunc>AcademicPuma\ExtBibsonomyCsl\Lib\Helper->user_getHosts</itemsProcFunc>
                                 <maxitems>1</maxitems>
                                 <size>1</size>
                             </config>    	

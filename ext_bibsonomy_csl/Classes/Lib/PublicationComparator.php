@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\Lib;
+namespace AcademicPuma\ExtBibsonomyCsl\Lib;
 
 /*
  * Copyright (C) 2015 sebastian
@@ -18,8 +18,8 @@ namespace Academicpuma\ExtBibsonomyCsl\Lib;
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-use \Academicpuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication;
-use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\InvalidSortingTypeException;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidSortingTypeException;
 /**
  * Description of PublicationSorter
  *
@@ -62,8 +62,8 @@ class PublicationComparator {
     /**
      * compare function for php sorting function
      *
-     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication $a
-     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication $b
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication $a
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication $b
      * @return int 
      */
     public function cmp(ComparablePublication $a, ComparablePublication $b) {

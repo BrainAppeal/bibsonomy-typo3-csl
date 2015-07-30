@@ -1,12 +1,12 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\Lib;
+namespace AcademicPuma\ExtBibsonomyCsl\Lib;
 
 /*
  * To change this template, choose Tools | Templates
  * and open the template in the editor.
  */
 
-use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
 
 /**
  * Description of DocumentUrl
@@ -63,7 +63,7 @@ class DocumentUrl extends Url {
     
     /**
      * initializes the url for a document request
-     * @throws \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException
+     * @throws \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException
      */
     protected function initForBibsonomyAPI() {
 

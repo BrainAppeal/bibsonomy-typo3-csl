@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\Domain\Exception;
+namespace AcademicPuma\ExtBibsonomyCsl\Domain\Exception;
 
 /*                                                                      *                                       *
  *                                                                      *

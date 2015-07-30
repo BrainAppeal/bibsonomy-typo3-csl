@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\Lib;
+namespace AcademicPuma\ExtBibsonomyCsl\Lib;
 
 /* * *************************************************************
  *  Copyright notice
@@ -44,7 +44,7 @@ class CurlHttpRequest {
     /**
      * Constructor
      * 
-     * @param \Academicpuma\ExtBibsonomyCsl\Lib\Url $url 
+     * @param \AcademicPuma\ExtBibsonomyCsl\Lib\Url $url
      */
     public function __construct(Url $url) {
 
@@ -57,7 +57,7 @@ class CurlHttpRequest {
      * 
      * @param boolean $fork
      * @param integer $sleep
-     * @return \Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpResponse|boolean returns a response object if request succeeded otherwise false;
+     * @return \AcademicPuma\ExtBibsonomyCsl\Lib\CurlHttpResponse|boolean returns a response object if request succeeded otherwise false;
      */
     public function send($fork = true, $sleep = 5) {
 
@@ -92,7 +92,7 @@ class CurlHttpRequest {
     /**
      * Executes the request with cURL, creates and returns a reponse object
      * 
-     * @return \Academicpuma\ExtBibsonomyCsl\Lib\CurlHttpResponse response object
+     * @return \AcademicPuma\ExtBibsonomyCsl\Lib\CurlHttpResponse response object
      */
     protected function curl() {
 
@@ -130,7 +130,7 @@ class CurlHttpRequest {
      * Executes cURL request and receives file header to determine Content-Type
      * attribute.
      * 
-     * @param  \Academicpuma\ExtBibsonomyCsl\Lib\Url $url
+     * @param  \AcademicPuma\ExtBibsonomyCsl\Lib\Url $url
      * @return string
      */
     protected function getMimeType(Url $url) {

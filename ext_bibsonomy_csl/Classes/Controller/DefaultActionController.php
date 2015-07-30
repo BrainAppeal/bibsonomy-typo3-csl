@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\Controller;
+namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 /***************************************************************
  *  Copyright notice
@@ -26,7 +26,7 @@ namespace Academicpuma\ExtBibsonomyCsl\Controller;
 
 use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
-use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AbstractException;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AbstractException;
 
 /**
  * Abstract Action Controller to handle errors/exceptions by using custom view
@@ -41,7 +41,7 @@ class DefaultActionController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionCo
     /**
      * Custom error view
      * 
-     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AbstractException $e 
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AbstractException $e
      */
     protected function handleError(AbstractException $e) {
 

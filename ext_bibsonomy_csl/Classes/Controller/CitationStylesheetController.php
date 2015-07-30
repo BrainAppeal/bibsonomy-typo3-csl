@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\Controller;
+namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 /***************************************************************
  *  Copyright notice
@@ -24,8 +24,8 @@ namespace Academicpuma\ExtBibsonomyCsl\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-use \Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
-use \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
 
 /**
  *
@@ -42,14 +42,14 @@ class CitationStylesheetController extends DefaultActionController {
     /**
      * citationStylesheetRepository
      *
-     * @var \Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository
+     * @var \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository
      */
     protected $citationStylesheetRepository;
 
     /**
      * injectCitationStylesheetRepository
      *
-     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository $citationStylesheetRepository
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository $citationStylesheetRepository
      * @return void
      */
     public function injectCitationStylesheetRepository(CitationStylesheetRepository $citationStylesheetRepository) {
@@ -61,7 +61,7 @@ class CitationStylesheetController extends DefaultActionController {
      */
     public function initializeAction() {
         
-        $this->citationStylesheetRepository = $this->objectManager->get('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
+        $this->citationStylesheetRepository = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
     }
 
     /**
@@ -77,7 +77,7 @@ class CitationStylesheetController extends DefaultActionController {
 
     /**
      *
-     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet 
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet
      */
     public function newAction(CitationStylesheet $stylesheet = null) {
 

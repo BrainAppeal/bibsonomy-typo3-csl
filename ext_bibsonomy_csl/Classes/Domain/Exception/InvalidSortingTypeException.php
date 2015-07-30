@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\Domain\Exception;
+namespace AcademicPuma\ExtBibsonomyCsl\Domain\Exception;
 
 /*                                                                      *                                      *
  *  This script is part of the TYPO3 project. The TYPO3 project is      *

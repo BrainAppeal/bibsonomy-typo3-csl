@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\Lib;
+namespace AcademicPuma\ExtBibsonomyCsl\Lib;
 
 /*
  * Copyright (C) 2014 Sebastian Böttger <boettger@cs.uni-kassel.de>

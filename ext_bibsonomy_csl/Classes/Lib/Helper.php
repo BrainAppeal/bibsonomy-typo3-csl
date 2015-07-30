@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\Lib;
+namespace AcademicPuma\ExtBibsonomyCsl\Lib;
 
 /* * *************************************************************
  *  Copyright notice
@@ -25,7 +25,7 @@ namespace Academicpuma\ExtBibsonomyCsl\Lib;
  * ************************************************************* */
 
 use \TYPO3\CMS\Core\Utility\GeneralUtility;
-use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
 /**
  * Helper Class
  *
@@ -122,7 +122,7 @@ class Helper {
      * 
      * @param string $xmlSource
      * @param integer $pid
-     * @return \Academicpuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet 
+     * @return \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet
      */
     public static function createStylesheetObject($xmlSource, $pid = 0) {
 
@@ -135,7 +135,7 @@ class Helper {
             throw new InvalidStylesheetException();
         }
 
-        $stylesheet = GeneralUtility::makeInstance('\\Academicpuma\\ExtBibsonomyCsl\\Domain\\Model\\CitationStylesheet');
+        $stylesheet = GeneralUtility::makeInstance('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Model\\CitationStylesheet');
         $stylesheet->setTitle($title);
         $stylesheet->setId($id);
         $stylesheet->setXmlSource($xmlSource);

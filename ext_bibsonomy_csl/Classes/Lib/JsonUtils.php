@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\Lib;
+namespace AcademicPuma\ExtBibsonomyCsl\Lib;
 
 /*
  * Copyright (C) 2015 Sebastian Böttger
@@ -18,8 +18,8 @@ namespace Academicpuma\ExtBibsonomyCsl\Lib;
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-use Academicpuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException;
-use Academicpuma\ExtBibsonomyCsl\Domain\Exception\JsonEncodeException;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\JsonEncodeException;
 
 /**
  * JsonUtils helps to decode JSON and encode stdClass objects into JSON
@@ -31,7 +31,7 @@ class JsonUtils {
     /**
      * Encodes a stdClass object into a stdClass string
      * 
-     * @throws \Academicpuma\ExtBibsonomyCsl\Domain\Exception\JsonEncodeException
+     * @throws \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\JsonEncodeException
      * @param stdClass $stdObject
      * @return string jsonString
      */
@@ -46,7 +46,7 @@ class JsonUtils {
     /**
      * Decodes a json formatted string into a stdClass object
      * 
-     * @throws \Academicpuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException
+     * @throws \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException
      * @param string $jsonString
      * @param boolean $assoc allow/disallow associative arrays
      * @return string stdObject

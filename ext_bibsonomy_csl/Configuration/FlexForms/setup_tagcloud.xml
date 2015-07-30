@@ -112,7 +112,7 @@
                             <label>Select your PUMA instance or BibSonomy.</label>
                             <config>
                                 <type>select</type>
-                                <itemsProcFunc>Academicpuma\ExtBibsonomyCsl\Lib\Helper->user_getHosts</itemsProcFunc>
+                                <itemsProcFunc>AcademicPuma\ExtBibsonomyCsl\Lib\Helper->user_getHosts</itemsProcFunc>
                                 <maxitems>1</maxitems>
                                 <size>1</size>
                             </config>

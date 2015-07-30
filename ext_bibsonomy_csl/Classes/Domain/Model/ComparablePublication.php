@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\Domain\Model;
+namespace AcademicPuma\ExtBibsonomyCsl\Domain\Model;
 
 /*
  * Copyright (C) 2015 Sebastian Böttger

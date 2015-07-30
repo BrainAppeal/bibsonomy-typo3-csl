@@ -1,5 +1,5 @@
 <?php
-namespace Academicpuma\ExtBibsonomyCsl\Domain\Model;
+namespace AcademicPuma\ExtBibsonomyCsl\Domain\Model;
 
 /* * *************************************************************
  *  Copyright notice
@@ -264,7 +264,7 @@ class Publication extends AbstractEntity implements ComparablePublication {
     /**
      * compares year for php sorting function
      * 
-     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication $b
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication $b
      * @return integer
      */
     public function cmpYear(ComparablePublication $b) {
@@ -274,7 +274,7 @@ class Publication extends AbstractEntity implements ComparablePublication {
     /**
      * compares author for php sorting function
      * 
-     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication $b
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication $b
      * @return integer
      */
     public function cmpAuthor(ComparablePublication $b) {
@@ -284,7 +284,7 @@ class Publication extends AbstractEntity implements ComparablePublication {
     /**
      * compares title for php sorting function
      * 
-     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication $b
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication $b
      * @return integer
      */
     public function cmpTitle(ComparablePublication $b) {
@@ -294,7 +294,7 @@ class Publication extends AbstractEntity implements ComparablePublication {
     /**
      * compares publication type for php sorting function
      * 
-     * @param \Academicpuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication $b 
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\ComparablePublication $b
      * @param array $typeOrder
      * @return integer
      */
