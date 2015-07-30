@@ -106,7 +106,7 @@ class Helper {
         $serverList = json_decode($responseBody);
         
         $i = 0;
-        $config['items'][$i] = array('BibSonomy', 'http://www.bibsonomy.org/api');
+        $config['items'][$i] = array('BibSonomy', 'http://www.bibsonomy.org/');
         
         foreach($serverList->server as $server) {
             $config['items'][++$i] = array($server->instanceName, $server->instanceUrl);
