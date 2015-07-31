@@ -1,5 +1,4 @@
 <?php
-namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
 
 /* * *************************************************************
  *  Copyright notice
@@ -24,14 +23,18 @@ namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-use \TYPO3\CMS\Extbase\Persistence\Repository;
-use \TYPO3\CMS\Extbase\Object\Exception\WrongScopeException;
+namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
+require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php';
 
-use \AcademicPuma\ExtBibsonomyCsl\Lib\Url;
-use \AcademicPuma\ExtBibsonomyCsl\Lib\CurlHttpRequest;
-use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\HttpException;
-use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\JsonDecodeException;
-use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
+use AcademicPuma\RestClient\Accessor\BasicAuthAccessor;
+use AcademicPuma\RestClient\Config\TagOrder;
+use AcademicPuma\RestClient\Config\TagRelation;
+use AcademicPuma\RestClient\Model\Tag;
+use AcademicPuma\RestClient\Model\Tags;
+use AcademicPuma\RestClient\RESTClient;
+use \TYPO3\CMS\Extbase\Persistence\Repository;
+
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
 /**
  *
  *
@@ -42,138 +45,101 @@ use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
  */
 class TagRepository extends Repository {
 
-    /**
-     *
-     * @var Tx_ExtBibsonomyCsl_Url 
-     */
-    protected $url;
 
     /**
-     * Fetches publications from Bibsonomy API, depending on the settings of the 
+     * Fetches publications from Bibsonomy API, depending on the settings of the
      * front-end plugin.
-     * 
+     *
      * @param array $settings
-     * @return array<\AcademicPuma\ExtBibsonomyCsl\Domain\Model\Tag>
+     *
+     * @return Tags
+     * @throws AuthenticationException
      */
     public function fetchTags($settings) {
 
-        $components = parse_url($settings["bib_tag_server"]);
-        $components["user"] = $settings["bib_tag_login_name"];
-        $components["pass"] = $settings["bib_tag_api_key"];
-        
-        $components["path"] = "/api/tags";
-        $qry = array();
-        
-        //related?
-        $tags = trim($settings['bib_tags']);
-        if(!empty($tags)) {
-            
-            $tags_array = explode(" ", $tags);
-            $i = 0;
-            foreach($tags_array as $tag) {
-                $l .= trim($tag);
-                
-                if($i < count($tags_array)-1) {
-                    $l .= ' ';
-                }
-            } 
-            
-            $components["path"] .= "/$l";
-            $qry['relation'] = "related";  
-        }
-        
-        if (!empty($settings["bib_tag_content_value"])) {
-            $qry[$settings["bib_tag_content_key"]] = $settings["bib_tag_content_value"];
+        $restClient = $this->initializeClient($settings);
+
+        list($grouping, $groupingName, $settings, $relatedTags, $limit, $order) = $this->initializeParameters($settings);
+
+        /** @var Tags  $tagList */
+        $tagList = null;
+
+        if (!empty($relatedTags)) {
+
+            $restClient->getTagRelation($grouping, $groupingName, TagRelation::RELATED, $relatedTags, $order, 0, $limit);
+            $tagList = $restClient->model();
+
         } else {
-            throw new HttpException("Inaccurate API request: missing user name in API request.", 13);
+
+            $restClient->getTags($grouping, $groupingName, '', $order, 0, $limit);
+            $tagList = $restClient->model();
         }
 
-        $qry["end"] = $settings["bib_tag_maxcount"];
-        $qry["order"] = "frequency";
-        $qry["format"] = "json";
-
-        $components["query"] = http_build_query($qry);
-
-        $url = Url::initInstanceWithComponents($components);
-        //fetches the JSON string
-        try {
-            $jsonString = $this->getBibsonomyJsonString($url);
-        } catch(AbstractException $e) {
-            throw $e;
-        }
-        //builds json object
-        $tags_summit = json_decode($jsonString);
-
-        if ($tags_summit == null) {
-            throw new JsonDecodeException("No valid JSON string to render tag cloud.");
-        }
-
-        if ($tags_summit->error) {
-            if (strpos($tags_summit->error, 'Authentication failure') !== false) {
-                throw new AuthenticationException();
-            }
-        }
-        
-        $tags = array();
-        $taglist = $tags_summit->tags->tag;
-        
         //get array of blacklist tags
         $blacklist = explode(" ", $settings["bib_blacklist_tags"]);
 
-        foreach ($taglist as $jsonObject) {
-            
-            //filter blacklist tags
-            if( ! in_array($jsonObject->name, $blacklist)) {
-                
-                try {
-                    $tag = $this->objectManager->create('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Model\\Tag');
-                } catch (WrongScopeException $e) {
-                    $tag = new Tag();
-                }
-                
-                $tag->setHref($jsonObject->href);
-                $tag->setName(htmlspecialchars($jsonObject->name));
+        $this->filterTags($tagList, $blacklist);
 
-                $tag->setUrl($settings["bib_tag_server"] . $settings["bib_tag_content_key"] . "/" . $settings["bib_tag_content_value"] . "/" . $jsonObject->name);
-                $tag->setUsercount($jsonObject->usercount);
-                $tag->setGlobalcount($jsonObject->globalcount);
-                $tags[] = $tag;
+        return $tagList;
+    }
+
+    /**
+     * @param $settings
+     *
+     * @return RESTClient
+     * @throws AuthenticationException
+     */
+    private function initializeClient($settings) {
+
+        if ($settings["bib_tag_login_name"] == "" || $settings["bib_tag_api_key"] == "") {
+            throw new AuthenticationException("User name or API key for REST API was not set.");
+        }
+
+        // Initialize RESTClient
+        $accessor = new BasicAuthAccessor($settings["bib_tag_server"], $settings["bib_tag_login_name"],
+                                          $settings["bib_tag_api_key"]);
+        $restClient = new RESTClient($accessor);
+
+        return $restClient;
+    }
+
+    /**
+     * @param array $settings
+     *
+     * @return array
+     */
+    private function initializeParameters(array $settings) {
+
+        $grouping = $settings["bib_tag_content_key"];
+        $groupingName = $settings["bib_tag_content_value"];
+        $relatedTags = [];
+
+        //related?
+        if (!empty($settings['bib_tags'])) {
+            $relatedTags = explode(" ", trim($settings['bib_tags']));
+        }
+
+        $limit = $settings["bib_tag_maxcount"];
+        $order = TagOrder::FREQUENCY;
+
+        return array($grouping, $groupingName, $settings, $relatedTags, $limit, $order);
+    }
+
+    /**
+     * @param Tags  $tagList
+     * @param array $blacklist
+     */
+    private function filterTags(Tags $tagList, array $blacklist) {
+
+        for ($i = 0; $i < $tagList->count(); ++$i) {
+
+            /** @var Tag $tagItem */
+            $tagItem = $tagList[$i];
+
+            //filter blacklist tags
+            if (in_array($tagItem->getName(), $blacklist)) {
+                $tagList->remove($i);
             }
         }
-
-        return $tags;
     }
-
-    /**
-     * Fetches the JSON string after running the request with the given URL.
-     * @param string $url
-     * @return String jsonString
-     */
-    protected function getBibsonomyJsonString($url) {
-
-        //creates request object
-        $request = new CurlHttpRequest($url);
-
-        //gets response object
-        $response = $request->send();
-
-        if ($response === false) {
-            throw new HttpException(
-            "HTTP Error. Maybe this happens because the server connection is blocked by a firewall.\n"
-            . "Please contact your webmaster!", 14
-            );
-        }
-        //returns body message of response
-        return $response->getBody();
-    }
-        
-
-    /**
-     * returns url
-     * @return Tx_ExtBibsonomyCsl_Url
-     */
-    public function getUrl() {
-        return $this->url;
-    }
-
 }

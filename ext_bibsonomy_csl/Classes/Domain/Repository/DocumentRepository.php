@@ -1,5 +1,4 @@
 <?php
-namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
 
 /* * *************************************************************
  *  Copyright notice
@@ -24,14 +23,15 @@ namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
+require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php';
+
 use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
 use AcademicPuma\RestClient\Accessor\BasicAuthAccessor;
 use AcademicPuma\RestClient\Config\DocumentType;
 use AcademicPuma\RestClient\RESTClient;
 use \TYPO3\CMS\Extbase\Persistence\Repository;
 
-use \AcademicPuma\ExtBibsonomyCsl\Lib\DocumentUrl;
-use \AcademicPuma\ExtBibsonomyCsl\Lib\CurlHttpRequestProxy;
 
 /**
  *

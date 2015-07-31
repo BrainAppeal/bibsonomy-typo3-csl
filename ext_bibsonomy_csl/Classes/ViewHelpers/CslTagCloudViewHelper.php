@@ -25,6 +25,8 @@ namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
  * ************************************************************* */
 
 
+use AcademicPuma\RestClient\Model\Tag;
+use AcademicPuma\RestClient\Model\Tags;
 use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 /**
@@ -38,26 +40,31 @@ class CslTagCloudViewHelper extends AbstractViewHelper {
 
     const TAG_MAX_SIZE = 2;
     const TAG_MIN_SIZE = 0.7;
-    
+
     /**
-     * 
-     * @param integer $maxcount
-     * @param array<\AcademicPuma\ExtBibsonomyCsl\Domain\Model\Tag> $tags
-     * return string
+     *
+     * @param integer   $maxcount
+     * @param Tags      $tags
+     *
+     * @return string
      */
-    public function render($maxcount, array $tags) {
+    public function render($maxcount, Tags $tags) {
 
         $max = self::TAG_MAX_SIZE;
         $min = self::TAG_MIN_SIZE;
         
         $ret = '';
-
+        /** @var Tag $tag  $tag */
         foreach ($tags as $tag) {
             $count = $tag->getUsercount();
             $size = ($count / $maxcount) * ($max - $min) + $min;
-            $ret .= '<span style="font-size:' . sprintf("%01.2f", $size) . 'em;"><a href="' . $tag->getUrl() . '" target="_blank">' . $tag->getName() . '</a></span>' . "\n";
+            $ret .= '<span style="font-size:' . sprintf("%01.2f", $size) . 'em;"><a href="' . $tag->getHref() . '" target="_blank">' . $tag->getName() . '</a></span>' . "\n";
         }
 
         return $ret;
+    }
+
+    public function getUrl(Tag $tag, $baseUrl) {
+        //TODO: Specific URL
     }
 }

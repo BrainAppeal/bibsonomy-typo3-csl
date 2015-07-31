@@ -27,6 +27,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 use \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\TagRepository;
 use \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Tag;
+use AcademicPuma\RestClient\Config\Sorting;
 
 /**
  *
@@ -72,31 +73,21 @@ class TagController extends DefaultActionController {
      */
     public function listAction() {
 
+
         $tags = $this->tagRepository->fetchTags($this->settings);
         
         $maxcount = 0;
         
-        if(!empty($tags)) {
-
+        if (!empty($tags)) {
+            /** @var Tag  $tag */
             $tag = $tags[0];
 
             $maxcount = $tag->getUsercount();
-            usort($tags, "self::cmp");
+            $tags->sort('name', Sorting::ORDER_ASC);
         } 
 
         $this->view->assign('tags', $tags);
         $this->view->assign('maxcount', $maxcount);
-    }
-
-    /**
-     * Compare function, compares by name
-     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Tag $a
-     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Tag $b
-     * @return integer 
-     */
-    public function cmp(Tag $a, Tag $b) {
-
-        return $a->cmpName($b);
     }
 
 }
