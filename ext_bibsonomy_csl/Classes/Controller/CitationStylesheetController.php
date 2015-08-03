@@ -86,7 +86,9 @@ class CitationStylesheetController extends DefaultActionController {
 
     /**
      *
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet $stylesheet 
+     * @param Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet|CitationStylesheet $stylesheet
+     *
+     * @throws \TYPO3\CMS\Extbase\Mvc\Exception\UnsupportedRequestTypeException
      */
     public function createAction(CitationStylesheet $stylesheet) {
 

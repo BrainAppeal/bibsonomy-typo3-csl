@@ -24,7 +24,17 @@ Otherwise your changes will be overwritten the next time you save the extension 
 		//]]>
 	</script>
 </f:section>
-<f:section name="menu"></f:section>
+<f:section name="docheader-functions">
+    <f:be.menus.actionMenu>
+        <f:be.menus.actionMenuItem label="Your Styles List" controller="Backend" action="list" />
+        <f:be.menus.actionMenuItem label="Create/Insert a new Style" controller="Backend" action="import" />
+    </f:be.menus.actionMenu>
+</f:section>
+<f:section name="docheader-buttons">
+
+</f:section>
+
+
 <f:section name="title">Manage CSL Style</f:section>
 <f:section name="main">
     <div class="tx_extbibsonomycsl_main_flashmsg">
@@ -46,7 +56,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
             <div style="font-size:90%">
                 <ul>
                     <f:for each="{examples}" as="example">
-                        <li><bib:CslPublicationRenderer jsonSource="{example}" xmlSource="{style.xmlSource}" lang="en" /></li>
+
                     </f:for>
                 </ul>
             </div>

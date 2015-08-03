@@ -1,5 +1,4 @@
 <?php
-namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
 
 /* * *************************************************************
  *  Copyright notice
@@ -24,6 +23,12 @@ namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
+
+require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php';
+
+use AcademicPuma\RestClient\Util\Collection\ArrayList;
+use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use \TYPO3\CMS\Extbase\Persistence\Repository;
 
 use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
@@ -36,6 +41,8 @@ use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
  * @author Sebastian Böttger
  */
 class CitationStylesheetRepository extends Repository {
+
+
 
     /**
      * Fetches citation stylesheet from database by using given stylesheet ID, independent
@@ -98,5 +105,58 @@ class CitationStylesheetRepository extends Repository {
         );
         
         $res = $GLOBALS['TYPO3_DB']->exec_INSERTquery('tx_extbibsonomycsl_domain_model_citationstylesheet', $record);
+    }
+
+    public function findAllStyles() {
+
+        $stylesPath = ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/citation-style-language/styles/';
+
+        $handle = opendir($stylesPath);
+
+        $list = new ArrayList();
+        while (false !== ($entry = readdir($handle))) {
+            if (preg_match('/\.csl$/', $entry)) {
+                $arr = $this->readStyle($stylesPath.$entry);
+                $list->add($arr['title'], $arr);
+            }
+        }
+
+        closedir($handle);
+        //print_r($)
+        return $list;
+    }
+
+    public function findAllStylesJson() {
+        $stylesPath = ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/citation-style-language/styles/';
+
+        $handle = opendir($stylesPath);
+
+        $list = array();
+        while (false !== ($entry = readdir($handle))) {
+            if (preg_match('/\.csl$/', $entry)) {
+                $doc = new \DOMDocument();
+                $doc->loadXML(file_get_contents($stylesPath.$entry));
+                $item = new \stdClass();
+                $item->data = $doc->getElementsByTagName('id')->item(0)->nodeValue;
+                $item->value = $doc->getElementsByTagName('title')->item(0)->nodeValue;
+                $list[] = $item;
+            }
+        }
+
+        closedir($handle);
+        //print_r($)
+        return $list;
+    }
+
+    private function readStyle($stylePath) {
+
+        $doc = new \DOMDocument();
+        $doc->loadXML(file_get_contents($stylePath));
+
+        return [
+            'id' => $doc->getElementsByTagName('id')->item(0)->nodeValue,
+            'title' => $doc->getElementsByTagName('title')->item(0)->nodeValue,
+            'source' => $doc->saveXML()
+        ];
     }
 }

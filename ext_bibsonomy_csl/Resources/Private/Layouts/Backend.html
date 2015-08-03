@@ -1,124 +1,26 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
-    <head>
-        <style type="text/css" rel="stylesheet">
-            html {
-                padding: 0 !important;
-            }
-            body {
-                margin: 0 !important;
-                padding: 0 !important;
-                font-family: Verdana, Arial, Helvetica, sans-serif;
-                font-size: 78%;
-                overflow: hidden;
-            }
+<f:be.container loadExtJsTheme="false" extJsAdapter="jQuery" enableExtJsDebug="true" loadJQuery="true"
+                includeCssFiles="{0: '{f:uri.resource(path:\'Styles/autocomplete.css\')}'}"
+                includeJsFiles="{0: '{f:uri.resource(path:\'Scripts/jquery.autocomplete.js\')}'}">
 
-            .tx_extbibsonomycsl_menu ul {
-                list-style: none;
-                margin-left: 0;
-                padding-left:0;
+        <div class="typo3-docheader-functions">
+            <f:render section="docheader-functions" />
+        </div>
+        <div class="typo3-docheader-buttons">
+            <f:render section="docheader-buttons" />
+        </div>
+        <div id="typo3-docbody">
+            <div id="typo3-inner-docbody">
+                <div class="tx_extbibsonomycsl_main">
+                    <div class="tx_extbibsonomycsl_pagetitle">
+                        <h2><f:render section="title" /></h2>
+                    </div>
 
-            }
+                    <f:render section="main" />
 
-            .tx_extbibsonomycsl_menu ul li {
-                display: block;
-                float: left;
-                background-color: transparent;
-                padding: 2px 4px 4px 4px;
-                margin: 0;
-            }
-            .tx_extbibsonomycsl_menu ul li:hover {
-                background-color: #fff;
-
-            }
-
-            .tx_extbibsonomycsl_menu,
-            .tx_extbibsonomycsl_footer {
-                padding-left: 20px;
-            }
-            .tx_extbibsonomycsl_main {
-                padding-left: 24px;
-            }
-
-            .tx_extbibsonomycsl_main {
-                color: #555;
-                overflow-y: scroll;
-                height: 85%;
-
-            }
-
-            .tx_extbibsonomycsl_pagetitle h2 {
-                font-size: 14px;
-                font-weight: bold;
-            }
-
-            .tx_extbibsonomycsl_footer {
-                height: 10%;
-            }
-
-            ol.tx_extbibsonomy_main_stylelist {
-                list-style: none;
-
-            }
-            ol.tx_extbibsonomy_main_stylelist li {
-                display: block;
-            }
-
-            .tx_extbibsonomycsl_delete {
-                width: 24px;
-                height: 24px;
-                display: block;
-                position:relative;  
-                left: -36px; 
-                top: 28px;
-            }
-            .tx_extbibsonomycsl_delete:hover {
-
-
-
-            }
-            .tx_extbibsonomycsl_delete_button {
-
-                margin: 0;
-                border: none;
-                text-decoration: none;
-                outline: none;
-            }
-        </style>
-
-        <f:render section="header" />
-
-    </head>
-    <body>
-        <div id="tx_extbibsonomycsl">
-            <div class="tx_extbibsonomycsl_menu">
-                <ul>
-                    <li>
-                        <f:form action="list">
-                            <f:form.submit value="Show Styles" />
-                        </f:form>
-                    </li>
-                    <li>
-                        <f:form action="new">
-                            <f:form.submit value="Create New Style" />
-                        </f:form>
-                    </li>
-                    <f:render section="menu" />
-                </ul>
-                <div style="clear: left;"></div>
-            </div>
-
-            <div class="tx_extbibsonomycsl_main">
-                <div class="tx_extbibsonomycsl_pagetitle">
-                    <h2><f:render section="title" /></h2>
                 </div>
+                <div class="tx_extbibsonomycsl_footer">
 
-                <f:render section="main" />
-
-            </div>
-            <div class="tx_extbibsonomycsl_footer">
-
+                </div>
             </div>
         </div>
-    </body>
-</html>
+</f:be.container>

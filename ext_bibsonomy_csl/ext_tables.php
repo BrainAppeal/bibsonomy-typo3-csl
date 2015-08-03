@@ -31,7 +31,7 @@ if (TYPO3_MODE === 'BE') {
             'cslstyles', 
             '', 
             array(
-                'Backend' => 'list,new,create,import,delete,upload'
+                'Backend' => 'list,new,create,import,delete,upload,json'
                 ), 
             array(
                 'access' => 'user,group',

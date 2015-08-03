@@ -114,15 +114,17 @@ class Helper {
         
         return $config;
     }
-    
+
     /**
      * Creates an object of type Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet
      * from the given xml code and PID. The xml code will be parsed for a
      * "title"-Tag and a "id"-Tag.
-     * 
+     *
      * @param string $xmlSource
      * @param integer $pid
+     *
      * @return \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet
+     * @throws InvalidStylesheetException
      */
     public static function createStylesheetObject($xmlSource, $pid = 0) {
 
@@ -131,7 +133,7 @@ class Helper {
         $title = $xml->getElementsByTagName("title")->item(0)->nodeValue;
         $id = $xml->getElementsByTagName("id")->item(0)->nodeValue;
 
-        if ($title == "" || $id == "") {
+        if (empty($title) || empty($id)) {
             throw new InvalidStylesheetException();
         }
 

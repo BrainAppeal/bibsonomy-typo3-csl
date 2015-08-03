@@ -64,7 +64,12 @@ class CslTagCloudViewHelper extends AbstractViewHelper {
         return $ret;
     }
 
-    public function getUrl(Tag $tag, $baseUrl) {
+    private function getTagUrl(Tag $tag, $baseUrl) {
+
+        $components = parse_url($tag->getHref());
+
+
+
         //TODO: Specific URL
     }
 }

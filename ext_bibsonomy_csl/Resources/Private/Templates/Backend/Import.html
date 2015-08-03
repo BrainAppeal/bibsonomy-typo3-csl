@@ -10,11 +10,48 @@ in /Configuration/ExtensionBuilder/settings.yaml:
 
 Otherwise your changes will be overwritten the next time you save the extension in the extension builder
 {namespace bib = AcademicPuma\ExtBibsonomyCsl\ViewHelpers}
-<f:section name="header"></f:section>
-<f:section name="menu"></f:section>
+<f:section name="header">
+</f:section>
+<f:section name="docheader-functions">
+    <f:be.menus.actionMenu>
+        <f:be.menus.actionMenuItem label="Your Styles List" controller="Backend" action="list" />
+        <f:be.menus.actionMenuItem label="Create/Insert a new Style" controller="Backend" action="import" />
+    </f:be.menus.actionMenu>
+</f:section>
+<f:section name="docheader-buttons">
+    <div class="left">
+        <f:link.action action="import">Import CSL Styles</f:link.action>
+        <f:link.action action="create">Insert CSL Styles</f:link.action>
+        <f:link.action action="upload">Upload CSL Styles</f:link.action>
+    </div>
+</f:section>
 <f:section name="title">Your imported CSL Style</f:section>
 <f:section name="main">
+    <script type="text/javascript">
+        $(function(){
+            
+            var url = "{f:uri.action(action:'json')}";
+            console.log(url);
+            $('#autocomplete').devbridgeAutocomplete({
+                serviceUrl: url,
+                onSelect: function (suggestion) {
+                    alert('You selected: ' + suggestion.value + ', ' + suggestion.data);
+                }
+            });
+
+
+        });
+    </script>
     <f:flashMessages />
     <p><strong>{stylesheet.title}</strong></p>
-    <f:form.textarea cols="50" rows="30" value="{stylesheet.xmlSource}" />
+    <f:form action="import">
+
+        <input id="autocomplete" type="text" value="" placeholder="type a style name" />
+
+        <ul>
+            <f:for each="{styles}" as="style">
+                <li>{style.title}</li>
+            </f:for>
+        </ul>
+    </f:form>
 </f:section>

@@ -1,7 +1,36 @@
 {
+    "minimum-stability": "dev",
     "name": "bibsonomy/ext-bibsonomy-csl",
     "description": "TYPO3 extension for PUMA and BibSonomy using CSL",
     "license": "GPL3",
+    "repositories": [
+      {
+        "type":"package",
+        "package":{
+          "name":"citation-style-language/styles",
+          "description":"CSL Stylesheets",
+          "version":"1",
+          "source": {
+            "type": "git",
+            "url": "https://github.com/citation-style-language/styles.git",
+            "reference": "master"
+          }
+        }
+      },
+      {
+        "type":"package",
+        "package":{
+          "name":"citation-style-language/locales",
+          "description":"CSL Locales",
+          "version":"1",
+          "source": {
+            "type": "git",
+            "url": "https://github.com/citation-style-language/locales.git",
+            "reference": "master"
+          }
+        }
+      }
+    ],
     "authors": [
         {
             "name": "Sebastian Böttger",
@@ -9,8 +38,7 @@
         }
     ],
     "require": {
-        "php": ">=5.3",
-        "academicpuma/citeproc-php": "1.0.0-beta2",
+        "php": ">=5.4",
         "academicpuma/restclient-php": "dev-default"
     }
 }
