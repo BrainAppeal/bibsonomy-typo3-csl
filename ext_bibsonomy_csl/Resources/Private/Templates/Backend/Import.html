@@ -12,46 +12,56 @@ Otherwise your changes will be overwritten the next time you save the extension 
 {namespace bib = AcademicPuma\ExtBibsonomyCsl\ViewHelpers}
 <f:section name="header">
 </f:section>
-<f:section name="docheader-functions">
-    <f:be.menus.actionMenu>
-        <f:be.menus.actionMenuItem label="Your Styles List" controller="Backend" action="list" />
-        <f:be.menus.actionMenuItem label="Create/Insert a new Style" controller="Backend" action="import" />
-    </f:be.menus.actionMenu>
-</f:section>
+
 <f:section name="docheader-buttons">
     <div class="left">
-        <f:link.action action="import">Import CSL Styles</f:link.action>
-        <f:link.action action="create">Insert CSL Styles</f:link.action>
-        <f:link.action action="upload">Upload CSL Styles</f:link.action>
+        <f:be.buttons.icon uri="{f:uri.action(action:'import')}" icon="actions-edit-download" title="Import a new CSL Style" />
+        <f:be.buttons.icon uri="{f:uri.action(action:'create')}" icon="actions-page-new" title="Insert a new CSL Style" />
+        <f:be.buttons.icon uri="{f:uri.action(action:'upload')}" icon="actions-edit-upload" title="Upload a new CSL Style" />
+    </div>
+    <div class="right">
+        <f:be.buttons.icon uri="{f:uri.action}" icon="actions-system-refresh" title="Refresh" />
     </div>
 </f:section>
-<f:section name="title">Your imported CSL Style</f:section>
+<f:section name="title">Import a new CSL Stylesheet</f:section>
 <f:section name="main">
     <script type="text/javascript">
-        $(function(){
-            
+        //$.noConflict();
+        $( document ).ready(function() {
+
             var url = "{f:uri.action(action:'json')}";
-            console.log(url);
-            $('#autocomplete').devbridgeAutocomplete({
-                serviceUrl: url,
-                onSelect: function (suggestion) {
-                    alert('You selected: ' + suggestion.value + ', ' + suggestion.data);
+            $('#autocomplete').typeahead({
+                    highlight: true,
+                    minLength: 2
+                },
+                {
+                    limit: 12,
+                    async: true,
+                    displayKey: 'title',
+                    source: function (query, processSync, processAsync) {
+                        //processSync({title:"Searching for '"+query+"'", path:"", id:""});
+                        return $.ajax({
+                            url: url,
+                            type: 'GET',
+                            data: {query: query.toLowerCase()},
+                            dataType: 'json',
+                                success: function (result) {
+                                    return processAsync(result);
+                                }
+                        });
+                    }
                 }
+            ).bind('typeahead:select', function(event, selected) {
+                $('#stylePath').val(selected.path);
             });
 
 
         });
     </script>
-    <f:flashMessages />
-    <p><strong>{stylesheet.title}</strong></p>
+
     <f:form action="import">
-
-        <input id="autocomplete" type="text" value="" placeholder="type a style name" />
-
-        <ul>
-            <f:for each="{styles}" as="style">
-                <li>{style.title}</li>
-            </f:for>
-        </ul>
+        <f:form.hidden id="stylePath" name="stylePath" value="" />
+        <f:form.textField size="80" style="width: 80%" id="autocomplete" class="csl-autocomplete" value="" placeholder="type a style name" /><br />
+        <f:form.submit title="Import CSL Style" value="Import CSL Style" />
     </f:form>
 </f:section>

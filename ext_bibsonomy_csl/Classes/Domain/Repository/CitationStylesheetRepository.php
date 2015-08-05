@@ -27,6 +27,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
 
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php';
 
+use AcademicPuma\ExtBibsonomyCsl\Lib\FilterCslFilesDirectoryIterator;
 use AcademicPuma\RestClient\Util\Collection\ArrayList;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use \TYPO3\CMS\Extbase\Persistence\Repository;
@@ -136,15 +137,17 @@ class CitationStylesheetRepository extends Repository {
             if (preg_match('/\.csl$/', $entry)) {
                 $doc = new \DOMDocument();
                 $doc->loadXML(file_get_contents($stylesPath.$entry));
-                $item = new \stdClass();
-                $item->data = $doc->getElementsByTagName('id')->item(0)->nodeValue;
-                $item->value = $doc->getElementsByTagName('title')->item(0)->nodeValue;
-                $list[] = $item;
+
+
+                $list[] = [
+                    'data' => $doc->getElementsByTagName('id')->item(0)->nodeValue,
+                    'item' => $doc->getElementsByTagName('title')->item(0)->nodeValue
+                ];
             }
         }
 
         closedir($handle);
-        //print_r($)
+        print_r($list);
         return $list;
     }
 
@@ -158,5 +161,27 @@ class CitationStylesheetRepository extends Repository {
             'title' => $doc->getElementsByTagName('title')->item(0)->nodeValue,
             'source' => $doc->saveXML()
         ];
+    }
+
+    public function findAllStylesJsonByQuery($qry) {
+        $stylesPath = ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/citation-style-language/styles/';
+
+        $filePattern = $stylesPath;
+        if (!empty($qry)) {
+            $filePattern .= '*'.str_replace(' ', '*', $qry).'*.csl';
+        }
+
+        $list = [];
+        foreach (new FilterCslFilesDirectoryIterator($filePattern) as $style) {
+            $doc = new \DOMDocument();
+            $doc->loadXML(file_get_contents($style->getPathname()));
+            $item = new \stdClass();
+            $item->id = $doc->getElementsByTagName('id')->item(0)->nodeValue;
+            $item->title = $doc->getElementsByTagName('title')->item(0)->nodeValue;
+            $item->path = $style->getPathname();
+            $list[] = $item;
+        }
+
+        return $list;
     }
 }

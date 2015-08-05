@@ -1,15 +1,21 @@
-<f:be.container loadExtJsTheme="false" extJsAdapter="jQuery" enableExtJsDebug="true" loadJQuery="true"
+<f:be.container loadJQuery="false"
                 includeCssFiles="{0: '{f:uri.resource(path:\'Styles/autocomplete.css\')}'}"
-                includeJsFiles="{0: '{f:uri.resource(path:\'Scripts/jquery.autocomplete.js\')}'}">
+                includeJsFiles="{0: '{f:uri.resource(path:\'Scripts/jquery-2.1.4.min.js\')}', 1: '{f:uri.resource(path:\'Scripts/typeahead.bundle.min.js\')}'}">
 
         <div class="typo3-docheader-functions">
-            <f:render section="docheader-functions" />
+            <div class="left">
+                <f:be.menus.actionMenu>
+                    <f:be.menus.actionMenuItem label="Your Styles List" controller="Backend" action="list" />
+                    <f:be.menus.actionMenuItem label="Create/Insert a new Style" controller="Backend" action="import" />
+                </f:be.menus.actionMenu>
+            </div>
         </div>
         <div class="typo3-docheader-buttons">
             <f:render section="docheader-buttons" />
         </div>
         <div id="typo3-docbody">
             <div id="typo3-inner-docbody">
+                <f:flashMessages renderMode="div" />
                 <div class="tx_extbibsonomycsl_main">
                     <div class="tx_extbibsonomycsl_pagetitle">
                         <h2><f:render section="title" /></h2>

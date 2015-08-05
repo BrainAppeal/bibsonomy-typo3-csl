@@ -24,12 +24,11 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
-use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
+use AcademicPuma\RestClient\Exceptions\FileNotFoundException;
+use TYPO3\CMS\Core\Messaging\FlashMessage;
 use \TYPO3\CMS\Extbase;
 use \TYPO3\CMS\Core\Utility\GeneralUtility;
 use \AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
-use \AcademicPuma\ExtBibsonomyCsl\Lib\Url;
-use \AcademicPuma\ExtBibsonomyCsl\Lib\CurlHttpRequest;
 use \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
 use \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
 
@@ -65,7 +64,7 @@ class BackendController extends DefaultActionController {
      * @return void 
      */
     protected function initializeAction() {
-        
+
         $this->citationStylesheetRepository =& $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
         
         $this->pageId = intval(GeneralUtility::_GP('id'));
@@ -108,34 +107,61 @@ class BackendController extends DefaultActionController {
      * @param string $xmlSource 
      * @return void
      */
-    public function createAction($xmlSource) {
+    public function createAction($xmlSource = '') {
 
-        $stylesheet = Helper::createStylesheetObject($xmlSource, $this->pageId);
+        if ($this->request->hasArgument('xmlSource')) {
+            $xmlSource = $this->request->getArgument('xmlSource');
 
-        $this->citationStylesheetRepository->add($stylesheet);
-
-        $this->controllerContext->getFlashMessageQueue()->push('New style sheet "' . $stylesheet->getTitle() . '" has been added.');
-        $this->view->assign("stylesheet", $stylesheet);
+            try {
+                $stylesheet = Helper::createStylesheetObject($xmlSource, $this->pageId);
+                $this->citationStylesheetRepository->add($stylesheet);
+                $this->controllerContext->getFlashMessageQueue()->push(
+                    $this->createFlashMessage(
+                        'New stylesheet "' . $stylesheet->getTitle() . '" has been saved.',
+                        'Success',
+                        FlashMessage::OK)
+                );
+            } catch (\Exception $e) {
+                $exceptionDescription = 'Exception in '.$e->getFile(). ' on line '.$e->getLine();
+                $this->controllerContext->getFlashMessageQueue()->push(
+                    $this->createFlashMessage(
+                        $e->getMessage()."<br />$exceptionDescription",
+                        'Error',
+                        FlashMessage::ERROR)
+                );
+            }
+        }
     }
 
     /**
      * imports a new stylesheet from the given url and adds it to the repository
-     * @param string $url
-     * @return void
+     *
+     * @param string $stylePath
+     *
+     * @throws FileNotFoundException
+     * @throws \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException
      */
-    public function importAction($fileName = "") {
+    public function importAction($stylePath = "") {
 
-        if (empty($fileName)) {
-            return;
+        if ($this->request->hasArgument('stylePath')) {
+
+            $path = $this->request->getArgument('stylePath');
+
+            if (!file_exists($path)) {
+                throw new FileNotFoundException($path);
+            }
+
+            $xmlSource = file_get_contents($path);
+            $stylesheet = Helper::createStylesheetObject($xmlSource, $this->pageId);
+            $this->citationStylesheetRepository->add($stylesheet);
+            $this->controllerContext->getFlashMessageQueue()->push(
+                $this->createFlashMessage(
+                    'New stylesheet "' . $stylesheet->getTitle() . '" has been imported.',
+                    'Success',
+                    FlashMessage::OK)
+            );
         }
 
-        $path = ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/citation-style-language/styles/'.$fileName;
-        $xmlSource = file_get_contents($path);
-        $stylesheet = Helper::createStylesheetObject($xmlSource, $this->pageId);
-
-        $this->citationStylesheetRepository->add($stylesheet);
-        $this->controllerContext->getFlashMessageQueue()->push('New stylesheet "' . $stylesheet->getTitle() . '" has been imported.');
-        $this->view->assign("stylesheet", $stylesheet);
     }
 
     /**
@@ -172,34 +198,40 @@ class BackendController extends DefaultActionController {
     }
 
     public function uploadAction() {
-        $fileName = "";
-        if ($_FILES['tx_extbibsonomycsl_web_extbibsonomycslcslstyles']) {
-            $fileUtility = $this->objectManager->get('\\TYPO3\\CMS\\Core\\Utility\\File\\BasicFileUtility');
-            $fileName = $fileUtility->getUniqueName(
-                $_FILES['tx_extbibsonomycsl_web_extbibsonomycslcslstyles']['name']['file'], GeneralUtility::getFileAbsFileName('uploads/'), 1
-            );
-            
-            GeneralUtility::upload_copy_move(
-                    $_FILES['tx_extbibsonomycsl_web_extbibsonomycslcslstyles']['tmp_name']['file'], $fileName
-            );
-            
-        } else {
 
-            throw new Extbase\Exception("Upload failed!");
+        if ($this->request->hasArgument('file')) {
+
+            $file = $this->request->getArgument('file');
+
+            if ($file) {
+
+                /** @var \TYPO3\CMS\Core\Utility\File\BasicFileUtility $fileUtility */
+                $fileUtility = $this->objectManager->get('\\TYPO3\\CMS\\Core\\Utility\\File\\BasicFileUtility');
+                $fileName = $fileUtility->getUniqueName($file['name'], GeneralUtility::getFileAbsFileName('uploads/'),
+                                                        1);
+
+                GeneralUtility::upload_copy_move($file['tmp_name'], $fileName);
+            } else {
+                $this->controllerContext->getFlashMessageQueue()
+                                        ->push($this->createFlashMessage('Upload has failed.', 'ERROR', FlashMessage::ERROR));
+
+                return;
+            }
+
+            $xmlSource = Helper::getDataFromCSLFile($fileName);
+
+            $stylesheet = Helper::createStylesheetObject($xmlSource, $this->pageId);
+
+            $this->citationStylesheetRepository->add($stylesheet);
+            $this->controllerContext->getFlashMessageQueue()
+                                    ->push($this->createFlashMessage('New stylesheet "' . $stylesheet->getTitle() . '" has been added.', 'Success', FlashMessage::OK));
+            //$this->view->assign("stylesheet", $stylesheet);
         }
-
-        $xmlSource = Helper::getDataFromCSLFile($fileName);
-
-        $stylesheet = Helper::createStylesheetObject($xmlSource, $this->pageId);
-
-        $this->citationStylesheetRepository->add($stylesheet);
-        $this->controllerContext->getFlashMessageQueue()->push('New stylesheet "' . $stylesheet->getTitle() . '" has been added.');
-        $this->view->assign("stylesheet", $stylesheet);
     }
 
-    public function jsonAction($query) {
-
-        $styles = $this->citationStylesheetRepository->findAllStylesJson();
+    public function jsonAction() {
+        $qry = filter_input(INPUT_GET, 'query', FILTER_SANITIZE_STRING);
+        $styles = $this->citationStylesheetRepository->findAllStylesJsonByQuery($qry);
         header('Content-Type: application/json');
         print json_encode($styles);
         die;
@@ -215,6 +247,9 @@ class BackendController extends DefaultActionController {
     protected function getErrorFlashMessage() {
         return 'An error occurred while trying to call ' . get_class($this) . '->' . $this->actionMethodName . '()';
     }
+
+
+
 
 }
 

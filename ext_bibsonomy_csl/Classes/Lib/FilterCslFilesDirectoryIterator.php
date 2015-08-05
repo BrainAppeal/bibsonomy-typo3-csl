@@ -1,0 +1,71 @@
+<?php
+/*
+ * citeproc-php is a citation and bibliography formatter based on 
+ * the Citation Style Language (CSL).
+ *
+ * Copyright (C) 2015 Sebastian Böttger
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+namespace AcademicPuma\ExtBibsonomyCsl\Lib;
+
+
+/**
+ * Short description
+ *
+ * @since 03.08.15
+ * @author Sebastian Böttger / boettger@cs.uni-kassel.de
+ */
+
+class FilterCslFilesDirectoryIterator extends \FilterIterator {
+    /**
+     * Regex storage
+     * @var string
+     */
+    private $regex;
+
+    /**
+     * Creates new AdvancedDirectoryIterator
+     *
+     * @param string $path , prefix with '-R ' for recursive, postfix with /[wildcards] for matching
+     * @param int $flags
+     */
+    public function  __construct($path, $flags = 0) {
+
+
+        $file = '';
+        if (preg_match('/^(.+\/)([^\/]+\.csl)$/', $path, $pathParts)) {
+            $path = $pathParts[1];
+            $file = $pathParts[2];
+        }
+
+        if (!empty($file)) {
+            if (preg_match('~/?([^/]*\*[^/]*)$~', $file, $matches)) { // matched wildcards in filename
+                $this->regex = '~^' . str_replace('*', '.*', str_replace('.', '\.', $matches[1])) . '$~'; // convert wildcards to regex
+            }
+        } else {
+            $this->regex = '~.*\.csl$~';
+        }
+
+        parent::__construct(new \DirectoryIterator($path));
+    }
+    /**
+     * Checks for regex in current filename, or matches all if no regex specified
+     * @return bool
+     */
+    public function accept() { // FilterIterator method
+        return $this->regex === null ? true : preg_match($this->regex, $this->getInnerIterator()->getFilename());
+    }
+}

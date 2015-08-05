@@ -65,7 +65,7 @@ class Helper {
      */
     public function user_getLocales($config) {
         
-        $path = \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/academicpuma/citeproc-php/locale';
+        $path = \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/citation-style-language/locales';
         $handle = opendir($path);
         if ($handle) {
 
@@ -129,12 +129,14 @@ class Helper {
     public static function createStylesheetObject($xmlSource, $pid = 0) {
 
         $xml = new \DOMDocument();
-        $xml->loadXML($xmlSource);
+        if (!$xml->loadXML($xmlSource)) {
+            throw new InvalidStylesheetException('Stylesheet is not valid');
+        }
         $title = $xml->getElementsByTagName("title")->item(0)->nodeValue;
         $id = $xml->getElementsByTagName("id")->item(0)->nodeValue;
 
         if (empty($title) || empty($id)) {
-            throw new InvalidStylesheetException();
+            throw new InvalidStylesheetException('Stylesheet is not valid: Title and ID missing.');
         }
 
         $stylesheet = GeneralUtility::makeInstance('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Model\\CitationStylesheet');

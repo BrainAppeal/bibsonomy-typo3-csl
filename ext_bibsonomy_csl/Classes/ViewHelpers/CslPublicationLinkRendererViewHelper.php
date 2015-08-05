@@ -25,6 +25,8 @@ namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
  * ************************************************************* */
 
 use AcademicPuma\RestClient\Model\Post;
+use AcademicPuma\RestClient\Renderer\BibtexModelRenderer;
+use AcademicPuma\RestClient\Renderer\EndnoteModelRenderer;
 use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 use \TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder;
@@ -129,16 +131,20 @@ class CslPublicationLinkRendererViewHelper extends AbstractViewHelper {
         }
 
         if($linkBibtex) {
-            
+            $bibtexRenderer = new BibtexModelRenderer();
             $out .= '<div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-bibtex" style="display:none;" id="bib-' . $id . '">' .
-                    '<img src="' . ExtensionManagementUtility::extRelPath('ext_bibsonomy_csl') . '/Resources/Public/Icons/loading.gif'.'" alt="loading" />' .
+                    '<textarea class="" cols="40" rows="6">' .
+                    $bibtexRenderer->render($post) .
+                    '</textarea>' .
                     '</div>';
         }
         
         if($linkEndnote) {
-            
+            $endnoteRenderer = new EndnoteModelRenderer($post);
             $out .= '<div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-endnote" style="display:none;" id="end-' . $id . '">' .
-                    '<img src="' . ExtensionManagementUtility::extRelPath('ext_bibsonomy_csl') . '/Resources/Public/Icons/loading.gif'.'" alt="loading" />' .
+                    '<textarea style="width: 100%" cols="40" rows="6">' .
+                    $endnoteRenderer->render($post) .
+                    '</textarea>' .
                     '</div>';
         }
         return $out;

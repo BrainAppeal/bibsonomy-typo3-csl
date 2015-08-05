@@ -24,9 +24,11 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
+use TYPO3\CMS\Core\Messaging\FlashMessage;
 use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
 use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AbstractException;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
  * Abstract Action Controller to handle errors/exceptions by using custom view
@@ -63,6 +65,23 @@ class DefaultActionController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionCo
         } catch (AbstractException $e) {
             $this->handleError($e);
         }
+    }
+
+    /**
+     * @param string $messageContent
+     * @param string $messageHeader
+     * @param int $messageType
+     *
+     * @return FlashMessage
+     */
+    protected function createFlashMessage($messageContent, $messageHeader = 'Oops! Something gone wrong...', $messageType = FlashMessage::WARNING) {
+        return GeneralUtility::makeInstance(
+            'TYPO3\\CMS\\Core\\Messaging\\FlashMessage',
+            $messageContent,
+            $messageHeader, // the header is optional
+            $messageType, // the severity is optional as well and defaults to \TYPO3\CMS\Core\Messaging\FlashMessage::OK
+            TRUE // optional, whether the message should be stored in the session or only in the \TYPO3\CMS\Core\Messaging\FlashMessageQueue object (default is FALSE)
+        );
     }
 
 }

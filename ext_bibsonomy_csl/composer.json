@@ -1,5 +1,5 @@
 {
-    "minimum-stability": "dev",
+    "minimum-stability": "beta",
     "name": "bibsonomy/ext-bibsonomy-csl",
     "description": "TYPO3 extension for PUMA and BibSonomy using CSL",
     "license": "GPL3",
