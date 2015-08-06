@@ -28,6 +28,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php';
 
 use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\HttpException;
 use \AcademicPuma\RestClient\Accessor\BasicAuthAccessor;
 use \AcademicPuma\RestClient\Config\Resourcetype;
 use \TYPO3\CMS\Extbase\Persistence\Repository;
@@ -88,20 +89,14 @@ class PublicationRepository extends Repository {
             $tags = explode(" ",$settings["bib_tags"]);
         }
 
-        /*
         // exclude content with tags
         // prepends sys:not: to the tags
-        if(trim($this->settings['bib_unselect_tags']) != '') {
-            $blacklistTags = array();
+        if(!empty($this->settings['bib_unselect_tags'])) {
             $bTags = explode(" ", trim($this->settings['bib_unselect_tags']));
             foreach($bTags as $btag) {
-                $btag = 'sys:not:'.$btag;
-                $blacklistTags[] = $btag;
+                $tags[] = 'sys:not:'.trim($btag);
             }
-
-            $qry['tags'] = trim($qry['tags'] . ' ' . implode(' ', $blacklistTags));
         }
-         */
 
         if (!empty($settings["bib_search"])) {
             $search = $settings["bib_search"];
@@ -118,34 +113,27 @@ class PublicationRepository extends Repository {
 
     /**
      * Fetches the JSON string after running the request with the given URL.
-     * @param \AcademicPuma\ExtBibsonomyCsl\Lib\Url $url
+     *
+     * @param Url|\AcademicPuma\ExtBibsonomyCsl\Lib\Url $url
+     *
      * @return String jsonString
+     * @throws HttpException
      */
     public function getBibsonomyResponseBody(Url $url) {
 
         //creates request object
         $request = new CurlHttpRequest($url);
-        
 
         //gets response object
         $response = $request->send();
         if ($response === false) {
-            throw new \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\HttpException(
+            throw new HttpException(
                 "HTTP Error. Maybe this happens because the server connection is blocked by a firewall.\n"
                 . "Please contact your webmaster!", 14
             );
         }
         //returns body message of response
         return $response->getBody();
-    }
-
-    /**
-     * returns url
-     * @return \AcademicPuma\ExtBibsonomyCsl\Lib\Url
-     */
-    public function getUrl() {
-        
-        return $this->url;
     }
 
     public function getListHash() {
