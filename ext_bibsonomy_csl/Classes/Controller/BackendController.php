@@ -25,7 +25,6 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
  ************************************************************** */
 
 use AcademicPuma\RestClient\Exceptions\FileNotFoundException;
-use AcademicPuma\RestClient\Renderer\XMLModelRenderer;
 use AcademicPuma\RestClient\Renderer\XMLModelUnserializer;
 use TYPO3\CMS\Core\Messaging\FlashMessage;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;

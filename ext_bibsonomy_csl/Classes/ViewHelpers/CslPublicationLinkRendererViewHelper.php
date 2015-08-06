@@ -133,7 +133,7 @@ class CslPublicationLinkRendererViewHelper extends AbstractViewHelper {
         if($linkBibtex) {
             $bibtexRenderer = new BibtexModelRenderer();
             $out .= '<div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-bibtex" style="display:none;" id="bib-' . $id . '">' .
-                    '<textarea class="" cols="40" rows="6">' .
+                    '<textarea style="width: 100%" cols="40" rows="6">' .
                     $bibtexRenderer->render($post) .
                     '</textarea>' .
                     '</div>';
