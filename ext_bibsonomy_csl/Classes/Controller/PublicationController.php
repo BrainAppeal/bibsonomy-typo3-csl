@@ -365,6 +365,14 @@ class PublicationController extends DefaultActionController {
         
         $this->addAdditionalHeaderData();
     }
+
+    /**
+     * @param string $userName
+     * @param string $intraHash
+     */
+    public function detailsAction($userName, $intraHash) {
+
+    }
     
     /**
      * for ajax request. renders and prints out BibTeX formatted style in a textarea

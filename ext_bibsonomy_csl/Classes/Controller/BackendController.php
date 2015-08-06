@@ -25,7 +25,10 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
  ************************************************************** */
 
 use AcademicPuma\RestClient\Exceptions\FileNotFoundException;
+use AcademicPuma\RestClient\Renderer\XMLModelRenderer;
+use AcademicPuma\RestClient\Renderer\XMLModelUnserializer;
 use TYPO3\CMS\Core\Messaging\FlashMessage;
+use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use \TYPO3\CMS\Extbase;
 use \TYPO3\CMS\Core\Utility\GeneralUtility;
 use \AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
@@ -88,7 +91,11 @@ class BackendController extends DefaultActionController {
 
         $result = $this->citationStylesheetRepository->findAll();
         $this->view->assign('styles', $result);
-        $this->view->assign('examples', self::$examplePubs);
+        $path = ExtensionManagementUtility::extPath('ext_bibsonomy_csl')."/Resources/Private/Posts/einstein.xml";
+        $post = file_get_contents($path);
+        $modelUnserializer = new XMLModelUnserializer($post);
+        $post = $modelUnserializer->convertToModel();
+        $this->view->assign('post', $post);
     }
 
     /**

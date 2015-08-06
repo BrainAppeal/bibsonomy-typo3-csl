@@ -37,32 +37,48 @@ Otherwise your changes will be overwritten the next time you save the extension 
 
 <f:section name="title">Manage CSL Style</f:section>
 <f:section name="main">
+
+
     <div class="tx_extbibsonomycsl_main_flashmsg">
         <f:flashMessages />
     </div>
-    <ol class="tx_extbibsonomy_main_stylelist">
-    <f:for each="{styles}" as="style">
-        <li>
-            <f:if condition="style">
-                <div class="tx_extbibsonomycsl_delete">
-                    <div class="tx_extbibsonomycsl_delete_button">
-                        <f:link.action title="delete '{style.title}'" action="delete" arguments="{stylesheet : style}">
-                            <f:image src="typo3conf/ext/ext_bibsonomy_csl/Resources/Public/Icons/trash.png" alt="Delete '{style.title}'" width="24" height="24" />
-                        </f:link.action>
-                    </div>
-                </div>
-            </f:if>
-            <strong>{style.title}</strong> <span style="font-style: italic;"><a target="_blank" href="{style.id}">{style.id}</a></span><br />
-            <div style="font-size:90%">
-                <ul>
-                    <f:for each="{examples}" as="example">
 
-                    </f:for>
-                </ul>
-            </div>
-            <br />
-        </li>
-    </f:for>
+    <table border="0" cellpadding="0" cellspacing="0" class="typo3-dblist">
+        <caption class="t3-row-header">
+            <span class="c-table"><strong>Citation Stylesheets</strong></span> ({styles -> f:count()})
+        </caption>
+        <thead>
+            <tr class="c-table-row-spacer">
+                <td nowrap="nowrap" class="col-icon"><img src="clear.gif" width="1" height="8" alt=""></td>
+                <td nowrap="nowrap" class="" colspan="3"></td>
+            </tr>
+            <tr class="c-headLine">
+                <td nowrap="nowrap" class="col-icon">
+                    <f:be.buttons.icon uri="{f:uri.action(action: 'import')}" icon="actions-document-new" title="Add a new CSL Style" />
+                </td>
+                <td class="col-title">
+                    <strong>Title</strong>
+                </td>
+                <td nowrap="nowrap" class="">
+                    <strong>Example</strong>
+                </td>
+            </tr>
+        </thead>
+        <tbody>
+        <f:for each="{styles}" as="style">
+            <tr>
+                <td style="width:10%">
+                    <f:be.buttons.icon uri="{f:uri.action(action: 'delete', arguments: '{stylesheet: style}')}" icon="actions-edit-delete" title="Delete this CSL Style" />
+                </td>
+                <td style="width:30%">
+                    {style.title}
+                </td>
+                <td style="width:60%">
+                    <bib:CslPublicationRenderer post="{post}" xmlSource="{style.xmlSource}" lang="en-US" />
+                </td>
+            </tr>
+        </f:for>
+        </tbody>
+    </table>
 
-    </ol>
 </f:section>
