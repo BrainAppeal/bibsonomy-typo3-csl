@@ -28,8 +28,10 @@ namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php';
 
 use AcademicPuma\ExtBibsonomyCsl\Lib\FilterCslFilesDirectoryIterator;
+use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use AcademicPuma\RestClient\Util\Collection\ArrayList;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
+use TYPO3\CMS\Extbase\Persistence\Generic\Exception\RepositoryException;
 use \TYPO3\CMS\Extbase\Persistence\Repository;
 
 use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
@@ -43,43 +45,27 @@ use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
  */
 class CitationStylesheetRepository extends Repository {
 
-
-
     /**
      * Fetches citation stylesheet from database by using given stylesheet ID, independent
      * from page ID (pid).
-     * 
+     *
      * @param integer $citationStylesheetId
+     *
      * @return \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet
+     * @throws InvalidStylesheetException
      */
     public function findById($citationStylesheetId) {
 
         $query = $this->createQuery();
-        
-        $result = $query->matching($query->equals("id", $citationStylesheetId))->execute();
-        $style = $result->getFirst();
-        if ($style == null) {
-            $result = $GLOBALS['TYPO3_DB']->exec_SELECTquery(
-                    'id,title,xml_source', //col selection
-                    'tx_extbibsonomycsl_domain_model_citationstylesheet', //table
-                    "`id`='$citationStylesheetId'", //where clause
-                    '', //order
-                    'title', //sort
-                    '');               //limit
-            $i = 0;
-            $st = array();
-            if($result->num_rows > 0) {
-                while ($row = $result->fetch_array()) {
-                    $st[$i++] = $row;
-                }
+        $query->getQuerySettings()
+              ->setIgnoreEnableFields(true)
+              ->setRespectStoragePage(false)
+              ->setIncludeDeleted(false)
+              ->setRespectSysLanguage(false)
+              ->setEnableFieldsToBeIgnored(['disabled', 'starttime', 'endtime']);
 
-                $style = $this->objectManager->create('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Model\\CitationStylesheet');
-                $style->setId($st[0]['id']);
-                $style->setTitle($st[0]['title']);
-                $style->setXmlSource($st[0]['xml_source']);
-            }
-        }
-        
+        $style = $query->matching($query->equals("id", $citationStylesheetId))->execute()->getFirst();
+
         if (empty($style)) {
             throw new InvalidStylesheetException("CSL style '".$citationStylesheetId."' not found. Import the missing style, clear the cache, and reload this page");
         }
@@ -88,12 +74,24 @@ class CitationStylesheetRepository extends Repository {
     }
 
     /**
-     *
      * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $style
+     *
+     * @throws RepositoryException
      */
     public function add($style) {
 
-        $uid = $GLOBALS["BE_USER"]->user["uid"];
+        $userId = $GLOBALS["BE_USER"]->user["uid"];
+
+        $query = $this->createQuery();
+
+        $constraints = [
+            $query->equals("id", $style->getId()),
+            $query->equals('cruser_id', $userId)
+        ];
+
+        if ($query->matching($query->logicalAnd($constraints))->count() > 0) {
+                throw new RepositoryException('Cannot insert style. A style with title "'.$style->getTitle().'" already exists.');
+        }
 
         $record = array(
             'pid' => $style->getPid(),
@@ -102,65 +100,19 @@ class CitationStylesheetRepository extends Repository {
             'xml_source' => $style->getXmlSource(),
             'tstamp' => mktime(),
             'crdate' => mktime(),
-            'cruser_id' => $uid,
+            'cruser_id' => $userId,
         );
-        
+
         $res = $GLOBALS['TYPO3_DB']->exec_INSERTquery('tx_extbibsonomycsl_domain_model_citationstylesheet', $record);
+
     }
 
-    public function findAllStyles() {
+    public function findAllOfBEUser() {
+        $userId = $GLOBALS["BE_USER"]->user["uid"];
+        $query = $this->createQuery();
+        $query->getQuerySettings()->setRespectStoragePage(false);
+        return $query->matching($query->equals('cruser_id', $userId))->execute();
 
-        $stylesPath = ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/citation-style-language/styles/';
-
-        $handle = opendir($stylesPath);
-
-        $list = new ArrayList();
-        while (false !== ($entry = readdir($handle))) {
-            if (preg_match('/\.csl$/', $entry)) {
-                $arr = $this->readStyle($stylesPath.$entry);
-                $list->add($arr['title'], $arr);
-            }
-        }
-
-        closedir($handle);
-        //print_r($)
-        return $list;
-    }
-
-    public function findAllStylesJson() {
-        $stylesPath = ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/citation-style-language/styles/';
-
-        $handle = opendir($stylesPath);
-
-        $list = array();
-        while (false !== ($entry = readdir($handle))) {
-            if (preg_match('/\.csl$/', $entry)) {
-                $doc = new \DOMDocument();
-                $doc->loadXML(file_get_contents($stylesPath.$entry));
-
-
-                $list[] = [
-                    'data' => $doc->getElementsByTagName('id')->item(0)->nodeValue,
-                    'item' => $doc->getElementsByTagName('title')->item(0)->nodeValue
-                ];
-            }
-        }
-
-        closedir($handle);
-        print_r($list);
-        return $list;
-    }
-
-    private function readStyle($stylePath) {
-
-        $doc = new \DOMDocument();
-        $doc->loadXML(file_get_contents($stylePath));
-
-        return [
-            'id' => $doc->getElementsByTagName('id')->item(0)->nodeValue,
-            'title' => $doc->getElementsByTagName('title')->item(0)->nodeValue,
-            'source' => $doc->saveXML()
-        ];
     }
 
     public function findAllStylesJsonByQuery($qry) {

@@ -26,6 +26,8 @@ namespace AcademicPuma\ExtBibsonomyCsl\Lib;
 
 use \TYPO3\CMS\Core\Utility\GeneralUtility;
 use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
+use TYPO3\CMS\Extbase\Utility\DebuggerUtility;
+
 /**
  * Helper Class
  *
@@ -45,15 +47,27 @@ class Helper {
     public function user_getLayouts($config) {
 
         global $GLOBALS;
-        $userid = $GLOBALS["BE_USER"]->user["uid"];
+        $userId = $GLOBALS["BE_USER"]->user["uid"];
 
-        $result = $GLOBALS['TYPO3_DB']->exec_SELECTquery(
-                'id,title', 'tx_extbibsonomycsl_domain_model_citationstylesheet', '(`cruser_id` = 1 OR `cruser_id` = ' . $userid . ' OR `pid` = 0) AND `deleted` = 0', '', 'title', '');
+        //$select_fields, $from_table, $where_clause, $groupBy = '', $orderBy = '', $limit = ''
+        $defaultResult = $GLOBALS['TYPO3_DB']->exec_SELECTquery(
+                'id,title', 'tx_extbibsonomycsl_domain_model_citationstylesheet', '`cruser_id` = 0 AND `deleted` = 0', '', 'cruser_id ASC', '');
         $i = 0;
 
-        while ($row = $result->fetch_row()) {
+        while ($row = $defaultResult->fetch_row()) {
             $config['items'][$i++] = array($row[1], $row[0]);
         }
+
+        $result = $GLOBALS['TYPO3_DB']->exec_SELECTquery(
+            'id,title', 'tx_extbibsonomycsl_domain_model_citationstylesheet', '`cruser_id` = '.$userId.' AND `deleted` = 0', '', 'cruser_id ASC', '');
+
+        if ($result->num_rows > 0) {
+            $config['items'][$i++] = array('---------------------', '');
+            while ($row = $result->fetch_row()) {
+                $config['items'][$i++] = array($row[1], $row[0]);
+            }
+        }
+
         $result->close();
 
         return $config;
@@ -97,10 +111,10 @@ class Helper {
         
         curl_close($ch);
 
-        \TYPO3\CMS\Core\Utility\GeneralUtility::devLog( $message,
-                                                        'ext_bibsonomy',
-                                                         1,
-                                                         array($responseBody));
+        GeneralUtility::devLog( $message,
+                                'ext_bibsonomy',
+                                1,
+                                array($responseBody));
 
         
         $serverList = json_decode($responseBody);
@@ -218,4 +232,26 @@ class Helper {
         return $str;
     }
 
+    /**
+     * Debugs a SQL query from a QueryResult
+     *
+     * @param \TYPO3\CMS\Extbase\Persistence\Generic\QueryResult $queryResult
+     * @param boolean $explainOutput
+     * @return void
+     */
+    public static function debugQuery(\TYPO3\CMS\Extbase\Persistence\Generic\QueryResult $queryResult, $explainOutput = FALSE){
+        $GLOBALS['TYPO3_DB']->debugOuput = 2;
+        if($explainOutput){
+            $GLOBALS['TYPO3_DB']->explainOutput = true;
+        }
+        $GLOBALS['TYPO3_DB']->store_lastBuiltQuery = true;
+        $queryResult->toArray();
+        //DebuggerUtility::var_dump();
+        echo "<pre>";
+        print_r($GLOBALS['TYPO3_DB']->debug_lastBuiltQuery);
+        echo "</pre>";
+        $GLOBALS['TYPO3_DB']->store_lastBuiltQuery = false;
+        $GLOBALS['TYPO3_DB']->explainOutput = false;
+        $GLOBALS['TYPO3_DB']->debugOuput = false;
+    }
 }

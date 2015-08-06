@@ -15,9 +15,13 @@ Otherwise your changes will be overwritten the next time you save the extension 
 
 <f:section name="docheader-buttons">
     <div class="left">
-        <f:be.buttons.icon uri="{f:uri.action(action:'import')}" icon="actions-edit-download" title="Import a new CSL Style" />
-        <f:be.buttons.icon uri="{f:uri.action(action:'create')}" icon="actions-page-new" title="Insert a new CSL Style" />
-        <f:be.buttons.icon uri="{f:uri.action(action:'upload')}" icon="actions-edit-upload" title="Upload a new CSL Style" />
+        <div class="buttongroup">
+            <f:be.buttons.icon uri="{f:uri.action(action:'list')}" icon="actions-system-list-open" title="Show List" />
+
+            <f:be.buttons.icon uri="{f:uri.action(action:'import')}" icon="actions-edit-download" title="Import a new CSL Style" />
+            <f:be.buttons.icon uri="{f:uri.action(action:'create')}" icon="actions-page-new" title="Insert a new CSL Style" />
+            <f:be.buttons.icon uri="{f:uri.action(action:'upload')}" icon="actions-edit-upload" title="Upload a new CSL Style" />
+        </div>
     </div>
     <div class="right">
         <f:be.buttons.icon uri="{f:uri.action}" icon="actions-system-refresh" title="Refresh" />

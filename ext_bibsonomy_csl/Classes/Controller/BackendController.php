@@ -34,6 +34,7 @@ use \TYPO3\CMS\Core\Utility\GeneralUtility;
 use \AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
 use \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
+use TYPO3\CMS\Extbase\Persistence\Generic\Exception\RepositoryException;
 
 /**
  * Controller for backend actions
@@ -89,7 +90,7 @@ class BackendController extends DefaultActionController {
      */
     public function listAction() {
 
-        $result = $this->citationStylesheetRepository->findAll();
+        $result = $this->citationStylesheetRepository->findAllOfBEUser();
         $this->view->assign('styles', $result);
         $path = ExtensionManagementUtility::extPath('ext_bibsonomy_csl')."/Resources/Private/Posts/einstein.xml";
         $post = file_get_contents($path);
@@ -121,7 +122,16 @@ class BackendController extends DefaultActionController {
 
             try {
                 $stylesheet = Helper::createStylesheetObject($xmlSource, $this->pageId);
-                $this->citationStylesheetRepository->add($stylesheet);
+                try {
+                    $this->citationStylesheetRepository->add($stylesheet);
+                } catch(RepositoryException $e) {
+                    $this->controllerContext->getFlashMessageQueue()->push($this->createFlashMessage(
+                        $e->getMessage(),
+                        'ERROR',
+                        FlashMessage::ERROR
+                    ));
+                    return;
+                }
                 $this->controllerContext->getFlashMessageQueue()->push(
                     $this->createFlashMessage(
                         'New stylesheet "' . $stylesheet->getTitle() . '" has been saved.',
@@ -160,7 +170,16 @@ class BackendController extends DefaultActionController {
 
             $xmlSource = file_get_contents($path);
             $stylesheet = Helper::createStylesheetObject($xmlSource, $this->pageId);
-            $this->citationStylesheetRepository->add($stylesheet);
+            try {
+                $this->citationStylesheetRepository->add($stylesheet);
+            } catch(RepositoryException $e) {
+                $this->controllerContext->getFlashMessageQueue()->push($this->createFlashMessage(
+                    $e->getMessage(),
+                    'ERROR',
+                    FlashMessage::ERROR
+                ));
+                return;
+            }
             $this->controllerContext->getFlashMessageQueue()->push(
                 $this->createFlashMessage(
                     'New stylesheet "' . $stylesheet->getTitle() . '" has been imported.',
@@ -228,8 +247,17 @@ class BackendController extends DefaultActionController {
             $xmlSource = Helper::getDataFromCSLFile($fileName);
 
             $stylesheet = Helper::createStylesheetObject($xmlSource, $this->pageId);
+            try {
+                $this->citationStylesheetRepository->add($stylesheet);
+            } catch(RepositoryException $e) {
+                $this->controllerContext->getFlashMessageQueue()->push($this->createFlashMessage(
+                    $e->getMessage(),
+                    'ERROR',
+                    FlashMessage::ERROR
+                ));
+                return;
+            }
 
-            $this->citationStylesheetRepository->add($stylesheet);
             $this->controllerContext->getFlashMessageQueue()
                                     ->push($this->createFlashMessage('New stylesheet "' . $stylesheet->getTitle() . '" has been added.', 'Success', FlashMessage::OK));
             //$this->view->assign("stylesheet", $stylesheet);
