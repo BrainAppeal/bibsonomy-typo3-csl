@@ -91,8 +91,8 @@ class PublicationRepository extends Repository {
 
         // exclude content with tags
         // prepends sys:not: to the tags
-        if(!empty($this->settings['bib_unselect_tags'])) {
-            $bTags = explode(" ", trim($this->settings['bib_unselect_tags']));
+        if(!empty($settings['bib_unselect_tags'])) {
+            $bTags = explode(" ", trim($settings['bib_unselect_tags']));
             foreach($bTags as $btag) {
                 $tags[] = 'sys:not:'.trim($btag);
             }
@@ -109,31 +109,6 @@ class PublicationRepository extends Repository {
         $resourceType = Resourcetype::BIBTEX;
 
         return $this->restClient->getPosts($resourceType, $grouping, $groupingName, $tags, "", $search, "xml", $start, $limit)->model();
-    }
-
-    /**
-     * Fetches the JSON string after running the request with the given URL.
-     *
-     * @param Url|\AcademicPuma\ExtBibsonomyCsl\Lib\Url $url
-     *
-     * @return String jsonString
-     * @throws HttpException
-     */
-    public function getBibsonomyResponseBody(Url $url) {
-
-        //creates request object
-        $request = new CurlHttpRequest($url);
-
-        //gets response object
-        $response = $request->send();
-        if ($response === false) {
-            throw new HttpException(
-                "HTTP Error. Maybe this happens because the server connection is blocked by a firewall.\n"
-                . "Please contact your webmaster!", 14
-            );
-        }
-        //returns body message of response
-        return $response->getBody();
     }
 
     public function getListHash() {
