@@ -114,4 +114,16 @@ class PublicationRepository extends Repository {
     public function getListHash() {
         return $this->listHash;
     }
+
+    public function findByUserAndId($userName, $intraHash, $settings) {
+        if ($settings["bib_login_name"] == "" || $settings["bib_api_key"] == "") {
+            throw new AuthenticationException("User name or API key for REST API was not set.");
+        }
+
+        // Initialize RESTClient
+        $accessor = new BasicAuthAccessor($settings["bib_server"], $settings["bib_login_name"], $settings["bib_api_key"]);
+        $this->restClient = new RESTClient($accessor);
+
+        return $this->restClient->getPostDetails($userName, $intraHash)->model();
+    }
 }

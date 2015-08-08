@@ -35,4 +35,37 @@ CREATE TABLE `tx_extbibsonomycsl_domain_model_citationstylesheet` (
   KEY `t3ver_oid` (`t3ver_oid`,`t3ver_wsid`),
   KEY `language` (`l10n_parent`,`sys_language_uid`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
+CREATE TABLE `tx_extbibsonomycsl_domain_model_authentication` (
+  `uid` int(11) NOT NULL AUTO_INCREMENT,
+  `pid` int(11) NOT NULL DEFAULT '0',
+  `host_user_name` varchar(255) NOT NULL DEFAULT '',
+  `host_api_key` varchar(255) NOT NULL DEFAULT '',
+  `serialized_access_token` text NOT NULL DEFAULT '',
+  `enable_access_token` tinyint(4) unsigned NOT NULL DEFAULT '0',
+  `access_token_create_date` int(11) unsigned NOT NULL,
+  `tstamp` int(11) unsigned NOT NULL DEFAULT '0',
+  `crdate` int(11) unsigned NOT NULL DEFAULT '0',
+  `cruser_id` int(11) unsigned NOT NULL DEFAULT '0',
+  `deleted` tinyint(4) unsigned NOT NULL DEFAULT '0',
+  `hidden` tinyint(4) unsigned NOT NULL DEFAULT '0',
+  `starttime` int(11) unsigned NOT NULL DEFAULT '0',
+  `endtime` int(11) unsigned NOT NULL DEFAULT '0',
+  `t3ver_oid` int(11) NOT NULL DEFAULT '0',
+  `t3ver_id` int(11) NOT NULL DEFAULT '0',
+  `t3ver_wsid` int(11) NOT NULL DEFAULT '0',
+  `t3ver_label` varchar(255) NOT NULL DEFAULT '',
+  `t3ver_state` tinyint(4) NOT NULL DEFAULT '0',
+  `t3ver_stage` int(11) NOT NULL DEFAULT '0',
+  `t3ver_count` int(11) NOT NULL DEFAULT '0',
+  `t3ver_tstamp` int(11) NOT NULL DEFAULT '0',
+  `t3ver_move_id` int(11) NOT NULL DEFAULT '0',
+  `t3_origuid` int(11) NOT NULL DEFAULT '0',
+  `sys_language_uid` int(11) NOT NULL DEFAULT '0',
+  `l10n_parent` int(11) NOT NULL DEFAULT '0',
+  `l10n_diffsource` mediumblob,
+  PRIMARY KEY (`uid`),
+  KEY `parent` (`pid`),
+  KEY `t3ver_oid` (`t3ver_oid`,`t3ver_wsid`),
+  KEY `language` (`l10n_parent`,`sys_language_uid`)
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;

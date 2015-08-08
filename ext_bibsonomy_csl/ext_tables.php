@@ -4,8 +4,6 @@ if (!defined('TYPO3_MODE')) {
     die('Access denied.');
 }
 
-error_log($_EXTKEY);
-
 \TYPO3\CMS\Extbase\Utility\ExtensionUtility::registerPlugin(
         'AcademicPuma.'.$_EXTKEY,
         'PublicationList',
@@ -18,6 +16,15 @@ error_log($_EXTKEY);
         'Tag Cloud from PUMA/BibSonomy'
 );
 
+\TYPO3\CMS\Extbase\Utility\ExtensionUtility::registerPlugin(
+    'AcademicPuma.'.$_EXTKEY,
+    'PublicationDetails',
+    'Publication Details View (PUMA/BibSonomy)'
+);
+
+\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addLLrefForTCAdescr(
+    'tt_content.pi_flexform.extbibsonomycsl_publicationdetails.details', 'EXT:ext_bibsonomy_csl/Configuration/FlexForms/locallang_csh_flexform_details.xml'
+);
 
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addLLrefForTCAdescr(
         'tt_content.pi_flexform.extbibsonomycsl_publicationlist.list', 'EXT:ext_bibsonomy_csl/Configuration/FlexForms/locallang_csh_flexform.xml'
@@ -39,39 +46,26 @@ if (TYPO3_MODE === 'BE') {
                 'labels' => 'LLL:EXT:' . $_EXTKEY . '/Resources/Private/Language/locallang_mod.xml'
             )
     );
+    \TYPO3\CMS\Extbase\Utility\ExtensionUtility::registerModule(
+        'AcademicPuma.'.$_EXTKEY,
+        'web',
+        'authentication',
+        '',
+        array(
+            'Authentication' => 'show'
+        ),
+        array(
+            'access' => 'user,group',
+            'icon' => 'EXT:ext_bibsonomy_csl/ext_icon.gif',
+            'labels' => 'LLL:EXT:' . $_EXTKEY . '/Resources/Private/Language/locallang_mod_auth.xml'
+        )
+    );
 }
 
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addStaticFile($_EXTKEY, 'Configuration/TypoScript', 'Setup');
 
 
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addLLrefForTCAdescr('tx_extbibsonomycsl_domain_model_citationstylesheet', 'EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_csh_tx_extbibsonomycsl_domain_model_citationstylesheet.xml');
-\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::allowTableOnStandardPages('tx_extbibsonomycsl_domain_model_citationstylesheet');
-$TCA['tx_extbibsonomycsl_domain_model_citationstylesheet'] = array(
-    'ctrl' => array(
-        'title' => 'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xml:tx_extbibsonomycsl_domain_model_citationstylesheet',
-        'label' => 'id',
-        'tstamp' => 'tstamp',
-        'crdate' => 'crdate',
-        'cruser_id' => 'cruser_id',
-        'dividers2tabs' => TRUE,
-        'versioningWS' => 2,
-        'versioning_followPages' => TRUE,
-        'origUid' => 't3_origuid',
-        'languageField' => 'sys_language_uid',
-        'transOrigPointerField' => 'l10n_parent',
-        'transOrigDiffSourceField' => 'l10n_diffsource',
-        'delete' => 'deleted',
-        'enablecolumns' => array(
-            'disabled' => 'hidden',
-            'starttime' => 'starttime',
-            'endtime' => 'endtime',
-        ),
-        'searchFields' => 'id,title,xml_source,',
-        'dynamicConfigFile' => \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath($_EXTKEY) . 'Configuration/TCA/CitationStylesheet.php',
-        'iconfile' => \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extRelPath($_EXTKEY) . 'Resources/Public/Icons/tx_extbibsonomycsl_domain_model_citationstylesheet.gif'
-    ),
-);
-
 
 
 $pluginSignature = "extbibsonomycsl_publicationlist"; //publication list
@@ -118,6 +112,31 @@ $TCA['tt_content']['types']['list']['subtypes_excludelist'][$pluginSignature] = 
             description = Renders a Tag Cloud from PUMA or BibSonomy
             tt_content_defValues {
                 CType = list
+                list_type = ' . $pluginSignature . '
+            }
+    }
+    templavoila.wizards.newContentElement.wizardItems.plugins.elements.' . $pluginSignature . ' < mod.wizards.newContentElement.wizardItems.plugins.elements.' . $pluginSignature . '');
+
+
+$pluginSignature = "extbibsonomycsl_publicationdetails"; //publication details
+
+// not neccessary, because full TCA is always loaded in all context
+// \TYPO3\CMS\Core\Utility\GeneralUtility::loadTCA('tt_content');
+
+$TCA['tt_content']['types']['list']['subtypes_addlist'][$pluginSignature] = 'pi_flexform';
+$TCA['tt_content']['types']['list']['subtypes_excludelist'][$pluginSignature] = 'layout,select_key';
+\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPiFlexFormValue(
+    $pluginSignature, 'FILE:EXT:' . $_EXTKEY . '/Configuration/FlexForms/setup_details.xml'
+);
+
+
+\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPageTSConfig('
+    mod.wizards.newContentElement.wizardItems.plugins.elements.' . $pluginSignature . ' {
+            icon = '.\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extRelPath($_EXTKEY).'Resources/Public/Icons/plugin.png
+            title = PUMA/BibSonomy Details View
+            description = Use this plugin to display details of a single publication.
+            tt_content_defValues {
+                CType = show
                 list_type = ' . $pluginSignature . '
             }
     }

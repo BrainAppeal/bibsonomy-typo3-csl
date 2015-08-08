@@ -8,7 +8,7 @@ if (!defined('TYPO3_MODE')) {
         'AcademicPuma.'.$_EXTKEY,
         'Publicationlist', 
         array(
-            'Publication' => 'list,bibtex,endnote',
+            'Publication' => 'list,bibtex,endnote, details',
             'Document' => 'download, preview',
         ),
         // non-cacheable actions
@@ -36,3 +36,15 @@ if (!defined('TYPO3_MODE')) {
         \TYPO3\CMS\Extbase\Utility\ExtensionUtility::PLUGIN_TYPE_PLUGIN
 );
 
+\TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin(
+    'AcademicPuma.'.$_EXTKEY,
+    'Publicationdetails',
+    array(
+        'Publication' => 'details'
+    ),
+    // non-cacheable actions
+    array(
+
+    ),
+    \TYPO3\CMS\Extbase\Utility\ExtensionUtility::PLUGIN_TYPE_PLUGIN
+);

@@ -279,9 +279,15 @@ class PublicationController extends DefaultActionController {
         $this->view->assign('linkBibtex', $this->settings['bib_link_bibtex']);
         $this->view->assign('linkEndnote', $this->settings['bib_link_endnote']);
         $this->view->assign('linkUrl', $this->settings['bib_link_url']);
+
+        $this->view->assign('enableDetailsPage', $this->settings['enable_details_page']);
+        $this->view->assign('detailsPageUid', $this->settings['details_page']);
+        print_r($this->settings['enable_details_page']);
+        print_r($this->settings['details_page']);
+
         $this->view->assign('linkDocument', strpos($this->settings['bib_link_doc'], 'link') !== false);
         $this->view->assign('thumbDocument', strpos($this->settings['bib_link_doc'], 'thumb') !== false);
-        
+
         $sr = $this->settings['bib_sorting'];
         $gr = $this->settings['bib_grouping'];
         
@@ -305,6 +311,7 @@ class PublicationController extends DefaultActionController {
         $this->view->assign('host', $this->settings['bib_server']);
         $this->view->assign('extpath', ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()));
         $this->view->assign('renderLanguage', $this->settings['bib_language'] ? $this->settings['bib_language'] : 'en');
+
     }
     
     private function addAdditionalHeaderData() {
@@ -371,7 +378,11 @@ class PublicationController extends DefaultActionController {
      * @param string $intraHash
      */
     public function detailsAction($userName, $intraHash) {
-
+        $this->settings['bib_login_name'] = "seboettg";
+        $this->settings['bib_api_key'] = "b25c95aa52b8183f5c42f3e1429be2a3";
+        $this->settings["bib_server"] = "http://puma.uni-kassel.de";
+        $post = $this->publicationRepository->findByUserAndId($userName, $intraHash, $this->settings);
+        $this->view->assign('post', $post);
     }
     
     /**

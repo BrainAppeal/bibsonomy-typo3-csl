@@ -17,88 +17,93 @@ Otherwise your changes will be overwritten the next time you save the extension 
     <f:flashMessages />
     <!-- <div id="trailimageid"><f:image src="EXT:ext_bibsonomy_csl/Resources/Public/Icons/loading.gif" id="ttimg" alt="loading" /></div> -->
     <!-- css attribute for list -->
-    <div class="bibsonomy_publications">
+    <div xmlns:f="http://typo3.org/ns/TYPO3/Fluid/ViewHelpers"
+         f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd">
+        <div class="bibsonomy_publications">
 
-        <!-- Citation Style: {citationStylesheet.title}, {citationStylesheet.id} -->
-        <f:if condition="{displayJumpLabels}">
-            <f:if condition="{grouping}">
-                <bib:CslJumpLabels listHash="{listHash}" posts="{posts}" groupType="{grouping}" />
-            </f:if>
-        </f:if>
-        <ul>
-            <f:for each="{posts}" as="post">
-
-                <f:if condition="{oldGrouping}">
-                    <f:then>
-                        <f:if condition="{oldGroupingType}">
-                            <bib:CslGrouping groupingType="{oldGroupingType}" post="{post}" listHash="{listHash}" toTopLinks="{displayJumpLabels}"/>
-                        </f:if>
-                    </f:then>
-                    <f:else>
-                        <f:if condition="{grouping}">
-                            <bib:CslGrouping groupingType="{grouping}" post="{post}" listHash="{listHash}" toTopLinks="{displayJumpLabels}"/>
-                        </f:if>
-                    </f:else>
+            <!-- Citation Style: {citationStylesheet.title}, {citationStylesheet.id} -->
+            <f:if condition="{displayJumpLabels}">
+                <f:if condition="{grouping}">
+                    <bib:CslJumpLabels listHash="{listHash}" posts="{posts}" groupType="{grouping}" />
                 </f:if>
+            </f:if>
+            <ul>
+                <f:for each="{posts}" as="post">
 
-
-
-                <!-- css attribute for list item -->
-                <li class="tx-extbibsonomycsl-publication">
-                    <f:if condition="{thumbDocument}">
-                        <f:if condition="{post.documents -> f:count()} > 0">
-                            <f:then>
-                                <div class="tx-extbibsonomycsl-preview-thumb">
-                                    <bib:CslThumbnailRenderer
-                                        post="{post}"
-                                        preview="SMALL"
-                                        width="57"
-                                        linkDocument="{linkDocument}" />
-                                </div>
-                            </f:then>
-                            <f:else>
-                                <div class="tx-extbibsonomycsl-preview-thumb">
-                                    <span>
-                                        <bib:CslThumbnailRendererDummy type="{post.resource.type}" />
-                                    </span>
-                                </div>
-                            </f:else>
-                        </f:if>
-                    </f:if>
-                    <f:if condition="{thumbDocument}">
+                    <f:if condition="{oldGrouping}">
                         <f:then>
-                            <div class="tx-extbibsonomycsl-rendered-pub thumb-margin">
-                                <bib:CslPublicationRenderer
-                                    post="{post}"
-                                    xmlSource="{citationStylesheet.xmlSource}"
-                                    lang="{renderLanguage}"
-                                    />
-
-                            </div>
+                            <f:if condition="{oldGroupingType}">
+                                <bib:CslGrouping groupingType="{oldGroupingType}" post="{post}" listHash="{listHash}" toTopLinks="{displayJumpLabels}"/>
+                            </f:if>
                         </f:then>
                         <f:else>
-                            <div class="tx-extbibsonomycsl-rendered-pub">
-                                <bib:CslPublicationRenderer
-                                    post="{post}"
-                                    xmlSource="{citationStylesheet.xmlSource}"
-                                    lang="{renderLanguage}"
-                                    />
-
-                            </div>
+                            <f:if condition="{grouping}">
+                                <bib:CslGrouping groupingType="{grouping}" post="{post}" listHash="{listHash}" toTopLinks="{displayJumpLabels}"/>
+                            </f:if>
                         </f:else>
                     </f:if>
 
-                    <bib:CslPublicationLinkRenderer
-                                post="{post}"
-                                host="{host}"
-                                linkAbstract="{linkAbstract}"
-                                linkBibtex="{linkBibtex}"
-                                linkEndnote="{linkEndnote}"
-                                linkUrl="{linkUrl}"
-                                linkDocument="{linkDocument}"/>
 
-                </li>
-            </f:for>
-        </ul>
+
+                    <!-- css attribute for list item -->
+                    <li class="tx-extbibsonomycsl-publication">
+                        <f:if condition="{thumbDocument}">
+                            <f:if condition="{post.documents -> f:count()} > 0">
+                                <f:then>
+                                    <div class="tx-extbibsonomycsl-preview-thumb">
+                                        <bib:CslThumbnailRenderer
+                                            post="{post}"
+                                            preview="SMALL"
+                                            width="57"
+                                            linkDocument="{linkDocument}" />
+                                    </div>
+                                </f:then>
+                                <f:else>
+                                    <div class="tx-extbibsonomycsl-preview-thumb">
+                                        <span>
+                                            <bib:CslThumbnailRendererDummy type="{post.resource.type}" />
+                                        </span>
+                                    </div>
+                                </f:else>
+                            </f:if>
+                        </f:if>
+                        <f:if condition="{thumbDocument}">
+                            <f:then>
+                                <div class="tx-extbibsonomycsl-rendered-pub thumb-margin">
+                                    <bib:CslPublicationRenderer
+                                        post="{post}"
+                                        xmlSource="{citationStylesheet.xmlSource}"
+                                        lang="{renderLanguage}"
+                                        />
+
+                                </div>
+                            </f:then>
+                            <f:else>
+                                <div class="tx-extbibsonomycsl-rendered-pub">
+                                    <bib:CslPublicationRenderer
+                                        post="{post}"
+                                        xmlSource="{citationStylesheet.xmlSource}"
+                                        lang="{renderLanguage}"
+                                        />
+
+                                </div>
+                            </f:else>
+                        </f:if>
+
+                        <bib:CslPublicationLinkRenderer
+                                    post="{post}"
+                                    host="{host}"
+                                    linkAbstract="{linkAbstract}"
+                                    linkBibtex="{linkBibtex}"
+                                    linkEndnote="{linkEndnote}"
+                                    linkUrl="{linkUrl}"
+                                    linkDocument="{linkDocument}"
+                                    enableDetailsPage="{enableDetailsPage}"
+                                    detailsPageUid="{detailsPageUid}"/>
+
+                    </li>
+                </f:for>
+            </ul>
+        </div>
     </div>
 </f:section>

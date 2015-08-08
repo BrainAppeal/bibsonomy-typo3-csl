@@ -51,11 +51,12 @@ class CslPublicationLinkRendererViewHelper extends AbstractViewHelper {
      * @param boolean $linkEndnote
      * @param boolean $linkUrl
      * @param boolean $linkDocument
+     * @param boolean $enableDetailsPage
+     * @param integer $detailsPageUid
      *
      * @return string
-     * @internal param string $jsonSource
      */
-    public function render(Post $post, $host = "http://www.bibsonomy.org", $linkAbstract = false, $linkBibtex = false, $linkEndnote = false, $linkUrl = false, $linkDocument = false) {
+    public function render(Post $post, $host = "http://www.bibsonomy.org", $linkAbstract = false, $linkBibtex = false, $linkEndnote = false, $linkUrl = false, $linkDocument = false, $enableDetailsPage = false, $detailsPageUid = 0) {
         
 
         
@@ -123,7 +124,27 @@ class CslPublicationLinkRendererViewHelper extends AbstractViewHelper {
             $link = $tag->render();
             $out .= '<span class="tx-extbibsonomycsl-bib-link doc">['.$link.']</span> ';
         }
-        
+
+
+        if ($enableDetailsPage == true && $detailsPageUid !== 0) {
+            $action = "details";
+            $arguments = array("intraHash" => substr($id, 0, 32), "userName" => $post->getUser()->getName());
+            $controller = "Publication";
+            $extensionName = "extbibsonomycsl";
+            $pluginName = "publicationdetails";
+
+            $uriBuilder = $this->controllerContext->getUriBuilder();
+
+            $uriBuilder->setTargetPageUid($detailsPageUid);
+
+            $uri = $uriBuilder->uriFor($action, $arguments, $controller, $extensionName, $pluginName);
+            $tag = new TagBuilder('a');
+            $tag->addAttribute('href', $uri);
+            $tag->setContent('Details');
+            $tag->forceClosingTag(TRUE);
+            $out .= '<span class="tx-extbibsonomycsl-bib-link details">'.$tag->render().'</span>';
+        }
+
         $out .= '</div><!-- /.tx-extbibsonomycsl-bib-links -->';
         $out .= '<div class="clearfix">&nbsp;</div>';
         if ($linkAbstract && !empty($abstract)) {

@@ -24,6 +24,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\Lib;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
 use \TYPO3\CMS\Core\Utility\GeneralUtility;
 use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
 use TYPO3\CMS\Extbase\Utility\DebuggerUtility;
@@ -161,6 +162,20 @@ class Helper {
 
         return $stylesheet;
     }
+
+
+    public static function createAuthenticationObject($hostUserName, $hostApiKey) {
+        /** @var Authentication  $authentication */
+        $authentication = GeneralUtility::makeInstance('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Model\\Authentication');
+        $authentication->setHostUserName($hostUserName);
+        $authentication->setHostApiKey($hostApiKey);
+        $authentication->setEnableAccessToken(false);
+        $authentication->setSerializedAccessToken('');
+        $authentication->setAccessTokenCreateDate(new \DateTime());
+        $authentication->setPid(0);
+        return $authentication;
+    }
+
 
     /**
      * Opens and reads a file into a variable. Then, the charset will be checked 

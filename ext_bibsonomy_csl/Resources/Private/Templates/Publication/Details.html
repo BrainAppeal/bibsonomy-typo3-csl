@@ -1,0 +1,54 @@
+<f:layout name="Default" />
+
+This Template is responsible for creating a table of domain objects.
+
+If you modify this template, do not forget to change the overwrite settings
+in /Configuration/ExtensionBuilder/settings.yaml:
+Resources:
+Private:
+Templates:
+List.html: keep
+
+Otherwise your changes will be overwritten the next time you save the extension in the extension builder
+{namespace bib = AcademicPuma\ExtBibsonomyCsl\ViewHelpers}
+
+<f:section name="main">
+
+    <f:flashMessages />
+    <div xmlns:f="http://typo3.org/ns/TYPO3/Fluid/ViewHelpers"
+         f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd">
+        <div class="bibsonomy_publication">
+            <h2 class="tx-extbibsonomycsl-pub-header">{post.resource.title}</h2>
+            <div class="tx-extbibsonomycsl-pub-abstract">
+                <f:format.nl2br>{post.resource.bibtexAbstract}</f:format.nl2br>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <f:if condition="{post.resource.author}">
+                        <f:then>
+                            <tr>
+                                <td>Authors</td>
+                                <td>{post.resource.author}</td>
+                            </tr>
+                        </f:then>
+                    </f:if>
+                    <f:if condition="{post.resource.editor}">
+                        <f:then>
+                            <tr>
+                                <td>Editors</td>
+                                <td>{post.resource.editor}</td>
+                            </tr>
+                        </f:then>
+                    </f:if>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</f:section>

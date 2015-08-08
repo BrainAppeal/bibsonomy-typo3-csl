@@ -28,8 +28,6 @@ namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php';
 
 use AcademicPuma\ExtBibsonomyCsl\Lib\FilterCslFilesDirectoryIterator;
-use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
-use AcademicPuma\RestClient\Util\Collection\ArrayList;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use TYPO3\CMS\Extbase\Persistence\Generic\Exception\RepositoryException;
 use \TYPO3\CMS\Extbase\Persistence\Repository;

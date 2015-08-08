@@ -388,7 +388,7 @@
 
                                     .bibsonomy_publications span.biblink {
                                     display: block;
-                                    font-size: 1.1em;
+                                    font-size: 1.0em;
                                     line-height: 2em;
                                     margin-right: 1.5em;
                                     float: left;
@@ -404,6 +404,39 @@
                 </el>
             </ROOT>
         </bib_layout>
+        <bib_details>
+            <ROOT>
+                <TCEforms>
+                    <sheetTitle>Details</sheetTitle>
+                    <cshFile>LLL:EXT:ext_bibsonomy_csl/Configuration/FlexForms/locallang_csh_flexform.xml</cshFile>
+                </TCEforms>
+                <type>array</type>
+                <el>
+                    <settings.enable_details_page>
+                        <TCEforms>
+                            <label>Link to Details Page View. If you select this, you have to select a page on which the details should be displayed and you have to insert the Details View Plugin on the selected page.</label>
+                            <config>
+                                <type>check</type>
+                            </config>
+                        </TCEforms>
+                    </settings.enable_details_page>
+                    <settings.details_page>
+                        <TCEforms>
+                            <label>Select a page on which the details should be displayed</label>
+                            <config>
+                                <type>group</type>
+                                <internal_type>db</internal_type>
+                                <allowed>pages</allowed>
+                                <size>1</size>
+                                <maxitems>1</maxitems>
+                                <minitems>0</minitems>
+                                <show_thumbs>1</show_thumbs>
+                            </config>
+                        </TCEforms>
+                    </settings.details_page>
+                </el>
+            </ROOT>
+        </bib_details>
         <bib_login>
             <ROOT>
                 <TCEforms>

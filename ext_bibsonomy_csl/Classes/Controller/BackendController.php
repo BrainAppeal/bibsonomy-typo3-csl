@@ -99,17 +99,6 @@ class BackendController extends DefaultActionController {
     }
 
     /**
-     *
-     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet
-     */
-    public function newAction(CitationStylesheet $stylesheet = null) {
-
-        $styleList = $this->citationStylesheetRepository->findAllStyles();
-        $this->view->assign('styles', $styleList);
-        $this->view->assign('stylesheet', $stylesheet);
-    }
-
-    /**
      * adds a new stylesheet to the repository
      * @param string $xmlSource 
      * @return void
