@@ -115,12 +115,6 @@ class Helper {
         
         curl_close($ch);
 
-        GeneralUtility::devLog( $message,
-                                'ext_bibsonomy',
-                                1,
-                                array($responseBody));
-
-        
         $serverList = json_decode($responseBody);
         
         $i = 0;
@@ -145,7 +139,6 @@ class Helper {
         $result = $GLOBALS['TYPO3_DB']->exec_SELECTquery(
             'host_user_name,host_api_key,enable_o_auth,uid', 'tx_extbibsonomycsl_domain_model_authentication', "`cruser_id` = '".$userId."'", '', 'cruser_id', '');
         $i = 0;
-        $config['items'][$i++] = array("I want to configure an individual Basic Auth below", -1);
         while ($row = $result->fetch_row()) {
             if ($row[2] == 0) {
                 $config['items'][$i++] = array($row[0]." (BasicAuth)", $row[3]);
