@@ -1,11 +1,13 @@
 <?php
 namespace AcademicPuma\ExtBibsonomyCsl\Domain\Model;
 
-/* * *************************************************************
+
+/***************************************************************
+ *
  *  Copyright notice
  *
- *  (c) 2012 Sebastian Boettger <boettger@cs.uni-kassel.de>, Knowledge and Data Engineering Group (University of Kassel)
- *  
+ *  (c) 2015 Sebastian Böttger <boettger@cs.uni-kassel.de>, HothoData GmbH (http://www.academic-puma.de)
+ *
  *  All rights reserved
  *
  *  This script is part of the TYPO3 project. The TYPO3 project is
@@ -23,131 +25,150 @@ namespace AcademicPuma\ExtBibsonomyCsl\Domain\Model;
  *  GNU General Public License for more details.
  *
  *  This copyright notice MUST APPEAR in all copies of the script!
- * ************************************************************* */
-
-
-use \TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
+ ***************************************************************/
 
 /**
- *
- *
- * @package ext_bibsonomy_csl
- * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
- * @author Sebastian Böttger
+ * Authentication
  */
-class Authentication extends AbstractEntity {
+class Authentication extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity {
 
-    /**
-     * User's User Name on the host system
-     *
-     * @var string
-     */
-    protected $hostUserName;
+	/**
+	 * hostUserName
+	 *
+	 * @var string
+	 */
+	protected $hostUserName = '';
 
-    /**
-     * User's API Key on the host system
-     *
-     * @var string
-     */
-    protected $hostApiKey;
+	/**
+	 * hostApiKey
+	 *
+	 * @var string
+	 */
+	protected $hostApiKey = '';
 
-    /**
-     * Serialized AccessToken
-     * @var string
-     */
-    protected $serializedAccessToken;
+	/**
+	 * serializedAccessToken
+	 *
+	 * @var string
+	 */
+	protected $serializedAccessToken = '';
 
-    /**
-     * Create date of the AccessToken
-     * @var boolean
-     */
-    protected $enableAccessToken;
+	/**
+	 * enableOAuth
+	 *
+	 * @var boolean
+	 */
+	protected $enableOAuth = FALSE;
 
-    /**
-     * @var \DateTime
-     */
-    protected $accessTokenCreateDate;
+	/**
+	 * accessTokenCreateDate
+	 *
+	 * @var \DateTime
+	 */
+	protected $accessTokenCreateDate = NULL;
 
-    /**
-     * @return string
-     */
-    public function getHostUserName() {
+	/**
+	 * Returns the hostUserName
+	 *
+	 * @return string $hostUserName
+	 */
+	public function getHostUserName() {
+		return $this->hostUserName;
+	}
 
-        return $this->hostUserName;
-    }
+	/**
+	 * Sets the hostUserName
+	 *
+	 * @param string $hostUserName
+	 * @return void
+	 */
+	public function setHostUserName($hostUserName) {
+		$this->hostUserName = $hostUserName;
+	}
 
-    /**
-     * @param string $hostUserName
-     */
-    public function setHostUserName($hostUserName) {
+	/**
+	 * Returns the hostApiKey
+	 *
+	 * @return string $hostApiKey
+	 */
+	public function getHostApiKey() {
+		return $this->hostApiKey;
+	}
 
-        $this->hostUserName = $hostUserName;
-    }
+	/**
+	 * Sets the hostApiKey
+	 *
+	 * @param string $hostApiKey
+	 * @return void
+	 */
+	public function setHostApiKey($hostApiKey) {
+		$this->hostApiKey = $hostApiKey;
+	}
 
-    /**
-     * @return string
-     */
-    public function getHostApiKey() {
+	/**
+	 * Returns the serializedAccessToken
+	 *
+	 * @return string $serializedAccessToken
+	 */
+	public function getSerializedAccessToken() {
+		return $this->serializedAccessToken;
+	}
 
-        return $this->hostApiKey;
-    }
+	/**
+	 * Sets the serializedAccessToken
+	 *
+	 * @param string $serializedAccessToken
+	 * @return void
+	 */
+	public function setSerializedAccessToken($serializedAccessToken) {
+		$this->serializedAccessToken = $serializedAccessToken;
+	}
 
-    /**
-     * @param string $hostApiKey
-     */
-    public function setHostApiKey($hostApiKey) {
+	/**
+	 * Returns the enableOAuth
+	 *
+	 * @return boolean $enableOAuth
+	 */
+	public function getEnableOAuth() {
+		return $this->enableOAuth;
+	}
 
-        $this->hostApiKey = $hostApiKey;
-    }
+	/**
+	 * Sets the enableOAuth
+	 *
+	 * @param boolean $enableOAuth
+	 * @return void
+	 */
+	public function setEnableOAuth($enableOAuth) {
+		$this->enableOAuth = $enableOAuth;
+	}
 
-    /**
-     * @return string
-     */
-    public function getSerializedAccessToken() {
+	/**
+	 * Returns the boolean state of enableOAuth
+	 *
+	 * @return boolean
+	 */
+	public function isEnableOAuth() {
+		return $this->enableOAuth;
+	}
 
-        return $this->serializedAccessToken;
-    }
+	/**
+	 * Returns the accessTokenCreateDate
+	 *
+	 * @return \DateTime $accessTokenCreateDate
+	 */
+	public function getAccessTokenCreateDate() {
+		return $this->accessTokenCreateDate;
+	}
 
-    /**
-     * @param string $serializedAccessToken
-     */
-    public function setSerializedAccessToken($serializedAccessToken) {
-
-        $this->serializedAccessToken = $serializedAccessToken;
-    }
-
-    /**
-     * @return boolean
-     */
-    public function isEnableAccessToken() {
-
-        return $this->enableAccessToken;
-    }
-
-    /**
-     * @param boolean $enableAccessToken
-     */
-    public function setEnableAccessToken($enableAccessToken) {
-
-        $this->enableAccessToken = $enableAccessToken;
-    }
-
-    /**
-     * @return \DateTime
-     */
-    public function getAccessTokenCreateDate() {
-
-        return $this->accessTokenCreateDate;
-    }
-
-    /**
-     * @param \DateTime $accessTokenCreateDate
-     */
-    public function setAccessTokenCreateDate($accessTokenCreateDate) {
-
-        $this->accessTokenCreateDate = $accessTokenCreateDate;
-    }
-
-
+	/**
+	 * Sets the accessTokenCreateDate
+	 *
+	 * @param \DateTime $accessTokenCreateDate
+	 * @return void
+	 */
+	public function setAccessTokenCreateDate(\DateTime $accessTokenCreateDate) {
+		$this->accessTokenCreateDate = $accessTokenCreateDate;
+	}
 
 }

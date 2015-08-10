@@ -34,7 +34,6 @@ use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AbstractException;
 use \AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use \AcademicPuma\ExtBibsonomyCsl\Lib\Url;
 
-use \AcademicPuma\ExtBibsonomyCsl\Lib\PublicationComparator;
 use \AcademicPuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils;
 /**
  * Action Controller for frontend plugin 'Bibsonomy Publication List'.
@@ -67,7 +66,13 @@ class PublicationController extends DefaultActionController {
      * @var \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository
      */
     protected $citationStylesheetRepository;
-    
+
+    /**
+     *
+     * @var \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository
+     */
+    protected $authenticationRepository;
+
     /**
      * injectPublicationRepository
      *
@@ -229,7 +234,6 @@ class PublicationController extends DefaultActionController {
         
         if (empty($this->settings["bib_ownstylesheet"])) {
 
-            //$this->citationStylesheetRepository = GeneralUtility::makeInstance('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
             $this->citationStylesheetRepository = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
             $stylesheetId = $this->settings['bib_stylesheet'];
             $citationStylesheet = $this->citationStylesheetRepository->findById($stylesheetId);
@@ -291,9 +295,10 @@ class PublicationController extends DefaultActionController {
         $sr = $this->settings['bib_sorting'];
         $gr = $this->settings['bib_grouping'];
         
-        if( ! is_numeric($gr)) {
+        if (!is_numeric($gr)) {
             $this->view->assign('grouping', $this->settings['bib_grouping']);
-        } else if ( ($gr == 1 || $sr === 'type') ) {
+
+        } else if ($gr == 1 || $sr === 'type') {
             $this->view->assign('oldGrouping', 1);
             
             if($sr != 'title' && $sr != 'author') {
@@ -378,10 +383,10 @@ class PublicationController extends DefaultActionController {
      * @param string $intraHash
      */
     public function detailsAction($userName, $intraHash) {
-        $this->settings['bib_login_name'] = "seboettg";
-        $this->settings['bib_api_key'] = "b25c95aa52b8183f5c42f3e1429be2a3";
-        $this->settings["bib_server"] = "http://puma.uni-kassel.de";
-        $post = $this->publicationRepository->findByUserAndId($userName, $intraHash, $this->settings);
+
+        $this->authenticationRepository = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\AuthenticationRepository');
+        $auth = $this->authenticationRepository->findByUid($this->settings['authentication']);
+        $post = $this->publicationRepository->findByUserAndHash($userName, $intraHash, $auth);
         $this->view->assign('post', $post);
     }
     

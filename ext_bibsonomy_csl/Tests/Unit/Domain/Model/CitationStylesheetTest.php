@@ -1,10 +1,12 @@
 <?php
 
+namespace AcademicPuma\ExtBibsonomyCsl\Tests\Unit\Domain\Model;
+
 /***************************************************************
  *  Copyright notice
  *
- *  (c) 2012 Sebastian Boettger <boettger@cs.uni-kassel.de>, Knowledge and Data Engineering Group (University of Kassel)
- *  			
+ *  (c) 2015 Sebastian Böttger <boettger@cs.uni-kassel.de>, HothoData GmbH (http://www.academic-puma.de)
+ *
  *  All rights reserved
  *
  *  This script is part of the TYPO3 project. The TYPO3 project is
@@ -25,81 +27,93 @@
  ***************************************************************/
 
 /**
- * Test case for class Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet.
+ * Test case for class \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet.
  *
- * @version $Id: CitationStylesheetTest.php,v 1.2 2012-12-13 16:04:54 sbo Exp $
  * @copyright Copyright belongs to the respective authors
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  *
- * @package TYPO3
- * @subpackage Bibsonomy CSL
- *
- * @author Sebastian Boettger <boettger@cs.uni-kassel.de>
+ * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
-class Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheetTest extends Tx_Extbase_Tests_Unit_BaseTestCase {
+class CitationStylesheetTest extends \TYPO3\CMS\Core\Tests\UnitTestCase {
 	/**
-	 * @var Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet
+	 * @var \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet
 	 */
-	protected $fixture;
+	protected $subject = NULL;
 
-	public function setUp() {
-		$this->fixture = new Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet();
+	protected function setUp() {
+		$this->subject = new \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet();
 	}
 
-	public function tearDown() {
-		unset($this->fixture);
+	protected function tearDown() {
+		unset($this->subject);
 	}
 
 	/**
 	 * @test
 	 */
-	public function getIdReturnsInitialValueForString() { }
-
-	/**
-	 * @test
-	 */
-	public function setIdForStringSetsId() { 
-		$this->fixture->setId('Conceived at T3CON10');
-
+	public function getIdReturnsInitialValueForString() {
 		$this->assertSame(
-			'Conceived at T3CON10',
-			$this->fixture->getId()
+			'',
+			$this->subject->getId()
 		);
 	}
-	
-	/**
-	 * @test
-	 */
-	public function getTitleReturnsInitialValueForString() { }
 
 	/**
 	 * @test
 	 */
-	public function setTitleForStringSetsTitle() { 
-		$this->fixture->setTitle('Conceived at T3CON10');
+	public function setIdForStringSetsId() {
+		$this->subject->setId('Conceived at T3CON10');
 
-		$this->assertSame(
+		$this->assertAttributeEquals(
 			'Conceived at T3CON10',
-			$this->fixture->getTitle()
+			'id',
+			$this->subject
 		);
 	}
-	
-	/**
-	 * @test
-	 */
-	public function getXmlSourceReturnsInitialValueForString() { }
 
 	/**
 	 * @test
 	 */
-	public function setXmlSourceForStringSetsXmlSource() { 
-		$this->fixture->setXmlSource('Conceived at T3CON10');
-
+	public function getTitleReturnsInitialValueForString() {
 		$this->assertSame(
-			'Conceived at T3CON10',
-			$this->fixture->getXmlSource()
+			'',
+			$this->subject->getTitle()
 		);
 	}
-	
+
+	/**
+	 * @test
+	 */
+	public function setTitleForStringSetsTitle() {
+		$this->subject->setTitle('Conceived at T3CON10');
+
+		$this->assertAttributeEquals(
+			'Conceived at T3CON10',
+			'title',
+			$this->subject
+		);
+	}
+
+	/**
+	 * @test
+	 */
+	public function getXmlSourceReturnsInitialValueForString() {
+		$this->assertSame(
+			'',
+			$this->subject->getXmlSource()
+		);
+	}
+
+	/**
+	 * @test
+	 */
+	public function setXmlSourceForStringSetsXmlSource() {
+		$this->subject->setXmlSource('Conceived at T3CON10');
+
+		$this->assertAttributeEquals(
+			'Conceived at T3CON10',
+			'xmlSource',
+			$this->subject
+		);
+	}
 }
-?>

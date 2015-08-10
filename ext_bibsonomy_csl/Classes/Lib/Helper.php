@@ -24,7 +24,10 @@ namespace AcademicPuma\ExtBibsonomyCsl\Lib;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
+use AcademicPuma\RestClient\Accessor\BasicAuthAccessor;
+use AcademicPuma\RestClient\Accessor\OAuthAccessor;
 use \TYPO3\CMS\Core\Utility\GeneralUtility;
 use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
 use TYPO3\CMS\Extbase\Utility\DebuggerUtility;
@@ -83,7 +86,7 @@ class Helper {
         $path = \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/citation-style-language/locales';
         $handle = opendir($path);
         if ($handle) {
-
+            $i = 0;
             while (false !== ($file = readdir($handle))) {
                 if (false !== strpos($file, 'xml')) {
                     $lang = substr($file, 8, 5);
@@ -129,7 +132,31 @@ class Helper {
         
         return $config;
     }
+    /**
+     * @param array $config
+     * @return array
+     */
+    public function user_getAuth($config) {
 
+        global $GLOBALS;
+        $userId = $GLOBALS["BE_USER"]->user["uid"];
+
+        //$select_fields, $from_table, $where_clause, $groupBy = '', $orderBy = '', $limit = ''
+        $result = $GLOBALS['TYPO3_DB']->exec_SELECTquery(
+            'host_user_name,host_api_key,enable_o_auth,uid', 'tx_extbibsonomycsl_domain_model_authentication', "`cruser_id` = '".$userId."'", '', 'cruser_id', '');
+        $i = 0;
+        $config['items'][$i++] = array("I want to configure an individual Basic Auth below", -1);
+        while ($row = $result->fetch_row()) {
+            if ($row[2] == 0) {
+                $config['items'][$i++] = array($row[0]." (BasicAuth)", $row[3]);
+            } else {
+                $config['items'][$i++] = array($row[0]." (OAuth)", $row[3]);
+            }
+        }
+
+        $result->close();
+        return $config;
+    }
     /**
      * Creates an object of type Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet
      * from the given xml code and PID. The xml code will be parsed for a
@@ -169,7 +196,7 @@ class Helper {
         $authentication = GeneralUtility::makeInstance('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Model\\Authentication');
         $authentication->setHostUserName($hostUserName);
         $authentication->setHostApiKey($hostApiKey);
-        $authentication->setEnableAccessToken(false);
+        $authentication->setEnableOAuth(false);
         $authentication->setSerializedAccessToken('');
         $authentication->setAccessTokenCreateDate(new \DateTime());
         $authentication->setPid(0);
@@ -268,5 +295,49 @@ class Helper {
         $GLOBALS['TYPO3_DB']->store_lastBuiltQuery = false;
         $GLOBALS['TYPO3_DB']->explainOutput = false;
         $GLOBALS['TYPO3_DB']->debugOuput = false;
+    }
+
+    /**
+     * @param array|Authentication $auth
+     *
+     * @return BasicAuthAccessor|OAuthAccessor
+     * @throws AuthenticationException
+     */
+    public static function makeAccessor($auth) {
+        $confArray = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl']);
+
+        $host = $confArray['defaultHostSystemUrl'];
+        $apiUser = $apiKey = '';
+        $basicAuth = true;
+
+        if (is_array($auth)) {
+            if ($auth["bib_login_name"] == "" || $auth["bib_api_key"] == "") {
+                throw new AuthenticationException("User name or API key for REST API was not set.");
+            }
+            $apiUser = $auth["bib_login_name"];
+            $apiKey = $auth["bib_api_key"];
+            $host = $auth['bib_server'];
+        } else {
+            if (!$auth->getEnableOAuth()) {
+                $apiUser = $auth->getHostUserName();
+                $apiKey = $auth->getHostApiKey();
+            } else {
+                $basicAuth = false;
+            }
+        }
+
+        if ($basicAuth) {
+
+            $accessor = new BasicAuthAccessor($host, $apiUser, $apiKey);
+        } else {
+
+            $accessor = new OAuthAccessor(
+                $host,
+                unserialize($auth->getSerializedAccessToken()),
+                $confArray['oauthConsumerToken'],
+                $confArray['oauthConsumerSecret']
+            );
+        }
+        return $accessor;
     }
 }

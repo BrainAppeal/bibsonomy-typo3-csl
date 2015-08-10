@@ -10,6 +10,53 @@
                     <sheetTitle>Content Selection</sheetTitle>
                     <cshFile>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_csh_flexform.xml</cshFile>
                 </TCEforms>
+                <type>array</type>
+                <el>
+                    <settings.authentication>
+                        <TCEforms>
+                            <label>Use your saved PUMA/BibSonomy User Account from Backend Module</label>
+                            <config>
+                                <type>select</type>
+                                <itemsProcFunc>AcademicPuma\ExtBibsonomyCsl\Lib\Helper->user_getAuth</itemsProcFunc>
+                                <maxitems>1</maxitems>
+                                <size>1</size>
+                            </config>
+                        </TCEforms>
+                    </settings.authentication>
+
+                    <settings.bib_server>
+                        <TCEforms>
+                            <label>Select your PUMA instance or BibSonomy.</label>
+                            <config>
+                                <type>select</type>
+                                <itemsProcFunc>AcademicPuma\ExtBibsonomyCsl\Lib\Helper->user_getHosts</itemsProcFunc>
+                                <maxitems>1</maxitems>
+                                <size>1</size>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_server>
+
+                    <settings.bib_login_name>
+                        <TCEforms>
+                            <label>Username</label>
+                            <config>
+                                <type>input</type>
+                                <size>20</size>
+                                <max>50</max>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_login_name>
+                    <settings.bib_api_key>
+                        <TCEforms>
+                            <label>API-Key</label>
+                            <config>
+                                <type>input</type>
+                                <size>32</size>
+                                <max>32</max>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_api_key>
+                </el>
             </ROOT>
         </bib_general>
     </sheets>

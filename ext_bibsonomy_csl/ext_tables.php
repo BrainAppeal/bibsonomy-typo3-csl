@@ -32,32 +32,23 @@ if (!defined('TYPO3_MODE')) {
 
 
 if (TYPO3_MODE === 'BE') {
+    /**
+     * Registers a Backend Module
+     */
     \TYPO3\CMS\Extbase\Utility\ExtensionUtility::registerModule(
-            'AcademicPuma.'.$_EXTKEY, 
-            'web', 
-            'cslstyles', 
-            '', 
-            array(
-                'Backend' => 'list,new,create,import,delete,upload,json'
-                ), 
-            array(
-                'access' => 'user,group',
-                'icon' => 'EXT:ext_bibsonomy_csl/ext_icon.gif',
-                'labels' => 'LLL:EXT:' . $_EXTKEY . '/Resources/Private/Language/locallang_mod.xml'
-            )
-    );
-    \TYPO3\CMS\Extbase\Utility\ExtensionUtility::registerModule(
-        'AcademicPuma.'.$_EXTKEY,
-        'web',
-        'authentication',
-        '',
+        'AcademicPuma.' . $_EXTKEY,
+        'web',	 // Make module a submodule of 'web'
+        'bibsonomybackend',	// Submodule key
+        '',						// Position
         array(
-            'Authentication' => 'show'
+            'Backend' => 'list, create, import, delete, upload, json',
+            'Authentication' => 'show, update, create, oauth, oauthcallback',
+
         ),
         array(
             'access' => 'user,group',
-            'icon' => 'EXT:ext_bibsonomy_csl/ext_icon.gif',
-            'labels' => 'LLL:EXT:' . $_EXTKEY . '/Resources/Private/Language/locallang_mod_auth.xml'
+            'icon'   => 'EXT:' . $_EXTKEY . '/ext_icon.gif',
+            'labels' => 'LLL:EXT:' . $_EXTKEY . '/Resources/Private/Language/locallang_bibsonomybackend.xlf',
         )
     );
 }
@@ -71,7 +62,7 @@ if (TYPO3_MODE === 'BE') {
 $pluginSignature = "extbibsonomycsl_publicationlist"; //publication list
 
 // not neccessary, because full TCA is always loaded in all context
-// \TYPO3\CMS\Core\Utility\GeneralUtility::loadTCA('tt_content'); 
+// \TYPO3\CMS\Core\Utility\GeneralUtility::loadTCA('tt_content');
 
 $TCA['tt_content']['types']['list']['subtypes_addlist'][$pluginSignature] = 'pi_flexform';
 $TCA['tt_content']['types']['list']['subtypes_excludelist'][$pluginSignature] = 'layout,select_key';

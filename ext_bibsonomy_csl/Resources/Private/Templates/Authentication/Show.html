@@ -1,4 +1,4 @@
-<f:layout name="Default" />
+<f:layout name="Backend" />
 This Template is responsible for creating a table of domain objects.
 
 If you modify this template, do not forget to change the overwrite settings
@@ -54,7 +54,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                     </div>
                 </f:then>
                 <f:else>
-
+                    <f:link.action action="oauth">Perform OAuth Token Exchange</f:link.action>
                 </f:else>
             </f:if>
 

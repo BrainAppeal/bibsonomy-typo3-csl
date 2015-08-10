@@ -29,7 +29,10 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
 
 use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\HttpException;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
+use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use \AcademicPuma\RestClient\Accessor\BasicAuthAccessor;
+use AcademicPuma\RestClient\Accessor\OAuthAccessor;
 use \AcademicPuma\RestClient\Config\Resourcetype;
 use \TYPO3\CMS\Extbase\Persistence\Repository;
 
@@ -115,13 +118,20 @@ class PublicationRepository extends Repository {
         return $this->listHash;
     }
 
-    public function findByUserAndId($userName, $intraHash, $settings) {
-        if ($settings["bib_login_name"] == "" || $settings["bib_api_key"] == "") {
-            throw new AuthenticationException("User name or API key for REST API was not set.");
-        }
+    /**
+     * @param string $userName
+     * @param string $intraHash
+     * @param array|Authentication $auth
+     *
+     * @return \AcademicPuma\RestClient\Model\ModelObject
+     * @throws AuthenticationException
+     */
+    public function findByUserAndHash($userName, $intraHash, $auth) {
+
+        $accessor = Helper::makeAccessor($auth);
 
         // Initialize RESTClient
-        $accessor = new BasicAuthAccessor($settings["bib_server"], $settings["bib_login_name"], $settings["bib_api_key"]);
+
         $this->restClient = new RESTClient($accessor);
 
         return $this->restClient->getPostDetails($userName, $intraHash)->model();
