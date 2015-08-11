@@ -142,7 +142,7 @@ class CslPublicationLinkRendererViewHelper extends AbstractViewHelper {
             $tag->addAttribute('href', $uri);
             $tag->setContent('Details');
             $tag->forceClosingTag(TRUE);
-            $out .= '<span class="tx-extbibsonomycsl-bib-link details">'.$tag->render().'</span>';
+            $out .= '<span class="tx-extbibsonomycsl-bib-link details">['.$tag->render().']</span>';
         }
 
         $out .= '</div><!-- /.tx-extbibsonomycsl-bib-links -->';

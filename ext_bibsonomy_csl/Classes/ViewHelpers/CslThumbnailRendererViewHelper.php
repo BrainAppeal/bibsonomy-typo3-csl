@@ -62,6 +62,7 @@ class CslThumbnailRendererViewHelper extends AbstractViewHelper {
         $pluginName = "publicationlist";
 
         $uriBuilder = $this->controllerContext->getUriBuilder();
+        $uriBuilder->reset();
         $src = $uriBuilder->uriFor($action, $arguments, $controller, $extensionName, $pluginName);
         
         $arguments['preview'] = "LARGE";

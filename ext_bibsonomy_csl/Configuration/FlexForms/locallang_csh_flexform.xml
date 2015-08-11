@@ -14,7 +14,8 @@
             <label index="settings.bib_content_key.details">You can choose between user, group and viewable. For a detailed explanation, refer to http://www.bibsonomy.org/help_en/URL%20Scheme%20Semantics</label>
 
             <label index="settings.bib_content_value.description">Here you ou can specify the value of the content source type. As an example, insert an user id when filtering by user or a group id for filtering by group.</label>
-	  
+            <label index="settings.bib_content_key.details">You can choose between user, group and viewable. For a detailed explanation, refer to http://www.bibsonomy.org/help_en/URL%20Scheme%20Semantics</label>
+
             <label index="settings.bib_tags.description">Filter the publication list by choosing one or more tags.</label>
             <label index="settings.bib_tags.details">Filter the results by choosing one or more tags. As an example, if you type in the tag "myown", the result is limited to publications which are annotated with this tag. If you want to select more than one tag you have to separate them by a space character.</label>
 	  

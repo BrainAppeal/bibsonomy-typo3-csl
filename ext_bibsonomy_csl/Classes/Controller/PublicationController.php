@@ -25,16 +25,16 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
-use \AcademicPuma\RestClient\Model\Posts;
-use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
+use AcademicPuma\ExtBibsonomyCsl\Lib\EntrytypeCSLTypeMap;
+use AcademicPuma\RestClient\Config\Sorting;
+use AcademicPuma\RestClient\Model\Posts;
+use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
-use \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
-use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AbstractException;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AbstractException;
 
-use \AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
-use \AcademicPuma\ExtBibsonomyCsl\Lib\Url;
-
-use \AcademicPuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils;
+use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
+use AcademicPuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils;
 /**
  * Action Controller for frontend plugin 'Bibsonomy Publication List'.
  * Contains an action to assign a list of publications and a compare method 
@@ -100,19 +100,26 @@ class PublicationController extends DefaultActionController {
     private function prepareTypeOrder() {
             
         if (empty($this->userDefinedTypeOrder)) {
+            $this->userDefinedTypeOrder = [];
+            $map = new EntrytypeCSLTypeMap();
 
             if (!empty($this->settings['bib_type_order'])) {
-                $this->userDefinedTypeOrder = explode(',', $this->settings['bib_type_order']);
+                $typeOrderCSL = explode(',', $this->settings['bib_type_order']);
+
+                foreach ($typeOrderCSL as $type) {
+                    $this->userDefinedTypeOrder[] = $map->getEntrytype($type);
+                }
             } else {
-                $this->userDefinedTypeOrder = PublicationTypeUtils::$defaultTypeOrder;
+                foreach (PublicationTypeUtils::$defaultTypeOrder as $type)
+                $this->userDefinedTypeOrder = $map->getEntrytype($type);
             }
         }
     }
-    
+
     /**
-     * prepares type order and filters publications (grouping by type) or does 
-     * pre-sorting (grouping by year). This function also transforms <code>$publicationlist</code> 
-     * to an grouped array.
+     * prepares type order and filters publications (grouping by type) or does
+     * pre-sorting (grouping by year). This function also transforms <code>$posts</code>
+     * to an grouped Posts ArrayList.
      * for instance:
      * <pre>
      * array(
@@ -126,10 +133,12 @@ class PublicationController extends DefaultActionController {
      *          [1] => pub5)
      * )
      * </pre>
-     * 
-     * @param array $publications un-grouped array
+     *
+     * @param Posts $posts un-grouped Posts ArrayList
+     *
+     * @return Posts
      */
-    private function prepareGrouping(array &$publications) {
+    private function prepareGrouping(Posts &$posts) {
         
         //backward compatibility 
         if ( ! is_numeric($this->settings['bib_grouping'])) {
@@ -138,96 +147,95 @@ class PublicationController extends DefaultActionController {
                 case 'type':
                     $this->prepareTypeOrder();
                     //presorting type
-                    $comparator = new PublicationComparator('type', null, $this->userDefinedTypeOrder);
-                    usort($publications, array($comparator, "cmp"));
-                    $this->filterPublicationsByType($publications);
+                    $posts->sort('entrytype');
+
+                    $this->filterPublicationsByType($posts);
                     break;
+
                 case 'year_asc': //pre-sorting (asc) for year grouping
-                    $comparator = new PublicationComparator('year', PublicationComparator::ORDER_ASC);
-                    usort($publications, array($comparator, 'cmp'));
-                    $this->transformToYearGroupedArray($publications);
+
+                    $posts->sort('year', Sorting::ORDER_ASC);
+                    $this->transformToYearGroupedArray($posts);
                     break;
                 case 'year_desc': //pre-sorting (desc) for year grouping
                 default:
-                    $comparator = new PublicationComparator('year', PublicationComparator::ORDER_DESC);
-                    usort($publications, array($comparator, 'cmp'));
-                    $this->transformToYearGroupedArray($publications);
+                    $posts->sort('year', Sorting::ORDER_DESC);
+                    $this->transformToYearGroupedArray($posts);
+
             }
         } else { //transform old setting style to new setting style
             if ($this->settings['bib_sorting'] === 'type') {
                 $this->prepareTypeOrder();
                 //presorting type
-                $comparator = new PublicationComparator('type', null, $this->userDefinedTypeOrder);
-                usort($publications, array($comparator, "cmp"));
-                $this->filterPublicationsByType($publications);
+                $posts->sort('entrytype');
+                $this->filterPublicationsByType($posts);
             } else if ($this->settings['bib_sorting'] === 'year') {
                 
                 if ($this->settings['bib_sorting_order'] === 'asc') {
-                    $comparator = new PublicationComparator('year', PublicationComparator::ORDER_ASC);
-                    usort($publications, array($comparator, 'cmp'));
+                    $posts->sort('year', Sorting::ORDER_ASC);
                 } else {
-                    $comparator = new PublicationComparator('year', PublicationComparator::ORDER_DESC);
-                    usort($publications, array($comparator, 'cmp'));
+                    $posts->sort('year', Sorting::ORDER_DESC);
                 }
                 
                 if($this->settings['bib_grouping']) {
-                    $this->transformToYearGroupedArray($publications);
+                    $this->transformToYearGroupedArray($posts);
                 } else {
-                    $sublist = array();
-                    $sublist[] = $publications; //create pseudo group
-                    $publications = $sublist;
+                    $sublist = new Posts();
+                    $sublist->add(0, $posts); //create pseudo group
+                    $posts = $sublist;
                 }
             } else { //author and title
                 if ($this->settings['bib_sorting_order'] === 'asc') {
-                    $comparator = new PublicationComparator($this->settings['bib_sorting'], PublicationComparator::ORDER_ASC);
-                    usort($publications, array($comparator, 'cmp'));
+                    $posts->sort($this->settings['bib_sorting'], Sorting::ORDER_ASC);
                 } else {
-                    $comparator = new PublicationComparator($this->settings['bib_sorting'], PublicationComparator::ORDER_DESC);
-                    usort($publications, array($comparator, 'cmp'));
+                    $posts->sort($this->settings['bib_sorting'], Sorting::ORDER_DESC);
                 }
-                $sublist = array();
-                $sublist[] = $publications; //create pseudo group
-                $publications = $sublist;
+                $sublist = new Posts();
+                $sublist->add(0, $posts); //create pseudo group
+                $posts = $sublist;
             }
-            
         }
+        return $posts;
     }
-    
+
     /**
-     * transforms publications list to multidimensional array:
+     * transforms publications list to multidimensional Posts Array List:
      * 1st dimension represents the year of the data content
-     * @param array $publications pre-sorted (by year) publication list
+     *
+     * @param Posts $posts pre-sorted (by year) publication list
      */
-    private function transformToYearGroupedArray(array &$publications) {
-        $pubs = array();
-        if(!empty($publications)) {
-            $year = $publications[0]->getYear();
-            foreach($publications as $pub) {
-                if($pub->getYear() !== $year) {
-                    $year = $pub->getYear();
+    private function transformToYearGroupedArray(Posts &$posts) {
+        $groupedPosts = [];
+        if(!empty($posts)) {
+            $year = $posts[0]->getResource()->getYear();
+            foreach($posts as $post) {
+                if($post->getResource()->getYear() !== $year) {
+                    $year = $post->getResource()->getYear();
                 }
-                $pubs[$year][] = $pub;
+                $groupedPosts[$year][] = $post;
             }
-            $publications = $pubs;
+            $posts->setArray($groupedPosts);
         }
     }
     
     /**
      * 
-     * @param array $publications
+     * @param Posts $posts
      */
-    private function filterPublicationsByType(array &$publications) {
+    private function filterPublicationsByType(Posts &$posts) {
             
-        $filteredPublications = array();
-        
-        for($i = 0; $i < count($publications); ++$i) {
-            $type = $publications[$i]->getType();
+        $filteredPublications = [];
+
+        for($i = 0; $i < count($posts); ++$i) {
+            $type = $posts[$i]->getResource()->getEntrytype();
             if(in_array($type, $this->userDefinedTypeOrder)) {
-                $filteredPublications[$type][] = $publications[$i];
+                $filteredPublications[$type][] = $posts[$i];
             }
         }
-        $publications = $filteredPublications;
-        
+        $posts->replace([]);
+        foreach (array_keys($filteredPublications) as $group) {
+            $posts->add($group, $filteredPublications[$group]);
+        }
     }
     
     private function getCitationStylesheet() {
@@ -245,27 +253,7 @@ class PublicationController extends DefaultActionController {
         
         return $citationStylesheet;
     }
-    
-    
-    private function buildExportUrl($userName, $intraHash, $format) {
-        
-        $components = parse_url($this->settings['bib_server']);
-        
-        //set user/pass for authentication
-        $components['user'] = $this->settings['bib_login_name'];
-        $components['pass'] = $this->settings['bib_api_key'];
 
-        //set path to api
-        $components['path'] = '/api/users/'.urldecode($userName).'/posts/'.$intraHash;
-        
-        $qry = array();
-        $qry['format'] = $format;
-        $qry['resourcetype'] = 'bibtex';
-        
-        $components['query'] = http_build_query($qry);
-        
-        return Url::initInstanceWithComponents($components);
-    }
 
     /**
      *
@@ -286,8 +274,6 @@ class PublicationController extends DefaultActionController {
 
         $this->view->assign('enableDetailsPage', $this->settings['enable_details_page']);
         $this->view->assign('detailsPageUid', $this->settings['details_page']);
-        print_r($this->settings['enable_details_page']);
-        print_r($this->settings['details_page']);
 
         $this->view->assign('linkDocument', strpos($this->settings['bib_link_doc'], 'link') !== false);
         $this->view->assign('thumbDocument', strpos($this->settings['bib_link_doc'], 'thumb') !== false);
@@ -346,31 +332,37 @@ class PublicationController extends DefaultActionController {
         
         $listHash = $this->publicationRepository->getListHash();
 
-        //initialize sorter
-        /*
-        $sorter = new PublicationComparator(
-                $this->settings['bib_sorting'], 
-                $this->settings['bib_sorting_order'] === 'asc' ? PublicationComparator::ORDER_ASC : PublicationComparator::ORDER_DESC
-        );
-        
+
         if($this->settings['bib_grouping'] !== 'none') {
-            $this->prepareGrouping($publications);
+            $groupedPosts = $this->prepareGrouping($posts);
             
             // sort within sublists of groups
-            $groups = array_keys($publications); //get groups
+            $groups = array_keys($groupedPosts->toArray()); //get groups
+
             foreach($groups as $group) {
-                $sublist = $publications[$group];
-                usort($sublist, array($sorter, 'cmp'));
-                $publications[$group] = $sublist;
+
+                $sublist = new Posts();
+                $sublist->setArray($groupedPosts[$group]);
+
+                $sublist->sort(
+                    $this->settings['bib_sorting'],
+                    $this->settings['bib_sorting_order'] === 'asc' ? Sorting::ORDER_ASC : Sorting::ORDER_DESC
+                );
+
+                $posts[$group] = $sublist;
             }
-            
+
         } else {
-            usort($publications, array($sorter, "cmp"));
-            $sublist = array();
-            $sublist[] = $publications; //create pseudo group
-            $publications = $sublist;
+
+            $posts->sort($this->settings['bib_sorting'],
+                         $this->settings['bib_sorting_order'] === 'asc' ? Sorting::ORDER_ASC : Sorting::ORDER_DESC
+            );
+            $sublist = new Posts();
+
+            $sublist->setArray($sublist);
+            $posts = $sublist;
         }
-        */
+
         $citationStylesheet = $this->getCitationStylesheet();
 
         $this->viewAssignments($posts, $citationStylesheet, $listHash);
