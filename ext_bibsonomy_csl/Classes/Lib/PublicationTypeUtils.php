@@ -17,6 +17,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\Lib;
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+use AcademicPuma\RestClient\Config\Entrytype;
 
 /**
  * 08.03.2014 
@@ -36,41 +37,83 @@ class PublicationTypeUtils {
      */
     private function __construct() {}
     
-    public static $defaultTypeOrder = array(
-        'book',
-        'article',
-        'article-journal',
-        'article-newspaper',
-        'article-magazine',
-        'paper-conference',
-        'thesis',
-        'chapter',
-        'entry',
-        'report',
-        'patent',
-        'legislation',
-        'manuscript',
-        'webpage'
-    );
+    public static $defaultTypeOrder = [
+        Entrytype::BOOK,
+        Entrytype::ARTICLE,
+        Entrytype::INPROCEEDINGS,
+        Entrytype::PHDTHESIS,
+        Entrytype::INCOLLECTION,
+        Entrytype::TECHREPORT,
+        Entrytype::PATENT,
+        Entrytype::STANDARD,
+        Entrytype::BOOKLET,
+        Entrytype::ELECTRONIC,
+        Entrytype::PREPRINT,
+        Entrytype::MISC
+    ];
     
-    private static $typeMap = array(
-        'book'              => 'Book',
-        'article'           => 'Article',
-        'article-journal'   => 'Article in journal',
-        'article-newspaper' => 'Article in newspaper',
-        'article-magazine'  => 'Article in magazine',
-        'paper-conference'  => 'Proceeding',
-        'thesis'            => 'Thesis',
-        'chapter'           => 'Chapter',
-        'entry'             => 'Entry',
-        'report'            => 'Report',
-        'patent'            => 'Patent',
-        'legislation'       => 'Legislation',
-        'manuscript'        => 'Manuscript',
-        'webpage'           => 'Webpage'
-    );
+    private static $typeMap = [
+        Entrytype::BOOK              => 'Book (Book or Conference Proceedings)',
+        Entrytype::ARTICLE           => 'Article (in journal, newspaper, or magazine)',
+        Entrytype::INPROCEEDINGS     => 'Article in Conference Proceedings',
+        Entrytype::PHDTHESIS         => 'Thesis (PhD Thesis and Master Thesis)',
+        Entrytype::INCOLLECTION      => 'Chapter (part of a book)',
+        Entrytype::TECHREPORT        => 'Report',
+        Entrytype::PATENT            => 'Patent',
+        Entrytype::STANDARD          => 'Legislation',
+        Entrytype::BOOKLET           => 'Pamphlet',
+        Entrytype::ELECTRONIC        => 'Web page',
+        Entrytype::PREPRINT          => 'Manuscript',
+        Entrytype::MISC              => 'Misc'
+    ];
+
+
+    public static $typeMapExtend = [
+        Entrytype::BOOK              => [Entrytype::BOOK, Entrytype::PROCEEDINGS, Entrytype::PERIODICAL],
+        Entrytype::ARTICLE           => [Entrytype::ARTICLE],
+        Entrytype::INPROCEEDINGS     => [Entrytype::INPROCEEDINGS, Entrytype::CONFERENCE],
+        Entrytype::PHDTHESIS         => [Entrytype::PHDTHESIS, Entrytype::MASTERTHESIS],
+        Entrytype::INCOLLECTION      => [Entrytype::INCOLLECTION, Entrytype::INBOOK],
+        Entrytype::TECHREPORT        => [Entrytype::TECHREPORT],
+        Entrytype::PATENT            => [Entrytype::PATENT],
+        Entrytype::STANDARD          => [Entrytype::STANDARD],
+        Entrytype::BOOKLET           => [Entrytype::BOOKLET],
+        Entrytype::ELECTRONIC        => [Entrytype::ELECTRONIC],
+        Entrytype::PREPRINT          => [Entrytype::PREPRINT],
+        Entrytype::MISC              => [Entrytype::MISC],
+    ];
+
+
+    private static $typeMapLikeCSL= [
+        Entrytype::BOOK             => Entrytype::BOOK,
+        Entrytype::PROCEEDINGS      => Entrytype::BOOK,
+        Entrytype::PERIODICAL       => Entrytype::BOOK,
+        Entrytype::ARTICLE          => Entrytype::ARTICLE,
+        Entrytype::INPROCEEDINGS    => Entrytype::INPROCEEDINGS,
+        Entrytype::CONFERENCE       => Entrytype::INPROCEEDINGS,
+        Entrytype::PHDTHESIS        => Entrytype::PHDTHESIS,
+        Entrytype::MASTERTHESIS     => Entrytype::PHDTHESIS,
+        Entrytype::INCOLLECTION     => Entrytype::INCOLLECTION,
+        Entrytype::INBOOK           => Entrytype::INCOLLECTION,
+        Entrytype::TECHREPORT       => Entrytype::TECHREPORT,
+        Entrytype::PATENT           => Entrytype::PATENT,
+        Entrytype::STANDARD         => Entrytype::STANDARD,
+        Entrytype::BOOKLET          => Entrytype::BOOKLET,
+        Entrytype::ELECTRONIC       => Entrytype::ELECTRONIC,
+        Entrytype::PREPRINT         => Entrytype::PREPRINT,
+        Entrytype::MISC             => Entrytype::MISC,
+    ];
+
+    public static function getTypeOfType($type) {
+        return self::$typeMapLikeCSL[$type];
+    }
+
+    public static function isBibTexType($type) {
+        return array_key_exists($type, self::$typeMapLikeCSL);
+    }
     
     public static function getTypeTitle($type) {
-        return self::$typeMap[$type];
+
+        return self::$typeMap[self::getTypeOfType($type)];
     }
 }

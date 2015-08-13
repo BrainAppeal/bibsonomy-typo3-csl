@@ -107,9 +107,39 @@
                 </TCEforms>
                 <type>array</type>
                 <el>
-                    <settings.bib_tag_server>
+                    <settings.authconfig>
                         <TCEforms>
-                            <label>Select your PUMA instance or BibSonomy.</label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform-login-enable-beauth-label</label>
+                            <config>
+                                <type>select</type>
+                                <items>
+                                    <numIndex index="0" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform-login-enable-beauth-select-custom</numIndex>
+                                        <numIndex index="1">custom</numIndex>
+                                    </numIndex>
+                                    <numIndex index="1" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform-login-enable-beauth-select-beauth</numIndex>
+                                        <numIndex index="1">beauth</numIndex>
+                                    </numIndex>
+                                </items>
+                            </config>
+                        </TCEforms>
+                    </settings.authconfig>
+                    <settings.authentication>
+                        <TCEforms>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform-login-beauth-label</label>
+                            <config>
+                                <type>select</type>
+                                <itemsProcFunc>AcademicPuma\ExtBibsonomyCsl\Lib\Helper->user_getAuth</itemsProcFunc>
+                                <maxitems>1</maxitems>
+                                <size>1</size>
+                            </config>
+                        </TCEforms>
+                    </settings.authentication>
+
+                    <settings.bib_server>
+                        <TCEforms>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform-login-host</label>
                             <config>
                                 <type>select</type>
                                 <itemsProcFunc>AcademicPuma\ExtBibsonomyCsl\Lib\Helper->user_getHosts</itemsProcFunc>
@@ -117,29 +147,29 @@
                                 <size>1</size>
                             </config>
                         </TCEforms>
-                    </settings.bib_tag_server>
-                    
-                    <settings.bib_tag_login_name>
+                    </settings.bib_server>
+
+                    <settings.bib_login_name>
                         <TCEforms>
-                            <label>Username</label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform-login-username</label>
                             <config>
                                 <type>input</type>
                                 <size>20</size>
                                 <max>50</max>
                             </config>
                         </TCEforms>
-                    </settings.bib_tag_login_name>
-                    
-                    <settings.bib_tag_api_key>
+                    </settings.bib_login_name>
+
+                    <settings.bib_api_key>
                         <TCEforms>
-                            <label>API-Key</label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform-login-apikey</label>
                             <config>
                                 <type>input</type>
                                 <size>32</size>
                                 <max>32</max>
                             </config>
                         </TCEforms>
-                    </settings.bib_tag_api_key>
+                    </settings.bib_api_key>
                 </el>
             </ROOT>
         </bib_login>

@@ -74,7 +74,8 @@ class DocumentController extends DefaultActionController {
      * @param string $preview
      */
     public function previewAction($intraHash, $fileName, $userName, $preview) {
-        $this->documentRepository->getImage($this->settings, $userName, $intraHash, $fileName, $preview);
+        $accessor = $this->makeAccessor();
+        $this->documentRepository->getImage($accessor, $userName, $intraHash, $fileName, $preview);
     }
     
     /**
@@ -84,7 +85,8 @@ class DocumentController extends DefaultActionController {
      * @param string $userName
      */
     public function downloadAction($intraHash, $fileName, $userName) {
-        $this->documentRepository->getDownload($this->settings, $userName, $intraHash, $fileName);
+        $accessor = $this->makeAccessor();
+        $this->documentRepository->getDownload($accessor, $userName, $intraHash, $fileName);
     }
 
 }

@@ -59,3 +59,14 @@ module.tx_extbibsonomycsl {
 		layoutRootPath = {$module.tx_extbibsonomycsl.view.layoutRootPath}
 	}
 }
+
+plugin.tx_extbibsonomycsl.settings.asset {
+	script {
+		name = script
+		path = EXT:myext/Resources/Public/Scripts/tx_extbibsonomycsl.js
+	}
+	styles {
+		name = styles
+		path = EXT:myext/Resources/Public/Styles/tx_extbibsonomycsl.css
+	}
+}

@@ -26,7 +26,7 @@
 namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php';
 
-use AcademicPuma\RestClient\Accessor\BasicAuthAccessor;
+use AcademicPuma\RestClient\Accessor\Accessor;
 use AcademicPuma\RestClient\Config\TagOrder;
 use AcademicPuma\RestClient\Config\TagRelation;
 use AcademicPuma\RestClient\Model\Tag;
@@ -51,13 +51,15 @@ class TagRepository extends Repository {
      * front-end plugin.
      *
      * @param array $settings
+     * @param Accessor $accessor
      *
      * @return Tags
      * @throws AuthenticationException
      */
-    public function fetchTags($settings) {
+    public function fetchTags($settings, $accessor) {
 
-        $restClient = $this->initializeClient($settings);
+
+        $restClient = new RESTClient($accessor);
 
         list($grouping, $groupingName, $settings, $relatedTags, $limit, $order) = $this->initializeParameters($settings);
 
@@ -81,26 +83,6 @@ class TagRepository extends Repository {
         $this->filterTags($tagList, $blacklist);
 
         return $tagList;
-    }
-
-    /**
-     * @param $settings
-     *
-     * @return RESTClient
-     * @throws AuthenticationException
-     */
-    private function initializeClient($settings) {
-
-        if ($settings["bib_tag_login_name"] == "" || $settings["bib_tag_api_key"] == "") {
-            throw new AuthenticationException("User name or API key for REST API was not set.");
-        }
-
-        // Initialize RESTClient
-        $accessor = new BasicAuthAccessor($settings["bib_tag_server"], $settings["bib_tag_login_name"],
-                                          $settings["bib_tag_api_key"]);
-        $restClient = new RESTClient($accessor);
-
-        return $restClient;
     }
 
     /**

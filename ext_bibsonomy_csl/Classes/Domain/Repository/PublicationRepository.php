@@ -28,17 +28,11 @@ namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php';
 
 use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
-use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\HttpException;
-use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
-use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
-use \AcademicPuma\RestClient\Accessor\BasicAuthAccessor;
-use AcademicPuma\RestClient\Accessor\OAuthAccessor;
+use AcademicPuma\RestClient\Accessor\Accessor;
 use \AcademicPuma\RestClient\Config\Resourcetype;
 use \TYPO3\CMS\Extbase\Persistence\Repository;
-
 use \AcademicPuma\RestClient\RESTClient;
 
-use \AcademicPuma\ExtBibsonomyCsl\Lib\CurlHttpRequest;
 
 /**
  *
@@ -66,18 +60,12 @@ class PublicationRepository extends Repository {
      * front-end plugin.
      *
      * @param array $settings
-     *
+     * @param Accessor $accessor
      * @return array
      * @throws AuthenticationException
      */
-    public function fetchPosts($settings) {
+    public function fetchPosts($settings, $accessor) {
 
-        if ($settings["bib_login_name"] == "" || $settings["bib_api_key"] == "") {
-            throw new AuthenticationException("User name or API key for REST API was not set.");
-        }
-
-        // Initialize RESTClient
-        $accessor = new BasicAuthAccessor($settings["bib_server"], $settings["bib_login_name"], $settings["bib_api_key"]);
         $this->restClient = new RESTClient($accessor);
 
         $grouping = $groupingName = $search = "";
@@ -121,19 +109,15 @@ class PublicationRepository extends Repository {
     /**
      * @param string $userName
      * @param string $intraHash
-     * @param array|Authentication $auth
+     * @param Accessor $accessor
      *
-     * @return \AcademicPuma\RestClient\Model\ModelObject
-     * @throws AuthenticationException
+     * @return \AcademicPuma\RestClient\Model\Post
      */
-    public function findByUserAndHash($userName, $intraHash, $auth) {
-
-        $accessor = Helper::makeAccessor($auth);
+    public function findByUserAndHash($userName, $intraHash, Accessor $accessor) {
 
         // Initialize RESTClient
 
         $this->restClient = new RESTClient($accessor);
-
         return $this->restClient->getPostDetails($userName, $intraHash)->model();
     }
 }

@@ -27,6 +27,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php';
 
 use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
+use AcademicPuma\RestClient\Accessor\Accessor;
 use AcademicPuma\RestClient\Accessor\BasicAuthAccessor;
 use AcademicPuma\RestClient\Config\DocumentType;
 use AcademicPuma\RestClient\RESTClient;
@@ -45,7 +46,7 @@ class DocumentRepository extends Repository {
 
     /**
      *
-     * @param array $settings
+     * @param Accessor $accessor
      * @param string $userName
      * @param string $intraHash
      * @param string $fileName
@@ -54,14 +55,8 @@ class DocumentRepository extends Repository {
      * @throws AuthenticationException
      * @throws \AcademicPuma\RestClient\Exceptions\UnsupportedOperationException
      */
-    public function getImage($settings, $userName, $intraHash, $fileName, $preview) {
+    public function getImage($accessor, $userName, $intraHash, $fileName, $preview) {
 
-        if ($settings["bib_login_name"] == "" || $settings["bib_api_key"] == "") {
-            throw new AuthenticationException("User name or API key for REST API was not set.");
-        }
-
-        // Initialize RESTClient
-        $accessor = new BasicAuthAccessor($settings["bib_server"], $settings["bib_login_name"], $settings["bib_api_key"]);
         $restClient = new RESTClient($accessor);
 
         header("Content-Disposition: attachment; filename=" . basename($fileName).".jpg");
@@ -72,7 +67,7 @@ class DocumentRepository extends Repository {
 
     /**
      *
-     * @param array $settings
+     * @param Accessor $accessor
      * @param string $userName
      * @param string $intraHash
      * @param string $fileName
@@ -80,14 +75,8 @@ class DocumentRepository extends Repository {
      * @throws AuthenticationException
      * @throws \AcademicPuma\RestClient\Exceptions\UnsupportedOperationException
      */
-    public function getDownload($settings, $userName, $intraHash, $fileName) {
+    public function getDownload($accessor, $userName, $intraHash, $fileName) {
 
-        if ($settings["bib_login_name"] == "" || $settings["bib_api_key"] == "") {
-            throw new AuthenticationException("User name or API key for REST API was not set.");
-        }
-
-        // Initialize RESTClient
-        $accessor = new BasicAuthAccessor($settings["bib_server"], $settings["bib_login_name"], $settings["bib_api_key"]);
         $restClient = new RESTClient($accessor);
 
         header("Content-Disposition: attachment; filename=" . $fileName);

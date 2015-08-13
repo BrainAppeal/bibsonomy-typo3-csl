@@ -26,6 +26,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\Lib;
 
 use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
+use Academicpuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
 use AcademicPuma\RestClient\Accessor\BasicAuthAccessor;
 use AcademicPuma\RestClient\Accessor\OAuthAccessor;
 use \TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -290,47 +291,5 @@ class Helper {
         $GLOBALS['TYPO3_DB']->debugOuput = false;
     }
 
-    /**
-     * @param array|Authentication $auth
-     *
-     * @return BasicAuthAccessor|OAuthAccessor
-     * @throws AuthenticationException
-     */
-    public static function makeAccessor($auth) {
-        $confArray = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl']);
 
-        $host = $confArray['defaultHostSystemUrl'];
-        $apiUser = $apiKey = '';
-        $basicAuth = true;
-
-        if (is_array($auth)) {
-            if ($auth["bib_login_name"] == "" || $auth["bib_api_key"] == "") {
-                throw new AuthenticationException("User name or API key for REST API was not set.");
-            }
-            $apiUser = $auth["bib_login_name"];
-            $apiKey = $auth["bib_api_key"];
-            $host = $auth['bib_server'];
-        } else {
-            if (!$auth->getEnableOAuth()) {
-                $apiUser = $auth->getHostUserName();
-                $apiKey = $auth->getHostApiKey();
-            } else {
-                $basicAuth = false;
-            }
-        }
-
-        if ($basicAuth) {
-
-            $accessor = new BasicAuthAccessor($host, $apiUser, $apiKey);
-        } else {
-
-            $accessor = new OAuthAccessor(
-                $host,
-                unserialize($auth->getSerializedAccessToken()),
-                $confArray['oauthConsumerToken'],
-                $confArray['oauthConsumerSecret']
-            );
-        }
-        return $accessor;
-    }
 }

@@ -24,6 +24,9 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
+use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
+use AcademicPuma\RestClient\Accessor\BasicAuthAccessor;
+use AcademicPuma\RestClient\Accessor\OAuthAccessor;
 use TYPO3\CMS\Core\Messaging\FlashMessage;
 use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
@@ -83,5 +86,58 @@ class DefaultActionController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionCo
             TRUE // optional, whether the message should be stored in the session or only in the \TYPO3\CMS\Core\Messaging\FlashMessageQueue object (default is FALSE)
         );
     }
+
+    /**
+     * @return OAuthAccessor|BasicAuthAccessor
+     *
+     */
+    public function makeAccessor() {
+
+        $host = 'http://www.bibsonomy.org/';
+        $apiUser = $apiKey = '';
+        $basicAuth = true;
+
+        $accessor = null;
+
+        switch ($this->settings['authconfig']) {
+
+        case 'beauth':
+
+            $confArray = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl']);
+            $host = $confArray['defaultHostSystemUrl'];
+
+            $authenticationRepository = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\AuthenticationRepository');
+
+            /** @var Authentication  $auth */
+            $auth = $authenticationRepository->findByUid($this->settings['authentication']);
+
+            if (!$auth->isEnableOAuth()) {
+                $apiUser = $auth->getHostUserName();
+                $apiKey = $auth->getHostApiKey();
+
+            } else {
+                $basicAuth = false;
+                $accessor = new OAuthAccessor(
+                    $host,
+                    unserialize($auth->getSerializedAccessToken()),
+                    $confArray['oauthConsumerToken'],
+                    $confArray['oauthConsumerSecret']
+                );
+            }
+
+            break;
+        case 'custom':
+            $apiUser = $this->settings["bib_login_name"];
+            $apiKey = $this->settings["bib_api_key"];
+            $host = $this->settings['bib_server'];
+        }
+
+        if ($basicAuth) {
+            $accessor = new BasicAuthAccessor($host, $apiUser, $apiKey);
+        }
+
+        return $accessor;
+    }
+
 
 }

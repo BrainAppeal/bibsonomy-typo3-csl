@@ -90,3 +90,22 @@ div.tx-extbibsonomycsl-preview-thumb span {
     overflow: hidden;
 }
 
+#tx-extbibsonomycsl-detailstable {
+    width: 100%;
+    margin-top: 2em;
+}
+
+#tx-extbibsonomycsl-detailstable tr > td:first-child {
+    width: 33%;
+}
+
+#tx-extbibsonomycsl-detailstable caption {
+    background: #999;
+    color: #fff;
+}
+
+#tx-extbibsonomycsl-detailstable,
+#tx-extbibsonomycsl-detailstable td {
+    padding: 1em;
+    border: 1px solid #999;
+}

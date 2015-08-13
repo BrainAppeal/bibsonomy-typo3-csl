@@ -4,7 +4,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 /* * *************************************************************
  *  Copyright notice
  *
- *  (c) 2012 
+ *  (c) 2014
  *  All rights reserved
  *
  *  This script is part of the TYPO3 project. The TYPO3 project is
@@ -24,12 +24,15 @@ namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-
-use \AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
-use \AcademicPuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils;
-
-use \AcademicPuma\RestClient\Model\Posts;
+use AcademicPuma\RestClient\Model\Post;
+use AcademicPuma\RestClient\Renderer\BibtexModelRenderer;
+use AcademicPuma\RestClient\Renderer\EndnoteModelRenderer;
+use AcademicPuma\RestClient\Util\Person;
+use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use \TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder;
+
+use \AcademicPuma\ExtBibsonomyCsl\Lib\Url;
 
 /**
  *
@@ -38,39 +41,16 @@ use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
-class CslJumpLabelsViewHelper extends AbstractViewHelper {
+class CslAuthorsViewHelper extends AbstractViewHelper {
 
     /**
      *
-     *
-     * @param Posts $posts
-     * @param string $groupType
-     * @param string $listHash list hash of publication list
-     *
+     * @param string $authors
      * @return string
-     * @internal param array $publications
      */
-    public function render(Posts $posts, $groupType, $listHash) {
+    public function render($authors) {
 
-        $oldGroup = '';
-        $ret = '';
-        if ($posts->count() > 0) {
-            $ret = '<p id="tx-extbibsonomycsl-list-'.$listHash.'">';
-            
-            $uriBuilder = $this->controllerContext->getUriBuilder();
-            
-            $uri = $uriBuilder->uriFor();
-            
-            foreach ($posts as $group => $list) {
-                if ($group != $oldGroup) {
-                    $oldGroup = $group;
-                    $anchor = Helper::replaceSpecialCharacters($group);
-                    $groupName = ($groupType !== 'type') ? $group : PublicationTypeUtils::getTypeTitle($group);
-                    $ret .= '[<a href="'.$uri.'#jmp_' . $anchor . '">' . $groupName . '</a>] ';
-                }
-            }
-            $ret .= '</p>';
-        }
-        return $ret;
+        $persons = Person::createPersonsListFromString($authors);
+        return implode('; ', $persons->toArray());
     }
 }

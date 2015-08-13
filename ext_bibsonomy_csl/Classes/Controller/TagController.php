@@ -73,8 +73,8 @@ class TagController extends DefaultActionController {
      */
     public function listAction() {
 
-
-        $tags = $this->tagRepository->fetchTags($this->settings);
+        $accessor = $this->makeAccessor();
+        $tags = $this->tagRepository->fetchTags($this->settings, $accessor);
         
         $maxcount = 0;
         

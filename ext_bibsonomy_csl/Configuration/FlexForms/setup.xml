@@ -200,60 +200,52 @@
                                 <maxitems>20</maxitems>
                                 <items>
                                     <numIndex index="0" type="array">
-                                        <numIndex index="0">article</numIndex>
+                                        <numIndex index="0">Article (in journal, newspaper, or magazine)</numIndex>
                                         <numIndex index="1">article</numIndex>
                                     </numIndex>
                                     <numIndex index="1" type="array">
-                                        <numIndex index="0">article-magazine</numIndex>
-                                        <numIndex index="1">article-magazine</numIndex>
+                                        <numIndex index="0">Book (Book or Conference Proceedings)</numIndex>
+                                        <numIndex index="1">book</numIndex>
                                     </numIndex>
                                     <numIndex index="2" type="array">
-                                        <numIndex index="0">article-newspaper</numIndex>
-                                        <numIndex index="1">article-newspaper</numIndex>
+                                        <numIndex index="0">Article in Conference Proceedings</numIndex>
+                                        <numIndex index="1">inproceedings</numIndex>
                                     </numIndex>
                                     <numIndex index="3" type="array">
-                                        <numIndex index="0">article-journal</numIndex>
-                                        <numIndex index="1">article-journal</numIndex>
+                                        <numIndex index="0">Thesis (PhD Thesis and Master Thesis)</numIndex>
+                                        <numIndex index="1">phdthesis</numIndex>
                                     </numIndex>
                                     <numIndex index="4" type="array">
-                                         <numIndex index="0">book</numIndex>
-                                         <numIndex index="1">book</numIndex>
+                                         <numIndex index="0">Chapter (part of a book)</numIndex>
+                                         <numIndex index="1">incollection</numIndex>
                                     </numIndex>
                                     <numIndex index="5" type="array">
-                                         <numIndex index="0">chapter</numIndex>
-                                         <numIndex index="1">chapter</numIndex>
+                                         <numIndex index="0">Report</numIndex>
+                                         <numIndex index="1">techreport</numIndex>
                                     </numIndex>
                                     <numIndex index="6" type="array">
-                                         <numIndex index="0">entry</numIndex>
-                                         <numIndex index="1">entry</numIndex>
-                                    </numIndex>
-                                    <numIndex index="7" type="array">
-                                         <numIndex index="0">legislation</numIndex>
-                                         <numIndex index="1">legislation</numIndex>
-                                    </numIndex>
-                                    <numIndex index="8" type="array">
-                                         <numIndex index="0">manuscript</numIndex>
-                                         <numIndex index="1">manuscript</numIndex>
-                                    </numIndex>
-                                    <numIndex index="9" type="array">
-                                         <numIndex index="0">paper-conference</numIndex>
-                                         <numIndex index="1">paper-conference</numIndex>
-                                    </numIndex>
-                                    <numIndex index="10" type="array">
-                                         <numIndex index="0">patent</numIndex>
+                                         <numIndex index="0">Patent</numIndex>
                                          <numIndex index="1">patent</numIndex>
                                     </numIndex>
+                                    <numIndex index="7" type="array">
+                                         <numIndex index="0">Legislation</numIndex>
+                                         <numIndex index="1">standard</numIndex>
+                                    </numIndex>
+                                    <numIndex index="8" type="array">
+                                         <numIndex index="0">Pamphlet</numIndex>
+                                         <numIndex index="1">booklet</numIndex>
+                                    </numIndex>
+                                    <numIndex index="9" type="array">
+                                         <numIndex index="0">Web page</numIndex>
+                                         <numIndex index="1">electronic</numIndex>
+                                    </numIndex>
+                                    <numIndex index="10" type="array">
+                                         <numIndex index="0">Manuscript</numIndex>
+                                         <numIndex index="1">preprint</numIndex>
+                                    </numIndex>
                                     <numIndex index="11" type="array">
-                                         <numIndex index="0">report</numIndex>
-                                         <numIndex index="1">report</numIndex>
-                                    </numIndex>
-                                    <numIndex index="12" type="array">
-                                         <numIndex index="0">thesis</numIndex>
-                                         <numIndex index="1">thesis</numIndex>
-                                    </numIndex>
-                                    <numIndex index="13" type="array">
-                                         <numIndex index="0">webpage</numIndex>
-                                         <numIndex index="1">webpage</numIndex>
+                                        <numIndex index="0">Misc</numIndex>
+                                        <numIndex index="1">misc</numIndex>
                                     </numIndex>
                                 </items>
                             </config>
