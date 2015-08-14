@@ -291,5 +291,22 @@ class Helper {
         $GLOBALS['TYPO3_DB']->debugOuput = false;
     }
 
+    /**
+     * Cleans up a string containing LaTeX markup
+     *
+     * @param string $bibtex a bibtex string
+     * @return string
+     */
+    public static function cleanBibTex($bibtex) {
+        if (empty($bibtex)) return "";
+
+        $pattern = '/\{([^\}]+)/';
+        // replace markup
+        //$bibtex = preg_replace($pattern, "\1", $bibtex);  // \\markup{marked_up_text}
+
+        //TODO: decode Latex macros into unicode characters
+        return trim($bibtex);
+    }
+
 
 }

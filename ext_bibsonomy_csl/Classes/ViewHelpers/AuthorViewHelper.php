@@ -41,16 +41,16 @@ use \AcademicPuma\ExtBibsonomyCsl\Lib\Url;
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
-class CslAuthorsViewHelper extends AbstractViewHelper {
+class AuthorViewHelper extends AbstractViewHelper {
 
     /**
      *
-     * @param string $authors
+     * @param string $author
      * @return string
      */
-    public function render($authors) {
+    public function render($author) {
 
-        $persons = Person::createPersonsListFromString($authors);
+        $persons = Person::createPersonsListFromString($author);
         return implode('; ', $persons->toArray());
     }
 }

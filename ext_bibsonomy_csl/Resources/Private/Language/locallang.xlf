@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <xliff version="1.2" xmlns="xliff-core-1.2-strict.xsd">
-	<file source-language="en" datatype="plaintext" original="messages" date="2015-08-08T11:11:06Z" product-name="ext_bibsonomy_csl">
+	<file datatype="plaintext" original="messages" date="2015-08-08T11:11:06Z" product-name="ext_bibsonomy_csl">
 		<header/>
 		<body>
 			<trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet">
@@ -266,6 +266,29 @@
 			<trans-unit id="flexform-login-apikey">
 				<source xml:lang="en">Your API Key on the Host System</source>
 			</trans-unit>
+
+
+
+            <trans-unit id="bibtex.edition">
+                <source xml:lang="en">edition</source>
+                <target xml:lang="de">Edition</target>
+            </trans-unit>
+            <trans-unit id="bibtex.volume">
+                <source xml:lang="en">volume</source>
+                <target xml:lang="de">Volume</target>
+            </trans-unit>
+            <trans-unit id="bibtex.volumeOf">
+                <source xml:lang="en">of</source>
+                <target xml:lang="de">von</target>
+            </trans-unit>
+            <trans-unit id="bibtex.chapter">
+                <source xml:lang="en">chapter</source>
+                <target xml:lang="de">Kapitel</target>
+            </trans-unit>
+            <trans-unit id="bibtex.pages">
+                <source xml:lang="en">page</source>
+                <target xml:lang="de">Seite</target>
+            </trans-unit>
 		</body>
 	</file>
 

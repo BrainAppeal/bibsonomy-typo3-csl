@@ -1,0 +1,4 @@
+{namespace bib = AcademicPuma\ExtBibsonomyCsl\ViewHelpers}
+<f:if condition="{post.resource.publisher}">
+    <em><bib:CleanOut value="{post.resource.publisher}" /></em><bib:CleanOut value=", " />
+</f:if>

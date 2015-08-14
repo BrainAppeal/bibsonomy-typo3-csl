@@ -1,0 +1,4 @@
+{namespace bib = AcademicPuma\ExtBibsonomyCsl\ViewHelpers}
+<f:if condition="{post.resource.edition}">
+    <em><bib:CleanOut value="{post.resource.edition}" /><bib:CleanOut value=" " /><f:translate key="bibtex.edition" /></em><bib:CleanOut value=" " />
+</f:if>

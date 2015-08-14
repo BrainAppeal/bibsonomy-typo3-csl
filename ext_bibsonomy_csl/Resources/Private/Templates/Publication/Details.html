@@ -18,14 +18,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
 
         <div class="bibsonomy_publication">
             <h2 class="tx-extbibsonomycsl-pub-header">{post.resource.title}</h2>
-            <f:if condition="{post.resource.author}">
-                <f:then>
-                    <p><bib:CslAuthors authors="{post.resource.author}" /></p>
-                </f:then>
-                <f:else>
-                    <p><bib:CslAuthors authors="{post.resource.editor}" /> (<f:translate key="eds" />)</p>
-                </f:else>
-            </f:if>
+            <p><f:if condition="{post.resource.author}"><f:then><bib:Author author="{post.resource.author}" /></f:then><f:else><bib:Author author="{post.resource.editor}" /></f:else></f:if>: <f:render partial="DetailsDesc" arguments="{post: post}"/></p>
             <div class="tx-extbibsonomycsl-abstract">
                 <f:format.nl2br>{post.resource.bibtexAbstract}</f:format.nl2br>
             </div>
@@ -75,14 +68,11 @@ Otherwise your changes will be overwritten the next time you save the extension 
                     <f:if condition="{post.tags}">
                         <f:then>
                             <tr>
-                                <td>Tags</td>
-                                <td>
-                                    <f:for each="{post.tags}" as="tag" key="i">
-                                        {tag.name}
-                                    </f:for>
-                                </td>
+                                t
                             </tr>
-
+                            <f:for each="{post.tags}" as="tag" key="i">
+                                {tag.name}
+                            </f:for>
                         </f:then>
                     </f:if>
                 </tbody>
