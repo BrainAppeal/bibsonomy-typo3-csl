@@ -102,6 +102,8 @@ div.tx-extbibsonomycsl-preview-thumb span {
 #tx-extbibsonomycsl-detailstable caption {
     background: #999;
     color: #fff;
+    text-align: center;
+    font-weight: bold;
 }
 
 #tx-extbibsonomycsl-detailstable,

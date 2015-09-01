@@ -2,7 +2,7 @@
 
 <f:if condition="{post.resource.volume}">
     <f:then>
-        <em><f:translate key="bibtex.volume" /><bib:CleanOut value=" "/><bib:CleanOut value="{post.resource.volume}" /></em><bib:CleanOut value=". "/>
+        <em><f:translate key="bibtex.volume" /> <bib:CleanOut value="{post.resource.volume}" /></em><bib:CleanOut value=". "/>
     </f:then>
     <f:else>
         <f:if condition="{post.resource.number}">

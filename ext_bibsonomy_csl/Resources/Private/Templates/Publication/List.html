@@ -35,7 +35,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                         <f:for each="{posts}" as="groups" key="group">
                             <f:if condition="{grouping} == 'type'">
                                 <f:then>
-                                    [<a href="#jmp_{group}"><f:translate key="entrytype-{group}-short" /></a>]
+                                    [<a href="#jmp_{group}"><f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype-{group}-short" /></a>]
                                 </f:then>
                                 <f:else>
                                     [<a href="#jmp_{group}">{group}</a>]
@@ -53,7 +53,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                         <p class="tx-extbibsonomy-csl-group" id="jmp_{group}">
                             <f:if condition="{grouping} == 'type'">
                                 <f:then>
-                                    <f:translate key="entrytype-{group}" />
+                                    <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype-{group}" />
                                 </f:then>
                                 <f:else>
                                     <span>{group}</span>

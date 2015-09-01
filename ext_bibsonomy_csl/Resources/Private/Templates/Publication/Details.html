@@ -33,19 +33,11 @@ Otherwise your changes will be overwritten the next time you save the extension 
                 </thead>
                 -->
                 <tbody>
-                    <f:if condition="{post.resource.author}">
-                        <f:then>
-                            <tr>
-                                <td><translate key="details-table-authors" /></td>
-                                <td>{post.resource.author}</td>
-                            </tr>
-                        </f:then>
-                    </f:if>
                     <f:if condition="{post.resource.editor}">
                         <f:then>
                             <tr>
-                                <td><translate key="details-table-editors" /></td>
-                                <td>{post.resource.editor}</td>
+                                <td><f:translate key="details-table-editors" /></td>
+                                <td><bib:Author author="{post.resource.editor}" /></td>
                             </tr>
                         </f:then>
                     </f:if>
@@ -65,14 +57,16 @@ Otherwise your changes will be overwritten the next time you save the extension 
                             </tr>
                         </f:then>
                     </f:if>
-                    <f:if condition="{post.tags}">
+                    <f:if condition="{post.tag}">
                         <f:then>
                             <tr>
-                                t
+                                <td>Tags</td>
+                                <td>
+                                    <f:for each="{post.tag}" as="tag">
+                                    {tag.name}
+                                    </f:for>
+                                </td>
                             </tr>
-                            <f:for each="{post.tags}" as="tag" key="i">
-                                {tag.name}
-                            </f:for>
                         </f:then>
                     </f:if>
                 </tbody>
