@@ -83,6 +83,13 @@ class BackendController extends DefaultActionController {
         $this->citationStylesheetRepository = $citationStylesheetRepository;
     }
 
+	public function indexAction() {
+		//echo "<pre>";
+		//print_r($GLOBALS['TBE_STYLES']['spriteIconApi']['iconsAvailable']);
+		//echo "</pre>";
+	}
+
+
     /**
      * assigns all stylesheets in view
      * @return void 

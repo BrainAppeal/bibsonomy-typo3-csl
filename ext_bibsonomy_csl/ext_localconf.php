@@ -10,11 +10,6 @@ if (!defined('TYPO3_MODE')) {
 		'Publication' => 'list',
 		'Document' => 'download, preview',
 		
-	),
-	// non-cacheable actions
-	array(
-		'Authentication' => 'create, update, delete',
-		
 	)
 );
 
@@ -24,11 +19,6 @@ if (!defined('TYPO3_MODE')) {
 	array(
 		'Tag' => 'list',
 		
-	),
-	// non-cacheable actions
-	array(
-		'Authentication' => 'create, update, delete',
-		
 	)
 );
 
@@ -37,11 +27,5 @@ if (!defined('TYPO3_MODE')) {
 	'Publicationdetails',
 	array(
 		'Publication' => 'details',
-		
-	),
-	// non-cacheable actions
-	array(
-		'Authentication' => 'create, update, delete',
-		
 	)
 );

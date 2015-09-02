@@ -41,7 +41,7 @@ if (TYPO3_MODE === 'BE') {
         'bibsonomybackend',	// Submodule key
         '',						// Position
         array(
-            'Backend' => 'list, create, import, delete, upload, json',
+            'Backend' => 'index, list, create, import, delete, upload, json',
             'Authentication' => 'show, update, create, oauth, oauthcallback',
 
         ),
@@ -127,7 +127,7 @@ $TCA['tt_content']['types']['list']['subtypes_excludelist'][$pluginSignature] = 
             title = PUMA/BibSonomy Details View
             description = Use this plugin to display details of a single publication.
             tt_content_defValues {
-                CType = show
+                CType = list
                 list_type = ' . $pluginSignature . '
             }
     }

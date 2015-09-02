@@ -3,12 +3,16 @@
                 includeJsFiles="{0: '{f:uri.resource(path:\'Scripts/jquery-2.1.4.min.js\')}', 1: '{f:uri.resource(path:\'Scripts/typeahead.bundle.min.js\')}'}">
 
         <div class="typo3-docheader-functions">
-            <div class="left">
+            <div class="left" style="width: 50%!important; overflow:hidden; float: left;">
                 <f:be.menus.actionMenu>
-					<f:be.menus.actionMenuItem label="Authentication" controller="Authentication" action="show" />
+                    <f:be.menus.actionMenuItem label="Overview" controller="Backend" action="index" />
+                    <f:be.menus.actionMenuItem label="Authentication" controller="Authentication" action="show" />
                     <f:be.menus.actionMenuItem label="Your Styles List" controller="Backend" action="list" />
                     <f:be.menus.actionMenuItem label="Add a new Style" controller="Backend" action="import" />
                 </f:be.menus.actionMenu>
+            </div>
+            <div class="right" style="text-align: right;">
+                <f:render section="breadcrumbs" />
             </div>
         </div>
         <div class="typo3-docheader-buttons">

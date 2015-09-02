@@ -26,6 +26,7 @@
 namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php';
 
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\BadResponseException;
 use AcademicPuma\RestClient\Accessor\Accessor;
 use AcademicPuma\RestClient\Config\TagOrder;
 use AcademicPuma\RestClient\Config\TagRelation;
@@ -67,8 +68,11 @@ class TagRepository extends Repository {
         $tagList = null;
 
         if (!empty($relatedTags)) {
-
-            $restClient->getTagRelation($grouping, $groupingName, TagRelation::RELATED, $relatedTags, $order, 0, $limit);
+			try {
+                $restClient->getTagRelation($grouping, $groupingName, TagRelation::RELATED, $relatedTags, $order, 0, $limit);
+			} catch (\GuzzleHttp\Exception\BadResponseException $e) {
+				throw new BadResponseException('HTTP Client error occurred: '.$e->getMessage(), $e->getCode(), $e);
+			}
             $tagList = $restClient->model();
 
         } else {

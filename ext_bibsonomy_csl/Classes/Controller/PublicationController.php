@@ -29,6 +29,7 @@ use AcademicPuma\ExtBibsonomyCsl\Lib\EntrytypeCSLTypeMap;
 use AcademicPuma\RestClient\Config\Sorting;
 use AcademicPuma\RestClient\Model\Post;
 use AcademicPuma\RestClient\Model\Posts;
+use TYPO3\CMS\Core\Exception;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
@@ -206,8 +207,10 @@ class PublicationController extends DefaultActionController {
         /** @var Posts $posts $posts */
 
         $accessor = $this->makeAccessor();
-        $posts = $this->publicationRepository->fetchPosts($this->settings, $accessor);
-        
+
+
+	    $posts = $this->publicationRepository->fetchPosts( $this->settings, $accessor );
+
         $listHash = $this->publicationRepository->getListHash();
 
 
@@ -239,7 +242,7 @@ class PublicationController extends DefaultActionController {
         $accessor = $this->makeAccessor();
 
         /** @var Post $post */
-        $post = $this->publicationRepository->findByUserAndHash($userName, $intraHash, $accessor);
+	    $post = $this->publicationRepository->findByUserAndHash($userName, $intraHash, $accessor);
 
         $this->view->assign('post', $post);
         $this->addAdditionalHeaderData();

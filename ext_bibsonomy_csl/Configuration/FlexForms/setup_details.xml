@@ -7,24 +7,24 @@
         <bib_login>
             <ROOT>
                 <TCEforms>
-                    <sheetTitle>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform-login-tab</sheetTitle>
-                    <sheetDescription>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform-login-tab-description</sheetDescription>
+                    <sheetTitle>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.tab</sheetTitle>
+                    <sheetDescription>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.tab.description</sheetDescription>
                 </TCEforms>
                 <type>array</type>
                 <el>
 
                     <settings.authconfig>
                         <TCEforms>
-                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform-login-enable-beauth-label</label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.enable.beauth.label</label>
                             <config>
                                 <type>select</type>
                                 <items>
                                     <numIndex index="0" type="array">
-                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform-login-enable-beauth-select-custom</numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.enable.beauth.select.custom</numIndex>
                                         <numIndex index="1">custom</numIndex>
                                     </numIndex>
                                     <numIndex index="1" type="array">
-                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform-login-enable-beauth-select-beauth</numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.enable.beauth.select.beauth</numIndex>
                                         <numIndex index="1">beauth</numIndex>
                                     </numIndex>
                                 </items>
@@ -33,7 +33,7 @@
                     </settings.authconfig>
                     <settings.authentication>
                         <TCEforms>
-                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform-login-beauth-label</label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.beauth.label</label>
                             <config>
                                 <type>select</type>
                                 <itemsProcFunc>AcademicPuma\ExtBibsonomyCsl\Lib\Helper->user_getAuth</itemsProcFunc>
@@ -45,7 +45,7 @@
 
                     <settings.bib_server>
                         <TCEforms>
-                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform-login-host</label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.host</label>
                             <config>
                                 <type>select</type>
                                 <itemsProcFunc>AcademicPuma\ExtBibsonomyCsl\Lib\Helper->user_getHosts</itemsProcFunc>
@@ -57,7 +57,7 @@
 
                     <settings.bib_login_name>
                         <TCEforms>
-                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform-login-username</label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.username</label>
                             <config>
                                 <type>input</type>
                                 <size>20</size>
@@ -68,7 +68,7 @@
 
                     <settings.bib_api_key>
                         <TCEforms>
-                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform-login-apikey</label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.apikey</label>
                             <config>
                                 <type>input</type>
                                 <size>32</size>

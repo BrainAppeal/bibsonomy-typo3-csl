@@ -27,7 +27,9 @@ namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
 
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php';
 
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AbstractException;
 use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\BadResponseException;
 use AcademicPuma\RestClient\Accessor\Accessor;
 use \AcademicPuma\RestClient\Config\Resourcetype;
 use \TYPO3\CMS\Extbase\Persistence\Repository;
@@ -98,26 +100,45 @@ class PublicationRepository extends Repository {
         }
 
         $resourceType = Resourcetype::BIBTEX;
+		try {
+            $this->restClient->getPosts($resourceType, $grouping, $groupingName, $tags, "", $search, "xml", $start, $limit);
+		} catch (\GuzzleHttp\Exception\BadResponseException $e) {
+			$statusCode = $e->getResponse()->getStatusCode();
 
-        return $this->restClient->getPosts($resourceType, $grouping, $groupingName, $tags, "", $search, "xml", $start, $limit)->model();
+			if ($statusCode == 401) {
+				throw new BadResponseException('User credentials not valid. '.$e->getMessage(), $e->getCode(), $e);
+			} else if ($statusCode == 404) {
+				throw new BadResponseException('Resource not found. '.$e->getMessage(), $e->getCode(), $e);
+			} else {
+				throw new BadResponseException($e);
+			}
+		}
+	    return $this->restClient->model();
     }
 
     public function getListHash() {
         return $this->listHash;
     }
 
-    /**
-     * @param string $userName
-     * @param string $intraHash
-     * @param Accessor $accessor
-     *
-     * @return \AcademicPuma\RestClient\Model\Post
-     */
+	/**
+	 * @param string $userName
+	 * @param string $intraHash
+	 * @param Accessor $accessor
+	 *
+	 * @return \AcademicPuma\RestClient\Model\Post
+	 * @throws \TYPO3\CMS\Extbase\Exception
+	 */
     public function findByUserAndHash($userName, $intraHash, Accessor $accessor) {
 
         // Initialize RESTClient
-
         $this->restClient = new RESTClient($accessor);
-        return $this->restClient->getPostDetails($userName, $intraHash)->model();
+	    try {
+		    $this->restClient->getPostDetails($userName, $intraHash);
+	    } catch (\GuzzleHttp\Exception\BadResponseException $e) {
+		    throw new BadResponseException('HTTP Client error occurred: '.$e->getMessage(), $e->getCode(), $e);
+	    }
+
+	    return $this->restClient->model();
+
     }
 }
