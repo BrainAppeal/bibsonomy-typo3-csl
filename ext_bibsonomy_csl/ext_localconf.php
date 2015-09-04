@@ -1,37 +1,32 @@
 <?php
-
 if (!defined('TYPO3_MODE')) {
-    die('Access denied.');
+	die('Access denied.');
 }
 
-Tx_Extbase_Utility_Extension::configurePlugin(
-        $_EXTKEY, 
-        'Publicationlist', 
-        array(
-            'Publication' => 'list,bibtex,endnote',
-            'Document' => 'download, preview',
-        ),
-        // non-cacheable actions
-        array(
-            'Publication' => 'bibtex,endnote',
-            'Backend' => 'create, delete, ',
-            'Tag' => '',
-            'Document' => 'download, preview',
-        ),
-        Tx_Extbase_Utility_Extension::PLUGIN_TYPE_PLUGIN
+\TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin(
+	'AcademicPuma.' . $_EXTKEY,
+	'Publicationlist',
+	array(
+		'Publication' => 'list',
+		'Document' => 'download, preview',
+		
+	)
 );
 
-Tx_Extbase_Utility_Extension::configurePlugin(
-        $_EXTKEY, 
-        'Tagcloud', 
-        array(
-            'Tag' => 'list',
-        ),
-        // non-cacheable actions
-        array(
-            'Publication' => '',
-            'Backend' => 'create, delete, ',
-            'Tag' => '',
-        ),
-        Tx_Extbase_Utility_Extension::PLUGIN_TYPE_PLUGIN
+\TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin(
+	'AcademicPuma.' . $_EXTKEY,
+	'Tagcloud',
+	array(
+		'Tag' => 'list',
+		
+	)
+);
+
+\TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin(
+	'AcademicPuma.' . $_EXTKEY,
+	'Publicationdetails',
+	array(
+		'Publication' => 'details',
+		'Document' => 'download,preview'
+	)
 );

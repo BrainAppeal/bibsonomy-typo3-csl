@@ -1,10 +1,13 @@
 <?php
+namespace AcademicPuma\ExtBibsonomyCsl\Domain\Model;
+
 
 /***************************************************************
+ *
  *  Copyright notice
  *
- *  (c) 2012 Sebastian Boettger <boettger@cs.uni-kassel.de>, Knowledge and Data Engineering Group (University of Kassel)
- *  
+ *  (c) 2015 Sebastian Böttger <boettger@cs.uni-kassel.de>, HothoData GmbH (http://www.academic-puma.de)
+ *
  *  All rights reserved
  *
  *  This script is part of the TYPO3 project. The TYPO3 project is
@@ -25,37 +28,30 @@
  ***************************************************************/
 
 /**
- *
- *
- * @package ext_bibsonomy_csl
- * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
- * @author Sebastian Böttger
+ * CitationStylesheet
  */
-class Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet extends Tx_Extbase_DomainObject_AbstractEntity {
+class CitationStylesheet extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity {
 
 	/**
 	 * id
 	 *
 	 * @var string
-	 * @validate NotEmpty
 	 */
-	protected $id;
+	protected $id = '';
 
 	/**
 	 * title
 	 *
 	 * @var string
-	 * @validate NotEmpty
 	 */
-	protected $title;
+	protected $title = '';
 
 	/**
-	 * source of style
+	 * xmlSource
 	 *
 	 * @var string
-	 * @validate NotEmpty
 	 */
-	protected $xmlSource;
+	protected $xmlSource = '';
 
 	/**
 	 * Returns the id
@@ -115,4 +111,3 @@ class Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet extends Tx_Extbase_Doma
 	}
 
 }
-?>

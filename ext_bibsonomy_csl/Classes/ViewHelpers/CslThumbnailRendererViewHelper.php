@@ -1,4 +1,5 @@
 <?php
+namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 /* * *************************************************************
  *  Copyright notice
@@ -23,8 +24,9 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/Helper.php";
+use AcademicPuma\RestClient\Model\Post;
+use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use \TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder;
 
 /**
  *
@@ -33,46 +35,37 @@ require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/Helper.ph
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
-class Tx_ExtBibsonomyCsl_ViewHelpers_CslThumbnailRendererViewHelper extends Tx_Fluid_Core_ViewHelper_AbstractViewHelper {
+class CslThumbnailRendererViewHelper extends CslDocumentImageViewHelper {
 
-    /**
-     * 
-     * @param string $pubHash
-     * @param array $settings
-     * @param array $documents
-     * @param string $preview
-     * @param string $width;
-     * @param boolean $linkDocument
-     */
-    public function render($pubHash, array $settings, array $documents = array(), $preview = "SMALL", $width = "57", $linkDocument = true) {
+	/**
+	 * @param Post $post
+	 * @param string $preview
+	 * @param string $width
+	 * @param bool $linkDocument
+	 *
+	 * @return string
+	 */
+    public function render(Post $post, $preview = "SMALL", $width = "57", $linkDocument = true) {
+        $documents = $post->getDocuments();
+	    $fileName = $documents[0]->getFilename();
+        $userName = $post->getUser()->getName();
 
-        $userName = $documents[0]->userName;
-        $fileName = $documents[0]->fileName;
+		/** @var TagBuilder  $img */
+        $img = $this->getTagBuilderImage($documents[0], $post->getResource()->getIntraHash(), $userName, $preview, $width);
 
-        $action = "preview";
-        $arguments = array("intraHash" => $pubHash, "fileName" => $fileName, "userName" => $userName, "preview" => $preview);
-        $controller = "Document";
-        $extensionName = "extbibsonomycsl";
-        $pluginName = "publicationlist";
+	    $arguments = array("intraHash" => $post->getResource()->getIntraHash(), "fileName" => $fileName, "userName" => $userName, "preview" => $preview);
 
-        $uriBuilder = $this->controllerContext->getUriBuilder();
-        $src = $uriBuilder->uriFor($action, $arguments, $controller, $extensionName, $pluginName);
-        
-        $arguments['preview'] = "LARGE";
-        $large = $uriBuilder->uriFor($action, $arguments, $controller, $extensionName, $pluginName);
-        
-        $img = new Tx_Fluid_Core_ViewHelper_TagBuilder('img');
-        $img->addAttribute('src', $src);
-        $img->addAttribute('alt', $fileName);
-        $img->addAttribute('style', 'width: '.$width.'px;');
-        $img->addAttribute("onmouseover", "showtrail('".$large."');"); 
-        $img->addAttribute("onmouseout","hidetrail();");
-        $img->forceClosingTag(TRUE);
+	    $uriBuilder = $this->controllerContext->getUriBuilder();
+	    $uriBuilder->reset();
+	    $large = $uriBuilder->uriFor("preview", $arguments, "Publication", 'extbibsonomycsl', 'publicationlist');
+
+	    $img->addAttribute("onmouseover", "showtrail('".$large."');");
+	    $img->addAttribute("onmouseout","hidetrail();");
 
         if($linkDocument) {
-            unset($arguments['preview']);
-            $href = $uriBuilder->uriFor("download", $arguments, $controller, $extensionName, $pluginName);
-            $a = new Tx_Fluid_Core_ViewHelper_TagBuilder('a');
+			unset($arguments['preview']);
+            $href = $uriBuilder->uriFor("download", $arguments, 'Document', 'extbibsonomycsl', 'publicationlist');
+            $a = new TagBuilder('a');
             $a->addAttribute("href", $href);
             $a->addAttribute("title", "Download ".$fileName);
             $a->addAttribute("target", "_blank");
@@ -82,5 +75,4 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslThumbnailRendererViewHelper extends Tx_F
             return '<span>'.$img->render().'</span>';
         }
     }
-
 }

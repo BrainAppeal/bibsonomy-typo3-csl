@@ -1,0 +1,34 @@
+<f:layout name="Backend" />
+<f:section name="docheader-buttons"><!-- --></f:section>
+
+<f:section name="title">PUMA/BibSonomy CSL</f:section>
+
+<f:section name="breadcrumbs"><span class="typo3-docheader-pagePath">PUMA/BibSonomy CSL > <f:translate key="be.menu.overview" /></span></f:section>
+
+<f:section name="main">
+
+    <p><f:translate key="be.authentication.overview.desc" /></p>
+
+    <table style="border: none">
+        <tr>
+            <td style="padding-right: 3em;">
+                <h4>CSL Stylesheets</h4>
+                <ul>
+                    <li><f:be.buttons.icon uri="{f:uri.action(action:'list')}" icon="actions-system-list-open" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.styles')}" /> <f:translate key="be.menu.styles" /></li>
+                    <li><f:be.buttons.icon uri="{f:uri.action(action:'import')}" icon="actions-edit-download" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.style.import')}" /> <f:translate key="be.menu.style.import" /></li>
+                    <li><f:be.buttons.icon uri="{f:uri.action(action:'create')}" icon="actions-page-new" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.style.create')}" /> <f:translate key="be.menu.style.create" /></li>
+                    <li><f:be.buttons.icon uri="{f:uri.action(action:'upload')}" icon="actions-edit-upload" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.style.upload')}" /> <f:translate key="be.menu.style.upload" /></li>
+                </ul>
+            </td>
+
+            <td>
+                <h4><f:translate key="be.menu.auth" /></h4>
+                <ul>
+                    <li><f:be.buttons.icon uri="{f:uri.action(controller:'Authentication',action:'show')}" icon="status-user-admin" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.auth')}" /><f:translate key="be.menu.auth.desc" /></li>
+
+                </ul>
+            </td>
+        </tr>
+    </table>
+
+</f:section>

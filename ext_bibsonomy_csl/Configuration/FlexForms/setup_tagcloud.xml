@@ -15,7 +15,7 @@
                 <el>
                     <settings.bib_tag_content_key>
                         <TCEforms>
-                            <label>Select content source</label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.source</label>
                             <config>
                                 <type>select</type>
                                 <items>
@@ -37,7 +37,7 @@
                     </settings.bib_tag_content_key>
                     <settings.bib_tag_content_value>
                         <TCEforms>
-                            <label>Insert the id of user, group or viewable source </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.source.value</label>
                             <config>
                                 <type>input</type>
                                 <size>30</size>
@@ -49,7 +49,7 @@
                     
                     <settings.bib_tags>
                         <TCEforms>
-                            <label>Show related tags of the following tags (space separated)</label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.tags.related</label>
                             <config>
                                 <type>input</type>
                                 <size>30</size>
@@ -61,7 +61,7 @@
                     
                     <settings.bib_blacklist_tags>
                         <TCEforms>
-                            <label>List of tags that should be ignored (space separated).</label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.tags.ignore</label>
                             <config>
                                 <type>input</type>
                                 <size>30</size>
@@ -73,7 +73,7 @@
            
                     <settings.bib_tag_maxcount>
                         <TCEforms>
-                            <label>Maximum number of Tags</label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.tags.max</label>
                             <config>
                                 <type>input</type>
                                 <size>6</size>
@@ -107,39 +107,69 @@
                 </TCEforms>
                 <type>array</type>
                 <el>
-                    <settings.bib_tag_server>
+                    <settings.authconfig>
                         <TCEforms>
-                            <label>Insert the URL of Bibsonomy or PUMA server. (default: http://www.bibsonomy.org/)</label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.enable.beauth.label</label>
                             <config>
-                                <type>input</type>
-                                <size>30</size>
-                                <max>255</max>
-                                <default>http://www.bibsonomy.org/</default>
-                            </config>	       	
+                                <type>select</type>
+                                <items>
+                                    <numIndex index="0" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.enable.beauth.select.custom</numIndex>
+                                        <numIndex index="1">custom</numIndex>
+                                    </numIndex>
+                                    <numIndex index="1" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.enable.beauth.select.beauth</numIndex>
+                                        <numIndex index="1">beauth</numIndex>
+                                    </numIndex>
+                                </items>
+                            </config>
                         </TCEforms>
-                    </settings.bib_tag_server>
-                    
-                    <settings.bib_tag_login_name>
+                    </settings.authconfig>
+                    <settings.authentication>
                         <TCEforms>
-                            <label>Username</label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.beauth.label</label>
+                            <config>
+                                <type>select</type>
+                                <itemsProcFunc>AcademicPuma\ExtBibsonomyCsl\Lib\Helper->user_getAuth</itemsProcFunc>
+                                <maxitems>1</maxitems>
+                                <size>1</size>
+                            </config>
+                        </TCEforms>
+                    </settings.authentication>
+
+                    <settings.bib_server>
+                        <TCEforms>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.host</label>
+                            <config>
+                                <type>select</type>
+                                <itemsProcFunc>AcademicPuma\ExtBibsonomyCsl\Lib\Helper->user_getHosts</itemsProcFunc>
+                                <maxitems>1</maxitems>
+                                <size>1</size>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_server>
+
+                    <settings.bib_login_name>
+                        <TCEforms>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.username</label>
                             <config>
                                 <type>input</type>
                                 <size>20</size>
                                 <max>50</max>
                             </config>
                         </TCEforms>
-                    </settings.bib_tag_login_name>
-                    
-                    <settings.bib_tag_api_key>
+                    </settings.bib_login_name>
+
+                    <settings.bib_api_key>
                         <TCEforms>
-                            <label>API-Key</label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.apikey</label>
                             <config>
                                 <type>input</type>
                                 <size>32</size>
                                 <max>32</max>
                             </config>
                         </TCEforms>
-                    </settings.bib_tag_api_key>
+                    </settings.bib_api_key>
                 </el>
             </ROOT>
         </bib_login>

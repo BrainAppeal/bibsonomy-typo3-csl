@@ -1,4 +1,5 @@
 <?php
+namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 /* * *************************************************************
  *  Copyright notice
@@ -23,8 +24,14 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-require_once t3lib_extMgm::extPath("fluid") . "Classes/Core/ViewHelper/TagBuilder.php";
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/JsonUtils.php";
+use AcademicPuma\CiteProc\CiteProc;
+use AcademicPuma\RestClient\Model\Post;
+use AcademicPuma\RestClient\Renderer\CSLModelRenderer;
+use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use \AcademicPuma\ExtBibsonomyCsl\Lib\JsonUtils;
+
+require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php';
+
 /**
  *
  *
@@ -32,22 +39,25 @@ require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/JsonUtils
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
-class Tx_ExtBibsonomyCsl_ViewHelpers_CslPublicationRendererViewHelper extends Tx_Fluid_Core_ViewHelper_AbstractViewHelper {
+class CslPublicationRendererViewHelper extends AbstractViewHelper {
 
     /**
      *
-     * @param string $jsonSource
-     * @param string $xmlSource
+     * @param Post $post JSON CSL source
+     * @param string $xmlSource Stylesheet
+     * @param string $lang Language
+     * 
      * @return string 
      */
-    public function render($jsonSource, $xmlSource) {
-        
-        $citeproc = academicpuma\citeproc\CiteProc::getInstance($xmlSource);
+    public function render(Post $post, $xmlSource, $lang) {
 
-        $object = JsonUtils::jsonDecode($jsonSource);
+        $renderer = new CSLModelRenderer();
+        $csl = $renderer->render($post->getResource());
+        $citeproc = new CiteProc($xmlSource, $lang);
 
-        $out = $citeproc->render($object);
+        $out = $citeproc->render($csl);
 
         return $out;
+
     }
 }

@@ -9,12 +9,32 @@ in /Configuration/ExtensionBuilder/settings.yaml:
         List.html: keep
 
 Otherwise your changes will be overwritten the next time you save the extension in the extension builder
-{namespace bib=Tx_ExtBibsonomyCsl_ViewHelpers}
-<f:section name="header"></f:section>
-<f:section name="menu"></f:section>
+{namespace bib = AcademicPuma\ExtBibsonomyCsl\ViewHelpers}
+<f:section name="header">
+
+</f:section>
+
+<f:section name="docheader-buttons">
+    <div class="left">
+        <div class="buttongroup">
+            <f:be.buttons.icon uri="{f:uri.action(action:'list')}" icon="actions-system-list-open" title="Show List" />
+
+            <f:be.buttons.icon uri="{f:uri.action(action:'import')}" icon="actions-edit-download" title="Import a new CSL Style" />
+            <f:be.buttons.icon uri="{f:uri.action(action:'create')}" icon="actions-page-new" title="Insert a new CSL Style" />
+            <f:be.buttons.icon uri="{f:uri.action(action:'upload')}" icon="actions-edit-upload" title="Upload a new CSL Style" />
+        </div>
+    </div>
+</f:section>
+<f:section name="breadcrumbs"><span class="typo3-docheader-pagePath">PUMA/BibSonomy CSL > <f:translate key="be.menu.style.upload" /></span></f:section>
+
 <f:section name="title">Your uploaded CSL-Stylesheet</f:section>
+
+
 <f:section name="main">
-    <f:flashMessages />
-    <p><strong>{stylesheet.title}</strong></p>
-    <f:form.textarea cols="50" rows="30" value="{stylesheet.xmlSource}" />
+
+    <f:section name="title">Upload and save a new CSL Stylesheet</f:section>
+    <f:form action="upload" enctype="multipart/form-data" method="post">
+        <f:form.upload name="file" /><br />
+        <f:form.submit value="Upload and Save" title="Upload and Save"/>
+    </f:form>
 </f:section>

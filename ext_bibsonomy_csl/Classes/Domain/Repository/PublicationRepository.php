@@ -23,11 +23,18 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/Helper.php";
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/Url.php";
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/CurlHttpRequest.php";
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/CurlHttpResponse.php";
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/JsonUtils.php";
+namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
+
+require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php';
+
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AbstractException;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\BadResponseException;
+use AcademicPuma\RestClient\Accessor\Accessor;
+use \AcademicPuma\RestClient\Config\Resourcetype;
+use \TYPO3\CMS\Extbase\Persistence\Repository;
+use \AcademicPuma\RestClient\RESTClient;
+
 
 /**
  *
@@ -37,121 +44,101 @@ require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/JsonUtils
  * @author Sebastian Böttger
  * 
  */
-class Tx_ExtBibsonomyCsl_Domain_Repository_PublicationRepository extends Tx_Extbase_Persistence_Repository {
+class PublicationRepository extends Repository {
 
     /**
-     *
-     * @var Tx_ExtBibsonomyCsl_Url 
+     * @var \AcademicPuma\RestClient\RESTClient
      */
-    protected $url;
-
+    protected $restClient;
     
     /**
      *
      * @var string hash to identify the list 
      */
     protected $listHash;
-    
+
     /**
-     * Fetches publications from Bibsonomy API, depending on the settings of the 
+     * Fetches publications from Bibsonomy API, depending on the settings of the
      * front-end plugin.
-     * 
+     *
      * @param array $settings
-     * @return array<Tx_ExtBibsonomyCsl_Domain_Model_Publication>
+     * @param Accessor $accessor
+     * @return array
+     * @throws AuthenticationException
      */
-    public function fetchPublications($settings) {
+    public function fetchPosts($settings, $accessor) {
 
-        if (trim($settings["bib_custom_csl_source"]) != "http://" && trim($settings["bib_custom_csl_source"]) != "") {
-            $this->url = new Tx_ExtBibsonomyCsl_Url(null, $settings["bib_custom_csl_source"]);
-        } else {
-            //Builds Bibsonomy API URL using the flexform settings
-            $this->url = new Tx_ExtBibsonomyCsl_Url($settings);
-        }
-                
-        //fetches the JSON string 
-        $jsonString = $this->getBibsonomyResponseBody($this->url);
+        $this->restClient = new RESTClient($accessor);
 
-        $this->listHash = md5($jsonString);
-        
-        //builds json object
-        //$jsonHashMap = json_decode($jsonString);
-        $jsonHashMap = JsonUtils::jsonDecode($jsonString);
-        
-        if ($jsonHashMap == null) {
-            throw new Tx_ExtBibsonomyCsl_Domain_Exception_JsonDecodeException();
+        $grouping = $groupingName = $search = "";
+        $tags = [];
+        $start = $limit = 0;
+        if (!empty($settings["bib_content_value"])) {
+            $grouping = $settings["bib_content_key"];
+            $groupingName = $settings["bib_content_value"];
         }
 
-        $publications = array();
+        if (!empty($settings["bib_tags"])) {
+            $tags = explode(" ",$settings["bib_tags"]);
+        }
 
-        foreach ($jsonHashMap as $jsonObject) {
-
-            try {
-                
-                $pub = $this->objectManager->create('Tx_ExtBibsonomyCsl_Domain_Model_Publication');
-            } catch (Tx_Extbase_Object_Exception_WrongScopeException $e) {
-
-                $pub = new Tx_ExtBibsonomyCsl_Domain_Model_Publication();
+        // exclude content with tags
+        // prepends sys:not: to the tags
+        if(!empty($settings['bib_unselect_tags'])) {
+            $bTags = explode(" ", trim($settings['bib_unselect_tags']));
+            foreach($bTags as $btag) {
+                $tags[] = 'sys:not:'.trim($btag);
             }
-
-            $intraHash = substr($jsonObject->id, 0, 32);
-            
-            $pub->setId($jsonObject->id);
-            $pub->setType($jsonObject->type);
-            
-            $pub->setTitle($jsonObject->title);
-            
-            if(is_array($jsonObject->author)) {
-                $pub->setAuthor(Tx_ExtBibsonomyCsl_Helper::concatAuthors($jsonObject->author));
-            }
-            
-            $pub->setYear($jsonObject->issued->literal);
-            $pub->setDocuments( is_array($jsonObject->documents) ? $jsonObject->documents : array() );
-            $pub->setIntraHash($intraHash);
-            
-            if (!empty($jsonObject->URL)) {
-                $pub->setUrl($jsonObject->URL);
-            }
-
-            $pub->setJsonSource(JsonUtils::jsonEncode($jsonObject));
-            $publications[] = $pub;
         }
 
-        return $publications;
-    }
-
-    /**
-     * Fetches the JSON string after running the request with the given URL.
-     * @param Tx_ExtBibsonomyCsl_Url $url
-     * @return String jsonString
-     */
-    public function getBibsonomyResponseBody(Tx_ExtBibsonomyCsl_Url $url) {
-
-        //creates request object
-        $request = new Tx_ExtBibsonomyCsl_CurlHttpRequest($url);
-        
-
-        //gets response object
-        $response = $request->send();
-        if ($response === false) {
-            throw new Tx_ExtBibsonomyCsl_Domain_Exception_HttpException(
-            "HTTP Error. Maybe this happens because the server connection is blocked by a firewall.\n"
-            . "Please contact your webmaster!", 14
-            );
+        if (!empty($settings["bib_search"])) {
+            $search = $settings["bib_search"];
         }
-        //returns body message of response
-        return $response->getBody();
-    }
 
-    /**
-     * returns url
-     * @return Tx_ExtBibsonomyCsl_Url
-     */
-    public function getUrl() {
-        
-        return $this->url;
+        if (!empty($settings["bib_maxcount"])) {
+            $limit = $settings["bib_maxcount"];
+        }
+
+        $resourceType = Resourcetype::BIBTEX;
+		try {
+            $this->restClient->getPosts($resourceType, $grouping, $groupingName, $tags, "", $search, "xml", $start, $limit);
+		} catch (\GuzzleHttp\Exception\BadResponseException $e) {
+			$statusCode = $e->getResponse()->getStatusCode();
+
+			if ($statusCode == 401) {
+				throw new BadResponseException('User credentials not valid. '.$e->getMessage(), $e->getCode(), $e);
+			} else if ($statusCode == 404) {
+				throw new BadResponseException('Resource not found. '.$e->getMessage(), $e->getCode(), $e);
+			} else {
+				throw new BadResponseException($e);
+			}
+		}
+	    return $this->restClient->model();
     }
 
     public function getListHash() {
         return $this->listHash;
+    }
+
+	/**
+	 * @param string $userName
+	 * @param string $intraHash
+	 * @param Accessor $accessor
+	 *
+	 * @return \AcademicPuma\RestClient\Model\Post
+	 * @throws \TYPO3\CMS\Extbase\Exception
+	 */
+    public function findByUserAndHash($userName, $intraHash, Accessor $accessor) {
+
+        // Initialize RESTClient
+        $this->restClient = new RESTClient($accessor);
+	    try {
+		    $this->restClient->getPostDetails($userName, $intraHash);
+	    } catch (\GuzzleHttp\Exception\BadResponseException $e) {
+		    throw new BadResponseException('HTTP Client error occurred: '.$e->getMessage(), $e->getCode(), $e);
+	    }
+
+	    return $this->restClient->model();
+
     }
 }

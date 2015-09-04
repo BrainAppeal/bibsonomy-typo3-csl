@@ -9,12 +9,30 @@ in /Configuration/ExtensionBuilder/settings.yaml:
         List.html: keep
 
 Otherwise your changes will be overwritten the next time you save the extension in the extension builder
-{namespace bib=Tx_ExtBibsonomyCsl_ViewHelpers}
+{namespace bib = AcademicPuma\ExtBibsonomyCsl\ViewHelpers}
 <f:section name="header"></f:section>
-<f:section name="menu"></f:section>
+
+<f:section name="docheader-buttons">
+    <div class="left">
+        <div class="buttongroup">
+            <f:be.buttons.icon uri="{f:uri.action(action:'list')}" icon="actions-system-list-open" title="Show List" />
+
+            <f:be.buttons.icon uri="{f:uri.action(action:'import')}" icon="actions-edit-download" title="Import a new CSL Style" />
+            <f:be.buttons.icon uri="{f:uri.action(action:'create')}" icon="actions-page-new" title="Insert a new CSL Style" />
+            <f:be.buttons.icon uri="{f:uri.action(action:'upload')}" icon="actions-edit-upload" title="Upload a new CSL Style" />
+        </div>
+    </div>
+    <div class="right">
+        <f:be.buttons.icon uri="{f:uri.action}" icon="actions-system-refresh" title="Refresh" />
+    </div>
+</f:section>
+
 <f:section name="title">Manage CSL Style</f:section>
+
 <f:section name="main">
-    <f:flashMessages />
-    <p><strong>{stylesheet.title}</strong></p>
-     <f:form.textarea cols="60" rows="20" value="{stylesheet.xmlSource}" />
+    <f:section name="title">Save a new CSL Stylesheet</f:section>
+    <f:form action="create">
+        <f:form.textarea name="xmlSource" cols="60" rows="10" value="{xmlSource}" placeholder="Insert or paste the XML code of the stylesheet here!"/><br />
+        <f:form.submit title="Save CSL Style" value="Save CSL Style" />
+    </f:form>
 </f:section>

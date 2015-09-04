@@ -1,3 +1,4 @@
+
 plugin.tx_extbibsonomycsl {
 	view {
 		templateRootPath = {$plugin.tx_extbibsonomycsl.view.templateRootPath}
@@ -14,6 +15,11 @@ plugin.tx_extbibsonomycsl {
 }
 
 plugin.tx_extbibsonomycsl._CSS_DEFAULT_STYLE (
+	textarea.f3-form-error {
+		background-color:#FF9F9F;
+		border: 1px #FF0000 solid;
+	}
+
 	input.f3-form-error {
 		background-color:#FF9F9F;
 		border: 1px #FF0000 solid;
@@ -31,6 +37,15 @@ plugin.tx_extbibsonomycsl._CSS_DEFAULT_STYLE (
 	.tx-ext-bibsonomy-csl table td {
 		vertical-align:top;
 	}
+
+	.typo3-messages .message-error {
+		color:red;
+	}
+
+	.typo3-messages .message-ok {
+		color:green;
+	}
+
 )
 
  # Module configuration
@@ -42,5 +57,16 @@ module.tx_extbibsonomycsl {
 		templateRootPath = {$module.tx_extbibsonomycsl.view.templateRootPath}
 		partialRootPath = {$module.tx_extbibsonomycsl.view.partialRootPath}
 		layoutRootPath = {$module.tx_extbibsonomycsl.view.layoutRootPath}
+	}
+}
+
+plugin.tx_extbibsonomycsl.settings.asset {
+	script {
+		name = script
+		path = EXT:myext/Resources/Public/Scripts/tx_extbibsonomycsl.js
+	}
+	styles {
+		name = styles
+		path = EXT:myext/Resources/Public/Styles/tx_extbibsonomycsl.css
 	}
 }

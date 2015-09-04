@@ -69,10 +69,9 @@ p.tx-extbibsonomy-csl-group small {
 }
 
 div.tx-extbibsonomycsl-preview-thumb {
-    
+    box-sizing: border-box;
     position: absolute;
-    width: 65px;
-    min-height: 85px;
+    min-height: 85px !important;
 }
 
 .thumb-margin {
@@ -85,14 +84,30 @@ div.tx-extbibsonomycsl-preview-thumb span {
     background-color: #efefef;
     border: #ccc 1px solid;
     border-radius: 2px;
-    padding: 3px 3px 0 3px;
+    padding: 3px;
     display: block;
-    width: 57px;
-    height: 83px;
     margin: 0 1em 0.5em 0;
     overflow: hidden;
 }
 
-div.tx-extbibsonomycsl-preview-thumb {
-    width: 65px;
+#tx-extbibsonomycsl-detailstable {
+    width: 100%;
+    margin-top: 2em;
+}
+
+#tx-extbibsonomycsl-detailstable tr > td:first-child {
+    width: 33%;
+}
+
+#tx-extbibsonomycsl-detailstable caption {
+    background: #999;
+    color: #fff;
+    text-align: center;
+    font-weight: bold;
+}
+
+#tx-extbibsonomycsl-detailstable,
+#tx-extbibsonomycsl-detailstable td {
+    padding: 1em;
+    border: 1px solid #999;
 }

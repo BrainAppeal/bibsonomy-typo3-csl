@@ -1,4 +1,5 @@
 <?php
+namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 /* * *************************************************************
  *  Copyright notice
@@ -23,8 +24,14 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-require_once t3lib_extMgm::extPath("fluid") . "Classes/Core/ViewHelper/TagBuilder.php";
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/JsonUtils.php";
+use AcademicPuma\RestClient\Model\Post;
+use AcademicPuma\RestClient\Renderer\BibtexModelRenderer;
+use AcademicPuma\RestClient\Renderer\EndnoteModelRenderer;
+use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
+use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use \TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder;
+
+use \AcademicPuma\ExtBibsonomyCsl\Lib\Url;
 
 /**
  *
@@ -33,72 +40,75 @@ require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/JsonUtils
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
-class Tx_ExtBibsonomyCsl_ViewHelpers_CslPublicationLinkRendererViewHelper extends Tx_Fluid_Core_ViewHelper_AbstractViewHelper {
-    
+class CslPublicationLinkRendererViewHelper extends AbstractViewHelper {
 
     /**
-     * 
-     * @param string $jsonSource
+     *
+     * @param Post $post
      * @param string $host
      * @param boolean $linkAbstract
      * @param boolean $linkBibtex
      * @param boolean $linkEndnote
      * @param boolean $linkUrl
      * @param boolean $linkDocument
+     * @param boolean $enableDetailsPage
+     * @param integer $detailsPageUid
+     *
      * @return string
-     * @throws Tx_ExtBibsonomyCsl_Domain_Exception_JsonDecodeException
      */
-    public function render($jsonSource, $host = "http://www.bibsonomy.org", $linkAbstract = false, $linkBibtex = false, $linkEndnote = false, $linkUrl = false, $linkDocument = false) {
+    public function render(Post $post, $host = "http://www.bibsonomy.org", $linkAbstract = false, $linkBibtex = false, $linkEndnote = false, $linkUrl = false, $linkDocument = false, $enableDetailsPage = false, $detailsPageUid = 0) {
         
-        $object = JsonUtils::jsonDecode($jsonSource);
-        
-        if ($object == null) {
-            throw new Tx_ExtBibsonomyCsl_Domain_Exception_JsonDecodeException();
-        }
+
         
         $out = '<div class="tx-extbibsonomycsl-bib-links">';
-        
-        if ($linkAbstract && !empty($object->abstract)) {
-            $out .= '<span class="tx-extbibsonomycsl-bib-link abstract">[<a rel="abs-'.$object->id.'" href="#">Abstract</a>]</span>';
+
+        $id = $post->getResource()->getIntraHash() . $post->getUser()->getName();
+        $abstract = $post->getResource()->getBibtexAbstract();
+
+        if ($linkAbstract && !empty($abstract)) {
+
+            $out .= '<span class="tx-extbibsonomycsl-bib-link abstract">[<a rel="abs-' . $id .'" href="#">Abstract</a>]</span>';
         }
         
         if ($linkBibtex) {
             $uriBuilder = $this->controllerContext->getUriBuilder();
             $uri = $uriBuilder->uriFor(
                     'bibtex', 
-                    array("userName" => substr($object->id, 32), "intraHash" => substr($object->id, 0, 32)), 
+                    array("userName" => substr($id, 32), "intraHash" => substr($id, 0, 32)),
                     'Publication', 
                     'extbibsonomycsl', 
                     'publicationlist');
             
-            $out .= '<span class="tx-extbibsonomycsl-bib-link bibtex">[<a rel="bib-'.$object->id.'" href="'.$uri.'">BibTeX</a>]</span>';
+            $out .= '<span class="tx-extbibsonomycsl-bib-link bibtex">[<a rel="bib-'.$id.'" href="'.$uri.'">BibTeX</a>]</span>';
         }
         
         if ($linkEndnote) {
             $uriBuilder = $this->controllerContext->getUriBuilder();
             $uri = $uriBuilder->uriFor(
                     'endnote', 
-                    array("userName" => substr($object->id, 32), "intraHash" => substr($object->id, 0, 32)), 
+                    array("userName" => substr($id, 32), "intraHash" => substr($id, 0, 32)),
                     'Publication', 
                     'extbibsonomycsl', 
                     'publicationlist');
             
-            $out .= '<span class="tx-extbibsonomycsl-bib-link endnote">[<a rel="end-'.$object->id.'" href="'.$uri.'">Endnote</a>]</span>';
+            $out .= '<span class="tx-extbibsonomycsl-bib-link endnote">[<a rel="end-'.$id.'" href="'.$uri.'">Endnote</a>]</span>';
         }
-        
-        if ($linkUrl && !empty($object->URL)) {
-            $components = parse_url($object->URL);
+
+        $bibUrl = $post->getResource()->getUrl();
+        if ($linkUrl && !empty($bibUrl)) {
+            $components = parse_url($bibUrl);
             $qry = $components["query"];
             unset($components["query"]);
-            $url = Tx_ExtBibsonomyCsl_Url::http_build_url($components);
+            $url = Url::http_build_url($components);
 
             $out .= '<span class="tx-extbibsonomycsl-bib-link url">[<a href="' . $url . '?' . urlencode($qry) . '" target="_blank">URL</a>]</span> ';
         }
-       
-        if ($linkDocument && !empty($object->documents)) {
+
+        $documents = $post->getDocuments();
+        if ($linkDocument && !empty($documents)) {
             
             $action = "download"; 
-            $arguments = array("intraHash" => substr($object->id, 0, 32), "fileName" => $object->documents[0]->fileName, "userName" => $object->documents[0]->userName);
+            $arguments = array("intraHash" => substr($id, 0, 32), "fileName" => $post->getDocuments()[0]->getFileName(), "userName" => $post->getUser()->getName());
             $controller = "Document";
             $extensionName = "extbibsonomycsl"; 
             $pluginName = "publicationlist";
@@ -106,7 +116,7 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslPublicationLinkRendererViewHelper extend
             $uriBuilder = $this->controllerContext->getUriBuilder();
             $uri = $uriBuilder->uriFor($action, $arguments, $controller, $extensionName, $pluginName);
 
-            $tag = new Tx_Fluid_Core_ViewHelper_TagBuilder('a');
+            $tag = new TagBuilder('a');
             $tag->addAttribute('href', $uri);
             $tag->addAttribute('target', '_blank');
             $tag->setContent('PDF');
@@ -114,24 +124,48 @@ class Tx_ExtBibsonomyCsl_ViewHelpers_CslPublicationLinkRendererViewHelper extend
             $link = $tag->render();
             $out .= '<span class="tx-extbibsonomycsl-bib-link doc">['.$link.']</span> ';
         }
-        
+
+
+        if ($enableDetailsPage == true && $detailsPageUid !== 0) {
+            $action = "details";
+            $arguments = array("intraHash" => substr($id, 0, 32), "userName" => $post->getUser()->getName());
+            $controller = "Publication";
+            $extensionName = "extbibsonomycsl";
+            $pluginName = "publicationdetails";
+
+            $uriBuilder = $this->controllerContext->getUriBuilder();
+
+            $uriBuilder->setTargetPageUid($detailsPageUid);
+
+            $uri = $uriBuilder->uriFor($action, $arguments, $controller, $extensionName, $pluginName);
+            $tag = new TagBuilder('a');
+            $tag->addAttribute('href', $uri);
+            $tag->setContent('Details');
+            $tag->forceClosingTag(TRUE);
+            $out .= '<span class="tx-extbibsonomycsl-bib-link details">['.$tag->render().']</span>';
+        }
+
         $out .= '</div><!-- /.tx-extbibsonomycsl-bib-links -->';
         $out .= '<div class="clearfix">&nbsp;</div>';
-        if ($linkAbstract && !empty($object->abstract)) {
-            $out .= '<div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-abstract" style="display:none;" id="abs-' . $object->id . '">' . nl2br(htmlspecialchars($object->abstract)) . '</div>';
+        if ($linkAbstract && !empty($abstract)) {
+            $out .= '<div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-abstract" style="display:none;" id="abs-' . $id . '">' . nl2br(htmlspecialchars($abstract)) . '</div>';
         }
 
         if($linkBibtex) {
-            
-            $out .= '<div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-bibtex" style="display:none;" id="bib-' . $object->id . '">' .
-                    '<img src="' . t3lib_extMgm::extRelPath('ext_bibsonomy_csl') . '/Resources/Public/Icons/loading.gif'.'" alt="loading" />' .
+            $bibtexRenderer = new BibtexModelRenderer();
+            $out .= '<div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-bibtex" style="display:none;" id="bib-' . $id . '">' .
+                    '<textarea style="width: 100%" cols="40" rows="6">' .
+                    $bibtexRenderer->render($post) .
+                    '</textarea>' .
                     '</div>';
         }
         
         if($linkEndnote) {
-            
-            $out .= '<div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-endnote" style="display:none;" id="end-' . $object->id . '">' .
-                    '<img src="' . t3lib_extMgm::extRelPath('ext_bibsonomy_csl') . '/Resources/Public/Icons/loading.gif'.'" alt="loading" />' .
+            $endnoteRenderer = new EndnoteModelRenderer($post);
+            $out .= '<div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-endnote" style="display:none;" id="end-' . $id . '">' .
+                    '<textarea style="width: 100%" cols="40" rows="6">' .
+                    $endnoteRenderer->render($post) .
+                    '</textarea>' .
                     '</div>';
         }
         return $out;

@@ -1,4 +1,5 @@
 <?php
+namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 /* * *************************************************************
  *  Copyright notice
@@ -23,6 +24,11 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+
+use AcademicPuma\RestClient\Model\Tag;
+use AcademicPuma\RestClient\Model\Tags;
+use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+
 /**
  *
  *
@@ -30,29 +36,40 @@
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
-class Tx_ExtBibsonomyCsl_ViewHelpers_CslTagCloudViewHelper extends Tx_Fluid_Core_ViewHelper_AbstractViewHelper {
+class CslTagCloudViewHelper extends AbstractViewHelper {
+
+    const TAG_MAX_SIZE = 2;
+    const TAG_MIN_SIZE = 0.7;
 
     /**
-     * 
-     * @param integer $maxcount
-     * @param array<Tx_ExtBibsonomyCsl_Domain_Model_Tag> $tags
-     * return string
+     *
+     * @param integer   $maxcount
+     * @param Tags      $tags
+     *
+     * @return string
      */
-    public function render($maxcount, array $tags) {
+    public function render($maxcount, Tags $tags) {
 
-        $max = 2;
-        $min = 0.7;
+        $max = self::TAG_MAX_SIZE;
+        $min = self::TAG_MIN_SIZE;
+        
         $ret = '';
-
+        /** @var Tag $tag  $tag */
         foreach ($tags as $tag) {
             $count = $tag->getUsercount();
             $size = ($count / $maxcount) * ($max - $min) + $min;
-            $ret .= '<span style="font-size:' . sprintf("%01.2f", $size) . 'em;"><a href="' . $tag->getUrl() . '" target="_blank">' . $tag->getName() . '</a></span>' . "\n";
+            $ret .= '<span style="font-size:' . sprintf("%01.2f", $size) . 'em;"><a href="' . $tag->getHref() . '" target="_blank">' . $tag->getName() . '</a></span>' . "\n";
         }
 
         return $ret;
     }
 
-}
+    private function getTagUrl(Tag $tag, $baseUrl) {
 
-?>
+        $components = parse_url($tag->getHref());
+
+
+
+        //TODO: Specific URL
+    }
+}

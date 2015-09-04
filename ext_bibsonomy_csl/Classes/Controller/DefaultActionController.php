@@ -1,0 +1,143 @@
+<?php
+namespace AcademicPuma\ExtBibsonomyCsl\Controller;
+
+/***************************************************************
+ *  Copyright notice
+ *
+ *  (c) 2012 
+ *  All rights reserved
+ *
+ *  This script is part of the TYPO3 project. The TYPO3 project is
+ *  free software; you can redistribute it and/or modify
+ *  it under the terms of the GNU General Public License as published by
+ *  the Free Software Foundation; either version 3 of the License, or
+ *  (at your option) any later version.
+ *
+ *  The GNU General Public License can be found at
+ *  http://www.gnu.org/copyleft/gpl.html.
+ *
+ *  This script is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU General Public License for more details.
+ *
+ *  This copyright notice MUST APPEAR in all copies of the script!
+ ************************************************************** */
+
+use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
+use AcademicPuma\RestClient\Accessor\BasicAuthAccessor;
+use AcademicPuma\RestClient\Accessor\OAuthAccessor;
+use TYPO3\CMS\Core\Messaging\FlashMessage;
+use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
+
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AbstractException;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
+
+/**
+ * Abstract Action Controller to handle errors/exceptions by using custom view
+ * to display errors.
+ * 
+ * @package ext_bibsonomy_csl
+ * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
+ * 
+ */
+class DefaultActionController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController {
+
+    /**
+     * Custom error view
+     * 
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AbstractException $e
+     */
+    protected function handleError(AbstractException $e) {
+
+        $controllerContext = $this->buildControllerContext();
+        $controllerContext->getRequest()->setControllerName('Default');
+        $controllerContext->getRequest()->setControllerActionName('error');
+        $this->view->setControllerContext($controllerContext);
+        $content = $this->view->assign('exception', $e)->render('error');
+        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tx_extbibsonomycsl.js" /></script>');
+        $this->response->appendContent($content);
+    }
+
+    /**
+     * @override 
+     */
+    protected function callActionMethod() {
+        try {
+            parent::callActionMethod();
+        } catch (AbstractException $e) {
+            $this->handleError($e);
+        }
+    }
+
+    /**
+     * @param string $messageContent
+     * @param string $messageHeader
+     * @param int $messageType
+     *
+     * @return FlashMessage
+     */
+    protected function createFlashMessage($messageContent, $messageHeader = 'Oops! Something gone wrong...', $messageType = FlashMessage::WARNING) {
+        return GeneralUtility::makeInstance(
+            'TYPO3\\CMS\\Core\\Messaging\\FlashMessage',
+            $messageContent,
+            $messageHeader, // the header is optional
+            $messageType, // the severity is optional as well and defaults to \TYPO3\CMS\Core\Messaging\FlashMessage::OK
+            TRUE // optional, whether the message should be stored in the session or only in the \TYPO3\CMS\Core\Messaging\FlashMessageQueue object (default is FALSE)
+        );
+    }
+
+    /**
+     * @return OAuthAccessor|BasicAuthAccessor
+     *
+     */
+    public function makeAccessor() {
+
+        $host = 'http://www.bibsonomy.org/';
+        $apiUser = $apiKey = '';
+        $basicAuth = true;
+
+        $accessor = null;
+
+        switch ($this->settings['authconfig']) {
+
+        case 'beauth':
+
+            $confArray = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl']);
+            $host = $confArray['defaultHostSystemUrl'];
+
+            $authenticationRepository = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\AuthenticationRepository');
+
+            /** @var Authentication  $auth */
+            $auth = $authenticationRepository->findByUid($this->settings['authentication']);
+
+            if (!$auth->isEnableOAuth()) {
+                $apiUser = $auth->getHostUserName();
+                $apiKey = $auth->getHostApiKey();
+
+            } else {
+                $basicAuth = false;
+                $accessor = new OAuthAccessor(
+                    $host,
+                    unserialize($auth->getSerializedAccessToken()),
+                    $confArray['oauthConsumerToken'],
+                    $confArray['oauthConsumerSecret']
+                );
+            }
+
+            break;
+        case 'custom':
+            $apiUser = $this->settings["bib_login_name"];
+            $apiKey = $this->settings["bib_api_key"];
+            $host = $this->settings['bib_server'];
+        }
+
+        if ($basicAuth) {
+            $accessor = new BasicAuthAccessor($host, $apiUser, $apiKey);
+        }
+
+        return $accessor;
+    }
+
+
+}

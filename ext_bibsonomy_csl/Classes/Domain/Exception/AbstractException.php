@@ -1,12 +1,8 @@
 <?php
+namespace AcademicPuma\ExtBibsonomyCsl\Domain\Exception;
 
 /*                                                                      *
- *  COPYRIGHT NOTICE                                                    *
- *                                                                      *
- *  (c) 2010 Martin Helmich <m.helmich@mittwald.de>                     *
- *           Mittwald CM Service GmbH & Co KG                           *
- *           All rights reserved                                        *
- *                                                                      *
+ *                                        *
  *  This script is part of the TYPO3 project. The TYPO3 project is      *
  *  free software; you can redistribute it and/or modify                *
  *  it under the terms of the GNU General Public License as published   *
@@ -24,8 +20,6 @@
  *  This copyright notice MUST APPEAR in all copies of the script!      *
  *                                                                      */
 
-
-
 /**
  *
  * Abstract exception class for all domain errors that might occur in this extension.
@@ -33,8 +27,7 @@
  * 
  */
 
-abstract class Tx_ExtBibsonomyCsl_Domain_Exception_AbstractException 
-                                            extends Tx_Extbase_Exception { 
+abstract class AbstractException extends \TYPO3\CMS\Extbase\Exception { 
     
     public function debug() {
 

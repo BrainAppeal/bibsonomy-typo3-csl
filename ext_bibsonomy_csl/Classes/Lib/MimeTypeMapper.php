@@ -1,4 +1,5 @@
 <?php
+namespace AcademicPuma\ExtBibsonomyCsl\Lib;
 
 /*
  * Copyright (C) 2014 Sebastian Böttger <boettger@cs.uni-kassel.de>
@@ -20,12 +21,12 @@
 /**
  * 11.03.2014 
  * 
- * Description of Tx_ExtBibsonomyCsl_MimeTypeMapper
+ * Description of MimeTypeMapper
  *
  * @package ext_bibsonomy_csl
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de> 
  */
-class Tx_ExtBibsonomyCsl_MimeTypeMapper {
+class MimeTypeMapper {
     //put your code here
     
     public static $contentTypeMap = array(
@@ -49,8 +50,12 @@ class Tx_ExtBibsonomyCsl_MimeTypeMapper {
         'odp'   => 'application/vnd.oasis.opendocument.presentation'
     );
     
-    
-    public function getMimeType($fileName) {
+    /**
+     * 
+     * @param string $fileName
+     * @return string
+     */
+    public static function getMimeType($fileName) {
         
         $match = array();
         

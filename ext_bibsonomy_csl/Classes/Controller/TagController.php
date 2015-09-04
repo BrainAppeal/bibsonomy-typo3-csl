@@ -1,4 +1,5 @@
 <?php
+namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 /***************************************************************
  *  Copyright notice
@@ -24,6 +25,10 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\TagRepository;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Tag;
+use AcademicPuma\RestClient\Config\Sorting;
+
 /**
  *
  *
@@ -32,23 +37,22 @@
  * @author Sebastian Böttger
  *
  */
-class Tx_ExtBibsonomyCsl_Controller_TagController extends Tx_ExtBibsonomyCsl_Controller_AbstractActionController {
+class TagController extends DefaultActionController {
 
     /**
      * tagRepository
      *
-     * @var Tx_ExtBibsonomyCsl_Domain_Repository_TagRepository
+     * @var \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\TagRepository
      */
     protected $tagRepository;
 
     /**
      * injectPublicationRepository
      *
-     * @param Tx_ExtBibsonomyCsl_Domain_Repository_TagRepository $tagRepository
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\TagRepository $tagRepository
      * @return void
      */
-    public function injectTagRepository(
-    Tx_ExtBibsonomyCsl_Domain_Repository_TagRepository $tagRepository) {
+    public function injectTagRepository(TagRepository $tagRepository) {
 
         $this->tagRepository = $tagRepository;
     }
@@ -58,7 +62,7 @@ class Tx_ExtBibsonomyCsl_Controller_TagController extends Tx_ExtBibsonomyCsl_Con
      */
     public function initializeAction() {
         if ($this->tagRepository == null) {
-            $this->tagRepository = & t3lib_div::makeInstance('Tx_ExtBibsonomyCsl_Domain_Repository_TagRepository');
+            $this->tagRepository = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\TagRepository');
         }
     }
 
@@ -69,34 +73,21 @@ class Tx_ExtBibsonomyCsl_Controller_TagController extends Tx_ExtBibsonomyCsl_Con
      */
     public function listAction() {
 
-        $tags = $this->tagRepository->fetchTags($this->settings);
+        $accessor = $this->makeAccessor();
+        $tags = $this->tagRepository->fetchTags($this->settings, $accessor);
         
         $maxcount = 0;
         
-        if(!empty($tags)) {
-
+        if (!empty($tags)) {
+            /** @var Tag  $tag */
             $tag = $tags[0];
 
             $maxcount = $tag->getUsercount();
-            usort($tags, "self::cmp");
-        }
+            $tags->sort('name', Sorting::ORDER_ASC);
+        } 
 
         $this->view->assign('tags', $tags);
         $this->view->assign('maxcount', $maxcount);
     }
 
-    /**
-     * Compare function, compages by name
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_Tag $a
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_Tag $b
-     * @return integer 
-     */
-    public function cmp(
-    Tx_ExtBibsonomyCsl_Domain_Model_Tag $a, Tx_ExtBibsonomyCsl_Domain_Model_Tag $b) {
-
-        return $a->cmpName($b);
-    }
-
 }
-
-?>

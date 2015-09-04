@@ -23,10 +23,19 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/Url.php";
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/CurlHttpRequest.php";
-require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/CurlHttpResponse.php";
+namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
+require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php';
 
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\BadResponseException;
+use AcademicPuma\RestClient\Accessor\Accessor;
+use AcademicPuma\RestClient\Config\TagOrder;
+use AcademicPuma\RestClient\Config\TagRelation;
+use AcademicPuma\RestClient\Model\Tag;
+use AcademicPuma\RestClient\Model\Tags;
+use AcademicPuma\RestClient\RESTClient;
+use \TYPO3\CMS\Extbase\Persistence\Repository;
+
+use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
 /**
  *
  *
@@ -35,134 +44,88 @@ require_once t3lib_extMgm::extPath("ext_bibsonomy_csl") . "Classes/Lib/CurlHttpR
  * @author Sebastian Böttger
  * 
  */
-class Tx_ExtBibsonomyCsl_Domain_Repository_TagRepository extends Tx_Extbase_Persistence_Repository {
+class TagRepository extends Repository {
+
 
     /**
-     *
-     * @var Tx_ExtBibsonomyCsl_Url 
-     */
-    protected $url;
-
-    /**
-     * Fetches publications from Bibsonomy API, depending on the settings of the 
+     * Fetches publications from Bibsonomy API, depending on the settings of the
      * front-end plugin.
-     * 
+     *
      * @param array $settings
-     * @return array<Tx_ExtBibsonomyCsl_Domain_Model_Publication>
+     * @param Accessor $accessor
+     *
+     * @return Tags
+     * @throws AuthenticationException
      */
-    public function fetchTags($settings) {
+    public function fetchTags($settings, $accessor) {
 
-        $components = parse_url($settings["bib_tag_server"]);
-        $components["user"] = $settings["bib_tag_login_name"];
-        $components["pass"] = $settings["bib_tag_api_key"];
-        
-        $components["path"] = "/api/tags";
-        $qry = array();
-        
-        //related?
-        $tags = trim($settings['bib_tags']);
-        if(!empty($tags)) {
-            
-            $tags_array = explode(" ", $tags);
-            $i = 0;
-            foreach($tags_array as $tag) {
-                $l .= trim($tag);
-                
-                if($i < count($tags_array)-1) {
-                    $l .= ' ';
-                }
-            } 
-            
-            $components["path"] .= "/$l";
-            $qry['relation'] = "related";  
-        }
-        
-        if (!empty($settings["bib_tag_content_value"])) {
-            $qry[$settings["bib_tag_content_key"]] = $settings["bib_tag_content_value"];
+
+        $restClient = new RESTClient($accessor);
+
+        list($grouping, $groupingName, $settings, $relatedTags, $limit, $order) = $this->initializeParameters($settings);
+
+        /** @var Tags  $tagList */
+        $tagList = null;
+
+        if (!empty($relatedTags)) {
+			try {
+                $restClient->getTagRelation($grouping, $groupingName, TagRelation::RELATED, $relatedTags, $order, 0, $limit);
+			} catch (\GuzzleHttp\Exception\BadResponseException $e) {
+				throw new BadResponseException('HTTP Client error occurred: '.$e->getMessage(), $e->getCode(), $e);
+			}
+            $tagList = $restClient->model();
+
         } else {
-            throw new Tx_ExtBibsonomyCsl_Domain_Exception_HttpException("Inaccurate API request: missing user name in API request.", 13);
+
+            $restClient->getTags($grouping, $groupingName, '', $order, 0, $limit);
+            $tagList = $restClient->model();
         }
 
-        $qry["end"] = $settings["bib_tag_maxcount"];
-        $qry["order"] = "frequency";
-        $qry["format"] = "json";
-
-        $components["query"] = http_build_query($qry);
-
-        $url = Tx_ExtBibsonomyCsl_Url::initInstanceWithComponents($components);
-        //fetches the JSON string
-        try {
-            $jsonString = $this->getBibsonomyJsonString($url);
-        } catch(Tx_ExtBibsonomyCsl_AbstractException $e) {
-            throw $e;
-        }
-        //builds json object
-        $tags_summit = json_decode($jsonString);
-
-        if ($tags_summit == null) {
-            throw new Tx_ExtBibsonomyCsl_Domain_Exception_JsonDecodeException("No valid JSON string to render tag cloud.");
-        }
-
-        $tags = array();
-        $taglist = $tags_summit->tags->tag;
-        
         //get array of blacklist tags
         $blacklist = explode(" ", $settings["bib_blacklist_tags"]);
 
-        foreach ($taglist as $jsonObject) {
-            
-            //filter blacklist tags
-            if( ! in_array($jsonObject->name, $blacklist)) {
-                
-                try {
-                    $tag = $this->objectManager->create('Tx_ExtBibsonomyCsl_Domain_Model_Tag');
-                } catch (Tx_Extbase_Object_Exception_WrongScopeException $e) {
-                    $tag = new Tx_ExtBibsonomyCsl_Domain_Model_Tag();
-                }
-                
-                $tag->setHref($jsonObject->href);
-                $tag->setName(htmlspecialchars($jsonObject->name));
+        $this->filterTags($tagList, $blacklist);
 
-                $tag->setUrl($settings["bib_tag_server"] . $settings["bib_tag_content_key"] . "/" . $settings["bib_tag_content_value"] . "/" . $jsonObject->name);
-                $tag->setUsercount($jsonObject->usercount);
-                $tag->setGlobalcount($jsonObject->globalcount);
-                $tags[] = $tag;
+        return $tagList;
+    }
+
+    /**
+     * @param array $settings
+     *
+     * @return array
+     */
+    private function initializeParameters(array $settings) {
+
+        $grouping = $settings["bib_tag_content_key"];
+        $groupingName = $settings["bib_tag_content_value"];
+        $relatedTags = [];
+
+        //related?
+        if (!empty($settings['bib_tags'])) {
+            $relatedTags = explode(" ", trim($settings['bib_tags']));
+        }
+
+        $limit = $settings["bib_tag_maxcount"];
+        $order = TagOrder::FREQUENCY;
+
+        return array($grouping, $groupingName, $settings, $relatedTags, $limit, $order);
+    }
+
+    /**
+     * @param Tags  $tagList
+     * @param array $blacklist
+     */
+    private function filterTags(Tags $tagList, array $blacklist) {
+
+        for ($i = 0; $i < $tagList->count(); ++$i) {
+
+            /** @var Tag $tagItem */
+            $tagItem = $tagList[$i];
+
+            //filter blacklist tags
+            if (in_array($tagItem->getName(), $blacklist)) {
+                $tagList->remove($i);
             }
         }
-
-        return $tags;
     }
-
-    /**
-     * Fetches the JSON string after running the request with the given URL.
-     * @param string $url
-     * @return String jsonString
-     */
-    protected function getBibsonomyJsonString($url) {
-
-        //creates request object
-        $request = new Tx_ExtBibsonomyCsl_CurlHttpRequest($url);
-
-        //gets response object
-        $response = $request->send();
-
-        if ($response === false) {
-            throw new Tx_ExtBibsonomyCsl_Domain_Exception_HttpException(
-            "HTTP Error. Maybe this happens because the server connection is blocked by a firewall.\n"
-            . "Please contact your webmaster!", 14
-            );
-        }
-        //returns body message of response
-        return $response->getBody();
-    }
-        
-
-    /**
-     * returns url
-     * @return Tx_ExtBibsonomyCsl_Url
-     */
-    public function getUrl() {
-        return $this->url;
-    }
-
 }

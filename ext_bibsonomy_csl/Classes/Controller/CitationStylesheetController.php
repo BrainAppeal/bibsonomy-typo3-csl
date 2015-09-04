@@ -1,4 +1,5 @@
 <?php
+namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 /***************************************************************
  *  Copyright notice
@@ -23,6 +24,9 @@
  *  This copyright notice MUST APPEAR in all copies of the script!
  * ************************************************************* */
 
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
+
 /**
  *
  *
@@ -31,24 +35,24 @@
  * @author Sebastian Böttger
  *
  */
-class Tx_ExtBibsonomyCsl_Controller_CitationStylesheetController extends Tx_ExtBibsonomyCsl_Controller_AbstractActionController {
+class CitationStylesheetController extends DefaultActionController {
 
     const EXAMPLE_CITE = '{"DOI":"","ISBN":"","URL":"","abstract":"","author":[{"family":"Einstein","given":"Albert"},{"family":"Grossmann","given":"Marcel"}],"citation-label":"Einstein1913","collection-title":"","container-title":"","editor":[],"event-place":"","id":"76b6a8740eec04a155f846436c8fb2a9marco.giovanell","issued":{"date-parts":[["1913"]],"literal":"1913"},"note":"CPAE 4, 13","page":"225-244, 245-261","publisher":"","title":"Entwurf einer verallgemeinerten Relativitätstheorie und eine Theorie\n\tder Gravitation. I. Physikalischer Teil von A. Einstein II. Mathematischer\n\tTeil von M. Grossmann","volume":"62"}';
 
     /**
      * citationStylesheetRepository
      *
-     * @var Tx_ExtBibsonomyCsl_Domain_Repository_CitationStylesheetRepository
+     * @var \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository
      */
     protected $citationStylesheetRepository;
 
     /**
      * injectCitationStylesheetRepository
      *
-     * @param Tx_ExtBibsonomyCsl_Domain_Repository_CitationStylesheetRepository $citationStylesheetRepository
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository $citationStylesheetRepository
      * @return void
      */
-    public function injectCitationStylesheetRepository(Tx_ExtBibsonomyCsl_Domain_Repository_CitationStylesheetRepository $citationStylesheetRepository) {
+    public function injectCitationStylesheetRepository(CitationStylesheetRepository $citationStylesheetRepository) {
         $this->citationStylesheetRepository = $citationStylesheetRepository;
     }
 
@@ -56,8 +60,8 @@ class Tx_ExtBibsonomyCsl_Controller_CitationStylesheetController extends Tx_ExtB
      * @return void
      */
     public function initializeAction() {
-
-        $this->citationStylesheetRepository = t3lib_div::makeInstance('Tx_ExtBibsonomyCsl_Domain_Repository_CitationStylesheetRepository');
+        
+        $this->citationStylesheetRepository = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
     }
 
     /**
@@ -73,20 +77,20 @@ class Tx_ExtBibsonomyCsl_Controller_CitationStylesheetController extends Tx_ExtB
 
     /**
      *
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet $stylesheet 
+     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet
      */
-    public function newAction(
-    Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet $stylesheet = null) {
+    public function newAction(CitationStylesheet $stylesheet = null) {
 
         $this->view->assign('stylesheet', $stylesheet);
     }
 
     /**
      *
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet $stylesheet 
+     * @param Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet|CitationStylesheet $stylesheet
+     *
+     * @throws \TYPO3\CMS\Extbase\Mvc\Exception\UnsupportedRequestTypeException
      */
-    public function createAction(
-    Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet $stylesheet) {
+    public function createAction(CitationStylesheet $stylesheet) {
 
         $this->citationStylesheetRepository->add($stylesheet);
         $this->flashMessages->add('Stylesheet added.');
@@ -106,5 +110,3 @@ class Tx_ExtBibsonomyCsl_Controller_CitationStylesheetController extends Tx_ExtB
     }
 
 }
-
-?>

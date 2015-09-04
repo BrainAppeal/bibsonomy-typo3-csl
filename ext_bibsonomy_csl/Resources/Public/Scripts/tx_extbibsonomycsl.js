@@ -1,4 +1,12 @@
 
+function toggleTrace() {
+    if(document.getElementById('academicpuma_bibsonomyerror').style.display === 'block') {
+        document.getElementById('academicpuma_bibsonomyerror').style.display = 'none';
+    } else {
+        document.getElementById('academicpuma_bibsonomyerror').style.display = 'block';
+    }
+}
+
 function bindEvent(element, type, handler) {
     if (element.addEventListener) {
         element.addEventListener(type, handler, false);
