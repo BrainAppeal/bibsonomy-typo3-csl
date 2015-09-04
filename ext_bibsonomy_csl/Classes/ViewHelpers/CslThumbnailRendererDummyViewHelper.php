@@ -18,13 +18,15 @@ use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
  */
 class CslThumbnailRendererDummyViewHelper extends AbstractViewHelper {
 
-    /**
-     * 
-     * @param string $type
-     */
+	/**
+	 *
+	 * @param string $type
+	 *
+	 * @return string
+	 */
     public function render($type) {
 
-        return '<img style="z-index: 1;" src="'.  ExtensionManagementUtility::extRelPath('ext_bibsonomy_csl').'Resources/Public/Images/'.$type.'.jpg" />';
+        return '<img style="z-index: 1;" src="'.  ExtensionManagementUtility::extRelPath('ext_bibsonomy_csl').'Resources/Public/Images/entrytypes/'.$type.'.jpg" />';
     }
 
 }

@@ -35,50 +35,36 @@ use \TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder;
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
-class CslThumbnailRendererViewHelper extends AbstractViewHelper {
+class CslThumbnailRendererViewHelper extends CslDocumentImageViewHelper {
 
-    /**
-     *
-     * @param Post $post
-     * @param string $preview
-     * @param string $width
-     * @param boolean $linkDocument
-     *
-     * @return string
-     * @internal param string $pubHash
-     * @internal param array $settings
-     * @internal param array $documents
-     */
+	/**
+	 * @param Post $post
+	 * @param string $preview
+	 * @param string $width
+	 * @param bool $linkDocument
+	 *
+	 * @return string
+	 */
     public function render(Post $post, $preview = "SMALL", $width = "57", $linkDocument = true) {
-
         $documents = $post->getDocuments();
-
+	    $fileName = $documents[0]->getFilename();
         $userName = $post->getUser()->getName();
-        $fileName = $documents[0]->getFileName();
-        $action = "preview";
-        $arguments = array("intraHash" => $post->getResource()->getIntraHash(), "fileName" => $fileName, "userName" => $userName, "preview" => $preview);
-        $controller = "Document";
-        $extensionName = "extbibsonomycsl";
-        $pluginName = "publicationlist";
 
-        $uriBuilder = $this->controllerContext->getUriBuilder();
-        $uriBuilder->reset();
-        $src = $uriBuilder->uriFor($action, $arguments, $controller, $extensionName, $pluginName);
-        
-        $arguments['preview'] = "LARGE";
-        $large = $uriBuilder->uriFor($action, $arguments, $controller, $extensionName, $pluginName);
-        
-        $img = new TagBuilder('img');
-        $img->addAttribute('src', $src);
-        $img->addAttribute('alt', $fileName);
-        $img->addAttribute('style', 'width: '.$width.'px;');
-        $img->addAttribute("onmouseover", "showtrail('".$large."');"); 
-        $img->addAttribute("onmouseout","hidetrail();");
-        $img->forceClosingTag(TRUE);
+		/** @var TagBuilder  $img */
+        $img = $this->getTagBuilderImage($documents[0], $post->getResource()->getIntraHash(), $userName, $preview, $width);
+
+	    $arguments = array("intraHash" => $post->getResource()->getIntraHash(), "fileName" => $fileName, "userName" => $userName, "preview" => $preview);
+
+	    $uriBuilder = $this->controllerContext->getUriBuilder();
+	    $uriBuilder->reset();
+	    $large = $uriBuilder->uriFor("preview", $arguments, "Publication", 'extbibsonomycsl', 'publicationlist');
+
+	    $img->addAttribute("onmouseover", "showtrail('".$large."');");
+	    $img->addAttribute("onmouseout","hidetrail();");
 
         if($linkDocument) {
-            unset($arguments['preview']);
-            $href = $uriBuilder->uriFor("download", $arguments, $controller, $extensionName, $pluginName);
+			unset($arguments['preview']);
+            $href = $uriBuilder->uriFor("download", $arguments, 'Document', 'extbibsonomycsl', 'publicationlist');
             $a = new TagBuilder('a');
             $a->addAttribute("href", $href);
             $a->addAttribute("title", "Download ".$fileName);

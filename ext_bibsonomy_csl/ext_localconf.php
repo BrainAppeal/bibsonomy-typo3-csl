@@ -27,5 +27,6 @@ if (!defined('TYPO3_MODE')) {
 	'Publicationdetails',
 	array(
 		'Publication' => 'details',
+		'Document' => 'download,preview'
 	)
 );

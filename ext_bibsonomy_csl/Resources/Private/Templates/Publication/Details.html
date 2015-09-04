@@ -10,8 +10,6 @@ Templates:
 Details.html: keep
 
 Otherwise your changes will be overwritten the next time you save the extension in the extension builder
-{namespace bib = AcademicPuma\ExtBibsonomyCsl\ViewHelpers}
-
 <f:section name="main">
 
     <f:flashMessages />
@@ -20,10 +18,23 @@ Otherwise your changes will be overwritten the next time you save the extension 
             <h2 class="tx-extbibsonomycsl-pub-header">{post.resource.title}</h2>
             <p><f:if condition="{post.resource.author}"><f:then><bib:Author author="{post.resource.author}" /></f:then><f:else><bib:Author author="{post.resource.editor}" /></f:else></f:if>: <f:render partial="DetailsDesc" arguments="{post: post}"/></p>
             <div class="tx-extbibsonomycsl-abstract">
+                <f:if condition="{post.documents}">
+                    <f:for each="{post.documents}" as="document">
+                        <div style="float:right; padding: 0 0 1em 1em;">
+                            {namespace bib = AcademicPuma\ExtBibsonomyCsl\ViewHelpers}
+                            <bib:CslDocumentImage
+                                    document="{document}"
+                                    intraHash="{post.resource.intraHash}"
+                                    userName="{post.user.name}"
+                                    size="HUGE"
+                                    width="500" />
+                        </div>
+                    </f:for>
+                </f:if>
                 <f:format.nl2br>{post.resource.bibtexAbstract}</f:format.nl2br>
             </div>
             <table id="tx-extbibsonomycsl-detailstable">
-                <caption><f:translate key="details-table-caption" /></caption>
+                <caption><f:translate key="details.table.caption" /></caption>
                 <!--
                 <thead>
                     <tr>
@@ -36,7 +47,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                     <f:if condition="{post.resource.editor}">
                         <f:then>
                             <tr>
-                                <td><f:translate key="details-table-editors" /></td>
+                                <td><f:translate key="details.table.editors" /></td>
                                 <td><bib:Author author="{post.resource.editor}" /></td>
                             </tr>
                         </f:then>
@@ -45,7 +56,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                         <f:then>
                             <tr>
                                 <td>DOI</td>
-                                <td>{post.resource.miscFields.doi}</td>
+                                <td><a href="http://dx.doi.org/{post.resource.miscFields.doi}">{post.resource.miscFields.doi}</a></td>
                             </tr>
                         </f:then>
                     </f:if>

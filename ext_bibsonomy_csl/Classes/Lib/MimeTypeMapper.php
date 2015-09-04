@@ -55,7 +55,7 @@ class MimeTypeMapper {
      * @param string $fileName
      * @return string
      */
-    public function getMimeType($fileName) {
+    public static function getMimeType($fileName) {
         
         $match = array();
         

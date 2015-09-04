@@ -27,6 +27,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php';
 
 use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
+use AcademicPuma\ExtBibsonomyCsl\Lib\MimeTypeMapper;
 use AcademicPuma\RestClient\Accessor\Accessor;
 use AcademicPuma\RestClient\Accessor\BasicAuthAccessor;
 use AcademicPuma\RestClient\Config\DocumentType;
@@ -78,10 +79,9 @@ class DocumentRepository extends Repository {
     public function getDownload($accessor, $userName, $intraHash, $fileName) {
 
         $restClient = new RESTClient($accessor);
-
+	    header('Content-Type: '.MimeTypeMapper::getMimeType($fileName));
         header("Content-Disposition: attachment; filename=" . $fileName);
         print $restClient->getDocumentFile($userName, $intraHash, $fileName, DocumentType::FILE)->file();
-
         exit();
     }
 }
