@@ -24,9 +24,12 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
+use Academicpuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
 use AcademicPuma\RestClient\Accessor\BasicAuthAccessor;
 use AcademicPuma\RestClient\Accessor\OAuthAccessor;
+use TYPO3\CMS\Core\Error\Http\UnauthorizedException;
 use TYPO3\CMS\Core\Messaging\FlashMessage;
 use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
@@ -93,7 +96,7 @@ class DefaultActionController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionCo
      */
     public function makeAccessor() {
 
-        $host = 'http://www.bibsonomy.org/';
+        $host = 'http://www.bibsonomy.org/'; // default
         $apiUser = $apiKey = '';
         $basicAuth = true;
 
@@ -103,20 +106,24 @@ class DefaultActionController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionCo
 
         case 'beauth':
 
-            $confArray = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl']);
-            $host = $confArray['defaultHostSystemUrl'];
-
+			/** @var AuthenticationRepository  $authenticationRepository */
             $authenticationRepository = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\AuthenticationRepository');
 
             /** @var Authentication  $auth */
             $auth = $authenticationRepository->findByUid($this->settings['authentication']);
 
+			if (empty($auth)) {
+				throw new AuthenticationException("Could not find valid API credentials. Please check the plugin settings!");
+			}
+
+			$host = $auth->getHostAddress();
             if (!$auth->isEnableOAuth()) {
                 $apiUser = $auth->getHostUserName();
                 $apiKey = $auth->getHostApiKey();
 
             } else {
-                $basicAuth = false;
+	            $confArray = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl']);
+	            $basicAuth = false;
                 $accessor = new OAuthAccessor(
                     $host,
                     unserialize($auth->getSerializedAccessToken()),

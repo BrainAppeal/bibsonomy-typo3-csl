@@ -33,6 +33,13 @@ namespace AcademicPuma\ExtBibsonomyCsl\Domain\Model;
 class Authentication extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity {
 
 	/**
+	 * hostAddress
+	 *
+	 * @var string
+	 */
+	protected $hostAddress = '';
+
+	/**
 	 * hostUserName
 	 *
 	 * @var string
@@ -61,11 +68,35 @@ class Authentication extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity {
 	protected $enableOAuth = FALSE;
 
 	/**
-	 * accessTokenCreateDate
+	 * createDate
 	 *
 	 * @var \DateTime
 	 */
-	protected $accessTokenCreateDate = NULL;
+	protected $createDate = NULL;
+
+	/**
+	 * @var int
+	 */
+	protected $cruserId = 0;
+
+	/**
+	 * Returns the hostAddress
+	 *
+	 * @return string
+	 */
+	public function getHostAddress() {
+		return $this->hostAddress;
+	}
+
+	/**
+	 * Sets the hostAddress
+	 *
+	 * @param string $hostAddress
+	 * @return void
+	 */
+	public function setHostAddress($hostAddress) {
+		$this->hostAddress = $hostAddress;
+	}
 
 	/**
 	 * Returns the hostUserName
@@ -153,22 +184,29 @@ class Authentication extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity {
 	}
 
 	/**
-	 * Returns the accessTokenCreateDate
+	 * Returns the createDate
 	 *
-	 * @return \DateTime $accessTokenCreateDate
+	 * @return \DateTime $createDate
 	 */
-	public function getAccessTokenCreateDate() {
-		return $this->accessTokenCreateDate;
+	public function getCreateDate() {
+		return $this->createDate;
 	}
 
 	/**
-	 * Sets the accessTokenCreateDate
+	 * Sets the createDate
 	 *
-	 * @param \DateTime $accessTokenCreateDate
+	 * @param \DateTime $createDate
 	 * @return void
 	 */
-	public function setAccessTokenCreateDate(\DateTime $accessTokenCreateDate) {
-		$this->accessTokenCreateDate = $accessTokenCreateDate;
+	public function setCreateDate(\DateTime $createDate) {
+		$this->createDate = $createDate;
 	}
 
-}
+	public function getCruserId() {
+		return $this->cruserId;
+	}
+
+	public function setCruserId($cruserId) {
+		$this->cruserId = $cruserId;
+	}
+ }

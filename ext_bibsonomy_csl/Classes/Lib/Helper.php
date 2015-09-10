@@ -84,7 +84,7 @@ class Helper {
      */
     public function user_getLocales($config) {
         
-        $path = \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/citation-style-language/locales';
+        $path = \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/academicpuma/locales';
         $handle = opendir($path);
         if ($handle) {
             $i = 0;
@@ -138,13 +138,13 @@ class Helper {
 
         //$select_fields, $from_table, $where_clause, $groupBy = '', $orderBy = '', $limit = ''
         $result = $GLOBALS['TYPO3_DB']->exec_SELECTquery(
-            'host_user_name,host_api_key,enable_o_auth,uid', 'tx_extbibsonomycsl_domain_model_authentication', "`cruser_id` = '".$userId."'", '', 'cruser_id', '');
+            'host_address, host_user_name,host_api_key,enable_o_auth,uid', 'tx_extbibsonomycsl_domain_model_authentication', "`cruser_id` = '".$userId."'", '', 'cruser_id', '');
         $i = 0;
         while ($row = $result->fetch_row()) {
-            if ($row[2] == 0) {
-                $config['items'][$i++] = array($row[0]." (BasicAuth)", $row[3]);
+            if ($row[3] == 0) {
+                $config['items'][$i++] = array($row[0].": ".$row[1]." (API KEY)", $row[4]);
             } else {
-                $config['items'][$i++] = array($row[0]." (OAuth)", $row[3]);
+                $config['items'][$i++] = array($row[0].": ".$row[1]." (OAuth)", $row[4]);
             }
         }
 

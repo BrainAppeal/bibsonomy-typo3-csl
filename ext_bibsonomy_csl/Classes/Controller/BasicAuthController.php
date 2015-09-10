@@ -29,13 +29,17 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php';
 
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthExistException;
+use Academicpuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
 use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use AcademicPuma\OAuth\OAuthAdapter;
+use TYPO3\CMS\Fluid\Core\Rendering\RenderingContext;
+use TYPO3\CMS\Fluid\ViewHelpers\TranslateViewHelper;
 
 /**
  * AuthenticationController
  */
-class AuthenticationController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController {
+class BasicAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController {
     /**
      * authenticationRepository
      *
@@ -63,7 +67,15 @@ class AuthenticationController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionC
             $this->authenticationRepository = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\AuthenticationRepository');
         }
     }
-	
+
+	public function listAction() {
+		$cruserId = $GLOBALS["BE_USER"]->user["uid"];
+		$result = $this->authenticationRepository->findAllBasicAuthOfUser($cruserId);
+
+
+		$this->view->assign('auths', $result);
+	}
+
 	/**
 	 * action show
 	 *
@@ -166,6 +178,7 @@ class AuthenticationController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionC
 	 * @return void
 	 */
 	public function newAction(\AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $newAuthentication = NULL) {
+
 		$this->view->assign('newAuthentication', $newAuthentication);
 	}
 
@@ -176,8 +189,26 @@ class AuthenticationController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionC
 	 * @return void
 	 */
 	public function createAction(\AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $newAuthentication) {
-		$this->addFlashMessage('The object was created. Please be aware that this action is publicly accessible unless you implement an access check. See <a href="http://wiki.typo3.org/T3Doc/Extension_Builder/Using_the_Extension_Builder#1._Model_the_domain" target="_blank">Wiki</a>', '', \TYPO3\CMS\Core\Messaging\AbstractMessage::ERROR);
-		$this->authenticationRepository->add($newAuthentication);
+
+		try {
+			$this->authenticationRepository->add($newAuthentication);
+		} catch(AuthExistException $e) {
+			$translation = new TranslateViewHelper();
+			/** @var RenderingContext $renderingContext */
+			$renderingContext = $this->objectManager->get('TYPO3\\CMS\\Fluid\\Core\\Rendering\\RenderingContext');
+			$renderingContext->setControllerContext($this->controllerContext);
+
+			$translation->setRenderingContext($renderingContext);
+			$translation->setArguments([
+               'key' => 'be.authentication.exist',
+               0 => $e->getHostUserName(),
+               1 => $e->getHostAddress()
+			]);
+			$this->addFlashMessage($translation->render(), \TYPO3\CMS\Core\Messaging\AbstractMessage::ERROR);
+			$this->redirect('list');
+			return;
+		}
+		$this->addFlashMessage('Added successfully');
 		$this->redirect('list');
 	}
 
@@ -199,7 +230,6 @@ class AuthenticationController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionC
 	 * @return void
 	 */
 	public function updateAction(\AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $authentication) {
-		$this->addFlashMessage('The object was updated. Please be aware that this action is publicly accessible unless you implement an access check. See <a href="http://wiki.typo3.org/T3Doc/Extension_Builder/Using_the_Extension_Builder#1._Model_the_domain" target="_blank">Wiki</a>', '', \TYPO3\CMS\Core\Messaging\AbstractMessage::ERROR);
 		$this->authenticationRepository->update($authentication);
 		$this->redirect('list');
 	}
@@ -211,7 +241,6 @@ class AuthenticationController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionC
 	 * @return void
 	 */
 	public function deleteAction(\AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $authentication) {
-		$this->addFlashMessage('The object was deleted. Please be aware that this action is publicly accessible unless you implement an access check. See <a href="http://wiki.typo3.org/T3Doc/Extension_Builder/Using_the_Extension_Builder#1._Model_the_domain" target="_blank">Wiki</a>', '', \TYPO3\CMS\Core\Messaging\AbstractMessage::ERROR);
 		$this->authenticationRepository->remove($authentication);
 		$this->redirect('list');
 	}

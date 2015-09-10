@@ -21,7 +21,10 @@
 
 namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
 
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthExistException;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
+use TYPO3\CMS\Core\FormProtection\Exception;
+use TYPO3\CMS\Extbase\Persistence\Generic\Exception\RepositoryException;
 use \TYPO3\CMS\Extbase\Persistence\Repository;
 /**
  * Short description
@@ -44,24 +47,66 @@ class AuthenticationRepository extends Repository{
         return $query->matching($query->equals("cruser_id", $cruserId))->execute()->getFirst();
     }
 
+	/**
+	 * @param Authentication $authentication
+	 *
+	 * @throws AuthExistException
+	 */
     public function add($authentication) {
-        $userId = $GLOBALS["BE_USER"]->user["uid"];
-        $query = $this->createQuery();
 
-        if ($query->matching($query->equals('cruser_id', $userId))->count() > 0) {
 
+        if ($this->uniqueExist($authentication)) {
+	        throw new AuthExistException(
+		        'Operation not allowed! You have an user access already saved for "'.$authentication->getHostUserName().'" on "'.$authentication->getHostAddress().'".',
+		        20150906,
+		        null,
+		        $authentication->getHostUserName(),
+		        $authentication->getHostAddress(),
+		        $authentication->getEnableOAuth()
+	        );
         }
 
         $record = array(
             'pid' => 0,
+            'host_address' => $authentication->getHostAddress(),
             'host_user_name' => $authentication->getHostUserName(),
             'host_api_key' => $authentication->getHostApiKey(),
             'serialized_access_token' => $authentication->getSerializedAccessToken(),
             'tstamp' => mktime(),
             'crdate' => mktime(),
-            'cruser_id' => $userId,
+            'cruser_id' => $GLOBALS["BE_USER"]->user["uid"]
         );
 
-        $res = $GLOBALS['TYPO3_DB']->exec_INSERTquery('tx_extbibsonomycsl_domain_model_authentication', $record);
+        if (!$GLOBALS['TYPO3_DB']->exec_INSERTquery('tx_extbibsonomycsl_domain_model_authentication', $record)) {
+	        throw new RepositoryException('could not create data set.');
+        }
+
     }
+
+	public function findAllBasicAuthOfUser($cruserId) {
+		$query = $this->createQuery();
+		$query->getQuerySettings()->setRespectStoragePage(false);
+		$_query = $query->matching($query->logicalAnd(
+				$query->equals("cruser_id", $cruserId),
+	            $query->equals("enable_o_auth", 0)
+			));
+		return $_query->execute();
+
+	}
+
+	/**
+	 * @param Authentication $authentication
+	 *
+	 * @return int
+	 */
+	private function uniqueExist(Authentication $authentication) {
+		$query = $this->createQuery();
+		$conditions = [
+			$query->equals('cruser_id', $GLOBALS["BE_USER"]->user["uid"]),
+		    $query->equals('enable_o_auth', $authentication->getEnableOAuth()),
+		    $query->equals('host_address', $authentication->getHostAddress()),
+		    $query->equals('host_user_name', $authentication->getHostUserName())
+		];
+		return $query->matching($query->logicalAnd($conditions))->execute()->count();
+	}
 }
