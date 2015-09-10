@@ -6,10 +6,10 @@ if (!defined ('TYPO3_MODE')) {
 $GLOBALS['TCA']['tx_extbibsonomycsl_domain_model_authentication'] = array(
 	'ctrl' => $GLOBALS['TCA']['tx_extbibsonomycsl_domain_model_authentication']['ctrl'],
 	'interface' => array(
-		'showRecordFieldList' => 'sys_language_uid, l10n_parent, l10n_diffsource, hidden, host_user_name, host_api_key, serialized_access_token, enable_o_auth, access_token_create_date',
+		'showRecordFieldList' => 'sys_language_uid, l10n_parent, l10n_diffsource, hidden, host_address, host_user_name, host_api_key, serialized_access_token, enable_o_auth, create_date',
 	),
 	'types' => array(
-		'1' => array('showitem' => 'sys_language_uid;;;;1-1-1, l10n_parent, l10n_diffsource, hidden;;1, host_user_name, host_api_key, serialized_access_token, enable_o_auth, access_token_create_date, --div--;LLL:EXT:cms/locallang_ttc.xlf:tabs.access, starttime, endtime'),
+		'1' => array('showitem' => 'sys_language_uid;;;;1-1-1, l10n_parent, l10n_diffsource, hidden;;1, host_address, host_user_name, host_api_key, serialized_access_token, enable_o_auth, create_date, --div--;LLL:EXT:cms/locallang_ttc.xlf:tabs.access, starttime, endtime'),
 	),
 	'palettes' => array(
 		'1' => array('showitem' => ''),
@@ -96,6 +96,15 @@ $GLOBALS['TCA']['tx_extbibsonomycsl_domain_model_authentication'] = array(
 				),
 			),
 		),
+		'host_address' => array(
+			'exclude' => 1,
+			'label' => 'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:tx_extbibsonomycsl_domain_model_authentication.host_address',
+			'config' => array(
+				'type' => 'input',
+				'size' => 60,
+				'eval' => 'trim'
+			),
+		),
 
 		'host_user_name' => array(
 			'exclude' => 1,
@@ -133,9 +142,9 @@ $GLOBALS['TCA']['tx_extbibsonomycsl_domain_model_authentication'] = array(
 				'default' => 0
 			)
 		),
-		'access_token_create_date' => array(
+		'create_date' => array(
 			'exclude' => 1,
-			'label' => 'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:tx_extbibsonomycsl_domain_model_authentication.access_token_create_date',
+			'label' => 'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:tx_extbibsonomycsl_domain_model_authentication.create_date',
 			'config' => array(
 				'type' => 'input',
 				'size' => 10,

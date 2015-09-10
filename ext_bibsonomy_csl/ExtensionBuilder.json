@@ -149,7 +149,7 @@
                             "propertyDescription": "",
                             "propertyIsExcludeField": true,
                             "propertyIsRequired": false,
-                            "propertyName": "accessTokenCreateDate",
+                            "propertyName": "createDate",
                             "propertyType": "DateTime",
                             "uid": "1404563764421"
                         }
