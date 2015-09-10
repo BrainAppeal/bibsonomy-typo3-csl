@@ -18,6 +18,9 @@
 			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication">
 				<source>Authentication</source>
 			</trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.host_address">
+                <source>Host Address (URL)</source>
+            </trans-unit>
 			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.host_user_name">
 				<source>Host User Name</source>
 			</trans-unit>
@@ -30,7 +33,7 @@
 			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.enable_o_auth">
 				<source>Enable OAuth</source>
 			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.access_token_create_date">
+			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.create_date">
 				<source>Access Token Create Date</source>
 			</trans-unit>
 
@@ -108,14 +111,39 @@
                 <source>Misc</source>
             </trans-unit>
 
-            <trans-unit id="details.table.caption">
+            <trans-unit id="fe.details.table.caption">
                 <source>Further Information</source>
             </trans-unit>
-            <trans-unit id="details.table.editors">
+            <trans-unit id="fe.details.table.editors">
                 <source>Editor(s)</source>
             </trans-unit>
 
-			<!-- FlexForm -->
+            <trans-unit id="fe.list.link.toTop">
+                <source>to top</source>
+            </trans-unit>
+            <trans-unit id="fe.list.link.abstract">
+                <source>Abstract</source>
+            </trans-unit>
+            <trans-unit id="fe.list.link.bibtex">
+                <source>BibTeX</source>
+            </trans-unit>
+            <trans-unit id="fe.list.link.endnote">
+                <source>EndNote</source>
+            </trans-unit>
+            <trans-unit id="fe.list.link.abstract">
+                <source>Abstract</source>
+            </trans-unit>
+            <trans-unit id="fe.list.link.download">
+                <source>Download</source>
+            </trans-unit>
+            <trans-unit id="fe.list.link.url">
+                <source>URL</source>
+            </trans-unit>
+            <trans-unit id="fe.list.link.details">
+                <source>Details</source>
+            </trans-unit>
+
+            <!-- FlexForm -->
             <!-- Content Selection -->
             <trans-unit id="flexform.content.tab">
                 <source>Content Selection</source>
@@ -326,9 +354,23 @@
             <trans-unit id="be.menu.style.create">
                 <source>Insert/Paste new CSL Stylesheet</source>
             </trans-unit>
-
+            <trans-unit id="be.menu.basic_auth">
+                <source>API access using API Key</source>
+            </trans-unit>
+            <trans-unit id="be.menu.basic_auth.desc">
+                <source>Configure API access for PUMA and/or BibSonomy using your user name and API key</source>
+            </trans-unit>
+            <trans-unit id="be.menu.oauth">
+                <source>API access using OAuth</source>
+            </trans-unit>
+            <trans-unit id="be.menu.oauth.desc">
+                <source>If you use OAuth, the PUMA/BibSonomy CSL TYPO3 extension gains full access to your PUMA or BibSonomy identity and resources. Thus, the extension is able to send requests to the API without the requirement of any API key or user credentials. More Information about OAuth you will find at https://en.wikipedia.org/wiki/OAuth.</source>
+            </trans-unit>
             <trans-unit id="be.authentication.overview.desc">
                 <source>Use this Backend Module to save your API Credentials and to manage your custom CSL Stylesheets.</source>
+            </trans-unit>
+            <trans-unit id="be.authentication.exist">
+                <source>API access for %0 for host %1 already exist.</source>
             </trans-unit>
 		</body>
 	</file>

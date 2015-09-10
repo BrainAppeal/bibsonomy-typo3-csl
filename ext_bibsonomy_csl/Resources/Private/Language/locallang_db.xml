@@ -29,7 +29,7 @@
             <label index="tx_extbibsonomycsl_domain_model_authentication.host_api_key">User API Key on Host System</label>
             <label index="tx_extbibsonomycsl_domain_model_authentication.serialized_access_token">Serialized AccessToken</label>
             <label index="tx_extbibsonomycsl_domain_model_authentication.enable_access_token">Enable AccessToken</label>
-            <label index="tx_extbibsonomycsl_domain_model_authentication.access_token_create_date">Create Date of AccessToken</label>
+            <label index="tx_extbibsonomycsl_domain_model_authentication.create_date">Create Date of AccessToken</label>
 		</languageKey>
 	</data>
 </T3locallang>

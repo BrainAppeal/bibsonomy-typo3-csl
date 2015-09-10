@@ -2,7 +2,7 @@
 
 <bib:ExtendedIf condition="{post.resource.volume}" and="{post.resource.series}">
     <f:then>
-        <em><f:translate key="bibtex.volume"/><bib:CleanOut value=" "/><bib:CleanOut value="{post.resource.volume}" />&nbsp;<f:translate key="bibtex.volumeOf"/>&nbsp;<bib:CleanOut value="{post.resource.series}" /></em>
+        <em><f:translate key="bibtex.volume"/>&nbsp;<bib:CleanOut value="{post.resource.volume}" />&nbsp;<f:translate key="bibtex.volumeOf"/>&nbsp;<bib:CleanOut value="{post.resource.series}" /></em>
     </f:then>
 </bib:ExtendedIf>
 

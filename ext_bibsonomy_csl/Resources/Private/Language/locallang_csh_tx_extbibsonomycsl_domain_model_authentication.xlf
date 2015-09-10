@@ -15,8 +15,8 @@
 			<trans-unit id="enable_o_auth.description">
 				<source>enableOAuth</source>
 			</trans-unit>
-			<trans-unit id="access_token_create_date.description">
-				<source>accessTokenCreateDate</source>
+			<trans-unit id="create_date.description">
+				<source>createDate</source>
 			</trans-unit>
 		</body>
 	</file>

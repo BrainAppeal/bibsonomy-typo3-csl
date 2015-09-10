@@ -35,7 +35,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                         <f:for each="{posts}" as="groups" key="group">
                             <f:if condition="{grouping} == 'type'">
                                 <f:then>
-                                    [<a href="#jmp_{group}"><f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype-{group}-short" /></a>]
+                                    [<a href="#jmp_{group}"><f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.{group}.short" /></a>]
                                 </f:then>
                                 <f:else>
                                     [<a href="#jmp_{group}">{group}</a>]
@@ -53,7 +53,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                         <p class="tx-extbibsonomy-csl-group" id="jmp_{group}">
                             <f:if condition="{grouping} == 'type'">
                                 <f:then>
-                                    <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype-{group}" />
+                                    <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.{group}" />
                                 </f:then>
                                 <f:else>
                                     <span>{group}</span>
@@ -61,7 +61,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                             </f:if>
                             <f:if condition="{displayJumpLabels}">
                                 <f:then>
-                                    <small style="font-weight:normal;">[<a href="#tx-extbibsonomycsl-list-{listHash}">to top</a>]</small>
+                                    <small style="font-weight:normal;">[<a href="#tx-extbibsonomycsl-list-{listHash}"><f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:fe.list.link.toTop" /></a>]</small>
                                 </f:then>
                             </f:if>
                         </p>
@@ -115,17 +115,53 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                 </div>
                             </f:else>
                         </f:if>
+                        <div class="tx-extbibsonomycsl-bib-links">
+                            <f:if condition="{$linkAbstract}">
+                                <f:if condition="{post.resource.bibtexAbstract}">
+                                    <span class="tx-extbibsonomycsl-bib-link abstract">[<a rel="abs-{post.resource.intraHash}" href="#"><f:translate key="fe.list.link.abstract" /></a>]</span>
+                                </f:if>
+                            </f:if>
+                            <f:if condition="{linkBibtex}">
+                                <span class="tx-extbibsonomycsl-bib-link bibtex">[<a rel="bib-{post.resource.intraHash}" href="#"><f:translate key="fe.list.link.bibtex" /></a>]</span>
+                            </f:if>
+                            <f:if condition="{linkEndnote}">
+                                <span class="tx-extbibsonomycsl-bib-link bibtex">[<a rel="end-{post.resource.intraHash}" href="#"><f:translate key="fe.list.link.endnote" /></a>]</span>
+                            </f:if>
+                            <f:if condition="{linkUrl}">
+                                <f:if condition="{post.resource.URL}">
+                                    <span class="tx-extbibsonomycsl-bib-link url">[<a href="{post.resource.URL}" target="_blank"><f:translate key="fe.list.link.url" /></a>]</span>
+                                </f:if>
+                            </f:if>
+                            <f:if condition="{linkDocument}">
+                                <f:alias map="{userName: post.user.name, intraHash: post.resource.IntraHash, fileName: post.documents.0.fileName}">
+                                    <span class="tx-extbibsonomycsl-bib-link url">[<a href="{f:uri.action(action:'download', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Document')}" target="_blank"><f:translate key="fe.list.link.download" /></a>]</span>
+                                </f:alias>
+                            </f:if>
+                            <f:if  condition="{enableDetailsPage}">
+                                <f:alias map="{userName: post.user.name, intraHash: post.resource.IntraHash}">
+                                    <span class="tx-extbibsonomycsl-bib-link url">[<a href="{f:uri.action(action:'details', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, pluginName: 'publicationdetails', controller: 'Publication', pageUid: detailsPageUid)}"><f:translate key="fe.list.link.details" /></a>]</span>
+                                </f:alias>
+                            </f:if>
+                        </div>
+                        <div class="clearfix">&nbsp;</div>
 
-                        <bib:CslPublicationLinkRenderer
-                                    post="{post}"
-                                    host="{host}"
-                                    linkAbstract="{linkAbstract}"
-                                    linkBibtex="{linkBibtex}"
-                                    linkEndnote="{linkEndnote}"
-                                    linkUrl="{linkUrl}"
-                                    linkDocument="{linkDocument}"
-                                    enableDetailsPage="{enableDetailsPage}"
-                                    detailsPageUid="{detailsPageUid}"/>
+                        <f:if condition="{linkAbstract}">
+                            <f:if condition="{post.resource.bibtexAbstract}">
+                                <div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-abstract" style="display:none;" id="abs-{post.resource.intraHash}">
+                                    <f:format.nl2br>{post.resource.bibtexAbstract}</f:format.nl2br>
+                                </div>
+                            </f:if>
+                        </f:if>
+                        <f:if condition="{linkBibtex}">
+                            <div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-bibtex" style="display:none;" id="bib-{post.resource.intraHash}">
+                                <textarea style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}" type="bibtex" /></textarea>
+                            </div>
+                        </f:if>
+                        <f:if condition="{linkEndnote}">
+                            <div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-endnote" style="display:none;" id="end-{post.resource.intraHash}">
+                                <textarea style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}" type="endnote" /></textarea>
+                            </div>
+                        </f:if>
 
                     </li>
                 </f:for>

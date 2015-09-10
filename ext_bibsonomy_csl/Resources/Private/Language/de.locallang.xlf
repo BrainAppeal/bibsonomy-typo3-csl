@@ -18,6 +18,9 @@
 			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication">
 				<target>Authentication</target>
 			</trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.host_address">
+                <target>Host Address (URL)</target>
+            </trans-unit>
 			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.host_user_name">
 				<target>Host User Name</target>
 			</trans-unit>
@@ -30,7 +33,7 @@
 			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.enable_o_auth">
 				<target>Enable OAuth</target>
 			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.access_token_create_date">
+			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.create_date">
 				<target>Access Token Create Date</target>
 			</trans-unit>
 
@@ -107,11 +110,37 @@
                 <target>Sonstiges</target>
             </trans-unit>
 
-            <trans-unit id="details.table.caption">
+            <trans-unit id="fe.details.table.caption">
                 <target>Weitere Informationen</target>
             </trans-unit>
-            <trans-unit id="details.table.editors">
+
+            <trans-unit id="fe.details.table.editors">
                 <target>Herausgeber</target>
+            </trans-unit>
+
+            <trans-unit id="fe.list.link.toTop">
+                <target>nach oben</target>
+            </trans-unit>
+            <trans-unit id="fe.list.link.abstract">
+                <target>Zusammenfassung</target>
+            </trans-unit>
+            <trans-unit id="fe.list.link.bibtex">
+                <target>BibTeX</target>
+            </trans-unit>
+            <trans-unit id="fe.list.link.endnote">
+                <target>EndNote</target>
+            </trans-unit>
+            <trans-unit id="fe.list.link.abstract">
+                <target>Abstract</target>
+            </trans-unit>
+            <trans-unit id="fe.list.link.download">
+                <target>Download</target>
+            </trans-unit>
+            <trans-unit id="fe.list.link.url">
+                <target>URL</target>
+            </trans-unit>
+            <trans-unit id="fe.list.link.details">
+                <target>Details</target>
             </trans-unit>
 
 			<!-- FlexForm -->
@@ -324,6 +353,26 @@
             <trans-unit id="be.menu.style.create">
                 <target>CSL Stylesheet einfügen</target>
             </trans-unit>
+
+            <trans-unit id="be.menu.basic_auth">
+                <target>API-Zugang über API-Key</target>
+            </trans-unit>
+            <trans-unit id="be.menu.basic_auth.desc">
+                <target>Konfigurieren Sie Ihren API-Zugang für PUMA und/oder BibSonomy (Nutzername und API-Key werden benötigt)</target>
+            </trans-unit>
+            <trans-unit id="be.menu.oauth">
+                <target>API-Zugang über OAuth</target>
+            </trans-unit>
+            <trans-unit id="be.menu.oauth.desc">
+                <target>Wenn Sie OAuth benutzen, bekommst diese TYPO3-Extension vollen Zugang zu Ihrer PUMA- oder BibSonomy-Identität und zu Ihren dort gespeicherten Ressourcen. Dadurch kann die Extension mit der API kommunizieren, ohne dass Sie einen API-Key oder Ihren Benutzerzugang speichern müssen. Mehr Informationen über OAuth finden Sie unter https://en.wikipedia.org/wiki/OAuth.</target>
+            </trans-unit>
+            <trans-unit id="be.authentication.overview.desc">
+                <target>Mit diesem Backend-Modul, haben Sie die Möglichkeit Ihre API-Zugänge zu speichern. Darüber hinaus können Sie eine persönliche Sammlung von CSL Stylesheets (Zitierstilen) anlegen und verwalten.</target>
+            </trans-unit>
+            <trans-unit id="be.authentication.exist">
+                <target>API Zugang für %0 auf %1 existiert bereits.</target>
+            </trans-unit>
+
 
             <trans-unit id="be.authentication.overview.desc">
                 <target>Nutzen Sie dieses Backend-Modul um Ihren API-Zugang zu speichern sowie persönliche CSL-Stylesheets zu speichern und zu verwalten.</target>

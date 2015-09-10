@@ -103,10 +103,10 @@ window.addEventListener("load", function() {
                 }
             } 
             // if this container for link to bibtex
-            if (this.className.indexOf('bibtex') > -1 || this.className.indexOf('endnote') > -1) {
-
-                loadurl(href, area + "-" + id);
-            }
+//            if (this.className.indexOf('bibtex') > -1 || this.className.indexOf('endnote') > -1) {
+//
+//                loadurl(href, area + "-" + id);
+//            }
 
             return false;
         });
