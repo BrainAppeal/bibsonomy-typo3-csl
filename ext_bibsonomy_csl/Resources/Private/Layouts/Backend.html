@@ -5,10 +5,10 @@
         <div class="typo3-docheader-functions">
             <div class="left" style="width: 50%!important; overflow:hidden; float: left;">
                 <f:be.menus.actionMenu>
-                    <f:be.menus.actionMenuItem label="Overview" controller="Backend" action="index" />
-                    <f:be.menus.actionMenuItem label="API KEY Authentication" controller="BasicAuth" action="list" />
-                    <f:be.menus.actionMenuItem label="Your Styles List" controller="Backend" action="list" />
-                    <f:be.menus.actionMenuItem label="Add a new Style" controller="Backend" action="import" />
+                    <f:be.menus.actionMenuItem label="{f:translate(key: 'be.menu.overview')}" controller="Backend" action="index" />
+                    <f:be.menus.actionMenuItem label="{f:translate(key: 'be.menu.styles')}" controller="Backend" action="list" />
+                    <f:be.menus.actionMenuItem label="{f:translate(key: 'be.menu.basic_auth')}" controller="BasicAuth" action="list" />
+                    <f:be.menus.actionMenuItem label="{f:translate(key: 'be.menu.oauth')}" controller="OAuth" action="list" />
                 </f:be.menus.actionMenu>
             </div>
             <div class="right" style="text-align: right;">

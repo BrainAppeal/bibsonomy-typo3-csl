@@ -330,6 +330,9 @@
             </trans-unit>
 
 
+            <trans-unit id="be.menu.discard">
+                <source>Discard and return to list</source>
+            </trans-unit>
             <trans-unit id="be.menu.overview">
                 <source>Overview</source>
             </trans-unit>
@@ -366,11 +369,60 @@
             <trans-unit id="be.menu.oauth.desc">
                 <source>If you use OAuth, the PUMA/BibSonomy CSL TYPO3 extension gains full access to your PUMA or BibSonomy identity and resources. Thus, the extension is able to send requests to the API without the requirement of any API key or user credentials. More Information about OAuth you will find at https://en.wikipedia.org/wiki/OAuth.</source>
             </trans-unit>
+            <trans-unit id="be.menu.oauth.add">
+                <source>Add new OAuth access</source>
+            </trans-unit>
             <trans-unit id="be.authentication.overview.desc">
                 <source>Use this Backend Module to save your API Credentials and to manage your custom CSL Stylesheets.</source>
             </trans-unit>
             <trans-unit id="be.authentication.exist">
                 <source>API access for %0 for host %1 already exist.</source>
+            </trans-unit>
+
+            <trans-unit id="be.style.list">
+                <source>Manage your Citation Styles (CSL stylesheets)</source>
+            </trans-unit>
+            <trans-unit id="be.style.list.headline">
+                <source>Your CSL Styles</source>
+            </trans-unit>
+            <trans-unit id="be.style.list.desc">
+                <source>Citation Styles means in this context stylesheet files of the most popular open XML-based language CSL (Citation Style Language). This Styles describe the formatting of citations and bibliographies. There are hundreds of different stylesheets, which you can import here. This helps you to get an excellent presentation of your publication list on webpages. More information at: </source>
+            </trans-unit>
+            <trans-unit id="be.style.list.table.title">
+                <source>Title</source>
+            </trans-unit>
+            <trans-unit id="be.style.list.table.example">
+                <source>Example</source>
+            </trans-unit>
+            <trans-unit id="be.style.list.table.add">
+                <source>Add a new Citation Style</source>
+            </trans-unit>
+            <trans-unit id="be.style.list.table.delete">
+                <source>Delete this Citation Style</source>
+            </trans-unit>
+            <trans-unit id="be.style.import">
+                <source>Import a new CSL stylesheet</source>
+            </trans-unit>
+            <trans-unit id="be.style.import.placeholder">
+                <source>type a style name</source>
+            </trans-unit>
+            <trans-unit id="be.style.import.submit">
+                <source>Import this style</source>
+            </trans-unit>
+            <trans-unit id="be.style.create">
+                <source>Insert a new CSL stylesheet</source>
+            </trans-unit>
+            <trans-unit id="be.style.create.placeholder">
+                <source>Insert or paste the XML code of the stylesheet here!</source>
+            </trans-unit>
+            <trans-unit id="be.style.create.submit">
+                <source>Create new stylesheet</source>
+            </trans-unit>
+            <trans-unit id="be.style.upload">
+                <source>Upload and save a new CSL Stylesheet</source>
+            </trans-unit>
+            <trans-unit id="be.style.upload.submit">
+                <source>Upload stylesheet</source>
             </trans-unit>
 		</body>
 	</file>

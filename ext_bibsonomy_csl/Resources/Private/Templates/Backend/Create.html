@@ -14,25 +14,16 @@ Otherwise your changes will be overwritten the next time you save the extension 
 
 <f:section name="docheader-buttons">
     <div class="left">
-        <div class="buttongroup">
-            <f:be.buttons.icon uri="{f:uri.action(action:'list')}" icon="actions-system-list-open" title="Show List" />
-
-            <f:be.buttons.icon uri="{f:uri.action(action:'import')}" icon="actions-edit-download" title="Import a new CSL Style" />
-            <f:be.buttons.icon uri="{f:uri.action(action:'create')}" icon="actions-page-new" title="Insert a new CSL Style" />
-            <f:be.buttons.icon uri="{f:uri.action(action:'upload')}" icon="actions-edit-upload" title="Upload a new CSL Style" />
-        </div>
-    </div>
-    <div class="right">
-        <f:be.buttons.icon uri="{f:uri.action}" icon="actions-system-refresh" title="Refresh" />
+        <f:be.buttons.icon uri="{f:uri.action(action:'list')}" icon="actions-document-close" title="{f:translate(key: 'be.menu.discard')}" />
     </div>
 </f:section>
-
-<f:section name="title">Manage CSL Style</f:section>
+<f:section name="breadcrumbs"><span class="typo3-docheader-pagePath">PUMA/BibSonomy CSL > <f:translate key="be.menu.style.create" /></span></f:section>
+<f:section name="title"><f:translate key="be.style.create" /></f:section>
 
 <f:section name="main">
-    <f:section name="title">Save a new CSL Stylesheet</f:section>
+    <f:section name="title"><f:translate key="be.style.create"/></f:section>
     <f:form action="create">
-        <f:form.textarea name="xmlSource" cols="60" rows="10" value="{xmlSource}" placeholder="Insert or paste the XML code of the stylesheet here!"/><br />
-        <f:form.submit title="Save CSL Style" value="Save CSL Style" />
+        <f:form.textarea name="xmlSource" cols="60" rows="10" value="{xmlSource}" placeholder="{f:translate(key:'be.style.create.placeholder')}"/><br />
+        <f:form.submit title="{f:translate(key:'be.style.create.submit')}" value="{f:translate(key:'be.style.create.submit')}" />
     </f:form>
 </f:section>

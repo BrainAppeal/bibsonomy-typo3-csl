@@ -211,7 +211,7 @@
                 <target>aufsteigend</target>
             </trans-unit>
             <trans-unit id="flexform.ordering.type.order">
-                <target>Wählen und ordnen Sie hier die Publikationstypen, wenn Sie "Gruppieren nach Publikationstyp" ausgewählt haben. Lassen Sie die Einstellungen leer, um alle Dokumententypen und die Standardordnung zu verwenden.</target>
+                <target>Wählen und ordnen Sie hier die Publikationstypen, wenn Sie "Gruppieren nach Publikationstyp" ausgewählt haben. Lassen Sie die Einstellungen leer, um alle Dokumententypen und die Standardordnung zu verwenden. Mehr Informationen unter: </target>
             </trans-unit>
 
             <!-- Layout Tab -->
@@ -364,7 +364,7 @@
                 <target>API-Zugang über OAuth</target>
             </trans-unit>
             <trans-unit id="be.menu.oauth.desc">
-                <target>Wenn Sie OAuth benutzen, bekommst diese TYPO3-Extension vollen Zugang zu Ihrer PUMA- oder BibSonomy-Identität und zu Ihren dort gespeicherten Ressourcen. Dadurch kann die Extension mit der API kommunizieren, ohne dass Sie einen API-Key oder Ihren Benutzerzugang speichern müssen. Mehr Informationen über OAuth finden Sie unter https://en.wikipedia.org/wiki/OAuth.</target>
+                <target>Wenn Sie OAuth benutzen, bekommt diese TYPO3-Extension vollen Zugang zu Ihrer PUMA- oder BibSonomy-Identität und zu Ihren dort gespeicherten Ressourcen. Dadurch kann die Extension mit der API kommunizieren, ohne dass Sie einen API-Key oder Ihren Benutzerzugang speichern müssen. Mehr Informationen über OAuth finden Sie unter https://en.wikipedia.org/wiki/OAuth.</target>
             </trans-unit>
             <trans-unit id="be.authentication.overview.desc">
                 <target>Mit diesem Backend-Modul, haben Sie die Möglichkeit Ihre API-Zugänge zu speichern. Darüber hinaus können Sie eine persönliche Sammlung von CSL Stylesheets (Zitierstilen) anlegen und verwalten.</target>
@@ -372,10 +372,54 @@
             <trans-unit id="be.authentication.exist">
                 <target>API Zugang für %0 auf %1 existiert bereits.</target>
             </trans-unit>
-
-
             <trans-unit id="be.authentication.overview.desc">
                 <target>Nutzen Sie dieses Backend-Modul um Ihren API-Zugang zu speichern sowie persönliche CSL-Stylesheets zu speichern und zu verwalten.</target>
+            </trans-unit>
+
+            <trans-unit id="be.style.list">
+                <target>Verwalten Sie Ihre Citation Styles (CSL Stylesheets)</target>
+            </trans-unit>
+            <trans-unit id="be.style.list.headline">
+                <target>Ihre CSL-Stile</target>
+            </trans-unit>
+            <trans-unit id="be.style.list.desc">
+                <target>Mit Citation Styles sind Stile der populären, offenen und XML-basierten Sprache CSL (Citation Style Language) gemeint. Diese Sprache beschreibt Formatierungen von Zitationen und Publikationslisten. Es gibt hunderte von diesen so genannten Stylesheets, welche Sie hier importieren und verwalten können. Die CSL-Technologie ist eine hervorragende Hilfe, um Veröffentlichungen auf Webseiten nach Ihren Wünschen darzustellen. Weiter Informationen unter: </target>
+            </trans-unit>
+            <trans-unit id="be.style.list.table.title">
+                <target>Titel</target>
+            </trans-unit>
+            <trans-unit id="be.style.list.table.example">
+                <target>Beispiel</target>
+            </trans-unit>
+            <trans-unit id="be.style.list.table.add">
+                <target>Neues Citation Style hinzufügen</target>
+            </trans-unit>
+            <trans-unit id="be.style.list.table.delete">
+                <target>Diesen Citation Style löschen</target>
+            </trans-unit>
+            <trans-unit id="be.style.import">
+                <target>Ein neues CSL-Stylesheet importieren</target>
+            </trans-unit>
+            <trans-unit id="be.style.import.placeholder">
+                <target>Geben Sie den Namen eines Stils ein, um danach zu suchen</target>
+            </trans-unit>
+            <trans-unit id="be.style.import.submit">
+                <target>Diesen Stil importieren</target>
+            </trans-unit>
+            <trans-unit id="be.style.create">
+                <target>Geben Sie ein neues CSL-Stylesheet ein</target>
+            </trans-unit>
+            <trans-unit id="be.style.create.placeholder">
+                <target>Fügen Sie den XML-Code des Stylesheets hier ein</target>
+            </trans-unit>
+            <trans-unit id="be.style.create.submit">
+                <target>Stylesheet erstellen</target>
+            </trans-unit>
+            <trans-unit id="be.style.upload">
+                <target>Ein neues CSL-Stylesheet hochladen und speichern</target>
+            </trans-unit>
+            <trans-unit id="be.style.upload.submit">
+                <target>Stylesheet hochladen</target>
             </trans-unit>
 		</body>
 	</file>

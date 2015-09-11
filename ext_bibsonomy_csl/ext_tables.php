@@ -42,7 +42,8 @@ if (TYPO3_MODE === 'BE') {
         '',						// Position
         array(
             'Backend' => 'index, list, create, import, delete, upload, json',
-            'BasicAuth' => 'list, new, edit, create, update, delete',
+            'BasicAuth' => 'list, new, create, delete',
+	        'OAuth'     => 'list, delete, oauth, callback'
         ),
         array(
             'access' => 'user,group',
