@@ -31,8 +31,6 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
 
 use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthExistException;
 use Academicpuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
-use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
-use AcademicPuma\OAuth\OAuthAdapter;
 use TYPO3\CMS\Fluid\Core\Rendering\RenderingContext;
 use TYPO3\CMS\Fluid\ViewHelpers\TranslateViewHelper;
 
@@ -76,99 +74,6 @@ class BasicAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionContro
 		$this->view->assign('auths', $result);
 	}
 
-	/**
-	 * action show
-	 *
-	 * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $authentication
-	 * @return void
-	 */
-	public function showAction(\AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $authentication = null) {
-		if (empty($authentication) && $this->request->hasArgument('hostUserName') || $this->request->hasArgument('hostApiKey')) {
-
-		            $hostUserName = $this->request->getArgument('hostUserName');
-		            $hostApiKey = $this->request->getArgument('hostApiKey');
-		            if (empty($hostUserName) || empty($hostApiKey)) {
-		                $this->controllerContext->getFlashMessageQueue()->push($this->createFlashMessage(
-		                    'User Name and API Key must be set.',
-		                    'ERROR',
-		                    FlashMessage::ERROR
-		                ));
-		                return;
-		            }
-		            try {
-		                $authObject = Helper::createAuthenticationObject($hostUserName, $hostApiKey);
-
-		                $this->authenticationRepository->add($authObject);
-		            } catch(\TYPO3\CMS\Extbase\Persistence\Exception\IllegalObjectTypeException $e) {
-		                $this->controllerContext->getFlashMessageQueue()->push($this->createFlashMessage(
-		                    'Not saved.',
-		                    'ERROR',
-		                    FlashMessage::ERROR
-		                ));
-		            }
-		} else if(!empty($authentication)) {
-			$auth = $authentication;
-		}
-			
-		        $userId = $GLOBALS["BE_USER"]->user["uid"];
-		        $auth = $this->authenticationRepository->findByCruserId($userId);
-
-		        if (empty($auth)) {
-		            $auth = Helper::createAuthenticationObject("", "");
-		        }
-
-		        $this->view->assign('auth', $auth);
-		//$this->view->assign('authentication', $authentication);
-	}
-
-    public function oauthAction() {
-        global $_EXTKEY;
-        $confArray = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl']);
-
-        $consumerKey = $confArray['oauthConsumerToken'];
-        $consumerSecret = $confArray['oauthConsumerSecret'];
-
-        $baseUrl = $confArray['defaultHostSystemUrl'];
-
-        $uriBuilder = $this->controllerContext->getUriBuilder();
-        $callbackUrl = $uriBuilder->setNoCache(true)
-                    ->setCreateAbsoluteUri(true)
-                    ->setUseCacheHash(false)
-                    ->uriFor('oauthcallback', [], $this->request->getControllerName(), $this->request->getControllerExtensionName(), $this->request->getPluginName());
-
-
-
-        print_r($callbackUrl);
-        echo "<br />";
-        //3cea3b56756760c7adc50721192e050774c42cd9
-        //$callbackUrl = preg_replace('/&moduleToken=[A-Za-z0-9]{40}/','',$callbackUrl);
-        print_r($callbackUrl);
-
-        die;
-        $adapter = new OAuthAdapter([
-            'consumerKey'       => $consumerKey,
-            'consumerSecret'    => $consumerSecret,
-            'callbackUrl'       => $callbackUrl,
-            'baseUrl'           => $baseUrl."/"
-        ]);
-
-        try {
-            $requestToken = $adapter->getRequestToken(); //get Request Token
-            $_SESSION['REQUEST_TOKEN'] = serialize($requestToken); //save Request Token in the session
-
-        } catch(\Exception $e) {
-            print_r($requestToken);
-            print_r($e);
-            return;
-        }
-
-        $adapter->redirect($requestToken);
-
-    }
-
-    public function oauthcallbackAction() {
-        print_r($this->request->getArguments());
-    }
 
 	/**
 	 * action new
@@ -209,28 +114,6 @@ class BasicAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionContro
 			return;
 		}
 		$this->addFlashMessage('Added successfully');
-		$this->redirect('list');
-	}
-
-	/**
-	 * action edit
-	 *
-	 * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $authentication
-	 * @ignorevalidation $authentication
-	 * @return void
-	 */
-	public function editAction(\AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $authentication) {
-		$this->view->assign('authentication', $authentication);
-	}
-
-	/**
-	 * action update
-	 *
-	 * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $authentication
-	 * @return void
-	 */
-	public function updateAction(\AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $authentication) {
-		$this->authenticationRepository->update($authentication);
 		$this->redirect('list');
 	}
 

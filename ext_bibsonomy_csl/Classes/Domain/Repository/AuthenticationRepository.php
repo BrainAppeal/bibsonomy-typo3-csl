@@ -109,4 +109,14 @@ class AuthenticationRepository extends Repository{
 		];
 		return $query->matching($query->logicalAnd($conditions))->execute()->count();
 	}
+
+	public function findAllOAuthOfUser( $cruserId ) {
+		$query = $this->createQuery();
+		$query->getQuerySettings()->setRespectStoragePage(false);
+		$_query = $query->matching($query->logicalAnd(
+			$query->equals("cruser_id", $cruserId),
+			$query->equals("enable_o_auth", 1)
+		));
+		return $_query->execute();
+	}
 }
