@@ -29,11 +29,10 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php';
 
-use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
+
 use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthExistException;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
 use Academicpuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
-use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use AcademicPuma\ExtBibsonomyCsl\Lib\Storage\BackendSessionStorage;
 use AcademicPuma\OAuth\OAuthAdapter;
 use TYPO3\CMS\Extbase\Persistence\Generic\Exception\RepositoryException;
@@ -85,8 +84,12 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
 
 			$arr[] = 365 - intval($now->diff($result->getCreateDate())->days);
 		}
+
+		$confArray      = unserialize( $GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl'] );
 		$this->view->assign('dateDiffs', $arr);
 		$this->view->assign('auths', $results);
+		$this->view->assign('hostSystem', $confArray['defaultHostSystemUrl']);
+		$this->view->assign('iconsAvailable', $GLOBALS['TBE_STYLES']['spriteIconApi']['iconsAvailable']);
 	}
 
     public function oauthAction() {
@@ -95,11 +98,6 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
 
 	    /** @var BackendSessionStorage  $sessionStorage */
 	    $sessionStorage = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Lib\\Storage\\BackendSessionStorage');
-
-	    //remove old tokens from session
-	    $sessionStorage->remove('TOKEN_MODE');
-	    $sessionStorage->remove('REQUEST_TOKEN');
-
 
         try {
             $requestToken = $adapter->getRequestToken(); //get Request Token
@@ -172,10 +170,6 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
 		    }
 		    $this->addFlashMessage('The AccessToken for "'.$authentication->getHostUserName().'" on "'.$authentication->getHostAddress().'" has been updated successfully');
 	    }
-
-		$sessionStorage->remove('TOKEN_MODE');
-	    $sessionStorage->remove('REQUEST_TOKEN');
-
 
 	    $this->redirect('list');
     }

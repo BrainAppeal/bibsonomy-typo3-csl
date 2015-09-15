@@ -23,7 +23,6 @@ namespace Academicpuma\ExtBibsonomyCsl\Domain\Repository;
 
 use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthExistException;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
-use TYPO3\CMS\Core\FormProtection\Exception;
 use TYPO3\CMS\Extbase\Persistence\Generic\Exception\RepositoryException;
 use \TYPO3\CMS\Extbase\Persistence\Repository;
 /**

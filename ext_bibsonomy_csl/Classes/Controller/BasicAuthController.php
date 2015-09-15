@@ -94,6 +94,7 @@ class BasicAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionContro
 	 * @return void
 	 */
 	public function createAction(\AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $newAuthentication) {
+		$newAuthentication->setCreateDate(new \DateTime('now'));
 
 		try {
 			$this->authenticationRepository->add($newAuthentication);
