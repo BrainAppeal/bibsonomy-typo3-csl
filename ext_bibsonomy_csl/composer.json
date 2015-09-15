@@ -1,6 +1,5 @@
 {
-    "minimum-stability": "beta",
-    "name": "bibsonomy/ext-bibsonomy-csl",
+    "name": "acamdemicpuma/ext-bibsonomy-csl",
     "description": "TYPO3 extension for PUMA and BibSonomy using CSL",
     "license": "GPLv3",
     "authors": [
@@ -11,6 +10,6 @@
     ],
     "require": {
         "php": ">=5.4",
-        "academicpuma/restclient-php": "1.0.0-beta3"
+        "academicpuma/restclient-php": ">=1.0"
     }
 }
