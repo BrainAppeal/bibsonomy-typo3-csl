@@ -57,7 +57,8 @@ class CslThumbnailRendererViewHelper extends CslDocumentImageViewHelper {
 
 	    $uriBuilder = $this->controllerContext->getUriBuilder();
 	    $uriBuilder->reset();
-	    $large = $uriBuilder->uriFor("preview", $arguments, "Publication", 'extbibsonomycsl', 'publicationlist');
+	    $arguments['preview'] = "LARGE";
+	    $large = $uriBuilder->uriFor("preview", $arguments, "Document", 'extbibsonomycsl', 'publicationlist');
 
 	    $img->addAttribute("onmouseover", "showtrail('".$large."');");
 	    $img->addAttribute("onmouseout","hidetrail();");

@@ -57,7 +57,7 @@ class AuthenticationRepository extends Repository{
 
         if ($this->uniqueExist($authentication)) {
 	        throw new AuthExistException(
-		        'Operation not allowed! You have an user access already saved for "'.$authentication->getHostUserName().'" on "'.$authentication->getHostAddress().'".',
+		        'Operation not allowed! An AccessToken for "'.$authentication->getHostUserName().'" on "'.$authentication->getHostAddress().'" has already been saved.',
 		        20150906,
 		        null,
 		        $authentication->getHostUserName(),
@@ -66,22 +66,27 @@ class AuthenticationRepository extends Repository{
 	        );
         }
 
-        $record = array(
-            'pid' => 0,
-            'host_address' => $authentication->getHostAddress(),
-            'host_user_name' => $authentication->getHostUserName(),
-            'host_api_key' => $authentication->getHostApiKey(),
-            'serialized_access_token' => $authentication->getSerializedAccessToken(),
-            'tstamp' => mktime(),
-            'crdate' => mktime(),
-            'cruser_id' => $GLOBALS["BE_USER"]->user["uid"]
-        );
+	    $record = $this->getTableRecord($authentication);
 
-        if (!$GLOBALS['TYPO3_DB']->exec_INSERTquery('tx_extbibsonomycsl_domain_model_authentication', $record)) {
-	        throw new RepositoryException('could not create data set.');
+	    if (!$GLOBALS['TYPO3_DB']->exec_INSERTquery('tx_extbibsonomycsl_domain_model_authentication', $record)) {
+	        throw new RepositoryException('Could not create.');
         }
 
     }
+
+	/**
+	 *
+	 * @param Authentication $authentication
+	 */
+	public function update($authentication) {
+
+		$record = $this->getTableRecord($authentication);
+
+		if (!$GLOBALS['TYPO3_DB']->exec_UPDATEquery('tx_extbibsonomycsl_domain_model_authentication', 'uid=' . $authentication->getUid(), $record)) {
+			throw new RepositoryException('Could not update.');
+		}
+
+	}
 
 	public function findAllBasicAuthOfUser($cruserId) {
 		$query = $this->createQuery();
@@ -97,7 +102,7 @@ class AuthenticationRepository extends Repository{
 	/**
 	 * @param Authentication $authentication
 	 *
-	 * @return int
+	 * @return bool
 	 */
 	private function uniqueExist(Authentication $authentication) {
 		$query = $this->createQuery();
@@ -107,7 +112,7 @@ class AuthenticationRepository extends Repository{
 		    $query->equals('host_address', $authentication->getHostAddress()),
 		    $query->equals('host_user_name', $authentication->getHostUserName())
 		];
-		return $query->matching($query->logicalAnd($conditions))->execute()->count();
+		return ($query->matching($query->logicalAnd($conditions))->execute()->count() > 0);
 	}
 
 	public function findAllOAuthOfUser( $cruserId ) {
@@ -119,4 +124,45 @@ class AuthenticationRepository extends Repository{
 		));
 		return $_query->execute();
 	}
+
+	/**
+	 * @param $cruserId
+	 * @param $hostUserName
+	 *
+	 * @return \TYPO3\CMS\Extbase\Persistence\QueryResultInterface
+	 */
+	public function findAllOAuthOfThisUser($cruserId, $hostUserName) {
+		$query = $this->createQuery();
+		$query->getQuerySettings()->setRespectStoragePage(false);
+		$_query = $query->matching($query->logicalAnd([
+			$query->equals("cruser_id", $cruserId),
+			$query->equals("host_user_name", $hostUserName),
+			$query->equals("enable_o_auth", 1)
+	    ]));
+		return $_query->execute();
+	}
+
+	/**
+	 * @param Authentication $authentication
+	 *
+	 * @return array
+	 */
+	private function getTableRecord( $authentication ) {
+
+		$record = array(
+			'pid'                     => 0,
+			'host_address'            => $authentication->getHostAddress(),
+			'host_user_name'          => $authentication->getHostUserName(),
+			'host_api_key'            => $authentication->getHostApiKey(),
+			'serialized_access_token' => $authentication->getSerializedAccessToken(),
+			'enable_o_auth'           => intval($authentication->getEnableOAuth()),
+			'create_date'             => $authentication->getCreateDate()->getTimestamp(),
+			'tstamp'                  => mktime(),
+			'crdate'                  => mktime(),
+			'cruser_id'               => $GLOBALS["BE_USER"]->user["uid"]
+		);
+
+		return $record;
+	}
+
 }

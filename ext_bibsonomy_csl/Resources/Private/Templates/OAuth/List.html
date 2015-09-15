@@ -32,7 +32,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
     </div>
 
     <ul style="list-style: none; margin:0; padding:0;">
-        <f:for each="{auths}" as="auth">
+        <f:for each="{auths}" as="auth" key="i">
             <li style="clear: left; padding-bottom: 1.5em;">
                 <div class="icons" style="float:left;width: 3em;">
                     <f:be.buttons.icon uri="{f:uri.action(action:'edit', arguments: '{authentication: auth}')}" icon="actions-document-open" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.basic_auth.edit')}" /><br />
@@ -41,7 +41,22 @@ Otherwise your changes will be overwritten the next time you save the extension 
                 <div class="" style="float: left;">
                     <strong><a href="{auth.hostAddress}">{auth.hostAddress}</a></strong><br />
                     <span>User:</span> <span>{auth.hostUserName}</span><br />
-                    <span>API KEY:</span> <span>{auth.hostApiKey}</span>
+                    <span>Create date:</span> <span><f:format.date format="d.m.Y H:m:s" date="{auth.createDate}" /></span>
+                    <f:if condition="{dateDiffs.0 > 182}">
+                        <f:then>
+                            <span>({dateDiffs.0} days left)</span>
+                        </f:then>
+                        <f:else>
+                            <f:if condition="{dateDiffs.0 > 50}">
+                                <f:then>
+                                    <span style="color: orange">({dateDiffs.0} days left)</span>
+                                </f:then>
+                                <f:else>
+                                    <span style="color: red">({dateDiffs.0} days left)</span>
+                                </f:else>
+                            </f:if>
+                        </f:else>
+                    </f:if>
                 </div>
                 <div style="clear:left"> </div>
             </li>

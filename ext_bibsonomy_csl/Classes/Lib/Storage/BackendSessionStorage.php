@@ -62,7 +62,7 @@ class BackendSessionStorage extends AbstractSessionStorage {
 	public function remove($key, $type = '') {
 		if ($this->has($key, $type)) {
 			$sesDat = $this->read($key, $type);
-			unset($sesDat[$this->getKey($key)]);
+			//unset($sesDat[$this->getKey($key)]);
 			$this->getBeUser()->user['ses_data'] = (!empty($sesDat) ? serialize($sesDat) : '');
 			$GLOBALS['TYPO3_DB']->exec_UPDATEquery($this->getBeUser()->session_table, 'ses_id=' . $GLOBALS['TYPO3_DB']->fullQuoteStr($this->getBeUser()->user['ses_id'], $this->getBeUser()->session_table), array('ses_data' => $this->getBeUser()->user['ses_data']));
 		}

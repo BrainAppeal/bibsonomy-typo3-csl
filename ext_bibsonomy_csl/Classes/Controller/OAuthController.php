@@ -31,10 +31,12 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
 
 use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthExistException;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
 use Academicpuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
 use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use AcademicPuma\ExtBibsonomyCsl\Lib\Storage\BackendSessionStorage;
 use AcademicPuma\OAuth\OAuthAdapter;
+use TYPO3\CMS\Extbase\Persistence\Generic\Exception\RepositoryException;
 use TYPO3\CMS\Fluid\Core\Rendering\RenderingContext;
 use TYPO3\CMS\Fluid\ViewHelpers\TranslateViewHelper;
 
@@ -72,67 +74,35 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
 
 	public function listAction() {
 		$cruserId = $GLOBALS["BE_USER"]->user["uid"];
-		$result = $this->authenticationRepository->findAllOAuthOfUser($cruserId);
+		$results = $this->authenticationRepository->findAllOAuthOfUser($cruserId);
+		$arr = [];
+		$now = new \DateTime('now');
 
 
-		$this->view->assign('auths', $result);
-	}
+		foreach($results as $result) {
+			$date = $result->getCreateDate();
+			$date->setTimezone(new \DateTimeZone(date_default_timezone_get()));
 
-	/**
-	 * action show
-	 *
-	 * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $authentication
-	 * @return void
-	 */
-	public function showAction(\AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $authentication = null) {
-		if (empty($authentication) && $this->request->hasArgument('hostUserName') || $this->request->hasArgument('hostApiKey')) {
-
-		            $hostUserName = $this->request->getArgument('hostUserName');
-		            $hostApiKey = $this->request->getArgument('hostApiKey');
-		            if (empty($hostUserName) || empty($hostApiKey)) {
-		                $this->controllerContext->getFlashMessageQueue()->push($this->createFlashMessage(
-		                    'User Name and API Key must be set.',
-		                    'ERROR',
-		                    FlashMessage::ERROR
-		                ));
-		                return;
-		            }
-		            try {
-		                $authObject = Helper::createAuthenticationObject($hostUserName, $hostApiKey);
-
-		                $this->authenticationRepository->add($authObject);
-		            } catch(\TYPO3\CMS\Extbase\Persistence\Exception\IllegalObjectTypeException $e) {
-		                $this->controllerContext->getFlashMessageQueue()->push($this->createFlashMessage(
-		                    'Not saved.',
-		                    'ERROR',
-		                    FlashMessage::ERROR
-		                ));
-		            }
-		} else if(!empty($authentication)) {
-			$auth = $authentication;
+			$arr[] = 365 - intval($now->diff($result->getCreateDate())->days);
 		}
-			
-		        $userId = $GLOBALS["BE_USER"]->user["uid"];
-		        $auth = $this->authenticationRepository->findByCruserId($userId);
-
-		        if (empty($auth)) {
-		            $auth = Helper::createAuthenticationObject("", "");
-		        }
-
-		        $this->view->assign('auth', $auth);
-		//$this->view->assign('authentication', $authentication);
+		$this->view->assign('dateDiffs', $arr);
+		$this->view->assign('auths', $results);
 	}
 
     public function oauthAction() {
 
-        $adapter = $this->prepareOAuthAdapter();
+	    $adapter = $this->prepareOAuthAdapter();
+
+	    /** @var BackendSessionStorage  $sessionStorage */
+	    $sessionStorage = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Lib\\Storage\\BackendSessionStorage');
+
+	    //remove old tokens from session
+	    $sessionStorage->remove('TOKEN_MODE');
+	    $sessionStorage->remove('REQUEST_TOKEN');
+
 
         try {
             $requestToken = $adapter->getRequestToken(); //get Request Token
-
-	        /** @var BackendSessionStorage  $sessionStorage */
-	        $sessionStorage = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Lib\\Storage\\BackendSessionStorage');
-
 	        $sessionStorage->storeObject($requestToken, 'REQUEST_TOKEN');
 
         } catch(\Exception $e) {
@@ -141,37 +111,72 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
             return;
         }
 
+	    $cruserId = $GLOBALS["BE_USER"]->user["uid"];
+	    if ($this->authenticationRepository->findAllOAuthOfThisUser($cruserId, 'seboettg')->count() > 0) {
+		    $tokenMode = new \stdClass();
+		    $tokenMode->mode = 'update';
+			$sessionStorage->storeObject($tokenMode, 'TOKEN_MODE');
+	    } else {
+		    $tokenMode = new \stdClass();
+		    $tokenMode->mode = 'new';
+		    $sessionStorage->storeObject($tokenMode, 'TOKEN_MODE');
+	    }
+
         $adapter->redirect($requestToken);
 
     }
 
     public function callbackAction() {
 	    $defaultHostSystemUrl = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl'])['defaultHostSystemUrl'];
-
+	    $cruserId = $GLOBALS["BE_USER"]->user["uid"];
 
 	    /** @var BackendSessionStorage  $sessionStorage */
 	    $sessionStorage = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Lib\\Storage\\BackendSessionStorage');
 		$requestToken = $sessionStorage->getObject('REQUEST_TOKEN');
+		$tokenMode = $sessionStorage->getObject('TOKEN_MODE');
 
 	    $adapter = $this->prepareOAuthAdapter();
-
 	    $accessToken = $adapter->getAccessToken($requestToken); //fetch Access Token
 
-	    $newAuthentication = new \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication();
+	    if ($tokenMode->mode === 'new') {
+		    $newAuthentication = new \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication();
 
-		$newAuthentication->setSerializedAccessToken(serialize($accessToken));
-	    $newAuthentication->getEnableOAuth(1);
-	    $newAuthentication->setCreateDate(new \DateTime('now'));
+		    $newAuthentication->setSerializedAccessToken(serialize($accessToken));
+		    $newAuthentication->setEnableOAuth(true);
+		    $now = new \DateTime('now');
+		    $now->setTimezone(new \DateTimeZone(date_default_timezone_get()));
+		    $newAuthentication->setCreateDate($now);
 
-	    $newAuthentication->setHostAddress($defaultHostSystemUrl);
-	    $newAuthentication->setHostUserName(filter_input(INPUT_GET, 'user_id', FILTER_SANITIZE_FULL_SPECIAL_CHARS));
-		$newAuthentication->setPid(0);
-	    try {
-		    $this->authenticationRepository->add( $newAuthentication );
-	    } catch (AuthExistException $e) {
-		    //$this->
+		    $newAuthentication->setHostAddress($defaultHostSystemUrl);
+		    $newAuthentication->setHostUserName(filter_input(INPUT_GET, 'user_id', FILTER_SANITIZE_FULL_SPECIAL_CHARS));
+		    $newAuthentication->setPid(0);
+		    try {
+			    $this->authenticationRepository->add($newAuthentication);
+		    } catch (AuthExistException $e) {
+			    $this->addFlashMessage($e->getMessage(), 'Error', \TYPO3\CMS\Core\Messaging\AbstractMessage::ERROR);
+			    $this->redirect('list');
+		    }
+		    $this->addFlashMessage('Added successfully');
+	    } else {
+		    /** @var Authentication  $authentication */
+		    $authentication = $this->authenticationRepository->findAllOAuthOfThisUser($cruserId, 'seboettg')->getFirst();
+		    $now = new \DateTime('now');
+		    $now->setTimezone(new \DateTimeZone(date_default_timezone_get()));
+		    $authentication->setCreateDate($now);
+		    $authentication->setSerializedAccessToken(serialize($accessToken));
+		    try {
+			    $this->authenticationRepository->update($authentication);
+		    } catch (RepositoryException $e) {
+			    $this->addFlashMessage($e->getMessage(), 'Error', \TYPO3\CMS\Core\Messaging\AbstractMessage::ERROR);
+			    $this->redirect('list');
+		    }
+		    $this->addFlashMessage('The AccessToken for "'.$authentication->getHostUserName().'" on "'.$authentication->getHostAddress().'" has been updated successfully');
 	    }
-	    $this->addFlashMessage('Added successfully');
+
+		$sessionStorage->remove('TOKEN_MODE');
+	    $sessionStorage->remove('REQUEST_TOKEN');
+
+
 	    $this->redirect('list');
     }
 
