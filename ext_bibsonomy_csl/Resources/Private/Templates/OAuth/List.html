@@ -18,12 +18,16 @@ Otherwise your changes will be overwritten the next time you save the extension 
 
 </f:section>
 <f:section name="docheader-buttons">
-    <f:be.buttons.icon uri="{f:uri.action(action:'new')}" icon="actions-page-new" title="Insert a new Basic Auth dataset" />
+    <f:if condition="{auths -> f:count()} < 1">
+        <f:then>
+            <f:be.buttons.icon uri="{f:uri.action(action:'new')}" icon="actions-page-new" title="Insert a new Basic Auth dataset" />
+        </f:then>
+    </f:if>
 </f:section>
 
 <f:section name="breadcrumbs"><span class="typo3-docheader-pagePath">PUMA/BibSonomy CSL > <f:translate key="be.menu.oauth" /></span></f:section>
 
-<f:section name="title">Your OAuth Auths <f:be.buttons.icon uri="{f:uri.action(action:'oauth')}" icon="actions-page-new" title="{f:translate(key: 'be.menu.auth.add'}" /></f:section>
+<f:section name="title"><f:translate key="be.oauth.list.consumers"/> <f:if condition="{auths -> f:count()} < 1"><f:be.buttons.icon uri="{f:uri.action(action:'oauth')}" icon="actions-page-new" title="{f:translate(key: 'be.menu.auth.add')}" /></f:if></f:section>
 <f:section name="main">
 
 
@@ -31,28 +35,31 @@ Otherwise your changes will be overwritten the next time you save the extension 
         <f:flashMessages />
     </div>
 
+    <p><f:translate key="be.oauth.list.consumers.hostSystem"/>: {hostSystem} <f:be.buttons.icon uri="{hostUSystem}/settings?selTab=6#selTab=6" icon="apps-pagetree-page-shortcut-external" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.oauth.list.consumers.linkToHost')}" /></p>
+    <hr />
+
     <ul style="list-style: none; margin:0; padding:0;">
         <f:for each="{auths}" as="auth" key="i">
             <li style="clear: left; padding-bottom: 1.5em;">
                 <div class="icons" style="float:left;width: 3em;">
-                    <f:be.buttons.icon uri="{f:uri.action(action:'edit', arguments: '{authentication: auth}')}" icon="actions-document-open" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.basic_auth.edit')}" /><br />
-                    <f:be.buttons.icon uri="{f:uri.action(action:'delete', arguments: '{authentication: auth}')}" icon="actions-edit-delete" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.basic_auth.remove')}" />
+                    <f:be.buttons.icon uri="{f:uri.action(action:'new', arguments: '{authentication: auth}')}" icon="actions-system-refresh" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.oauth_auth.refresh')}" /><br />
+                    <f:be.buttons.icon uri="{f:uri.action(action:'delete', arguments: '{authentication: auth}')}" icon="actions-edit-delete" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.oauth_auth.remove')}" />
                 </div>
                 <div class="" style="float: left;">
-                    <strong><a href="{auth.hostAddress}">{auth.hostAddress}</a></strong><br />
-                    <span>User:</span> <span>{auth.hostUserName}</span><br />
-                    <span>Create date:</span> <span><f:format.date format="d.m.Y H:m:s" date="{auth.createDate}" /></span>
+                    <strong><f:translate key="be.oauth.list.consumers.host"/>:</strong> <a href="{auth.hostAddress}">{auth.hostAddress}</a><br />
+                    <strong><f:translate key="be.oauth.list.consumers.user"/>:</strong> <span>{auth.hostUserName}</span><br />
+                    <strong><f:translate key="be.oauth.list.consumers.createDate"/>:</strong> <span><f:format.date format="d.m.Y H:m:s" date="{auth.createDate}" /></span>
                     <f:if condition="{dateDiffs.0 > 182}">
                         <f:then>
-                            <span>({dateDiffs.0} days left)</span>
+                            <span>(<f:translate key="be.oauth.list.consumers.validLeft" arguments="{0: dateDiffs.0}" />)</span>
                         </f:then>
                         <f:else>
                             <f:if condition="{dateDiffs.0 > 50}">
                                 <f:then>
-                                    <span style="color: orange">({dateDiffs.0} days left)</span>
+                                    <span style="color: orange">(<f:translate key="be.oauth.list.consumers.validLeft" arguments="{0: dateDiffs.0}" />)</span>
                                 </f:then>
                                 <f:else>
-                                    <span style="color: red">({dateDiffs.0} days left)</span>
+                                    <span style="color: red">(<f:translate key="be.oauth.list.consumers.validLeft" arguments="{0: dateDiffs.0}" />)</span>
                                 </f:else>
                             </f:if>
                         </f:else>
@@ -62,5 +69,4 @@ Otherwise your changes will be overwritten the next time you save the extension 
             </li>
         </f:for>
     </ul>
-
 </f:section>

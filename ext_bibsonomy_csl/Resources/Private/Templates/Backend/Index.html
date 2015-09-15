@@ -43,7 +43,7 @@
                     </li>
                     <li>
                         <f:be.buttons.icon uri="{f:uri.action(controller:'OAuth',action:'list')}" icon="status-user-admin" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.oauth')}" />
-                        <f:translate key="be.menu.oauth" /><br />
+                        <a href="{f:uri.action(controller:'OAuth',action:'list')}"><f:translate key="be.menu.oauth" /></a><br />
                         <div style="padding-left: 21px;"><small><f:translate key="be.menu.oauth.desc" htmlEscape="false"/></small></div>
                     </li>
                 </ul>
