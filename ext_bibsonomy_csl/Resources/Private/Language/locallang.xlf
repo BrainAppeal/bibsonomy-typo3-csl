@@ -379,6 +379,47 @@
                 <source>API access for %0 for host %1 already exist.</source>
             </trans-unit>
 
+            <trans-unit id="be.basic_auth.list">
+                <source>Your API Access (Basic Authentication)</source>
+            </trans-unit>
+            <trans-unit id="be.basic_auth.list.add">
+                <source>Add new API Key access</source>
+            </trans-unit>
+            <trans-unit id="be.basic_auth.remove">
+                <source>Remove this API Key access</source>
+            </trans-unit>
+
+            <trans-unit id="be.oauth.list.consumers">
+                <source>Your OAuth Consumer</source>
+            </trans-unit>
+            <trans-unit id="be.oauth.list.consumers.desc">
+                <source></source>
+            </trans-unit>
+            <trans-unit id="be.oauth.list.consumers.linkToHost">
+                <source>Show OAuth Consumers on the Host System</source>
+            </trans-unit>
+            <trans-unit id="be.oauth.list.consumers.hostSystem">
+                <source>Allowed Host System</source>
+            </trans-unit>
+            <trans-unit id="be.oauth.list.consumers.host">
+                <source>Host</source>
+            </trans-unit>
+            <trans-unit id="be.oauth.list.consumers.user">
+                <source>User</source>
+            </trans-unit>
+            <trans-unit id="be.oauth.list.consumers.createDate">
+                <source>Create date:</source>
+            </trans-unit>
+            <trans-unit id="be.oauth.list.consumers.validLeft">
+                <source>%s days left</source>
+            </trans-unit>
+            <trans-unit id="be.menu.oauth_auth.remove">
+                <source>Remove this OAuth AccessToken</source>
+            </trans-unit>
+            <trans-unit id="be.menu.oauth_auth.remove">
+                <source>Refresh this OAuth AccessToken</source>
+            </trans-unit>
+
             <trans-unit id="be.style.list">
                 <source>Manage your Citation Styles (CSL stylesheets)</source>
             </trans-unit>

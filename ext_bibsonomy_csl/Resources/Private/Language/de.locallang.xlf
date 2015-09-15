@@ -19,13 +19,13 @@
 				<target>Authentication</target>
 			</trans-unit>
             <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.host_address">
-                <target>Host Address (URL)</target>
+                <target>URL des Host-Systems</target>
             </trans-unit>
 			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.host_user_name">
-				<target>Host User Name</target>
+				<target>Ihr Nutzername auf dem Host-System</target>
 			</trans-unit>
 			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.host_api_key">
-				<target>Host Api Key</target>
+				<target>Ihr API-Key auf dem Host-System</target>
 			</trans-unit>
 			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.serialized_access_token">
 				<target>Serialized Access Token</target>
@@ -376,6 +376,47 @@
                 <target>Nutzen Sie dieses Backend-Modul um Ihren API-Zugang zu speichern sowie persönliche CSL-Stylesheets zu speichern und zu verwalten.</target>
             </trans-unit>
 
+            <trans-unit id="be.basic_auth.list">
+                <target>Ihre API Zugänge (API Key – Basic Authentication)</target>
+            </trans-unit>
+            <trans-unit id="be.basic_auth.list.add">
+                <target>Neuen API-Zugang hinzufügen</target>
+            </trans-unit>
+            <trans-unit id="be.basic_auth.remove">
+                <target>Diesen API-Zugang entfernen</target>
+            </trans-unit>
+            
+            <trans-unit id="be.oauth.list.consumers">
+                <target>Ihr OAuth Consumer</target>
+            </trans-unit>
+            <trans-unit id="be.oauth.list.consumers.desc">
+                <target></target>
+            </trans-unit>
+            <trans-unit id="be.oauth.list.consumers.linkToHost">
+                <target>Zeige meine OAuth Consumers auf dem Host System</target>
+            </trans-unit>
+            <trans-unit id="be.oauth.list.consumers.hostSystem">
+                <target>Erlaubtes Host-System</target>
+            </trans-unit>
+            <trans-unit id="be.oauth.list.consumers.host">
+                <target>Host</target>
+            </trans-unit>
+            <trans-unit id="be.oauth.list.consumers.user">
+                <target>Nutzer</target>
+            </trans-unit>
+            <trans-unit id="be.oauth.list.consumers.createDate">
+                <target>Erstellungsdatum</target>
+            </trans-unit>
+            <trans-unit id="be.oauth.list.consumers.validLeft">
+                <target>noch %s Tage gültig</target>
+            </trans-unit>
+            <trans-unit id="be.menu.oauth_auth.remove">
+                <target>Entferne diesen OAuth AccessToken</target>
+            </trans-unit>
+            <trans-unit id="be.menu.oauth_auth.remove">
+                <target>Diesen OAuth AccessToken erneuern</target>
+            </trans-unit>
+            
             <trans-unit id="be.style.list">
                 <target>Verwalten Sie Ihre Citation Styles (CSL Stylesheets)</target>
             </trans-unit>
@@ -383,7 +424,7 @@
                 <target>Ihre CSL-Stile</target>
             </trans-unit>
             <trans-unit id="be.style.list.desc">
-                <target>Mit Citation Styles sind Stile der populären, offenen und XML-basierten Sprache CSL (Citation Style Language) gemeint. Diese Sprache beschreibt Formatierungen von Zitationen und Publikationslisten. Es gibt hunderte von diesen so genannten Stylesheets, welche Sie hier importieren und verwalten können. Die CSL-Technologie ist eine hervorragende Hilfe, um Veröffentlichungen auf Webseiten nach Ihren Wünschen darzustellen. Weiter Informationen unter: </target>
+                <target>Mit Citation Styles sind Stile der populären, offenen und XML-basierten Sprache CSL (Citation Style Language) gemeint. Diese Sprache beschreibt Formatierungen von Zitationen und Publikationslisten. Es gibt hunderte von diesen so genannten Stylesheets, welche Sie hier importieren und verwalten können. Die CSL-Technologie ist eine hervorragende Hilfe, um Veröffentlichungen auf Webseiten nach Ihren Wünschen darzustellen. Weitere Informationen unter: </target>
             </trans-unit>
             <trans-unit id="be.style.list.table.title">
                 <target>Titel</target>
