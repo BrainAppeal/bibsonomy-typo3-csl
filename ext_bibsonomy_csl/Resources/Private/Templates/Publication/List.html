@@ -117,7 +117,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                             </f:else>
                         </f:if>
                         <div class="tx-extbibsonomycsl-bib-links">
-                            <f:if condition="{$linkAbstract}">
+                            <f:if condition="{linkAbstract}">
                                 <f:if condition="{post.resource.bibtexAbstract}">
                                     <span class="tx-extbibsonomycsl-bib-link abstract">[<a rel="abs-{post.resource.intraHash}" href="#"><f:translate key="fe.list.link.abstract" /></a>]</span>
                                 </f:if>
