@@ -107,26 +107,39 @@ class Helper {
 
         $ch = curl_init();
         $header[] = 'Cache-Control: no-transform,public,max-age=86400,s-maxage=259200';
-        
+
         curl_setopt($ch, CURLOPT_URL, $serverListUrl);
         curl_setopt($ch, CURLOPT_VERBOSE, 1);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-        curl_setopt($ch, CURLOPT_HTTPHEADER, $header); 
+        curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
         $responseBody = curl_exec($ch);
-        
+
         curl_close($ch);
 
         $serverList = json_decode($responseBody);
-        
+
         $i = 0;
         $config['items'][$i] = array('BibSonomy', 'http://www.bibsonomy.org/');
-        
+
         foreach($serverList->server as $server) {
             $config['items'][++$i] = array($server->instanceName, $server->instanceUrl);
         }
-        
+
         return $config;
     }
+
+	public function getHosts() {
+		$res = [];
+		$arr = $this->user_getHosts([]);
+		foreach ($arr['items'] as $item) {
+			$host = new \stdClass();
+			$host->key = $item[1];
+			$host->value = $item[0];
+			$res[] = $host;
+		}
+		return $res;
+	}
+
     /**
      * @param array $config
      * @return array

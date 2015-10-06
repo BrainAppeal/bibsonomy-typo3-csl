@@ -19,7 +19,7 @@
 				<target>Authentication</target>
 			</trans-unit>
             <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.host_address">
-                <target>URL des Host-Systems</target>
+                <target>Wählen Sie Ihr Host-System</target>
             </trans-unit>
 			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.host_user_name">
 				<target>Ihr Nutzername auf dem Host-System</target>
@@ -339,7 +339,7 @@
                 <target>Verwalten Sie Ihren PUMA oder BibSonomy API Zugang</target>
             </trans-unit>
             <trans-unit id="be.menu.styles">
-                <target>Ihre CSL Stylesheets</target>
+                <target>CSL Stylesheets verwalten</target>
             </trans-unit>
             <trans-unit id="be.menu.style.add">
                 <target>CSL Stylesheets hinzufügen</target>

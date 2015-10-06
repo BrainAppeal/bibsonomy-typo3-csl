@@ -31,6 +31,7 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
 
 use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthExistException;
 use Academicpuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
+use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use TYPO3\CMS\Fluid\Core\Rendering\RenderingContext;
 use TYPO3\CMS\Fluid\ViewHelpers\TranslateViewHelper;
 
@@ -83,8 +84,10 @@ class BasicAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionContro
 	 * @return void
 	 */
 	public function newAction(\AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $newAuthentication = NULL) {
+		$helper = new Helper();
 
 		$this->view->assign('newAuthentication', $newAuthentication);
+		$this->view->assign('hosts', $helper->getHosts());
 	}
 
 	/**
