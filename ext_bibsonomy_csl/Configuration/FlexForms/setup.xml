@@ -115,6 +115,7 @@
                     <settings.bib_grouping>
                         <TCEforms>
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.grouping.by</label>
+                            <onChange>reload</onChange>
                             <config>
                                 <type>select</type>
                                 <items>
@@ -141,6 +142,7 @@
                     <settings.bib_display_anchors>
                         <TCEforms>
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.anchors</label>
+                            <displayCond>FIELD:settings.bib_grouping:!=:none</displayCond>
                             <config>
                                 <type>check</type>
                             </config>                           	       	
@@ -149,19 +151,19 @@
                     <settings.bib_sorting>
                         <TCEforms>
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.by</label>
-                            <config>
+                            <displayCond>FIELD:settings.bib_grouping:!=:type</displayCond>                            <config>
                                 <type>select</type>
                                 <items>
                                     <numIndex index="0" type="array">
                                         <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.by.year</numIndex>
                                         <numIndex index="1">year</numIndex>
                                     </numIndex>
-                                    <numIndex index="3" type="array">
+                                    <numIndex index="1" type="array">
                                         <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.by.title</numIndex>
                                         <numIndex index="1">title</numIndex>                                            
                                     </numIndex>
                                     
-                                    <numIndex index="4" type="array">
+                                    <numIndex index="2" type="array">
                                         <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.by.author</numIndex>
                                         <numIndex index="1">author</numIndex>                                            
                                     </numIndex>
@@ -172,6 +174,7 @@
                     <settings.bib_sorting_order>
                         <TCEforms>
                             <label>Sorting order</label>
+                            <displayCond>FIELD:settings.bib_grouping:!=:type</displayCond>
                             <config>
                                 <type>select</type>
                                 <items>
@@ -194,6 +197,7 @@
                     <settings.bib_type_order>
                         <TCEforms>
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.type.order</label>
+                            <displayCond>FIELD:settings.bib_grouping:=:type</displayCond>
                             <config>
                                 <type>select</type>
                                 <size>7</size>
@@ -439,16 +443,17 @@
                     <settings.authconfig>
                         <TCEforms>
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.enable.beauth.label</label>
+                            <onChange>reload</onChange>
                             <config>
                                 <type>select</type>
                                 <items>
-                                    <numIndex index="0" type="array">
-                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.enable.beauth.select.custom</numIndex>
-                                        <numIndex index="1">custom</numIndex>
-                                    </numIndex>
                                     <numIndex index="1" type="array">
                                         <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.enable.beauth.select.beauth</numIndex>
                                         <numIndex index="1">beauth</numIndex>
+                                    </numIndex>
+                                    <numIndex index="0" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.enable.beauth.select.custom</numIndex>
+                                        <numIndex index="1">custom</numIndex>
                                     </numIndex>
                                 </items>
                             </config>
@@ -457,6 +462,7 @@
                     <settings.authentication>
                         <TCEforms>
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.beauth.label</label>
+                            <displayCond>FIELD:settings.authconfig:=:beauth</displayCond>
                             <config>
                                 <type>select</type>
                                 <itemsProcFunc>AcademicPuma\ExtBibsonomyCsl\Lib\Helper->user_getAuth</itemsProcFunc>
@@ -469,6 +475,7 @@
                     <settings.bib_server>
                         <TCEforms>
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.host</label>
+                            <displayCond>FIELD:settings.authconfig:=:custom</displayCond>
                             <config>
                                 <type>select</type>
                                 <itemsProcFunc>AcademicPuma\ExtBibsonomyCsl\Lib\Helper->user_getHosts</itemsProcFunc>
@@ -481,6 +488,7 @@
                     <settings.bib_login_name>
                         <TCEforms>
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.username</label>
+                            <displayCond>FIELD:settings.authconfig:=:custom</displayCond>
                             <config>
                                 <type>input</type>
                                 <size>20</size>
@@ -492,6 +500,7 @@
                     <settings.bib_api_key>
                         <TCEforms>
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.apikey</label>
+                            <displayCond>FIELD:settings.authconfig:=:custom</displayCond>
                             <config>
                                 <type>input</type>
                                 <size>32</size>
