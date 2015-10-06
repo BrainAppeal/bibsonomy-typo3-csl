@@ -30,6 +30,7 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
 use AcademicPuma\ExtBibsonomyCsl\Lib\FilterCslFilesDirectoryIterator;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use TYPO3\CMS\Extbase\Persistence\Generic\Exception\RepositoryException;
+use TYPO3\CMS\Extbase\Persistence\QueryInterface;
 use \TYPO3\CMS\Extbase\Persistence\Repository;
 
 use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
@@ -109,7 +110,9 @@ class CitationStylesheetRepository extends Repository {
         $userId = $GLOBALS["BE_USER"]->user["uid"];
         $query = $this->createQuery();
         $query->getQuerySettings()->setRespectStoragePage(false);
-        return $query->matching($query->equals('cruser_id', $userId))->execute();
+        return $query->matching($query->equals('cruser_id', $userId))->setOrderings([
+	        'crdate' => QueryInterface::ORDER_DESCENDING,
+        ])->execute();
 
     }
 

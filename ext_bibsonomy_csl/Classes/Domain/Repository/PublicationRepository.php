@@ -30,6 +30,7 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
 use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AbstractException;
 use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\BadResponseException;
+use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use AcademicPuma\RestClient\Accessor\Accessor;
 use \AcademicPuma\RestClient\Config\Resourcetype;
 use \TYPO3\CMS\Extbase\Persistence\Repository;
@@ -57,15 +58,16 @@ class PublicationRepository extends Repository {
      */
     protected $listHash;
 
-    /**
-     * Fetches publications from Bibsonomy API, depending on the settings of the
-     * front-end plugin.
-     *
-     * @param array $settings
-     * @param Accessor $accessor
-     * @return array
-     * @throws AuthenticationException
-     */
+	/**
+	 * Fetches publications from Bibsonomy API, depending on the settings of the
+	 * front-end plugin.
+	 *
+	 * @param array $settings
+	 * @param Accessor $accessor
+	 *
+	 * @return array
+	 * @throws BadResponseException
+	 */
     public function fetchPosts($settings, $accessor) {
 
         $this->restClient = new RESTClient($accessor);
@@ -87,16 +89,16 @@ class PublicationRepository extends Repository {
         if(!empty($settings['bib_unselect_tags'])) {
             $bTags = explode(" ", trim($settings['bib_unselect_tags']));
             foreach($bTags as $btag) {
-                $tags[] = 'sys:not:'.trim($btag);
+                $tags[] = 'sys:not:'.trim(filter_var($btag, FILTER_SANITIZE_URL));
             }
         }
 
         if (!empty($settings["bib_search"])) {
-            $search = $settings["bib_search"];
+            $search = filter_var($settings["bib_search"], FILTER_SANITIZE_ENCODED);
         }
 
         if (!empty($settings["bib_maxcount"])) {
-            $limit = $settings["bib_maxcount"];
+            $limit = filter_var($settings["bib_maxcount"], FILTER_SANITIZE_NUMBER_INT);
         }
 
         $resourceType = Resourcetype::BIBTEX;
@@ -117,7 +119,10 @@ class PublicationRepository extends Repository {
     }
 
     public function getListHash() {
-        return $this->listHash;
+        if (empty($this->listHash)) {
+	        $this->listHash = Helper::generateListHash($this->restClient->model());
+        }
+	    return $this->listHash;
     }
 
 	/**

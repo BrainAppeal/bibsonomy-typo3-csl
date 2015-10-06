@@ -168,20 +168,28 @@ class BackendController extends DefaultActionController {
             try {
                 $this->citationStylesheetRepository->add($stylesheet);
             } catch(RepositoryException $e) {
-                $this->controllerContext->getFlashMessageQueue()->push($this->createFlashMessage(
+                $this->addFlashMessage(
                     $e->getMessage(),
                     'ERROR',
                     FlashMessage::ERROR
-                ));
+                );
                 return;
             }
-            $this->controllerContext->getFlashMessageQueue()->push(
-                $this->createFlashMessage(
+            $this->addFlashMessage(
                     'New stylesheet "' . $stylesheet->getTitle() . '" has been imported.',
                     'Success',
-                    FlashMessage::OK)
+                    FlashMessage::OK
             );
+
+        } else {
+	        $this->addFlashMessage(
+		        'Missing file name.',
+		        'Error',
+		        FlashMessage::ERROR
+	        );
         }
+
+	    $this->redirect('list');
 
     }
 
