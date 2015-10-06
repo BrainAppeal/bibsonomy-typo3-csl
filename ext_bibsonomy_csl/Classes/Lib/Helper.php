@@ -92,8 +92,7 @@ class Helper {
             while (false !== ($file = readdir($handle))) {
                 if (false !== strpos($file, 'xml')) {
                     $lang = substr($file, 8, 5);
-                    $lang_short = substr($lang, 0, 2);
-                    $config['items'][$i++] = array($lang, $lang_short);
+                    $config['items'][$i++] = array($lang, $lang);
                 }
             }
             closedir($handle);
