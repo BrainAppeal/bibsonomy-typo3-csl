@@ -32,16 +32,18 @@ Otherwise your changes will be overwritten the next time you save the extension 
             <f:if condition="{grouping} != 'none'">
                 <f:if condition="{displayJumpLabels}">
                     <f:then>
+                        <div id="tx-extbibsonomycsl-list-{listHash}">
                         <f:for each="{posts}" as="groups" key="group">
                             <f:if condition="{grouping} == 'type'">
                                 <f:then>
-                                    [<a href="#jmp_{group}"><f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.{group}.short" /></a>]
+                                    [<a href="{url}#jmp_{group}"><f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.{group}.short" /></a>]
                                 </f:then>
                                 <f:else>
-                                    [<a href="#jmp_{group}">{group}</a>]
+                                    [<a href="{url}#jmp_{group}">{group}</a>]
                                 </f:else>
                             </f:if>
                         </f:for>
+                        </div>
                     </f:then>
                 </f:if>
             </f:if>
@@ -76,7 +78,6 @@ Otherwise your changes will be overwritten the next time you save the extension 
                             <f:if condition="{post.documents -> f:count()} > 0">
                                 <f:then>
                                     <div class="tx-extbibsonomycsl-preview-thumb">
-
                                         <bib:CslThumbnailRenderer
                                             post="{post}"
                                             preview="SMALL"
