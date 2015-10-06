@@ -391,7 +391,7 @@ class PublicationController extends DefaultActionController {
         if (!$this->areBibtexTypes($this->userDefinedTypeOrder)) {
             $this->transFormUserDefinedTypeOrderToBibtex();
         }
-        $tvalidTypes = explode(',', $this->settings['bib_type_order']);
+        $tvalidTypes = $this->userDefinedTypeOrder;
         $filteredPublications = [];
         for ($i = 0; $i < count($posts); ++$i) {
 

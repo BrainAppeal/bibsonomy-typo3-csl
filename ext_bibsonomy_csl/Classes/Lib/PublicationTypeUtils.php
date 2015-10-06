@@ -36,22 +36,7 @@ class PublicationTypeUtils {
      * disable constructor
      */
     private function __construct() {}
-    
-    public static $defaultTypeOrder = [
-        Entrytype::BOOK,
-        Entrytype::ARTICLE,
-        Entrytype::INPROCEEDINGS,
-        Entrytype::PHDTHESIS,
-        Entrytype::INCOLLECTION,
-        Entrytype::TECHREPORT,
-        Entrytype::PATENT,
-        Entrytype::STANDARD,
-        Entrytype::BOOKLET,
-        Entrytype::ELECTRONIC,
-        Entrytype::PREPRINT,
-        Entrytype::MISC
-    ];
-    
+
     private static $typeMap = [
         Entrytype::BOOK              => 'Book (Book or Conference Proceedings)',
         Entrytype::ARTICLE           => 'Article (in journal, newspaper, or magazine)',
@@ -67,6 +52,20 @@ class PublicationTypeUtils {
         Entrytype::MISC              => 'Misc'
     ];
 
+	public static $defaultTypeOrder = [
+		Entrytype::BOOK,
+		Entrytype::ARTICLE,
+		Entrytype::INPROCEEDINGS,
+		Entrytype::PHDTHESIS,
+		Entrytype::INCOLLECTION,
+		Entrytype::TECHREPORT,
+		Entrytype::PATENT,
+		Entrytype::STANDARD,
+		Entrytype::BOOKLET,
+		Entrytype::ELECTRONIC,
+		Entrytype::PREPRINT,
+		Entrytype::MISC
+	];
 
     public static $typeMapExtend = [
         Entrytype::BOOK              => [Entrytype::BOOK, Entrytype::PROCEEDINGS, Entrytype::PERIODICAL],
