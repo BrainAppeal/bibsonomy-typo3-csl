@@ -29,6 +29,7 @@ use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
 use Academicpuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
 use AcademicPuma\RestClient\Accessor\BasicAuthAccessor;
 use AcademicPuma\RestClient\Accessor\OAuthAccessor;
+use AcademicPuma\RestClient\Model\Posts;
 use \TYPO3\CMS\Core\Utility\GeneralUtility;
 use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
 use TYPO3\CMS\Extbase\Utility\DebuggerUtility;
@@ -309,4 +310,11 @@ class Helper {
     }
 
 
+	public static function generateListHash(Posts $posts) {
+		$titles = '';
+		foreach ($posts as $post) {
+			$titles .= $post->getResource()->getTitle();
+		}
+		return md5($titles);
+	}
 }

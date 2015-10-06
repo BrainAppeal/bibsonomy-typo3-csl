@@ -208,11 +208,9 @@ class PublicationController extends DefaultActionController {
 
         $accessor = $this->makeAccessor();
 
-
-	    $posts = $this->publicationRepository->fetchPosts( $this->settings, $accessor );
+	    $posts = $this->publicationRepository->fetchPosts($this->settings, $accessor);
 
         $listHash = $this->publicationRepository->getListHash();
-
 
         if($this->settings['bib_grouping'] !== 'none') {
             $posts = $this->prepareGrouping($posts);
