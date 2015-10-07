@@ -27,8 +27,6 @@ namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
 
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php';
 
-use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AbstractException;
-use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\BadResponseException;
 use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use AcademicPuma\RestClient\Accessor\Accessor;
