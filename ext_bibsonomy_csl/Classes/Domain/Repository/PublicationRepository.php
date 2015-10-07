@@ -33,6 +33,7 @@ use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\BadResponseException;
 use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use AcademicPuma\RestClient\Accessor\Accessor;
 use \AcademicPuma\RestClient\Config\Resourcetype;
+use AcademicPuma\RestClient\Model\Posts;
 use \TYPO3\CMS\Extbase\Persistence\Repository;
 use \AcademicPuma\RestClient\RESTClient;
 
@@ -46,6 +47,8 @@ use \AcademicPuma\RestClient\RESTClient;
  * 
  */
 class PublicationRepository extends Repository {
+
+	const POST_COUNT_LIMIT = 250;
 
     /**
      * @var \AcademicPuma\RestClient\RESTClient
@@ -103,7 +106,25 @@ class PublicationRepository extends Repository {
 
         $resourceType = Resourcetype::BIBTEX;
 		try {
-            $this->restClient->getPosts($resourceType, $grouping, $groupingName, $tags, "", $search, "xml", $start, $limit);
+			$resArr = [];
+
+			if ($limit > self::POST_COUNT_LIMIT) {
+				for ($i = 1; ($i * self::POST_COUNT_LIMIT) <= $limit + self::POST_COUNT_LIMIT; ++$i) {
+					$start = ($i - 1) * self::POST_COUNT_LIMIT;
+					$end = $start + self::POST_COUNT_LIMIT;
+					if ($end > $limit) {
+						$end = $limit;
+					}
+					$this->restClient = new RESTClient($accessor);
+					$this->restClient->getPosts($resourceType, $grouping, $groupingName, $tags, "", $search, "xml", $start, $end);
+					$resArr = array_merge($resArr, $this->restClient->model()->toArray());
+				}
+			} else {
+				$this->restClient->getPosts($resourceType, $grouping, $groupingName, $tags, "", $search, "xml", 0, $limit);
+				$resArr = $this->restClient->model()->toArray();
+			}
+			$result = new Posts($resArr);
+
 		} catch (\GuzzleHttp\Exception\BadResponseException $e) {
 			$statusCode = $e->getResponse()->getStatusCode();
 
@@ -115,7 +136,7 @@ class PublicationRepository extends Repository {
 				throw new BadResponseException($e);
 			}
 		}
-	    return $this->restClient->model();
+	    return $result;
     }
 
     public function getListHash() {
