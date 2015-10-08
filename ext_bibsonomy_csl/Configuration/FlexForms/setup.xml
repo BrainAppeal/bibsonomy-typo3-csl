@@ -59,7 +59,7 @@
                     </settings.bib_tags>
                     <settings.bib_unselect_tags>
                         <TCEforms>
-                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.source.tags.unselect</label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.tags.unselect</label>
                             <config>
                                 <type>input</type>
                                 <size>30</size>
@@ -90,17 +90,6 @@
                             </config>
                         </TCEforms>
                     </settings.bib_maxcount>
-                    <settings.bib_custom_api_query>
-                        <TCEforms>
-                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.custom.apiquery</label>
-                            <config>
-                                <type>input</type>
-                                <size>55</size>
-                                <max>255</max>
-                                <default></default>
-                            </config>
-                        </TCEforms>
-                    </settings.bib_custom_api_query>
                 </el>
             </ROOT>
         </bib_general>
@@ -362,7 +351,7 @@
                                         <numIndex index="1">thumbs-links</numIndex>
                                     </numIndex>
                                     <numIndex index="3" type="array">
-                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform-layout-link-doc-links</numIndex> <!-- Only show links to documents -->
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.doc.links</numIndex> <!-- Only show links to documents -->
                                         <numIndex index="1">links</numIndex>
                                     </numIndex>
                                 </items>

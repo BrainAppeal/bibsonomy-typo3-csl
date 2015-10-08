@@ -249,19 +249,19 @@
                 <target>Vorschaubild/Downloadlink der privaten Dokumente Ihrer Publikationen anzeigen</target>
             </trans-unit>
             <trans-unit id="flexform.layout.link.doc.nothing">
-                <target>Kein Vorschaubild/keine Links der Dokumente</target>
+                <target>Kein Vorschaubilder/keine Links zu den Dokumenten</target>
             </trans-unit>
             <trans-unit id="flexform.layout.link.doc.thumbs">
-                <target>Zeige das Vorschaubild aber zeige keinen Link zum Download der privaten Dokumente</target>
+                <target>Zeige Vorschaubild eraber zeige keinen Link zum Download der privaten Dokumente</target>
             </trans-unit>
             <trans-unit id="flexform.layout.link.doc.thumbs.links">
-                <target>Zeige das Vorschaubild und zeige einen Link zum Download der privaten Dokumente</target>
+                <target>Zeige die Vorschaubilder und zeige die Links zum Download der privaten Dokumente</target>
             </trans-unit>
             <trans-unit id="flexform.layout.link.doc.links">
-                <target>Zeige nur die Link zu den Dokumenten</target>
+                <target>Zeige nur die Links zu den Dokumenten</target>
             </trans-unit>
             <trans-unit id="flexform.layout.link.css">
-                <target>Definiere Layout-Modifikationen mit CSS</target>
+                <target>Definieren Sie Layout-Modifikationen mit CSS</target>
             </trans-unit>
             <!-- Details Tab -->
             <trans-unit id="flexform.details.tab">
