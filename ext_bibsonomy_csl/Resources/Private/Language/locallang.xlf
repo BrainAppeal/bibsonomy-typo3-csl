@@ -130,14 +130,14 @@
             <trans-unit id="fe.list.link.endnote">
                 <source>EndNote</source>
             </trans-unit>
-            <trans-unit id="fe.list.link.abstract">
-                <source>Abstract</source>
-            </trans-unit>
             <trans-unit id="fe.list.link.download">
                 <source>Download</source>
             </trans-unit>
             <trans-unit id="fe.list.link.url">
                 <source>URL</source>
+            </trans-unit>
+            <trans-unit id="fe.list.link.doi">
+                <source>DOI</source>
             </trans-unit>
             <trans-unit id="fe.list.link.details">
                 <source>Details</source>
@@ -193,7 +193,7 @@
                 <source>Display jump labels on top of the list (if grouping is selected)</source>
             </trans-unit>
             <trans-unit id="flexform.ordering.sorting.by">
-                <source>Sorting by</source>
+                <source>Sorting by (within groups)</source>
             </trans-unit>
             <trans-unit id="flexform.ordering.sorting.by.year">
                 <source>year</source>
@@ -241,6 +241,9 @@
             </trans-unit>
             <trans-unit id="flexform.layout.link.url">
                 <source>Check this to show a link of the publication URL field</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.link.doi">
+                <source>Check this to show a DOI link of the publication</source>
             </trans-unit>
             <trans-unit id="flexform.layout.link.doc">
                 <source>Show thumbnails/links of private documents of your publications</source>

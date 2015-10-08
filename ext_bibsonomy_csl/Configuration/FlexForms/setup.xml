@@ -333,7 +333,16 @@
                             </config>                           	       	
                         </TCEforms>
                     </settings.bib_link_url>
-                    
+
+                    <settings.bib_link_doi>
+                        <TCEforms>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.doi</label> <!-- Show links to DOI of the publications, when URL available -->
+                            <config>
+                                <type>check</type>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_link_doi>
+
                     <settings.bib_link_doc>
                         <TCEforms>
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.doc</label> <!-- Show thumbnails and links of private documents of your publications, when documents available -->

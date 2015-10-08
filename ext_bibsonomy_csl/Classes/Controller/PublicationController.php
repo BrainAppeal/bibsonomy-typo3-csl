@@ -147,6 +147,7 @@ class PublicationController extends DefaultActionController {
         $this->view->assign('linkBibtex', $this->settings['bib_link_bibtex']);
         $this->view->assign('linkEndnote', $this->settings['bib_link_endnote']);
         $this->view->assign('linkUrl', $this->settings['bib_link_url']);
+	    $this->view->assign('linkDoi', $this->settings['bib_link_doi']);
 
         $this->view->assign('enableDetailsPage', $this->settings['enable_details_page']);
         $this->view->assign('detailsPageUid', $this->settings['details_page']);

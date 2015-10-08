@@ -122,7 +122,7 @@
                 <target>nach oben</target>
             </trans-unit>
             <trans-unit id="fe.list.link.abstract">
-                <target>Zusammenfassung</target>
+                <target>Abstract</target>
             </trans-unit>
             <trans-unit id="fe.list.link.bibtex">
                 <target>BibTeX</target>
@@ -130,14 +130,14 @@
             <trans-unit id="fe.list.link.endnote">
                 <target>EndNote</target>
             </trans-unit>
-            <trans-unit id="fe.list.link.abstract">
-                <target>Abstract</target>
-            </trans-unit>
             <trans-unit id="fe.list.link.download">
                 <target>Download</target>
             </trans-unit>
             <trans-unit id="fe.list.link.url">
                 <target>URL</target>
+            </trans-unit>
+            <trans-unit id="fe.list.link.doi">
+                <target>DOI</target>
             </trans-unit>
             <trans-unit id="fe.list.link.details">
                 <target>Details</target>
@@ -193,7 +193,7 @@
                 <target>Zeige Sprungmarken am Anfang der Liste (Nur wenn eine Gruppierung ausgewählt wurde)</target>
             </trans-unit>
             <trans-unit id="flexform.ordering.sorting.by">
-                <target>Sortieren nach</target>
+                <target>Sortieren nach (innerhalb der Gruppen)</target>
             </trans-unit>
             <trans-unit id="flexform.ordering.sorting.by.year">
                 <target>Jahr</target>
@@ -241,6 +241,9 @@
             </trans-unit>
             <trans-unit id="flexform.layout.link.url">
                 <target>Link der Publikations-URL anzeigen</target>
+            </trans-unit>
+            <trans-unit id="flexform.layout.link.doi">
+                <target>DOI-Link anzeigen</target>
             </trans-unit>
             <trans-unit id="flexform.layout.link.doc">
                 <target>Vorschaubild/Downloadlink der privaten Dokumente Ihrer Publikationen anzeigen</target>
