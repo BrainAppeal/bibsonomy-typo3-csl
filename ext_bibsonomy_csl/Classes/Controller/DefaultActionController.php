@@ -96,7 +96,7 @@ class DefaultActionController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionCo
      */
     public function makeAccessor() {
 
-        $host = 'http://www.bibsonomy.org/'; // default
+        $host = '';
         $apiUser = $apiKey = '';
         $basicAuth = true;
 

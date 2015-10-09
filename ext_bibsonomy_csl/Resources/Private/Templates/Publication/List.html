@@ -63,7 +63,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                             </f:if>
                             <f:if condition="{displayJumpLabels}">
                                 <f:then>
-                                    <small style="font-weight:normal;">[<a href="#tx-extbibsonomycsl-list-{listHash}"><f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:fe.list.link.toTop" /></a>]</small>
+                                    <small style="font-weight:normal;">[<a href="{url}#tx-extbibsonomycsl-list-{listHash}"><f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:fe.list.link.toTop" /></a>]</small>
                                 </f:then>
                             </f:if>
                         </p>
@@ -143,7 +143,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                             </f:if>
                             <f:if  condition="{enableDetailsPage}">
                                 <f:alias map="{userName: post.user.name, intraHash: post.resource.IntraHash}">
-                                    <span class="tx-extbibsonomycsl-bib-link url">[<a href="{f:uri.action(action:'details', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, pluginName: 'publicationdetails', controller: 'Publication', pageUid: detailsPageUid)}"><f:translate key="fe.list.link.details" /></a>]</span>
+                                    <span class="tx-extbibsonomycsl-bib-link url">[<a href="{f:uri.action(action:'details', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Publication')}"><f:translate key="fe.list.link.details" /></a>]</span>
                                 </f:alias>
                             </f:if>
                         </div>

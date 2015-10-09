@@ -16,16 +16,6 @@ if (!defined('TYPO3_MODE')) {
         'Tag Cloud from PUMA/BibSonomy'
 );
 
-\TYPO3\CMS\Extbase\Utility\ExtensionUtility::registerPlugin(
-    'AcademicPuma.'.$_EXTKEY,
-    'PublicationDetails',
-    'Publication Details View (PUMA/BibSonomy)'
-);
-
-\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addLLrefForTCAdescr(
-    'tt_content.pi_flexform.extbibsonomycsl_publicationdetails.details', 'EXT:ext_bibsonomy_csl/Configuration/FlexForms/locallang_csh_flexform_details.xml'
-);
-
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addLLrefForTCAdescr(
         'tt_content.pi_flexform.extbibsonomycsl_publicationlist.list', 'EXT:ext_bibsonomy_csl/Configuration/FlexForms/locallang_csh_flexform.xml'
 );

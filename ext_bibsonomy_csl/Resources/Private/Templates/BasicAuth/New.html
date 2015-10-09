@@ -33,7 +33,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
 
 <f:form action="create" name="newAuthentication" object="{newAuthentication}">
 
-    <f:render partial="Authentication/FormFields" />
+    <f:render partial="Authentication/FormFields" arguments="{hosts: hosts}" />
 
     <f:form.submit value="Create new" />
 </f:form>
