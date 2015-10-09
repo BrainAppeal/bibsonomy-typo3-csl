@@ -1,4 +1,2 @@
 {namespace bib = AcademicPuma\ExtBibsonomyCsl\ViewHelpers}
-<f:if condition="{post.resource.booktitle}">
-    <em><bib:CleanOut value="{post.resource.booktitle}" /></em><bib:CleanOut value=", " />
-</f:if>
+<f:if condition="{post.resource.booktitle}"><em><bib:CleanOut value="{post.resource.booktitle}" /></em></f:if>

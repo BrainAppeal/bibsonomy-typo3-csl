@@ -117,6 +117,9 @@
             <trans-unit id="fe.details.table.editors">
                 <source>Editor(s)</source>
             </trans-unit>
+            <trans-unit id="fe.details.editor">
+                <source>Eds.</source>
+            </trans-unit>
 
             <trans-unit id="fe.list.link.toTop">
                 <source>to top</source>
