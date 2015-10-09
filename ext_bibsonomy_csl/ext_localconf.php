@@ -9,9 +9,6 @@ if (!defined('TYPO3_MODE')) {
 	array(
 		'Publication' => 'list, details',
 		'Document' => 'download, preview',
-	),
-	array(
-		'Publication' => 'list'
 	)
 );
 
