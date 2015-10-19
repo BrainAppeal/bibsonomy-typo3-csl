@@ -78,11 +78,13 @@ class Helper {
 
         return $config;
     }
-    
-    /**
-     * 
-     * @param type $config
-     */
+
+	/**
+	 *
+	 * @param array $config
+	 *
+	 * @return array
+	 */
     public function user_getLocales($config) {
         
         $path = \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/academicpuma/locales';
