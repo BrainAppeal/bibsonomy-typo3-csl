@@ -28,6 +28,7 @@
     font-size: 1.1em;
     line-height: 2em;
     margin-left: 1.5em;
+    text-transform: lowercase;
 }
 
 .tx-extbibsonomycsl-pub-abstract,

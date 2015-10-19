@@ -43,6 +43,8 @@ use TYPO3\CMS\Extbase\Utility\DebuggerUtility;
  */
 class Helper {
 
+	const URL_PATTERN = '#((https?|ftp)://(\S*?\.\S*?))([\s)\[\]{},;"\':<]|\.\s|$)#i';
+
     /**
      * creates list of citation stylesheet items for the flexform in frontend 
      * plugin.
@@ -330,5 +332,22 @@ class Helper {
 			$titles .= $post->getResource()->getTitle();
 		}
 		return md5($titles);
+	}
+
+	/**
+	 * @param $string
+	 *
+	 * @return bool
+	 * @throws \Exception
+	 */
+	public static function isUrl($string){
+
+		$match = preg_match(self::URL_PATTERN, $string);
+
+		if ($match === false) {
+			throw new \Exception('Invalid regular expression');
+		}
+
+		return ($match > 0) ? true : false;
 	}
 }

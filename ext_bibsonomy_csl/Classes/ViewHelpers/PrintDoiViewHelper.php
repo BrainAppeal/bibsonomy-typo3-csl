@@ -44,7 +44,6 @@ class PrintDoiViewHelper extends AbstractViewHelper {
 	 * @param Post $post
 	 *
 	 * @return string
-	 * @internal param string $type
 	 *
 	 */
     public function render(Post $post) {

@@ -29,7 +29,6 @@ use AcademicPuma\ExtBibsonomyCsl\Lib\EntrytypeCSLTypeMap;
 use AcademicPuma\RestClient\Config\Sorting;
 use AcademicPuma\RestClient\Model\Post;
 use AcademicPuma\RestClient\Model\Posts;
-use TYPO3\CMS\Core\Exception;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
@@ -148,6 +147,7 @@ class PublicationController extends DefaultActionController {
         $this->view->assign('linkEndnote', $this->settings['bib_link_endnote']);
         $this->view->assign('linkUrl', $this->settings['bib_link_url']);
 	    $this->view->assign('linkDoi', $this->settings['bib_link_doi']);
+		$this->view->assign('linkMisc', !empty($this->settings['bib_link_misc']));
 
         $this->view->assign('enableDetailsPage', $this->settings['enable_details_page']);
         $this->view->assign('detailsPageUid', $this->settings['details_page']);
