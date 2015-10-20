@@ -25,8 +25,10 @@ namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
  * ************************************************************* */
 
 use AcademicPuma\CiteProc\CiteProc;
+use AcademicPuma\RestClient\Model\Bibtex;
 use AcademicPuma\RestClient\Model\Post;
 use AcademicPuma\RestClient\Renderer\CSLModelRenderer;
+use AcademicPuma\RestClient\Util\Tex\TexDecode;
 use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 use \AcademicPuma\ExtBibsonomyCsl\Lib\JsonUtils;
 
