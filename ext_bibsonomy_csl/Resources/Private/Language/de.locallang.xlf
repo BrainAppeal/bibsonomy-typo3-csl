@@ -91,6 +91,12 @@
             <trans-unit id="entrytype.booklet.short">
                 <target>Heft</target>
             </trans-unit>
+            <trans-unit id="entrytype.presentation">
+                <target>Präsentation</target>
+            </trans-unit>
+            <trans-unit id="entrytype.presentation.short">
+                <target>Präsentation</target>
+            </trans-unit>
             <trans-unit id="entrytype.electronic">
                 <target>Webseite oder andere elektronische Ressource</target>
             </trans-unit>

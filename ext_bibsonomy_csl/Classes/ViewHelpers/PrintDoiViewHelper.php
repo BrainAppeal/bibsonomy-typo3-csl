@@ -48,10 +48,10 @@ class PrintDoiViewHelper extends AbstractViewHelper {
 	 */
     public function render(Post $post) {
 
-	    $doi = $post->getResource()->getMiscField('doi');
 
-	    if (!empty($doi)) {
-		    return '<span class="tx-extbibsonomycsl-bib-link doi">[<a href="http://dx.doi.org/'.$doi.'">DOI</a>]</span>';
+	    if ($post->getResource()->hasMiscField('doi')) {
+		    $doi = $post->getResource()->getMiscField('doi');
+		    return '<span class="tx-extbibsonomycsl-bib-link doi">[<a href="http://dx.doi.org/' . $doi . '">DOI</a>]</span>';
 	    }
 
         return '';

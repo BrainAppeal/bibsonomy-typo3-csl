@@ -91,6 +91,12 @@
             <trans-unit id="entrytype.booklet.short">
                 <source>Pamphlet</source>
             </trans-unit>
+            <trans-unit id="entrytype.presentation">
+                <source>Presentation</source>
+            </trans-unit>
+            <trans-unit id="entrytype.presentation.short">
+                <source>Presentation</source>
+            </trans-unit>
             <trans-unit id="entrytype.electronic">
                 <source>Web Page or Electronic Resource</source>
             </trans-unit>

@@ -47,6 +47,7 @@ class PublicationTypeUtils {
         Entrytype::PATENT            => 'Patent',
         Entrytype::STANDARD          => 'Legislation',
         Entrytype::BOOKLET           => 'Pamphlet',
+        Entrytype::PRESENTATION      => 'Presentation',
         Entrytype::ELECTRONIC        => 'Web page',
         Entrytype::PREPRINT          => 'Manuscript',
         Entrytype::MISC              => 'Misc'
@@ -62,6 +63,7 @@ class PublicationTypeUtils {
 		Entrytype::PATENT,
 		Entrytype::STANDARD,
 		Entrytype::BOOKLET,
+		Entrytype::PRESENTATION,
 		Entrytype::ELECTRONIC,
 		Entrytype::PREPRINT,
 		Entrytype::MISC
@@ -77,6 +79,7 @@ class PublicationTypeUtils {
         Entrytype::PATENT            => [Entrytype::PATENT],
         Entrytype::STANDARD          => [Entrytype::STANDARD],
         Entrytype::BOOKLET           => [Entrytype::BOOKLET],
+        Entrytype::PRESENTATION      => [Entrytype::PRESENTATION],
         Entrytype::ELECTRONIC        => [Entrytype::ELECTRONIC],
         Entrytype::PREPRINT          => [Entrytype::PREPRINT],
         Entrytype::MISC              => [Entrytype::MISC],
@@ -98,6 +101,7 @@ class PublicationTypeUtils {
         Entrytype::PATENT           => Entrytype::PATENT,
         Entrytype::STANDARD         => Entrytype::STANDARD,
         Entrytype::BOOKLET          => Entrytype::BOOKLET,
+        Entrytype::PRESENTATION     => Entrytype::PRESENTATION,
         Entrytype::ELECTRONIC       => Entrytype::ELECTRONIC,
         Entrytype::PREPRINT         => Entrytype::PREPRINT,
         Entrytype::MISC             => Entrytype::MISC,

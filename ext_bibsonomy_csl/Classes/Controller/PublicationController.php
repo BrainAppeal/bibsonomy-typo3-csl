@@ -390,7 +390,7 @@ class PublicationController extends DefaultActionController {
     private function filterPublicationsByType(Posts &$posts) {
 
         if (!$this->areBibtexTypes($this->userDefinedTypeOrder)) {
-            $this->transFormUserDefinedTypeOrderToBibtex();
+            $this->transFormUserDefinedTypeOrderToBibtex(); // necessary for backward compatibility 1.5.x
         }
         $tvalidTypes = $this->userDefinedTypeOrder;
         $filteredPublications = [];
