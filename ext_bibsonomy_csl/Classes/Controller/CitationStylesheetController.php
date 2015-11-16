@@ -26,6 +26,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 use \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
 use \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
+use TYPO3\CMS\Core\Messaging\FlashMessage;
 
 /**
  *
@@ -77,7 +78,7 @@ class CitationStylesheetController extends DefaultActionController {
 
     /**
      *
-     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet
+     * @param CitationStylesheet $stylesheet
      */
     public function newAction(CitationStylesheet $stylesheet = null) {
 
@@ -86,14 +87,14 @@ class CitationStylesheetController extends DefaultActionController {
 
     /**
      *
-     * @param Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet|CitationStylesheet $stylesheet
+     * @param CitationStylesheet $stylesheet
      *
      * @throws \TYPO3\CMS\Extbase\Mvc\Exception\UnsupportedRequestTypeException
      */
     public function createAction(CitationStylesheet $stylesheet) {
 
         $this->citationStylesheetRepository->add($stylesheet);
-        $this->flashMessages->add('Stylesheet added.');
+        $this->createFlashMessage('Success', 'Stylesheet added.', FlashMessage::INFO);
         $this->redirect('list');
     }
 

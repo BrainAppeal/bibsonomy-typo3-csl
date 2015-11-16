@@ -30,15 +30,17 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php';
 
 use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthExistException;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
 use Academicpuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
 use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
+use TYPO3\CMS\Core\FormProtection\Exception;
 use TYPO3\CMS\Fluid\Core\Rendering\RenderingContext;
 use TYPO3\CMS\Fluid\ViewHelpers\TranslateViewHelper;
 
 /**
  * AuthenticationController
  */
-class BasicAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController {
+class BasicAuthController extends DefaultActionController {
     /**
      * authenticationRepository
      *
@@ -79,11 +81,11 @@ class BasicAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionContro
 	/**
 	 * action new
 	 *
-	 * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $newAuthentication
+	 * @param Authentication $newAuthentication
 	 * @ignorevalidation $newAuthentication
 	 * @return void
 	 */
-	public function newAction(\AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $newAuthentication = NULL) {
+	public function newAction(Authentication $newAuthentication = NULL) {
 		$helper = new Helper();
 
 		$this->view->assign('newAuthentication', $newAuthentication);
@@ -93,10 +95,10 @@ class BasicAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionContro
 	/**
 	 * action create
 	 *
-	 * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $newAuthentication
+	 * @param Authentication $newAuthentication
 	 * @return void
 	 */
-	public function createAction(\AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $newAuthentication) {
+	public function createAction(Authentication $newAuthentication) {
 		$newAuthentication->setCreateDate(new \DateTime('now'));
 
 		try {
@@ -121,13 +123,26 @@ class BasicAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionContro
 		$this->redirect('list');
 	}
 
+    public function editAction(Authentication $authentication) {
+        $helper = new Helper();
+        $hosts = $helper->getHosts();
+        $this->view->assign('authentication', $authentication);
+        $this->view->assign('hosts', $hosts);
+    }
+
+    public function updateAction(Authentication $authentication) {
+
+        $this->authenticationRepository->update($authentication);
+        $this->redirect('list');
+    }
+
 	/**
 	 * action delete
 	 *
-	 * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $authentication
+	 * @param Authentication $authentication
 	 * @return void
 	 */
-	public function deleteAction(\AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $authentication) {
+	public function deleteAction(Authentication $authentication) {
 		$this->authenticationRepository->remove($authentication);
 		$this->redirect('list');
 	}

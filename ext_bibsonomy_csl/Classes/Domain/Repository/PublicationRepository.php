@@ -29,7 +29,9 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
 
 use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\BadResponseException;
 use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
+use AcademicPuma\ExtBibsonomyCsl\Log\Logger;
 use AcademicPuma\RestClient\Accessor\Accessor;
+use AcademicPuma\RestClient\Accessor\BasicAuthAccessor;
 use \AcademicPuma\RestClient\Config\Resourcetype;
 use AcademicPuma\RestClient\Model\Posts;
 use \TYPO3\CMS\Extbase\Persistence\Repository;
@@ -59,20 +61,26 @@ class PublicationRepository extends Repository {
      */
     protected $listHash;
 
-	/**
-	 * Fetches publications from Bibsonomy API, depending on the settings of the
-	 * front-end plugin.
-	 *
-	 * @param array $settings
-	 * @param Accessor $accessor
-	 *
-	 * @return array
-	 * @throws BadResponseException
-	 */
+    /**
+     * Fetches publications from Bibsonomy API, depending on the settings of the
+     * front-end plugin.
+     *
+     * @param array $settings
+     * @param Accessor $accessor
+     *
+     * @return array
+     * @throws BadResponseException
+     * @throws \Exception
+     */
     public function fetchPosts($settings, $accessor) {
 
-        $this->restClient = new RESTClient($accessor);
+        $confArray = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl']);
+        $debug = $confArray['enableDebugLog'];
 
+        /** @var \TYPO3\CMS\Core\Log\Logger $logger */
+        $logger = Logger::getLogger(__CLASS__);
+
+        $this->restClient = new RESTClient($accessor);
         $grouping = $groupingName = $search = "";
         $tags = [];
         $start = $limit = 0;
@@ -121,19 +129,36 @@ class PublicationRepository extends Repository {
 				$this->restClient->getPosts($resourceType, $grouping, $groupingName, $tags, "", $search, "xml", 0, $limit);
 				$resArr = $this->restClient->model()->toArray();
 			}
+
+            if ($debug) {
+                $logger->debug('Fetching posts from. '.$this->restClient->getQuery()->getUrl(). ' with settings ', $settings);
+                $logger->debug('Accessor: ', ['baseUrl' => $accessor->getClient()->getBaseUrl()]);
+            }
+
 			$result = new Posts($resArr);
 
 		} catch (\GuzzleHttp\Exception\BadResponseException $e) {
-			$statusCode = $e->getResponse()->getStatusCode();
+            $logger->error('Exception while fetching posts from '. $this->restClient->getQuery()->getUrl());
+            $logger->error('Error '. $e->getMessage());
+            $logger->error('Error', $e->getTrace());
+
+            $statusCode = $e->getResponse()->getStatusCode();
 
 			if ($statusCode == 401) {
 				throw new BadResponseException('User credentials not valid. '.$e->getMessage(), $e->getCode(), $e);
 			} else if ($statusCode == 404) {
 				throw new BadResponseException('Resource not found. '.$e->getMessage(), $e->getCode(), $e);
 			} else {
-				throw new BadResponseException($e);
+				throw $e;
 			}
-		}
+		} catch (\Exception $e) {
+            $logger->error('Exception while fetching posts from '. $this->restClient->getQuery()->getUrl());
+            $logger->error('Error '. $e->getMessage());
+            $logger->error('Error', $e->getTrace());
+
+            throw $e;
+        }
+
 	    return $result;
     }
 

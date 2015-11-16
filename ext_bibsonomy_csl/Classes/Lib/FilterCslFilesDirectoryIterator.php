@@ -21,6 +21,7 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\Lib;
 
+use AcademicPuma\RestClient\Exceptions\FileNotFoundException;
 
 /**
  * Short description
@@ -41,6 +42,8 @@ class FilterCslFilesDirectoryIterator extends \FilterIterator {
      *
      * @param string $path , prefix with '-R ' for recursive, postfix with /[wildcards] for matching
      * @param int $flags
+     *
+     * @throws FileNotFoundException
      */
     public function  __construct($path, $flags = 0) {
 
@@ -50,7 +53,9 @@ class FilterCslFilesDirectoryIterator extends \FilterIterator {
             $path = $pathParts[1];
             $file = $pathParts[2];
         }
-
+        if (!file_exists($path)) {
+            throw new FileNotFoundException($path);
+        }
         if (!empty($file)) {
             if (preg_match('~/?([^/]*\*[^/]*)$~', $file, $matches)) { // matched wildcards in filename
                 $this->regex = '~^' . str_replace('*', '.*', str_replace('.', '\.', $matches[1])) . '$~'; // convert wildcards to regex

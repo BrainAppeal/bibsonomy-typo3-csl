@@ -35,6 +35,7 @@ use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
 use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AbstractException;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 
 /**
  * Abstract Action Controller to handle errors/exceptions by using custom view
@@ -44,14 +45,14 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * 
  */
-class DefaultActionController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController {
+class DefaultActionController extends ActionController {
 
     /**
      * Custom error view
      * 
-     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AbstractException $e
+     * @param \Exception $e
      */
-    protected function handleError(AbstractException $e) {
+    protected function handleError(\Exception $e) {
 
         $controllerContext = $this->buildControllerContext();
         $controllerContext->getRequest()->setControllerName('Default');
@@ -68,7 +69,7 @@ class DefaultActionController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionCo
     protected function callActionMethod() {
         try {
             parent::callActionMethod();
-        } catch (AbstractException $e) {
+        } catch (\Exception $e) {
             $this->handleError($e);
         }
     }
@@ -81,13 +82,15 @@ class DefaultActionController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionCo
      * @return FlashMessage
      */
     protected function createFlashMessage($messageContent, $messageHeader = 'Oops! Something gone wrong...', $messageType = FlashMessage::WARNING) {
-        return GeneralUtility::makeInstance(
+         $flashMessage = GeneralUtility::makeInstance(
             'TYPO3\\CMS\\Core\\Messaging\\FlashMessage',
             $messageContent,
             $messageHeader, // the header is optional
             $messageType, // the severity is optional as well and defaults to \TYPO3\CMS\Core\Messaging\FlashMessage::OK
             TRUE // optional, whether the message should be stored in the session or only in the \TYPO3\CMS\Core\Messaging\FlashMessageQueue object (default is FALSE)
         );
+
+        $this->controllerContext->getFlashMessageQueue()->push($flashMessage);
     }
 
     /**

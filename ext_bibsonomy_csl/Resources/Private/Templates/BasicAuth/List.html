@@ -35,6 +35,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
         <f:for each="{auths}" as="auth">
             <li style="clear: left; padding-bottom: 1.5em;">
                 <div class="icons" style="float:left;width: 3em;">
+                    <f:be.buttons.icon uri="{f:uri.action(action:'edit', arguments: '{authentication: auth}')}" icon="actions-document-open" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.basic_auth.remove')}" />
                     <f:be.buttons.icon uri="{f:uri.action(action:'delete', arguments: '{authentication: auth}')}" icon="actions-edit-delete" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.basic_auth.remove')}" />
                 </div>
                 <div class="" style="float: left;">

@@ -64,8 +64,11 @@ class ext_update {
         //$classCacheManager->reBuild();
 
         $extensionSitePath = ExtensionManagementUtility::extPath(self::EXTKEY);
-        $content .= '<p>Importing static table data...</p>';
-        $this->importStaticSqlFile($extensionSitePath);
+
+	    $this->processDatabaseUpdates(self::EXTKEY);
+		$content .= '<p>Processing database updates</p>';
+        //$content .= '<p>Importing static table data...</p>';
+        //$this->importStaticSqlFile($extensionSitePath);
         
         return $content;
     }
@@ -91,12 +94,13 @@ class ext_update {
         }
         */
 
-        $extTablesSqlFile = $extensionSitePath . 'ext_tables_update-1.5.1.sql';
+        $extTablesSqlFile = $extensionSitePath . 'ext_tables_update-2.0.0-beta.sql';
         $extTablesSqlContent = '';
         if (file_exists($extTablesSqlFile)) {
             $extTablesSqlContent .= GeneralUtility::getUrl($extTablesSqlFile);
         }
-        if ($extTablesSqlContent !== '') {
+        if (!empty($extTablesSqlContent)) {
+	        $this->installTool->
             $this->installTool->updateDbWithExtTablesSql($extTablesSqlContent);
         }
     }

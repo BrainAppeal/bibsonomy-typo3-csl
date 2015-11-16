@@ -28,6 +28,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/autoload.php';
 
 use AcademicPuma\ExtBibsonomyCsl\Lib\FilterCslFilesDirectoryIterator;
+use AcademicPuma\ExtBibSonomyCsl\Log\Logger;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use TYPO3\CMS\Extbase\Persistence\Generic\Exception\RepositoryException;
 use TYPO3\CMS\Extbase\Persistence\QueryInterface;
@@ -116,6 +117,11 @@ class CitationStylesheetRepository extends Repository {
 
     }
 
+    /**
+     * @param $qry
+     *
+     * @return array
+     */
     public function findAllStylesJsonByQuery($qry) {
         $stylesPath = ExtensionManagementUtility::extPath('ext_bibsonomy_csl').'vendor/academicpuma/styles/';
 
@@ -125,14 +131,19 @@ class CitationStylesheetRepository extends Repository {
         }
 
         $list = [];
-        foreach (new FilterCslFilesDirectoryIterator($filePattern) as $style) {
-            $doc = new \DOMDocument();
-            $doc->loadXML(file_get_contents($style->getPathname()));
-            $item = new \stdClass();
-            $item->id = $doc->getElementsByTagName('id')->item(0)->nodeValue;
-            $item->title = $doc->getElementsByTagName('title')->item(0)->nodeValue;
-            $item->path = $style->getPathname();
-            $list[] = $item;
+        try {
+            foreach (new FilterCslFilesDirectoryIterator($filePattern) as $style) {
+                $doc = new \DOMDocument();
+                $doc->loadXML(file_get_contents($style->getPathname()));
+                $item = new \stdClass();
+                $item->id = $doc->getElementsByTagName('id')->item(0)->nodeValue;
+                $item->title = $doc->getElementsByTagName('title')->item(0)->nodeValue;
+                $item->path = $style->getPathname();
+                $list[] = $item;
+            }
+        } catch(\Exception $e) {
+            $logger = Logger::getLogger(__CLASS__);
+            $logger->error('Error '.$e->getMessage(), $e->getTrace());
         }
 
         return $list;

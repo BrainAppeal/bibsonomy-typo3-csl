@@ -140,7 +140,14 @@
                     <settings.bib_sorting>
                         <TCEforms>
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.by</label>
-                            <displayCond>FIELD:settings.bib_grouping:!=:type</displayCond>                            <config>
+                            <!-- <displayCond>FIELD:settings.bib_grouping:!=:type</displayCond> -->
+                            <displayCond>
+                                <AND>
+                                    <numIndex index="0">FIELD:bib_grouping:!=:year_asc</numIndex>
+                                    <numIndex index="1">FIELD:bib_grouping:!=:year_desc</numIndex>
+                                </AND>
+                            </displayCond>
+                            <config>
                                 <type>select</type>
                                 <items>
                                     <numIndex index="0" type="array">
@@ -163,7 +170,12 @@
                     <settings.bib_sorting_order>
                         <TCEforms>
                             <label>Sorting order</label>
-                            <displayCond>FIELD:settings.bib_grouping:!=:type</displayCond>
+                            <displayCond>
+                                <AND>
+                                    <numIndex index="0">FIELD:bib_grouping:!=:year_asc</numIndex>
+                                    <numIndex index="1">FIELD:bib_grouping:!=:year_desc</numIndex>
+                                </AND>
+                            </displayCond>
                             <config>
                                 <type>select</type>
                                 <items>
@@ -446,13 +458,13 @@
                             <config>
                                 <type>select</type>
                                 <items>
-                                    <numIndex index="1" type="array">
-                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.enable.beauth.select.beauth</numIndex>
-                                        <numIndex index="1">beauth</numIndex>
-                                    </numIndex>
                                     <numIndex index="0" type="array">
                                         <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.enable.beauth.select.custom</numIndex>
                                         <numIndex index="1">custom</numIndex>
+                                    </numIndex>
+                                    <numIndex index="1" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.enable.beauth.select.beauth</numIndex>
+                                        <numIndex index="1">beauth</numIndex>
                                     </numIndex>
                                 </items>
                             </config>

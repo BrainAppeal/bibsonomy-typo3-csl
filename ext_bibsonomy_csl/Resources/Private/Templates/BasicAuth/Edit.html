@@ -31,7 +31,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
 <f:render partial="FormErrors" arguments="{object:Authentication}" />
 
 <f:form action="update" name="authentication" object="{authentication}" >
-<f:render partial="Authentication/FormFields" arguments="{authentication:authentication}" />
+<f:render partial="Authentication/FormFields" arguments="{authentication:authentication, hosts:hosts}" />
 	<f:form.submit value="Save" />
 </f:form>
 </f:section>

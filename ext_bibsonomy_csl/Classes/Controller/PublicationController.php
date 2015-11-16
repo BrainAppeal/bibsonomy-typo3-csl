@@ -25,6 +25,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
+use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository;
 use AcademicPuma\ExtBibsonomyCsl\Lib\EntrytypeCSLTypeMap;
 use AcademicPuma\RestClient\Config\Sorting;
 use AcademicPuma\RestClient\Model\Post;
@@ -57,7 +58,7 @@ class PublicationController extends DefaultActionController {
     /**
      * publicationRepository
      *
-     * @var \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository
+     * @var PublicationRepository
      */
     protected $publicationRepository;
 
@@ -77,10 +78,10 @@ class PublicationController extends DefaultActionController {
     /**
      * injectPublicationRepository
      *
-     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository $publicationRepository
+     * @param PublicationRepository $publicationRepository
      * @return void
      */
-    public function injectPublicationRepository(\AcademicPuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository $publicationRepository) {
+    public function injectPublicationRepository(PublicationRepository $publicationRepository) {
 
         $this->publicationRepository = $publicationRepository;
     }
@@ -91,7 +92,7 @@ class PublicationController extends DefaultActionController {
     public function initializeAction() {
         if ($this->publicationRepository == null) {
             /** 
-             * @var \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository
+             * @var PublicationRepository
              */
             $this->publicationRepository = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\PublicationRepository');
             
@@ -209,7 +210,7 @@ class PublicationController extends DefaultActionController {
 
         $accessor = $this->makeAccessor();
 
-	    $posts = $this->publicationRepository->fetchPosts($this->settings, $accessor);
+        $posts = $this->publicationRepository->fetchPosts($this->settings, $accessor);
 
         $listHash = $this->publicationRepository->getListHash();
 

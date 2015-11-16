@@ -24,6 +24,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
  *  This copyright notice MUST APPEAR in all copies of the script!
  ************************************************************** */
 
+use AcademicPuma\ExtBibsonomyCsl\Log\Logger;
 use AcademicPuma\RestClient\Exceptions\FileNotFoundException;
 use AcademicPuma\RestClient\Renderer\XMLModelUnserializer;
 use TYPO3\CMS\Core\Messaging\FlashMessage;
@@ -45,16 +46,6 @@ use TYPO3\CMS\Extbase\Persistence\Generic\Exception\RepositoryException;
 class BackendController extends DefaultActionController {
 
     protected $pageId;
-
-    /**
-     * json formatted data for rendering an example
-     */
-
-    public static $examplePubs = array(
-        '{"DOI":"","ISBN":"","URL":"","abstract":"","author":[{"family":"Heisenberg","given":"Werner"}],"citation-label":"heisenberg1985quantentheoretische","container-title":"Original Scientific Papers Wissenschaftliche Originalarbeiten","documents":[],"edition":"","editor":[],"event-place":"","id":"f61f868916df2dedc6444af6bc65433eseboettg","issue":"","issued":{"date-parts":[["1985"]],"literal":"1985"},"note":"","number":"","number-of-pages":"382--396","page":"382--396","page-first":"382--396","publisher":"Springer","publisher-place":"","title":"Über quantentheoretische Umdeutung kinematischer und mechanischer Beziehungen","type":"chapter","volume":""}',
-        '{"DOI":"","ISBN":"","URL":"","abstract":"","author":[{"family":"Habermas","given":"Jürgen"},{"family":"Luhmann","given":"Niklas"}],"citation-label":"habermas1971theorie","container-title":"","documents":[],"edition":"","editor":[],"event-place":"","id":"e57618e9ec4529a20cf77e932698b02bseboettg","issue":"","issued":{"date-parts":[["1971"]],"literal":"1971"},"note":"","number":"","page":"","publisher":"Suhrkamp","publisher-place":"","title":"Theorie der Gesellschaft oder Sozialtechnologie","type":"book","volume":"1"}',
-        '{"DOI":"","ISBN":"","URL":"","abstract":"","author":[{"family":"Page","given":"Lawrence"},{"family":"Brin","given":"Sergey"},{"family":"Motwani","given":"Rajeev"},{"family":"Winograd","given":"Terry"}],"citation-label":"page1999pagerank","container-title":"","documents":[],"edition":"","editor":[],"event-place":"","id":"4ea699c23cf83d0ddfe6832c93745f46seboettg","issue":"","issued":{"date-parts":[["1999"]],"literal":"1999"},"note":"","number":"","page":"","publisher":"Stanford InfoLab","publisher-place":"","title":"The PageRank citation ranking: Bringing order to the web.","type":"article-journal","volume":""}'
-    );
 
     /**
      * Repository for Citation Stylesheets
@@ -99,6 +90,10 @@ class BackendController extends DefaultActionController {
         $result = $this->citationStylesheetRepository->findAllOfBEUser();
         $this->view->assign('styles', $result);
         $path = ExtensionManagementUtility::extPath('ext_bibsonomy_csl')."/Resources/Private/Posts/einstein.xml";
+        if (!file_exists($path)) {
+            $logger = Logger::getLogger(__CLASS__);
+            $logger->error('File does not exist '.$path);
+        }
         $post = file_get_contents($path);
         $modelUnserializer = new XMLModelUnserializer($post);
         $post = $modelUnserializer->convertToModel();
@@ -127,20 +122,16 @@ class BackendController extends DefaultActionController {
                     ));
                     return;
                 }
-                $this->controllerContext->getFlashMessageQueue()->push(
-                    $this->createFlashMessage(
+                $this->createFlashMessage(
                         'New stylesheet "' . $stylesheet->getTitle() . '" has been saved.',
                         'Success',
-                        FlashMessage::OK)
-                );
+                        FlashMessage::OK);
             } catch (\Exception $e) {
                 $exceptionDescription = 'Exception in '.$e->getFile(). ' on line '.$e->getLine();
-                $this->controllerContext->getFlashMessageQueue()->push(
-                    $this->createFlashMessage(
+                $this->createFlashMessage(
                         $e->getMessage()."<br />$exceptionDescription",
                         'Error',
-                        FlashMessage::ERROR)
-                );
+                        FlashMessage::ERROR);
             }
         }
     }
@@ -222,7 +213,7 @@ class BackendController extends DefaultActionController {
     public function deleteAction(CitationStylesheet $stylesheet) {
 
         $this->citationStylesheetRepository->remove($stylesheet);
-        $this->controllerContext->getFlashMessageQueue()->push('The stylesheet "' . $stylesheet->getTitle() . '" has been removed.');
+        $this->createFlashMessage('The stylesheet "' . $stylesheet->getTitle() . '" has been removed.', 'Stylesheet deleted', FlashMessage::OK);
         $this->redirect('list');
     }
 
@@ -241,8 +232,7 @@ class BackendController extends DefaultActionController {
 
                 GeneralUtility::upload_copy_move($file['tmp_name'], $fileName);
             } else {
-                $this->controllerContext->getFlashMessageQueue()
-                                        ->push($this->createFlashMessage('Upload has failed.', 'ERROR', FlashMessage::ERROR));
+                $this->createFlashMessage('Upload has failed.', 'ERROR', FlashMessage::ERROR);
 
                 return;
             }
@@ -253,17 +243,12 @@ class BackendController extends DefaultActionController {
             try {
                 $this->citationStylesheetRepository->add($stylesheet);
             } catch(RepositoryException $e) {
-                $this->controllerContext->getFlashMessageQueue()->push($this->createFlashMessage(
-                    $e->getMessage(),
-                    'ERROR',
-                    FlashMessage::ERROR
-                ));
+
+                $this->createFlashMessage($e->getMessage(), 'ERROR', FlashMessage::ERROR);
                 return;
             }
+            $this->createFlashMessage('New stylesheet "' . $stylesheet->getTitle() . '" has been added.', 'Success', FlashMessage::OK);
 
-            $this->controllerContext->getFlashMessageQueue()
-                                    ->push($this->createFlashMessage('New stylesheet "' . $stylesheet->getTitle() . '" has been added.', 'Success', FlashMessage::OK));
-            //$this->view->assign("stylesheet", $stylesheet);
         }
     }
 
