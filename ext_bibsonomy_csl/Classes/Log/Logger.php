@@ -18,7 +18,7 @@ class Logger {
     /**
      * @var array<\TYPO3\CMS\Core\Log\Logger> $logger
      */
-    private static $logger;
+    private static $logger = [];
 
     /**
      * @param $className
@@ -30,7 +30,7 @@ class Logger {
         if (!isset(self::$logger[$className]) || empty(self::$logger[$className])) {
             self::$logger[$className] = GeneralUtility::makeInstance('TYPO3\CMS\Core\Log\LogManager')->getLogger($className);
             $writer = new ExtBibSonomyCslFileWriter();
-            self::$logger->addWriter(LogLevel::DEBUG, $writer);
+            self::$logger[$className]->addWriter(LogLevel::DEBUG, $writer);
         }
 
         return self::$logger[$className];
