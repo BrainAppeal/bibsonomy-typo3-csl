@@ -222,6 +222,9 @@
             <trans-unit id="flexform.ordering.type.order">
                 <target>Wählen und ordnen Sie hier die Publikationstypen, wenn Sie "Gruppieren nach Publikationstyp" ausgewählt haben. Lassen Sie die Einstellungen leer, um alle Dokumententypen und die Standardordnung zu verwenden. Mehr Informationen unter: </target>
             </trans-unit>
+            <trans-unit id="flexform.ordering.filter.year">
+                <target>Nur Publikationen des folgenden Jahres anzeigen</target>
+            </trans-unit>
 
             <!-- Layout Tab -->
             <trans-unit id="flexform.layout.tab">

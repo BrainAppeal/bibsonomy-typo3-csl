@@ -222,6 +222,9 @@
             <trans-unit id="flexform.ordering.type.order">
                 <source>Choose and order document types here if you have selected sorting by document type. Keep it empty to select all types and use the default order</source>
             </trans-unit>
+            <trans-unit id="flexform.ordering.filter.year">
+                <source>Show only Publications of following year</source>
+            </trans-unit>
 
             <!-- Layout Tab -->
             <trans-unit id="flexform.layout.tab">

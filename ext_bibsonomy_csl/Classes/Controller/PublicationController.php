@@ -27,6 +27,8 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository;
 use AcademicPuma\ExtBibsonomyCsl\Lib\EntrytypeCSLTypeMap;
+use AcademicPuma\ExtBibsonomyCsl\Lib\PostYearComparatorAndFilter;
+use AcademicPuma\ExtBibsonomyCsl\Lib\PublicationFilter;
 use AcademicPuma\RestClient\Config\Sorting;
 use AcademicPuma\RestClient\Model\Post;
 use AcademicPuma\RestClient\Model\Posts;
@@ -214,6 +216,17 @@ class PublicationController extends DefaultActionController {
 
         $listHash = $this->publicationRepository->getListHash();
 
+        if (!empty($this->settings['bib_year_filter'])) {
+
+            $filter = new PostYearComparatorAndFilter(
+                $this->settings['bib_sorting'],
+                Sorting::ORDER_ASC,
+                $this->userDefinedTypeOrder,
+                $this->settings['bib_year_filter']);
+
+            PublicationFilter::filterPublicationsByYear($posts, $filter);
+        }
+
         if($this->settings['bib_grouping'] !== 'none') {
             $posts = $this->prepareGrouping($posts);
         } else {
@@ -291,15 +304,6 @@ class PublicationController extends DefaultActionController {
         die;
     }
 
-    private function transFormUserDefinedTypeOrderToBibtex() {
-
-        $newUserDefinedTypeOrder = [];
-        $map = new EntrytypeCSLTypeMap();
-        foreach ($this->userDefinedTypeOrder as $cslType) {
-            $newUserDefinedTypeOrder[] = $map->getEntrytype($cslType);
-        }
-        $this->userDefinedTypeOrder = $newUserDefinedTypeOrder;
-    }
 
     /**
      * prepares type order and filters publications (grouping by type) or does
@@ -333,7 +337,7 @@ class PublicationController extends DefaultActionController {
                 $this->prepareTypeOrder();
                 //pre-sorting
                 $posts->sort('entrytype', null, $this->userDefinedTypeOrder);
-                $this->filterPublicationsByType($posts);
+                PublicationFilter::filterPublicationsByType($posts, $this->settings, $this->userDefinedTypeOrder);
                 break;
 
             case 'year_asc': //pre-sorting (asc) for year grouping
@@ -348,11 +352,16 @@ class PublicationController extends DefaultActionController {
 
             }
         } else { //transform old setting style to new setting style
+
+
             if ($this->settings['bib_sorting'] === 'type') {
+
                 $this->prepareTypeOrder();
                 //presorting type
                 $posts->sort('entrytype');
-                $this->filterPublicationsByType($posts);
+
+                PublicationFilter::filterPublicationsByType($posts, $this->settings, $this->userDefinedTypeOrder);
+
             } else if ($this->settings['bib_sorting'] === 'year') {
 
                 if ($this->settings['bib_sorting_order'] === 'asc') {
@@ -380,47 +389,6 @@ class PublicationController extends DefaultActionController {
             }
         }
         return $posts;
-    }
-
-
-
-    /**
-     *
-     * @param Posts $posts
-     */
-    private function filterPublicationsByType(Posts &$posts) {
-
-        if (!$this->areBibtexTypes($this->userDefinedTypeOrder)) {
-            $this->transFormUserDefinedTypeOrderToBibtex(); // necessary for backward compatibility 1.5.x
-        }
-        $tvalidTypes = $this->userDefinedTypeOrder;
-        $filteredPublications = [];
-        for ($i = 0; $i < count($posts); ++$i) {
-
-            $entrytype = $posts[$i]->getResource()->getEntrytype();
-
-            $type = PublicationTypeUtils::getTypeOfType($entrytype);
-
-            if (in_array($type, $tvalidTypes)) {
-                $filteredPublications[$type][] = $posts[$i];
-            }
-        }
-
-        $posts->replace([]);
-        foreach (array_keys($filteredPublications) as $group) {
-            $subList = new Posts($filteredPublications[$group]);
-            $subList->sort($this->settings['bib_sorting'], $this->settings['bib_sorting_order']);
-            $posts->add($group, $subList);
-        }
-    }
-
-    private function areBibtexTypes($types) {
-        foreach ($types as $type) {
-            if (!PublicationTypeUtils::isBibTexType($type)) {
-                return false;
-            }
-        }
-        return true;
     }
 
     /**

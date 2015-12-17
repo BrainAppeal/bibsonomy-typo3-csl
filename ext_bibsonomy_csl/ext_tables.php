@@ -27,9 +27,9 @@ if (TYPO3_MODE === 'BE') {
      */
     \TYPO3\CMS\Extbase\Utility\ExtensionUtility::registerModule(
         'AcademicPuma.' . $_EXTKEY,
-        'web',	 // Make module a submodule of 'web'
+        'System',	 // Make module a submodule of 'web'
         'bibsonomybackend',	// Submodule key
-        '',						// Position
+        'top',						// Position
         array(
             'Backend' => 'index, list, create, import, delete, upload, json',
             'BasicAuth' => 'list, edit, update, new, create, delete',

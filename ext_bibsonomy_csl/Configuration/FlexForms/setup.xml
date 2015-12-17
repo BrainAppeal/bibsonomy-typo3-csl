@@ -260,6 +260,17 @@
                             </config>
                         </TCEforms>
                     </settings.bib_type_order>
+                    <settings.bib_year_filter>
+                        <TCEforms>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.filter.year</label>
+                            <config>
+                                <type>input</type>
+                                <size>4</size>
+                                <max>4</max>
+                                <default></default>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_year_filter>
                 </el>
             </ROOT>
         </bib_ordering>
