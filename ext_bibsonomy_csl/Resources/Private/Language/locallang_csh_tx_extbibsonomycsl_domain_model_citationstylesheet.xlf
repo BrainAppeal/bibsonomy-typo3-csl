@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <xliff version="1.0">
-	<file source-language="en" datatype="plaintext" original="messages" date="2015-08-08T11:11:06Z" product-name="ext_bibsonomy_csl">
-		<header/>
-		<body>
-			<trans-unit id="id.description">
-				<source>id</source>
-			</trans-unit>
-			<trans-unit id="title.description">
-				<source>title</source>
-			</trans-unit>
-			<trans-unit id="xml_source.description">
-				<source>xmlSource</source>
-			</trans-unit>
-		</body>
-	</file>
+    <file source-language="en" datatype="plaintext" original="messages" date="2015-08-08T11:11:06Z"
+          product-name="ext_bibsonomy_csl">
+        <header/>
+        <body>
+            <trans-unit id="id.description">
+                <source>id</source>
+            </trans-unit>
+            <trans-unit id="title.description">
+                <source>title</source>
+            </trans-unit>
+            <trans-unit id="xml_source.description">
+                <source>xmlSource</source>
+            </trans-unit>
+        </body>
+    </file>
 </xliff>

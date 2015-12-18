@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <T3locallangExt>
-	<data type="array">
-		<languageKey index="de" type="array">
-			<label index="mlang_labels_tablabel">BibSonomy/PUMA Auth</label>
-			<label index="mlang_labels_tabdescr">Speichern Sie Ihre PUMA/BibSonomy Nutzerkennung</label>
-			<label index="mlang_tabs_tab">BibSonomy/PUMA Auth</label>
-		</languageKey>
+    <data type="array">
+        <languageKey index="de" type="array">
+            <label index="mlang_labels_tablabel">BibSonomy/PUMA Auth</label>
+            <label index="mlang_labels_tabdescr">Speichern Sie Ihre PUMA/BibSonomy Nutzerkennung</label>
+            <label index="mlang_tabs_tab">BibSonomy/PUMA Auth</label>
+        </languageKey>
     </data>
 </T3locallangExt>

@@ -1,6 +1,5 @@
-
 function toggleTrace() {
-    if(document.getElementById('academicpuma_bibsonomyerror').style.display === 'block') {
+    if (document.getElementById('academicpuma_bibsonomyerror').style.display === 'block') {
         document.getElementById('academicpuma_bibsonomyerror').style.display = 'none';
     } else {
         document.getElementById('academicpuma_bibsonomyerror').style.display = 'block';
@@ -17,13 +16,12 @@ function bindEvent(element, type, handler) {
 
 function loadurl(dest, objnev) {
 
-    
     try {
         xmlhttp = window.XMLHttpRequest ? new XMLHttpRequest() : new ActiveXObject("Microsoft.XMLHTTP");
     } catch (e) {
         console.log(e);
     }
-    xmlhttp.onreadystatechange = function() {
+    xmlhttp.onreadystatechange = function () {
         triggered(objnev);
     };
 
@@ -38,22 +36,21 @@ function triggered(objnev) {
     }
 }
 
-
-window.addEventListener("load", function() {
+window.addEventListener("load", function () {
     var items = document.getElementsByClassName('tx-extbibsonomycsl-bib-link');
 
     for (i = 0; i < items.length; i++) {
-        
+
         var item = items[i];
-        
-        item.addEventListener('click', function(event) {
-            
+
+        item.addEventListener('click', function (event) {
+
             event = event || window.event;
-            
-            if (this.className.indexOf('bibtex')   > -1 || 
-                this.className.indexOf('endnote')  > -1 ||
-                this.className.indexOf('abstract') > -1)   {
-                
+
+            if (this.className.indexOf('bibtex') > -1 ||
+                this.className.indexOf('endnote') > -1 ||
+                this.className.indexOf('abstract') > -1) {
+
                 event.preventDefault();
             }
 
@@ -68,9 +65,9 @@ window.addEventListener("load", function() {
 
             // toggle 
             var show = area + '-' + id; // element id to show
-            
+
             var hide = new Array();
-            
+
             //hide bibtex or abstract?
             if (area === 'bib') {
                 hide[0] = 'abs' + '-' + id;
@@ -82,10 +79,10 @@ window.addEventListener("load", function() {
                 hide[0] = 'abs' + '-' + id;
                 hide[1] = 'bib' + '-' + id;
             }
-            
+
             //element to show
             var showVar = document.getElementById(show);
-            
+
             if (showVar) {
 
                 // hide the other one
@@ -101,12 +98,12 @@ window.addEventListener("load", function() {
                 } else {
                     showVar.style.display = 'none';
                 }
-            } 
-            // if this container for link to bibtex
-            if (this.className.indexOf('bibtex') > -1 || this.className.indexOf('endnote') > -1) {
-
-                loadurl(href, area + "-" + id);
             }
+            // if this container for link to bibtex
+//            if (this.className.indexOf('bibtex') > -1 || this.className.indexOf('endnote') > -1) {
+//
+//                loadurl(href, area + "-" + id);
+//            }
 
             return false;
         });

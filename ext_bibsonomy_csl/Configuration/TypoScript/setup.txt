@@ -1,17 +1,18 @@
-
 plugin.tx_extbibsonomycsl {
-	view {
-		templateRootPath = {$plugin.tx_extbibsonomycsl.view.templateRootPath}
-		partialRootPath = {$plugin.tx_extbibsonomycsl.view.partialRootPath}
-		layoutRootPath = {$plugin.tx_extbibsonomycsl.view.layoutRootPath}
-	}
-	persistence {
-		storagePid = {$plugin.tx_extbibsonomycsl.persistence.storagePid}
-	}
-	features {
-		# uncomment the following line to enable the new Property Mapper.
-		# rewrittenPropertyMapper = 1
-	}
+    view {
+        templateRootPath = {$plugin.tx_extbibsonomycsl.view.templateRootPath}
+        partialRootPath = {$plugin.tx_extbibsonomycsl.view.partialRootPath}
+        layoutRootPath = {$plugin.tx_extbibsonomycsl.view.layoutRootPath}
+    }
+
+    persistence {
+        storagePid = {$plugin.tx_extbibsonomycsl.persistence.storagePid}
+    }
+
+    features {
+        # uncomment the following line to enable the new Property Mapper.
+        # rewrittenPropertyMapper = 1
+    }
 }
 
 plugin.tx_extbibsonomycsl._CSS_DEFAULT_STYLE (
@@ -48,25 +49,27 @@ plugin.tx_extbibsonomycsl._CSS_DEFAULT_STYLE (
 
 )
 
- # Module configuration
+# Module configuration
 module.tx_extbibsonomycsl {
-	persistence {
-		storagePid = {$module.tx_extbibsonomycsl.persistence.storagePid}
-	}
-	view {
-		templateRootPath = {$module.tx_extbibsonomycsl.view.templateRootPath}
-		partialRootPath = {$module.tx_extbibsonomycsl.view.partialRootPath}
-		layoutRootPath = {$module.tx_extbibsonomycsl.view.layoutRootPath}
-	}
+    persistence {
+        storagePid = {$module.tx_extbibsonomycsl.persistence.storagePid}
+    }
+
+    view {
+        templateRootPath = {$module.tx_extbibsonomycsl.view.templateRootPath}
+        partialRootPath = {$module.tx_extbibsonomycsl.view.partialRootPath}
+        layoutRootPath = {$module.tx_extbibsonomycsl.view.layoutRootPath}
+    }
 }
 
 plugin.tx_extbibsonomycsl.settings.asset {
-	script {
-		name = script
-		path = EXT:myext/Resources/Public/Scripts/tx_extbibsonomycsl.js
-	}
-	styles {
-		name = styles
-		path = EXT:myext/Resources/Public/Styles/tx_extbibsonomycsl.css
-	}
+    script {
+        name = script
+        path = EXT:myext/Resources/Public/Scripts/tx_extbibsonomycsl.js
+    }
+
+    styles {
+        name = styles
+        path = EXT:myext/Resources/Public/Styles/tx_extbibsonomycsl.css
+    }
 }

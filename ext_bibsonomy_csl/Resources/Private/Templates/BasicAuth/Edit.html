@@ -1,0 +1,41 @@
+<f:layout name="Backend"/>
+
+This Template is responsible for creating a table of domain objects.
+
+If you modify this template, do not forget to change the overwrite settings
+in /Configuration/ExtensionBuilder/settings.yaml:
+Resources:
+Private:
+Templates:
+Edit.html: keep
+
+Otherwise your changes will be overwritten the next time you save the extension in the extension builder
+{namespace bib = AcademicPuma\ExtBibsonomyCsl\ViewHelpers}
+<f:section name="header">
+
+</f:section>
+<f:section name="docheader-functions">
+
+</f:section>
+<f:section name="docheader-buttons">
+    <f:be.buttons.icon uri="{f:uri.action(action:'list')}" icon="actions-document-close"
+                       title="Discard and return to list"/>
+</f:section>
+
+<f:section name="breadcrumbs"><span class="typo3-docheader-pagePath">PUMA/BibSonomy CSL > <f:translate
+        key="be.menu.basic_auth"/></span></f:section>
+
+<f:section name="title">
+    <f:translate key="be.basic_auth.edit"/>
+</f:section>
+<f:section name="main">
+
+    <f:flashMessages renderMode="div"/>
+
+    <f:render partial="FormErrors" arguments="{object:Authentication}"/>
+
+    <f:form action="update" name="authentication" object="{authentication}">
+        <f:render partial="Authentication/FormFields" arguments="{authentication:authentication, hosts:hosts}"/>
+        <f:form.submit value="Save"/>
+    </f:form>
+</f:section>

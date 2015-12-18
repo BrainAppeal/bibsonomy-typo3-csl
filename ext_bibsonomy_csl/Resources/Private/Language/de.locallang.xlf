@@ -1,38 +1,42 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <xliff version="1.2" xmlns="xliff-core-1.2-strict.xsd">
-	<file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2015-08-08T11:11:06Z" product-name="ext_bibsonomy_csl">
-		<header/>
-		<body>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet">
-				<target>Ziatation-/Bibliographie-Style</target>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet.id">
-				<target>Id</target>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet.title">
-				<target>Title</target>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet.xml_source">
-				<target>Xml Source</target>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication">
-				<target>Authentication</target>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.host_user_name">
-				<target>Host User Name</target>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.host_api_key">
-				<target>Host Api Key</target>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.serialized_access_token">
-				<target>Serialized Access Token</target>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.enable_o_auth">
-				<target>Enable OAuth</target>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.access_token_create_date">
-				<target>Access Token Create Date</target>
-			</trans-unit>
+    <file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2015-08-08T11:11:06Z"
+          product-name="ext_bibsonomy_csl">
+        <header/>
+        <body>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet">
+                <target>Ziatation-/Bibliographie-Style</target>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet.id">
+                <target>Id</target>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet.title">
+                <target>Title</target>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet.xml_source">
+                <target>Xml Source</target>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_authentication">
+                <target>Authentication</target>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.host_address">
+                <target>Wählen Sie Ihr Host-System</target>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.host_user_name">
+                <target>Ihr Nutzername auf dem Host-System</target>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.host_api_key">
+                <target>Ihr API-Key auf dem Host-System</target>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.serialized_access_token">
+                <target>Serialized Access Token</target>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.enable_o_auth">
+                <target>Enable OAuth</target>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.create_date">
+                <target>Access Token Create Date</target>
+            </trans-unit>
 
             <trans-unit id="entrytype.article">
                 <target>Artikel in einem Journal, einer Zeitung oder einem Magazin</target>
@@ -88,6 +92,12 @@
             <trans-unit id="entrytype.booklet.short">
                 <target>Heft</target>
             </trans-unit>
+            <trans-unit id="entrytype.presentation">
+                <target>Präsentation</target>
+            </trans-unit>
+            <trans-unit id="entrytype.presentation.short">
+                <target>Präsentation</target>
+            </trans-unit>
             <trans-unit id="entrytype.electronic">
                 <target>Webseite oder andere elektronische Ressource</target>
             </trans-unit>
@@ -107,14 +117,43 @@
                 <target>Sonstiges</target>
             </trans-unit>
 
-            <trans-unit id="details.table.caption">
+            <trans-unit id="fe.details.table.caption">
                 <target>Weitere Informationen</target>
             </trans-unit>
-            <trans-unit id="details.table.editors">
+
+            <trans-unit id="fe.details.table.editors">
                 <target>Herausgeber</target>
             </trans-unit>
+            <trans-unit id="fe.details.editor">
+                <target>Hrsg.</target>
+            </trans-unit>
 
-			<!-- FlexForm -->
+            <trans-unit id="fe.list.link.toTop">
+                <target>nach oben</target>
+            </trans-unit>
+            <trans-unit id="fe.list.link.abstract">
+                <target>Abstract</target>
+            </trans-unit>
+            <trans-unit id="fe.list.link.bibtex">
+                <target>BibTeX</target>
+            </trans-unit>
+            <trans-unit id="fe.list.link.endnote">
+                <target>EndNote</target>
+            </trans-unit>
+            <trans-unit id="fe.list.link.download">
+                <target>Download</target>
+            </trans-unit>
+            <trans-unit id="fe.list.link.url">
+                <target>URL</target>
+            </trans-unit>
+            <trans-unit id="fe.list.link.doi">
+                <target>DOI</target>
+            </trans-unit>
+            <trans-unit id="fe.list.link.details">
+                <target>Details</target>
+            </trans-unit>
+
+            <!-- FlexForm -->
             <!-- Content Selection -->
             <trans-unit id="flexform.content.tab">
                 <target>Inhalte auswählen</target>
@@ -129,7 +168,9 @@
                 <target>Filtern Sie die Einträge nach Tags (mehrere Tags mit Leerzeichen trennen)</target>
             </trans-unit>
             <trans-unit id="flexform.content.tags.unselect">
-                <target>Entfernen Sie Inhalte die mit bestimmten Tags annotiert sind (mehrere Tags mit Leerzeichen trennen). Das filtert alle Einträge die mindestens eines dieser Tags verwenden.</target>
+                <target>Entfernen Sie Inhalte die mit bestimmten Tags annotiert sind (mehrere Tags mit Leerzeichen
+                    trennen). Das filtert alle Einträge die mindestens eines dieser Tags verwenden.
+                </target>
             </trans-unit>
             <trans-unit id="flexform.content.search">
                 <target>Filtern Sie Einträge nach bestimmten Suchkriterien</target>
@@ -138,9 +179,11 @@
                 <target>Maximale Anzahl an Publikationen</target>
             </trans-unit>
             <trans-unit id="flexform.content.custom.apiquery">
-                <target>Alternatively, define your own BibSonomy/PUMA API query to fetch a set of publications.\n(Ignores previous settings!)</target>
+                <target>Alternatively, define your own BibSonomy/PUMA API query to fetch a set of
+                    publications.\n(Ignores previous settings!)
+                </target>
             </trans-unit>
-			<!-- PLUGIN Publication List -->
+            <!-- PLUGIN Publication List -->
             <!-- Sorting/Ordering Tab -->
             <trans-unit id="flexform.ordering.tab">
                 <target>Gruppieren und Sortieren</target>
@@ -164,7 +207,7 @@
                 <target>Zeige Sprungmarken am Anfang der Liste (Nur wenn eine Gruppierung ausgewählt wurde)</target>
             </trans-unit>
             <trans-unit id="flexform.ordering.sorting.by">
-                <target>Sortieren nach</target>
+                <target>Sortieren nach (innerhalb der Gruppen)</target>
             </trans-unit>
             <trans-unit id="flexform.ordering.sorting.by.year">
                 <target>Jahr</target>
@@ -182,7 +225,13 @@
                 <target>aufsteigend</target>
             </trans-unit>
             <trans-unit id="flexform.ordering.type.order">
-                <target>Wählen und ordnen Sie hier die Publikationstypen, wenn Sie "Gruppieren nach Publikationstyp" ausgewählt haben. Lassen Sie die Einstellungen leer, um alle Dokumententypen und die Standardordnung zu verwenden.</target>
+                <target>Wählen und ordnen Sie hier die Publikationstypen, wenn Sie "Gruppieren nach Publikationstyp"
+                    ausgewählt haben. Lassen Sie die Einstellungen leer, um alle Dokumententypen und die Standardordnung
+                    zu verwenden. Mehr Informationen unter:
+                </target>
+            </trans-unit>
+            <trans-unit id="flexform.ordering.filter.year">
+                <target>Nur Publikationen des folgenden Jahres anzeigen</target>
             </trans-unit>
 
             <!-- Layout Tab -->
@@ -213,69 +262,85 @@
             <trans-unit id="flexform.layout.link.url">
                 <target>Link der Publikations-URL anzeigen</target>
             </trans-unit>
+            <trans-unit id="flexform.layout.link.doi">
+                <target>DOI-Link anzeigen</target>
+            </trans-unit>
+            <trans-unit id="flexform.layout.link.misc">
+                <target>Die Werte folgender Keys aus "Weitere Felder" (misc fields) sind URLs, die als Links dargestellt
+                    werden sollen (geben Sie eine kommaseparierte Liste der betreffenden Keys ein)
+                </target>
+            </trans-unit>
             <trans-unit id="flexform.layout.link.doc">
                 <target>Vorschaubild/Downloadlink der privaten Dokumente Ihrer Publikationen anzeigen</target>
             </trans-unit>
             <trans-unit id="flexform.layout.link.doc.nothing">
-                <target>Kein Vorschaubild/keine Links der Dokumente</target>
+                <target>Kein Vorschaubilder/keine Links zu den Dokumenten</target>
             </trans-unit>
             <trans-unit id="flexform.layout.link.doc.thumbs">
-                <target>Zeige das Vorschaubild aber zeige keinen Link zum Download der privaten Dokumente</target>
+                <target>Zeige Vorschaubild eraber zeige keinen Link zum Download der privaten Dokumente</target>
             </trans-unit>
             <trans-unit id="flexform.layout.link.doc.thumbs.links">
-                <target>Zeige das Vorschaubild und zeige einen Link zum Download der privaten Dokumente</target>
+                <target>Zeige die Vorschaubilder und zeige die Links zum Download der privaten Dokumente</target>
             </trans-unit>
             <trans-unit id="flexform.layout.link.doc.links">
-                <target>Zeige nur die Link zu den Dokumenten</target>
+                <target>Zeige nur die Links zu den Dokumenten</target>
             </trans-unit>
             <trans-unit id="flexform.layout.link.css">
-                <target>Definiere Layout-Modifikationen mit CSS</target>
+                <target>Definieren Sie Layout-Modifikationen mit CSS</target>
             </trans-unit>
             <!-- Details Tab -->
             <trans-unit id="flexform.details.tab">
                 <target>Detail-Seite</target>
             </trans-unit>
             <trans-unit id="flexform.details.tab.description">
-                <target>Hier können Sie einen Link zu einer Detail-Seite einstellen. Wenn Sie dies nutzen, vergessen Sie nicht das Details-View-Plugin auf der gewählten Seite einzufügen.</target>
+                <target>Hier können Sie einen Link zu einer Detail-Seite einstellen. Wenn Sie dies nutzen, vergessen Sie
+                    nicht das Details-View-Plugin auf der gewählten Seite einzufügen.
+                </target>
             </trans-unit>
-			<trans-unit id="flexform.details.enable">
-				<target>Erstelle für jede Publikation einen Link zu einer Detail-Seite</target>
-			</trans-unit>
-			<trans-unit id="flexform.details.page.select">
-				<target>Wählen Sie die Zielseite, auf der die Publikationsdetails dargestellt werden sollen</target>
-			</trans-unit>
+            <trans-unit id="flexform.details.enable">
+                <target>Erstelle für jede Publikation einen Link zu einer Detail-Seite</target>
+            </trans-unit>
+            <trans-unit id="flexform.details.page.select">
+                <target>Wählen Sie die Zielseite, auf der die Publikationsdetails dargestellt werden sollen</target>
+            </trans-unit>
 
-			<!-- PLUGINS ALL Login -->
-			<trans-unit id="flexform.login.tab">
-				<target>API-Zugang</target>
-			</trans-unit>
-			<trans-unit id="flexform.login.tab.description">
-				<target>Stellen Sie die PUMA/BibSonomy API Berechtigung für dieses Plugin ein. Sie haben die Wahl, ihre vorkonfigurierten Einstellungen aus dem Backend-Modul zu verwenden (sofern Sie die getan haben), oder individuell ihre Login-Daten hier zu speichern. Für zweiteres wählen Sie das Host-System (PUMA oder BibSonomy) und geben Sie Benutzernamen und API-Key ein.</target>
-			</trans-unit>
-			<trans-unit id="flexform.login.enable.beauth.label">
-				<target>API-Berechtigung aus dem PUMA/BibSonomy CSL Backend-Modul verwenden.</target>
-			</trans-unit>
-			<trans-unit id="flexform.login.beauth.label">
-				<target>Wählen Sie Ihren Account</target>
-			</trans-unit>
-			<trans-unit id="flexform.login.enable.beauth.select.beauth">
-				<target>vorkonfigurierte API-Einstellungen</target>
-			</trans-unit>
-			<trans-unit id="flexform.login.enable.beauth.select.custom">
-				<target>Individuelle API-Einstellungen</target>
-			</trans-unit>
-			<trans-unit id="flexform.login.host">
-				<target>Wählen Sie Ihr bevorzugtes Host-System</target>
-			</trans-unit>
-			<trans-unit id="flexform.login.username">
-				<target>Ihr Nutzername in dem gewählten Host-System</target>
-			</trans-unit>
-			<trans-unit id="flexform.login.apikey">
-				<target>Ihr API-Key in dem gewählten Host-System</target>
-			</trans-unit>
+            <!-- PLUGINS ALL Login -->
+            <trans-unit id="flexform.login.tab">
+                <target>API-Zugang</target>
+            </trans-unit>
+            <trans-unit id="flexform.login.tab.description">
+                <target>Stellen Sie die PUMA/BibSonomy API Berechtigung für dieses Plugin ein. Sie haben die Wahl, ihre
+                    vorkonfigurierten Einstellungen aus dem Backend-Modul zu verwenden (sofern Sie die getan haben),
+                    oder individuell ihre Login-Daten hier zu speichern. Für zweiteres wählen Sie das Host-System (PUMA
+                    oder BibSonomy) und geben Sie Benutzernamen und API-Key ein.
+                </target>
+            </trans-unit>
+            <trans-unit id="flexform.login.enable.beauth.label">
+                <target>API-Berechtigung aus dem PUMA/BibSonomy CSL Backend-Modul verwenden.</target>
+            </trans-unit>
+            <trans-unit id="flexform.login.beauth.label">
+                <target>Wählen Sie Ihren Account</target>
+            </trans-unit>
+            <trans-unit id="flexform.login.enable.beauth.select.beauth">
+                <target>vorkonfigurierte API-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="flexform.login.enable.beauth.select.custom">
+                <target>Individuelle API-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="flexform.login.host">
+                <target>Wählen Sie Ihr bevorzugtes Host-System</target>
+            </trans-unit>
+            <trans-unit id="flexform.login.username">
+                <target>Ihr Nutzername in dem gewählten Host-System</target>
+            </trans-unit>
+            <trans-unit id="flexform.login.apikey">
+                <target>Ihr API-Key in dem gewählten Host-System</target>
+            </trans-unit>
 
             <trans-unit id="flexform.tags.related">
-                <target>Zeige nur verwandte Tags von (nutzen Sie ein Leerzeichen als Trenner, um mehr als ein Tag anzugeben)</target>
+                <target>Zeige nur verwandte Tags von (nutzen Sie ein Leerzeichen als Trenner, um mehr als ein Tag
+                    anzugeben)
+                </target>
             </trans-unit>
             <trans-unit id="flexform.tags.ignore">
                 <target>Ignoriere folgende Tags</target>
@@ -310,7 +375,7 @@
                 <target>Verwalten Sie Ihren PUMA oder BibSonomy API Zugang</target>
             </trans-unit>
             <trans-unit id="be.menu.styles">
-                <target>Ihre CSL Stylesheets</target>
+                <target>CSL Stylesheets verwalten</target>
             </trans-unit>
             <trans-unit id="be.menu.style.add">
                 <target>CSL Stylesheets hinzufügen</target>
@@ -325,10 +390,131 @@
                 <target>CSL Stylesheet einfügen</target>
             </trans-unit>
 
-            <trans-unit id="be.authentication.overview.desc">
-                <target>Nutzen Sie dieses Backend-Modul um Ihren API-Zugang zu speichern sowie persönliche CSL-Stylesheets zu speichern und zu verwalten.</target>
+            <trans-unit id="be.menu.basic_auth">
+                <target>API-Zugang über API-Key</target>
             </trans-unit>
-		</body>
-	</file>
+            <trans-unit id="be.menu.basic_auth.desc">
+                <target>Konfigurieren Sie Ihren API-Zugang für PUMA und/oder BibSonomy (Nutzername und API-Key werden
+                    benötigt)
+                </target>
+            </trans-unit>
+            <trans-unit id="be.menu.oauth">
+                <target>API-Zugang über OAuth</target>
+            </trans-unit>
+            <trans-unit id="be.menu.oauth.desc">
+                <target>Wenn Sie OAuth benutzen, bekommt diese TYPO3-Extension vollen Zugang zu Ihrer PUMA- oder
+                    BibSonomy-Identität und zu Ihren dort gespeicherten Ressourcen. Dadurch kann die Extension mit der
+                    API kommunizieren, ohne dass Sie einen API-Key oder Ihren Benutzerzugang speichern müssen. Mehr
+                    Informationen über OAuth finden Sie unter https://en.wikipedia.org/wiki/OAuth.
+                </target>
+            </trans-unit>
+            <trans-unit id="be.authentication.overview.desc">
+                <target>Mit diesem Backend-Modul, haben Sie die Möglichkeit Ihre API-Zugänge zu speichern. Darüber
+                    hinaus können Sie eine persönliche Sammlung von CSL Stylesheets (Zitierstilen) anlegen und
+                    verwalten.
+                </target>
+            </trans-unit>
+            <trans-unit id="be.authentication.exist">
+                <target>API Zugang für %0 auf %1 existiert bereits.</target>
+            </trans-unit>
+            <trans-unit id="be.authentication.overview.desc">
+                <target>Nutzen Sie dieses Backend-Modul um Ihren API-Zugang zu speichern sowie persönliche
+                    CSL-Stylesheets zu speichern und zu verwalten.
+                </target>
+            </trans-unit>
+
+            <trans-unit id="be.basic_auth.list">
+                <target>Ihre API Zugänge (API Key – Basic Authentication)</target>
+            </trans-unit>
+            <trans-unit id="be.basic_auth.list.add">
+                <target>Neuen API-Zugang hinzufügen</target>
+            </trans-unit>
+            <trans-unit id="be.basic_auth.remove">
+                <target>Diesen API-Zugang entfernen</target>
+            </trans-unit>
+
+            <trans-unit id="be.oauth.list.consumers">
+                <target>Ihr OAuth Consumer</target>
+            </trans-unit>
+            <trans-unit id="be.oauth.list.consumers.desc">
+                <target></target>
+            </trans-unit>
+            <trans-unit id="be.oauth.list.consumers.linkToHost">
+                <target>Zeige meine OAuth Consumers auf dem Host System</target>
+            </trans-unit>
+            <trans-unit id="be.oauth.list.consumers.hostSystem">
+                <target>Erlaubtes Host-System</target>
+            </trans-unit>
+            <trans-unit id="be.oauth.list.consumers.host">
+                <target>Host</target>
+            </trans-unit>
+            <trans-unit id="be.oauth.list.consumers.user">
+                <target>Nutzer</target>
+            </trans-unit>
+            <trans-unit id="be.oauth.list.consumers.createDate">
+                <target>Erstellungsdatum</target>
+            </trans-unit>
+            <trans-unit id="be.oauth.list.consumers.validLeft">
+                <target>noch %s Tage gültig</target>
+            </trans-unit>
+            <trans-unit id="be.menu.oauth_auth.remove">
+                <target>Entferne diesen OAuth AccessToken</target>
+            </trans-unit>
+            <trans-unit id="be.menu.oauth_auth.remove">
+                <target>Diesen OAuth AccessToken erneuern</target>
+            </trans-unit>
+
+            <trans-unit id="be.style.list">
+                <target>Verwalten Sie Ihre Citation Styles (CSL Stylesheets)</target>
+            </trans-unit>
+            <trans-unit id="be.style.list.headline">
+                <target>Ihre CSL-Stile</target>
+            </trans-unit>
+            <trans-unit id="be.style.list.desc">
+                <target>Mit Citation Styles sind Stile der populären, offenen und XML-basierten Sprache CSL (Citation
+                    Style Language) gemeint. Diese Sprache beschreibt Formatierungen von Zitationen und
+                    Publikationslisten. Es gibt hunderte von diesen so genannten Stylesheets, welche Sie hier
+                    importieren und verwalten können. Die CSL-Technologie ist eine hervorragende Hilfe, um
+                    Veröffentlichungen auf Webseiten nach Ihren Wünschen darzustellen. Weitere Informationen unter:
+                </target>
+            </trans-unit>
+            <trans-unit id="be.style.list.table.title">
+                <target>Titel</target>
+            </trans-unit>
+            <trans-unit id="be.style.list.table.example">
+                <target>Beispiel</target>
+            </trans-unit>
+            <trans-unit id="be.style.list.table.add">
+                <target>Neues Citation Style hinzufügen</target>
+            </trans-unit>
+            <trans-unit id="be.style.list.table.delete">
+                <target>Diesen Citation Style löschen</target>
+            </trans-unit>
+            <trans-unit id="be.style.import">
+                <target>Ein neues CSL-Stylesheet importieren</target>
+            </trans-unit>
+            <trans-unit id="be.style.import.placeholder">
+                <target>Geben Sie den Namen eines Stils ein, um danach zu suchen</target>
+            </trans-unit>
+            <trans-unit id="be.style.import.submit">
+                <target>Diesen Stil importieren</target>
+            </trans-unit>
+            <trans-unit id="be.style.create">
+                <target>Geben Sie ein neues CSL-Stylesheet ein</target>
+            </trans-unit>
+            <trans-unit id="be.style.create.placeholder">
+                <target>Fügen Sie den XML-Code des Stylesheets hier ein</target>
+            </trans-unit>
+            <trans-unit id="be.style.create.submit">
+                <target>Stylesheet erstellen</target>
+            </trans-unit>
+            <trans-unit id="be.style.upload">
+                <target>Ein neues CSL-Stylesheet hochladen und speichern</target>
+            </trans-unit>
+            <trans-unit id="be.style.upload.submit">
+                <target>Stylesheet hochladen</target>
+            </trans-unit>
+        </body>
+    </file>
 
 </xliff>

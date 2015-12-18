@@ -1,12 +1,12 @@
-<f:layout name="Backend" />
+<f:layout name="Backend"/>
 This Template is responsible for creating a table of domain objects.
 
 If you modify this template, do not forget to change the overwrite settings
 in /Configuration/ExtensionBuilder/settings.yaml:
-  Resources:
-    Private:
-      Templates:
-        List.html: keep
+Resources:
+Private:
+Templates:
+List.html: keep
 
 Otherwise your changes will be overwritten the next time you save the extension in the extension builder
 {namespace bib = AcademicPuma\ExtBibsonomyCsl\ViewHelpers}
@@ -16,25 +16,23 @@ Otherwise your changes will be overwritten the next time you save the extension 
 
 <f:section name="docheader-buttons">
     <div class="left">
-        <div class="buttongroup">
-            <f:be.buttons.icon uri="{f:uri.action(action:'list')}" icon="actions-system-list-open" title="Show List" />
-
-            <f:be.buttons.icon uri="{f:uri.action(action:'import')}" icon="actions-edit-download" title="Import a new CSL Style" />
-            <f:be.buttons.icon uri="{f:uri.action(action:'create')}" icon="actions-page-new" title="Insert a new CSL Style" />
-            <f:be.buttons.icon uri="{f:uri.action(action:'upload')}" icon="actions-edit-upload" title="Upload a new CSL Style" />
-        </div>
+        <f:be.buttons.icon uri="{f:uri.action(action:'list')}" icon="actions-document-close"
+                           title="{f:translate(key: 'be.menu.discard')}"/>
     </div>
 </f:section>
-<f:section name="breadcrumbs"><span class="typo3-docheader-pagePath">PUMA/BibSonomy CSL > <f:translate key="be.menu.style.upload" /></span></f:section>
+<f:section name="breadcrumbs"><span class="typo3-docheader-pagePath">PUMA/BibSonomy CSL > <f:translate
+        key="be.menu.style.upload"/></span></f:section>
 
-<f:section name="title">Your uploaded CSL-Stylesheet</f:section>
 
-
+<f:section name="title">
+    <f:translate key="be.style.upload"/>
+</f:section>
 <f:section name="main">
 
-    <f:section name="title">Upload and save a new CSL Stylesheet</f:section>
     <f:form action="upload" enctype="multipart/form-data" method="post">
-        <f:form.upload name="file" /><br />
-        <f:form.submit value="Upload and Save" title="Upload and Save"/>
+        <f:form.upload name="file"/>
+        <br/>
+        <f:form.submit value="{f:translate(key: 'be.style.upload.submit')}"
+                       title="{f:translate(key: 'be.style.upload.submit')}"/>
     </f:form>
 </f:section>

@@ -8,6 +8,7 @@
     display: table;
     clear: both;
 }
+
 .bibsonomy_publications ul,
 .bibsonomy_publications ul li {
     list-style: none !important;
@@ -28,14 +29,15 @@
     font-size: 1.1em;
     line-height: 2em;
     margin-left: 1.5em;
+    text-transform: lowercase;
 }
 
 .tx-extbibsonomycsl-pub-abstract,
 .tx-extbibsonomycsl-pub-bibtex {
-    margin-bottom: 1em; 
-    padding: 0.5em 0 1em 1em; 
-    border-left: #ccc 1px solid; 
-    display:none;
+    margin-bottom: 1em;
+    padding: 0.5em 0 1em 1em;
+    border-left: #ccc 1px solid;
+    display: none;
 }
 
 .tx-extbibsonomy-csl-group {
@@ -54,12 +56,12 @@ p.tx-extbibsonomy-csl-group small {
 
 /* thumbs*/
 #trailimageid {
-    position:absolute;
+    position: absolute;
     display: none;
-    left:0px;
-    top:-1000px;
-    border:1px solid #ccc;
-    background:#efefef;
+    left: 0px;
+    top: -1000px;
+    border: 1px solid #ccc;
+    background: #efefef;
     border-radius: 3px;
     z-index: 1000;
 }

@@ -29,10 +29,11 @@ use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 /**
  * Class for updating the db
  */
-class ext_update {
+class ext_update
+{
 
     const EXTKEY = 'ext_bibsonomy_csl';
-    
+
     /**
      * @var string Name of the extension this controller belongs to
      */
@@ -53,20 +54,25 @@ class ext_update {
      *
      * @return string HTML
      */
-    function main() {
+    function main()
+    {
+
         $content = '';
 
         $this->objectManager = \TYPO3\CMS\Core\Utility\GeneralUtility::makeInstance('TYPO3\\CMS\\Extbase\\Object\\ObjectManager');
-        $this->installTool = $this->objectManager->get('TYPO3\\CMS\\ExtensionManager\\Utility\\InstallUtility');
+        $this->installTool   = $this->objectManager->get('TYPO3\\CMS\\ExtensionManager\\Utility\\InstallUtility');
 
         // Clear the class cache
         //$classCacheManager = $this->objectManager->get('SJBR\\StaticInfoTables\\Cache\\ClassCacheManager');
         //$classCacheManager->reBuild();
 
         $extensionSitePath = ExtensionManagementUtility::extPath(self::EXTKEY);
-        $content .= '<p>Importing static table data...</p>';
-        $this->importStaticSqlFile($extensionSitePath);
-        
+
+        $this->processDatabaseUpdates(self::EXTKEY);
+        $content .= '<p>Processing database updates</p>';
+        //$content .= '<p>Importing static table data...</p>';
+        //$this->importStaticSqlFile($extensionSitePath);
+
         return $content;
     }
 
@@ -74,9 +80,11 @@ class ext_update {
      * Processes the tables SQL File (ext_tables)
      *
      * @param string $extensionKey
+     *
      * @return void
      */
-    protected function processDatabaseUpdates($extensionKey) {
+    protected function processDatabaseUpdates($extensionKey)
+    {
 
         $extensionSitePath = ExtensionManagementUtility::extPath($extensionKey);
 
@@ -91,13 +99,13 @@ class ext_update {
         }
         */
 
-        $extTablesSqlFile = $extensionSitePath . 'ext_tables_update-1.5.1.sql';
+        $extTablesSqlFile    = $extensionSitePath . 'ext_tables_update-2.0.0-beta.sql';
         $extTablesSqlContent = '';
         if (file_exists($extTablesSqlFile)) {
             $extTablesSqlContent .= GeneralUtility::getUrl($extTablesSqlFile);
         }
-        if ($extTablesSqlContent !== '') {
-            $this->installTool->updateDbWithExtTablesSql($extTablesSqlContent);
+        if (!empty($extTablesSqlContent)) {
+            $this->installTool->$this->installTool->updateDbWithExtTablesSql($extTablesSqlContent);
         }
     }
 
@@ -105,10 +113,13 @@ class ext_update {
      * Imports a static tables SQL File (ext_tables_static+adt)
      *
      * @param string $extensionSitePath
+     *
      * @return void
      */
-    protected function importStaticSqlFile($extensionSitePath) {
-        $extTablesStaticSqlFile = $extensionSitePath . 'ext_tables_static+adt.sql';
+    protected function importStaticSqlFile($extensionSitePath)
+    {
+
+        $extTablesStaticSqlFile    = $extensionSitePath . 'ext_tables_static+adt.sql';
         $extTablesStaticSqlContent = '';
         if (file_exists($extTablesStaticSqlFile)) {
             $extTablesStaticSqlContent .= GeneralUtility::getUrl($extTablesStaticSqlFile);
@@ -118,8 +129,10 @@ class ext_update {
         }
     }
 
-    function access() {
-        return TRUE;
+    function access()
+    {
+
+        return true;
     }
 
 }

@@ -1,12 +1,12 @@
-<f:layout name="Backend" />
+<f:layout name="Backend"/>
 This Template is responsible for creating a table of domain objects.
 
 If you modify this template, do not forget to change the overwrite settings
 in /Configuration/ExtensionBuilder/settings.yaml:
-  Resources:
-    Private:
-      Templates:
-        List.html: keep
+Resources:
+Private:
+Templates:
+List.html: keep
 
 Otherwise your changes will be overwritten the next time you save the extension in the extension builder
 {namespace bib = AcademicPuma\ExtBibsonomyCsl\ViewHelpers}
@@ -34,7 +34,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
             <p>AccessToken</p>
             <f:form.checkbox property="enableAccessToken"/>
 
-            AccessToken date {auth.access_token_create_date}
+            AccessToken date {auth.create_date}
 
             <f:form.submit title="Save CSL Style" value="Save CSL Style"/>
         </f:form>

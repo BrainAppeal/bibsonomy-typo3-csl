@@ -9,3 +9,6 @@ oauthConsumerToken =
 
 # cat=Main Configuration; type=string; label=OAuth Consumer Secret
 oauthConsumerSecret =
+
+# cat=Main Configuration; type=boolean; label=Enable Debug Log
+enableDebugLog = 0
