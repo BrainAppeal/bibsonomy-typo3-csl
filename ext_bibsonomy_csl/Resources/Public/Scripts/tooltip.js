@@ -8,28 +8,25 @@ var w = 1;
 var h = 1;
 
 if (document.getElementById || document.all) {
-    
+
     /*
      * loadingImg defined in 
      * Tx_ExtBibsonomyCsl_Controller_PublicationController->addAdditionalHeaderData()
      */
-    document.write('<div id="trailimageid"><img id="ttimg" src="'+loadingImg+'" /></div>');
+    document.write('<div id="trailimageid"><img id="ttimg" src="' + loadingImg + '" /></div>');
 }
-function gettrailobj()
-{
+function gettrailobj() {
     if (document.getElementById)
         return document.getElementById("trailimageid").style;
     else if (document.all)
         return document.all.trailimagid.style;
 }
 
-function truebody()
-{
+function truebody() {
     return (!window.opera && document.compatMode && document.compatMode != "BackCompat") ? document.documentElement : document.body;
 }
 
-function hidetrail()
-{
+function hidetrail() {
     document.onmousemove = "";
     document.getElementById('ttimg').src = loadingImg;
     gettrailobj().display = "none";
@@ -37,39 +34,31 @@ function hidetrail()
     gettrailobj().top = 0;
 }
 
+function showtrail(file) {
+    if (navigator.userAgent.toLowerCase().indexOf('opera') == -1) {
 
-function showtrail(file)
-{
-    if (navigator.userAgent.toLowerCase().indexOf('opera') == -1)
-    {
-        
         document.getElementById('ttimg').src = file;
         document.onmousemove = followmouse;
         gettrailobj().display = "block";
-        
-        gettrailobj().padding  = "5px";
-        gettrailobj().paddingBottom  = "0px";
-        
+
+        gettrailobj().padding = "5px";
+        gettrailobj().paddingBottom = "0px";
+
     }
 }
 
+function followmouse(e) {
 
-function followmouse(e)
-{
-
-    if (navigator.userAgent.toLowerCase().indexOf('opera') == -1)
-    {
+    if (navigator.userAgent.toLowerCase().indexOf('opera') == -1) {
 
         var xcoord = 20;
         var ycoord = 20;
 
-        if (typeof e != "undefined")
-        {
+        if (typeof e != "undefined") {
             xcoord += e.pageX;
             ycoord += e.pageY;
         }
-        else if (typeof window.event != "undefined")
-        {
+        else if (typeof window.event != "undefined") {
             xcoord += truebody().scrollLeft + event.clientX;
             ycoord += truebody().scrollTop + event.clientY;
         }

@@ -1,237 +1,237 @@
 {
-    "modules": [
-        {
-            "config": {
-                "position": [
-                    82,
-                    136
-                ]
-            },
-            "name": "New Model Object",
-            "value": {
-                "actionGroup": {
-                    "_default0_list": false,
-                    "_default1_show": false,
-                    "_default2_new_create": false,
-                    "_default3_edit_update": false,
-                    "_default4_delete": false,
-                    "customActions": []
-                },
-                "name": "CitationStylesheet",
-                "objectsettings": {
-                    "addDeletedField": true,
-                    "addHiddenField": true,
-                    "addStarttimeEndtimeFields": true,
-                    "aggregateRoot": false,
-                    "categorizable": false,
-                    "description": "",
-                    "mapToTable": "",
-                    "parentClass": "",
-                    "sorting": false,
-                    "type": "Entity",
-                    "uid": "1243743846661"
-                },
-                "propertyGroup": {
-                    "properties": [
-                        {
-                            "allowedFileTypes": "",
-                            "maxItems": "1",
-                            "propertyDescription": "",
-                            "propertyIsExcludeField": true,
-                            "propertyIsRequired": false,
-                            "propertyName": "id",
-                            "propertyType": "String",
-                            "uid": "331094978431"
-                        },
-                        {
-                            "allowedFileTypes": "",
-                            "maxItems": "1",
-                            "propertyDescription": "",
-                            "propertyIsExcludeField": true,
-                            "propertyIsRequired": false,
-                            "propertyName": "title",
-                            "propertyType": "String",
-                            "uid": "1325583366205"
-                        },
-                        {
-                            "allowedFileTypes": "",
-                            "maxItems": "1",
-                            "propertyDescription": "",
-                            "propertyIsExcludeField": true,
-                            "propertyIsRequired": false,
-                            "propertyName": "xmlSource",
-                            "propertyType": "Text",
-                            "uid": "806499987891"
-                        }
-                    ]
-                },
-                "relationGroup": {
-                    "relations": []
-                }
-            }
+  "modules": [
+    {
+      "config": {
+        "position": [
+          82,
+          136
+        ]
+      },
+      "name": "New Model Object",
+      "value": {
+        "actionGroup": {
+          "_default0_list": false,
+          "_default1_show": false,
+          "_default2_new_create": false,
+          "_default3_edit_update": false,
+          "_default4_delete": false,
+          "customActions": []
         },
-        {
-            "config": {
-                "position": [
-                    432,
-                    164
-                ]
+        "name": "CitationStylesheet",
+        "objectsettings": {
+          "addDeletedField": true,
+          "addHiddenField": true,
+          "addStarttimeEndtimeFields": true,
+          "aggregateRoot": false,
+          "categorizable": false,
+          "description": "",
+          "mapToTable": "",
+          "parentClass": "",
+          "sorting": false,
+          "type": "Entity",
+          "uid": "1243743846661"
+        },
+        "propertyGroup": {
+          "properties": [
+            {
+              "allowedFileTypes": "",
+              "maxItems": "1",
+              "propertyDescription": "",
+              "propertyIsExcludeField": true,
+              "propertyIsRequired": false,
+              "propertyName": "id",
+              "propertyType": "String",
+              "uid": "331094978431"
             },
-            "name": "New Model Object",
-            "value": {
-                "actionGroup": {
-                    "_default0_list": false,
-                    "_default1_show": true,
-                    "_default2_new_create": true,
-                    "_default3_edit_update": true,
-                    "_default4_delete": true,
-                    "customActions": []
-                },
-                "name": "Authentication",
-                "objectsettings": {
-                    "addDeletedField": true,
-                    "addHiddenField": true,
-                    "addStarttimeEndtimeFields": true,
-                    "aggregateRoot": false,
-                    "categorizable": false,
-                    "description": "",
-                    "mapToTable": "",
-                    "parentClass": "",
-                    "sorting": false,
-                    "type": "Entity",
-                    "uid": "240668143200"
-                },
-                "propertyGroup": {
-                    "properties": [
-                        {
-                            "allowedFileTypes": "",
-                            "maxItems": "1",
-                            "propertyDescription": "",
-                            "propertyIsExcludeField": true,
-                            "propertyIsRequired": false,
-                            "propertyName": "hostUserName",
-                            "propertyType": "String",
-                            "uid": "51975656544"
-                        },
-                        {
-                            "allowedFileTypes": "",
-                            "maxItems": "1",
-                            "propertyDescription": "",
-                            "propertyIsExcludeField": true,
-                            "propertyIsRequired": false,
-                            "propertyName": "hostApiKey",
-                            "propertyType": "String",
-                            "uid": "1008491567867"
-                        },
-                        {
-                            "allowedFileTypes": "",
-                            "maxItems": "1",
-                            "propertyDescription": "",
-                            "propertyIsExcludeField": true,
-                            "propertyIsRequired": false,
-                            "propertyName": "serializedAccessToken",
-                            "propertyType": "Text",
-                            "uid": "1126561487744"
-                        },
-                        {
-                            "allowedFileTypes": "",
-                            "maxItems": "1",
-                            "propertyDescription": "",
-                            "propertyIsExcludeField": true,
-                            "propertyIsRequired": false,
-                            "propertyName": "enableOAuth",
-                            "propertyType": "Boolean",
-                            "uid": "967797864542"
-                        },
-                        {
-                            "allowedFileTypes": "",
-                            "maxItems": "1",
-                            "propertyDescription": "",
-                            "propertyIsExcludeField": true,
-                            "propertyIsRequired": false,
-                            "propertyName": "createDate",
-                            "propertyType": "DateTime",
-                            "uid": "1404563764421"
-                        }
-                    ]
-                },
-                "relationGroup": {
-                    "relations": []
-                }
+            {
+              "allowedFileTypes": "",
+              "maxItems": "1",
+              "propertyDescription": "",
+              "propertyIsExcludeField": true,
+              "propertyIsRequired": false,
+              "propertyName": "title",
+              "propertyType": "String",
+              "uid": "1325583366205"
+            },
+            {
+              "allowedFileTypes": "",
+              "maxItems": "1",
+              "propertyDescription": "",
+              "propertyIsExcludeField": true,
+              "propertyIsRequired": false,
+              "propertyName": "xmlSource",
+              "propertyType": "Text",
+              "uid": "806499987891"
             }
+          ]
+        },
+        "relationGroup": {
+          "relations": []
         }
-    ],
-    "properties": {
-        "backendModules": [
-            {
-                "actions": {
-                    "controllerActionCombinations": "Backend => list,create,import,delete,upload,json\nAuthentication => show,update,create"
-                },
-                "description": "Manage CSL Stylesheets and PUMA\/BibSonomy Accounts",
-                "key": "BibsonomyBackend",
-                "mainModule": "web",
-                "name": "Puma\/BibSonomy",
-                "tabLabel": "Manage CSL Stylesheets and PUMA\/BibSonomy Accounts"
-            }
-        ],
-        "description": "Create advanced bibliographies or simple lists of publications and tag clouds from your PUMA or BibSonomy account. Style your publication lists using CSL stylesheets (http:\/\/citationstyles.org).",
-        "emConf": {
-            "category": "plugin",
-            "custom_category": "",
-            "dependsOn": "typo3 => 6.2\n",
-            "disableLocalization": false,
-            "disableVersioning": false,
-            "sourceLanguage": "en",
-            "state": "beta",
-            "targetVersion": "6.2",
-            "version": "2.0.0-beta"
-        },
-        "extensionKey": "ext_bibsonomy_csl",
-        "name": "PUMA\/BibSonomy CSL",
-        "originalExtensionKey": "",
-        "persons": [
-            {
-                "company": "HothoData GmbH (http:\/\/www.academic-puma.de)",
-                "email": "boettger@cs.uni-kassel.de",
-                "name": "Sebastian B\u00f6ttger",
-                "role": "Developer"
-            }
-        ],
-        "plugins": [
-            {
-                "actions": {
-                    "controllerActionCombinations": "Publication => list\nDocument => download, preview",
-                    "noncacheableActions": "",
-                    "switchableActions": ""
-                },
-                "key": "Publicationlist",
-                "name": "Publication List"
-            },
-            {
-                "actions": {
-                    "controllerActionCombinations": "Tag => list",
-                    "noncacheableActions": "",
-                    "switchableActions": ""
-                },
-                "key": "Tagcloud",
-                "name": "TagCloud"
-            },
-            {
-                "actions": {
-                    "controllerActionCombinations": "Publication => details",
-                    "noncacheableActions": "",
-                    "switchableActions": ""
-                },
-                "key": "Publicationdetails",
-                "name": "Publication Details"
-            }
-        ],
-        "vendorName": "AcademicPuma"
+      }
     },
-    "wires": [],
-    "log": {
-        "last_modified": "2015-08-08 11:11",
-        "extension_builder_version": "6.2.0",
-        "be_user": " (1)"
+    {
+      "config": {
+        "position": [
+          432,
+          164
+        ]
+      },
+      "name": "New Model Object",
+      "value": {
+        "actionGroup": {
+          "_default0_list": false,
+          "_default1_show": true,
+          "_default2_new_create": true,
+          "_default3_edit_update": true,
+          "_default4_delete": true,
+          "customActions": []
+        },
+        "name": "Authentication",
+        "objectsettings": {
+          "addDeletedField": true,
+          "addHiddenField": true,
+          "addStarttimeEndtimeFields": true,
+          "aggregateRoot": false,
+          "categorizable": false,
+          "description": "",
+          "mapToTable": "",
+          "parentClass": "",
+          "sorting": false,
+          "type": "Entity",
+          "uid": "240668143200"
+        },
+        "propertyGroup": {
+          "properties": [
+            {
+              "allowedFileTypes": "",
+              "maxItems": "1",
+              "propertyDescription": "",
+              "propertyIsExcludeField": true,
+              "propertyIsRequired": false,
+              "propertyName": "hostUserName",
+              "propertyType": "String",
+              "uid": "51975656544"
+            },
+            {
+              "allowedFileTypes": "",
+              "maxItems": "1",
+              "propertyDescription": "",
+              "propertyIsExcludeField": true,
+              "propertyIsRequired": false,
+              "propertyName": "hostApiKey",
+              "propertyType": "String",
+              "uid": "1008491567867"
+            },
+            {
+              "allowedFileTypes": "",
+              "maxItems": "1",
+              "propertyDescription": "",
+              "propertyIsExcludeField": true,
+              "propertyIsRequired": false,
+              "propertyName": "serializedAccessToken",
+              "propertyType": "Text",
+              "uid": "1126561487744"
+            },
+            {
+              "allowedFileTypes": "",
+              "maxItems": "1",
+              "propertyDescription": "",
+              "propertyIsExcludeField": true,
+              "propertyIsRequired": false,
+              "propertyName": "enableOAuth",
+              "propertyType": "Boolean",
+              "uid": "967797864542"
+            },
+            {
+              "allowedFileTypes": "",
+              "maxItems": "1",
+              "propertyDescription": "",
+              "propertyIsExcludeField": true,
+              "propertyIsRequired": false,
+              "propertyName": "createDate",
+              "propertyType": "DateTime",
+              "uid": "1404563764421"
+            }
+          ]
+        },
+        "relationGroup": {
+          "relations": []
+        }
+      }
     }
+  ],
+  "properties": {
+    "backendModules": [
+      {
+        "actions": {
+          "controllerActionCombinations": "Backend => list,create,import,delete,upload,json\nAuthentication => show,update,create"
+        },
+        "description": "Manage CSL Stylesheets and PUMA\/BibSonomy Accounts",
+        "key": "BibsonomyBackend",
+        "mainModule": "web",
+        "name": "Puma\/BibSonomy",
+        "tabLabel": "Manage CSL Stylesheets and PUMA\/BibSonomy Accounts"
+      }
+    ],
+    "description": "Create advanced bibliographies or simple lists of publications and tag clouds from your PUMA or BibSonomy account. Style your publication lists using CSL stylesheets (http:\/\/citationstyles.org).",
+    "emConf": {
+      "category": "plugin",
+      "custom_category": "",
+      "dependsOn": "typo3 => 6.2\n",
+      "disableLocalization": false,
+      "disableVersioning": false,
+      "sourceLanguage": "en",
+      "state": "beta",
+      "targetVersion": "6.2",
+      "version": "2.0.0-beta"
+    },
+    "extensionKey": "ext_bibsonomy_csl",
+    "name": "PUMA\/BibSonomy CSL",
+    "originalExtensionKey": "",
+    "persons": [
+      {
+        "company": "HothoData GmbH (http:\/\/www.academic-puma.de)",
+        "email": "boettger@cs.uni-kassel.de",
+        "name": "Sebastian B\u00f6ttger",
+        "role": "Developer"
+      }
+    ],
+    "plugins": [
+      {
+        "actions": {
+          "controllerActionCombinations": "Publication => list\nDocument => download, preview",
+          "noncacheableActions": "",
+          "switchableActions": ""
+        },
+        "key": "Publicationlist",
+        "name": "Publication List"
+      },
+      {
+        "actions": {
+          "controllerActionCombinations": "Tag => list",
+          "noncacheableActions": "",
+          "switchableActions": ""
+        },
+        "key": "Tagcloud",
+        "name": "TagCloud"
+      },
+      {
+        "actions": {
+          "controllerActionCombinations": "Publication => details",
+          "noncacheableActions": "",
+          "switchableActions": ""
+        },
+        "key": "Publicationdetails",
+        "name": "Publication Details"
+      }
+    ],
+    "vendorName": "AcademicPuma"
+  },
+  "wires": [],
+  "log": {
+    "last_modified": "2015-08-08 11:11",
+    "extension_builder_version": "6.2.0",
+    "be_user": " (1)"
+  }
 }

@@ -1,31 +1,33 @@
 <?php
-namespace AcademicPuma\ExtBibsonomyCsl\Lib;
 
-/* * *************************************************************
- *  Copyright notice
+/*
+ *  PUMA/BibSonomy CSL (ext_bibsonomy_csl) is a TYPO3 extension which
+ *  enables users to render publication lists from PUMA or BibSonomy in
+ *  various styles.
  *
- *  (c) 2012 
+ *  Copyright notice
+ *  (c) 2015 Sebastian Böttger <seboettg@gmail.com>
+ *
+ *  HothoData GmbH (http://www.academic-puma.de)
+ *  Knowledge and Data Engineering Group (University of Kassel)
+ *
  *  All rights reserved
  *
- *  This script is part of the TYPO3 project. The TYPO3 project is
- *  free software; you can redistribute it and/or modify
+ *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 3 of the License, or
+ *  the Free Software Foundation, either version 3 of the License, or
  *  (at your option) any later version.
  *
- *  The GNU General Public License can be found at
- *  http://www.gnu.org/copyleft/gpl.html.
- *
- *  This script is distributed in the hope that it will be useful,
+ *  This program is distributed in the hope that it will be useful,
  *  but WITHOUT ANY WARRANTY; without even the implied warranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
- *  This copyright notice MUST APPEAR in all copies of the script!
- * ************************************************************* */
+ *  You should have received a copy of the GNU General Public License
+ *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
 
-use \TYPO3\CMS\Extbase\Exception;
-use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
+namespace AcademicPuma\ExtBibsonomyCsl\Lib;
 
 /**
  * Class for URL representation
@@ -34,26 +36,29 @@ use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger
  */
-class Url {
+class Url
+{
 
     /**
      * Builds an url from an associatice array like parse_url() returns.
      * This method is a reproduction from pecl_http method "http_build_url" (http://pecl.php.net/http)
-     * 
+     *
      * The associative components array can have the following keys:
      * - schmeme (i.e. http)
-     * - user 
+     * - user
      * - pass
      * - host (example.com)
-     * - port 
+     * - port
      * - path (/the/path/)
      * - query (var1=value1&var2=value2)
      * - fragment (#chapter1)
-     * 
-     * @param array $components in form of an associative array like parse_url() returns 
+     *
+     * @param array $components in form of an associative array like parse_url() returns
+     *
      * @return string URL string
      */
-    public static function http_build_url($components) {
+    public static function http_build_url($components)
+    {
 
         $url = $components["scheme"] . "://";
 
@@ -65,20 +70,20 @@ class Url {
         if ($components["port"]) {
             $url .= ":" . $components["port"];
         }
-        
+
         if ($components["path"]) {
-                        
+
             $pathParts = explode("/", $components["path"]);
-            
-            for($i = 0; $i < ($len = count($pathParts)); ++$i) {
-                 $url .= urlencode($pathParts[$i]);
-                 
-                 if( $i < ($len - 1) ) {
-                     $url .= "/";
-                 }
+
+            for ($i = 0; $i < ($len = count($pathParts)); ++$i) {
+                $url .= urlencode($pathParts[$i]);
+
+                if ($i < ($len - 1)) {
+                    $url .= "/";
+                }
             }
         }
-        
+
         if ($components["query"]) {
             $url .= "?" . $components["query"];
         }

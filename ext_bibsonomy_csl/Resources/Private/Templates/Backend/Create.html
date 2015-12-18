@@ -1,12 +1,12 @@
-<f:layout name="Backend" />
+<f:layout name="Backend"/>
 This Template is responsible for creating a table of domain objects.
 
 If you modify this template, do not forget to change the overwrite settings
 in /Configuration/ExtensionBuilder/settings.yaml:
-  Resources:
-    Private:
-      Templates:
-        List.html: keep
+Resources:
+Private:
+Templates:
+List.html: keep
 
 Otherwise your changes will be overwritten the next time you save the extension in the extension builder
 {namespace bib = AcademicPuma\ExtBibsonomyCsl\ViewHelpers}
@@ -14,16 +14,25 @@ Otherwise your changes will be overwritten the next time you save the extension 
 
 <f:section name="docheader-buttons">
     <div class="left">
-        <f:be.buttons.icon uri="{f:uri.action(action:'list')}" icon="actions-document-close" title="{f:translate(key: 'be.menu.discard')}" />
+        <f:be.buttons.icon uri="{f:uri.action(action:'list')}" icon="actions-document-close"
+                           title="{f:translate(key: 'be.menu.discard')}"/>
     </div>
 </f:section>
-<f:section name="breadcrumbs"><span class="typo3-docheader-pagePath">PUMA/BibSonomy CSL > <f:translate key="be.menu.style.create" /></span></f:section>
-<f:section name="title"><f:translate key="be.style.create" /></f:section>
+<f:section name="breadcrumbs"><span class="typo3-docheader-pagePath">PUMA/BibSonomy CSL > <f:translate
+        key="be.menu.style.create"/></span></f:section>
+<f:section name="title">
+    <f:translate key="be.style.create"/>
+</f:section>
 
 <f:section name="main">
-    <f:section name="title"><f:translate key="be.style.create"/></f:section>
+    <f:section name="title">
+        <f:translate key="be.style.create"/>
+    </f:section>
     <f:form action="create">
-        <f:form.textarea name="xmlSource" cols="60" rows="10" value="{xmlSource}" placeholder="{f:translate(key:'be.style.create.placeholder')}"/><br />
-        <f:form.submit title="{f:translate(key:'be.style.create.submit')}" value="{f:translate(key:'be.style.create.submit')}" />
+        <f:form.textarea name="xmlSource" cols="60" rows="10" value="{xmlSource}"
+                         placeholder="{f:translate(key:'be.style.create.placeholder')}"/>
+        <br/>
+        <f:form.submit title="{f:translate(key:'be.style.create.submit')}"
+                       value="{f:translate(key:'be.style.create.submit')}"/>
     </f:form>
 </f:section>

@@ -11,24 +11,23 @@
  ***************************************************************/
 
 $EM_CONF[$_EXTKEY] = array(
-	'title' => 'PUMA/BibSonomy CSL',
-	'description' => 'Create advanced bibliographies or simple lists of publications and tag clouds from your PUMA or BibSonomy account. Style your publication lists using CSL stylesheets (http://citationstyles.org).',
-	'category' => 'plugin',
-	'author' => 'Sebastian Böttger',
-	'author_email' => 'boettger@cs.uni-kassel.de',
-	'state' => 'beta',
-	'internal' => '',
-	'uploadfolder' => '0',
-	'createDirs' => '',
-	'clearCacheOnLoad' => 0,
-	'version' => '2.0.0-beta',
-	'constraints' => array(
-		'depends' => array(
-			'typo3' => '6.2',
-		),
-		'conflicts' => array(
-		),
-		'suggests' => array(
-		),
-	),
+    'title'            => 'PUMA/BibSonomy CSL',
+    'description'      => 'Create advanced bibliographies or simple lists of publications and tag clouds from your PUMA or BibSonomy account. Style your publication lists using CSL stylesheets (http://citationstyles.org).',
+    'category'         => 'plugin',
+    'author'           => 'Sebastian Böttger',
+    'author_email'     => 'boettger@cs.uni-kassel.de',
+    'state'            => 'beta',
+    'internal'         => '',
+    'uploadfolder'     => '0',
+    'createDirs'       => '',
+    'clearCacheOnLoad' => 0,
+    'version'          => '2.0.0',
+    'constraints'      => array(
+        'depends'   => array(
+            'php'   => '5.4.0-7.0.99',
+            'typo3' => '6.2.0-7.6.99',
+        ),
+        'conflicts' => array(),
+        'suggests'  => array(),
+    ),
 );

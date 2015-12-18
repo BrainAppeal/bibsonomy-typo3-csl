@@ -1,28 +1,31 @@
 <?php
 
-/* * *************************************************************
- *  Copyright notice
+/*
+ *  PUMA/BibSonomy CSL (ext_bibsonomy_csl) is a TYPO3 extension which
+ *  enables users to render publication lists from PUMA or BibSonomy in
+ *  various styles.
  *
- *  (c) 2012
+ *  Copyright notice
+ *  (c) 2015 Sebastian Böttger <seboettg@gmail.com>
+ *
+ *  HothoData GmbH (http://www.academic-puma.de)
+ *  Knowledge and Data Engineering Group (University of Kassel)
+ *
  *  All rights reserved
  *
- *  This script is part of the TYPO3 project. The TYPO3 project is
- *  free software; you can redistribute it and/or modify
+ *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 3 of the License, or
+ *  the Free Software Foundation, either version 3 of the License, or
  *  (at your option) any later version.
  *
- *  The GNU General Public License can be found at
- *  http://www.gnu.org/copyleft/gpl.html.
- *
- *  This script is distributed in the hope that it will be useful,
+ *  This program is distributed in the hope that it will be useful,
  *  but WITHOUT ANY WARRANTY; without even the implied warranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
- *  This copyright notice MUST APPEAR in all copies of the script!
- * ************************************************************* */
-
+ *  You should have received a copy of the GNU General Public License
+ *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
 
 namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
@@ -37,38 +40,40 @@ use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
  * @since 19/10/15
  * @author Sebastian Böttger / boettger@cs.uni-kassel.de
  */
-class GenerateLinksFromMiscFieldsViewHelper extends AbstractViewHelper {
+class GenerateLinksFromMiscFieldsViewHelper extends AbstractViewHelper
+{
 
-	const CSS_CLASS = 'tx-extbibsonomycsl-bib-link misc';
+    const CSS_CLASS = 'tx-extbibsonomycsl-bib-link misc';
 
-	/**
-	 * @param Post $post
-	 * @param array $settings
-	 *
-	 * @return string
-	 * @throws \Exception
-	 */
-	public function render(Post $post, array $settings) {
+    /**
+     * @param Post $post
+     * @param array $settings
+     *
+     * @return string
+     * @throws \Exception
+     */
+    public function render(Post $post, array $settings)
+    {
 
-		$list = explode(',', $settings['bib_link_misc']);
-		$resultArray = array();
+        $list        = explode(',', $settings['bib_link_misc']);
+        $resultArray = array();
 
-		/** @var Bibtex $bibtex */
-		$bibtex = $post->getResource();
+        /** @var Bibtex $bibtex */
+        $bibtex = $post->getResource();
 
-		foreach ($list as $miscKey) {
+        foreach ($list as $miscKey) {
 
-			$miscKey   = trim($miscKey);
-			$miscValue = trim($bibtex->getMiscField($miscKey));
+            $miscKey   = trim($miscKey);
+            $miscValue = trim($bibtex->getMiscField($miscKey));
 
-			if (!empty($miscValue)) {
-				if (Helper::isUrl($miscValue)) {
-					$resultArray[] = '<span class="' . self::CSS_CLASS . '">[<a href="' . $miscValue . '" title="' . $miscKey . '">' . $miscKey . '</a>]</span>';
-				}
-			}
-		}
+            if (!empty($miscValue)) {
+                if (Helper::isUrl($miscValue)) {
+                    $resultArray[] = '<span class="' . self::CSS_CLASS . '">[<a href="' . $miscValue . '" title="' . $miscKey . '">' . $miscKey . '</a>]</span>';
+                }
+            }
+        }
 
-		return implode(" ", $resultArray);
-	}
+        return implode(" ", $resultArray);
+    }
 
 }

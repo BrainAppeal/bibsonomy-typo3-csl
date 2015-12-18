@@ -1,35 +1,39 @@
 <?php
-namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
-/* * *************************************************************
- *  Copyright notice
+/*
+ *  PUMA/BibSonomy CSL (ext_bibsonomy_csl) is a TYPO3 extension which
+ *  enables users to render publication lists from PUMA or BibSonomy in
+ *  various styles.
  *
- *  (c) 2012 Sebastian Boettger <boettger@cs.uni-kassel.de>, Knowledge and Data Engineering Group (University of Kassel)
- *  
+ *  Copyright notice
+ *  (c) 2015 Sebastian Böttger <seboettg@gmail.com>
+ *
+ *  HothoData GmbH (http://www.academic-puma.de)
+ *  Knowledge and Data Engineering Group (University of Kassel)
+ *
  *  All rights reserved
  *
- *  This script is part of the TYPO3 project. The TYPO3 project is
- *  free software; you can redistribute it and/or modify
+ *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 3 of the License, or
+ *  the Free Software Foundation, either version 3 of the License, or
  *  (at your option) any later version.
  *
- *  The GNU General Public License can be found at
- *  http://www.gnu.org/copyleft/gpl.html.
- *
- *  This script is distributed in the hope that it will be useful,
+ *  This program is distributed in the hope that it will be useful,
  *  but WITHOUT ANY WARRANTY; without even the implied warranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
- *  This copyright notice MUST APPEAR in all copies of the script!
- * ************************************************************* */
+ *  You should have received a copy of the GNU General Public License
+ *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 use \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\DocumentRepository;
 
 /**
  * Action Controller for frontend plugin 'Bibsonomy Publication List'.
- * Contains an action to assign a list of publications and a compare method 
+ * Contains an action to assign a list of publications and a compare method
  * for sorting the list of publications
  *
  * @package ext_bibsonomy_csl
@@ -37,7 +41,8 @@ use \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\DocumentRepository;
  * @author Sebastian Böttger
  *
  */
-class DocumentController extends DefaultActionController {
+class DocumentController extends DefaultActionController
+{
 
     /**
      * publicationRepository
@@ -50,41 +55,49 @@ class DocumentController extends DefaultActionController {
      * injectDocumentRepository
      *
      * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\DocumentRepository $documentRepository
+     *
      * @return void
      */
-    public function injectDocumentRepository(DocumentRepository $documentRepository) {
+    public function injectDocumentRepository(DocumentRepository $documentRepository)
+    {
 
         $this->documentRepository = $documentRepository;
     }
 
     /**
-     * @return void 
+     * @return void
      */
-    public function initializeAction() {
+    public function initializeAction()
+    {
+
         if ($this->documentRepository == null) {
             $this->documentRepository = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\DocumentRepository');
         }
     }
 
     /**
-     * 
+     *
      * @param string $intraHash
      * @param string $fileName
      * @param string $userName
      * @param string $preview
      */
-    public function previewAction($intraHash, $fileName, $userName, $preview) {
+    public function previewAction($intraHash, $fileName, $userName, $preview)
+    {
+
         $accessor = $this->makeAccessor();
         $this->documentRepository->getImage($accessor, $userName, $intraHash, $fileName, $preview);
     }
-    
+
     /**
-     * 
+     *
      * @param string $intraHash
      * @param string $fileName
      * @param string $userName
      */
-    public function downloadAction($intraHash, $fileName, $userName) {
+    public function downloadAction($intraHash, $fileName, $userName)
+    {
+
         $accessor = $this->makeAccessor();
         $this->documentRepository->getDownload($accessor, $userName, $intraHash, $fileName);
     }

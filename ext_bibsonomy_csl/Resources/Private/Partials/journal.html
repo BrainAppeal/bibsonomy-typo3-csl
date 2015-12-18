@@ -1,4 +1,6 @@
 {namespace bib = AcademicPuma\ExtBibsonomyCsl\ViewHelpers}
 <f:if condition="{post.resource.journal}">
-    <em><bib:CleanOut value="{post.resource.journal}" /></em>
+    <em>
+        <bib:CleanOut value="{post.resource.journal}"/>
+    </em>
 </f:if>

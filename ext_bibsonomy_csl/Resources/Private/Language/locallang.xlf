@@ -1,41 +1,42 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <xliff version="1.2" xmlns="xliff-core-1.2-strict.xsd">
-	<file source-language="en" datatype="plaintext" original="messages" date="2015-08-08T11:11:06Z" product-name="ext_bibsonomy_csl">
-		<header/>
-		<body>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet">
-				<source>Citation Stylesheet</source>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet.id">
-				<source>Id</source>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet.title">
-				<source>Title</source>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet.xml_source">
-				<source>Xml Source</source>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication">
-				<source>Authentication</source>
-			</trans-unit>
+    <file source-language="en" datatype="plaintext" original="messages" date="2015-08-08T11:11:06Z"
+          product-name="ext_bibsonomy_csl">
+        <header/>
+        <body>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet">
+                <source>Citation Stylesheet</source>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet.id">
+                <source>Id</source>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet.title">
+                <source>Title</source>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet.xml_source">
+                <source>Xml Source</source>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_authentication">
+                <source>Authentication</source>
+            </trans-unit>
             <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.host_address">
                 <source>Select the Host System</source>
             </trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.host_user_name">
-				<source>Host User Name</source>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.host_api_key">
-				<source>Host Api Key</source>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.serialized_access_token">
-				<source>Serialized Access Token</source>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.enable_o_auth">
-				<source>Enable OAuth</source>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.create_date">
-				<source>Access Token Create Date</source>
-			</trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.host_user_name">
+                <source>Host User Name</source>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.host_api_key">
+                <source>Host Api Key</source>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.serialized_access_token">
+                <source>Serialized Access Token</source>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.enable_o_auth">
+                <source>Enable OAuth</source>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.create_date">
+                <source>Access Token Create Date</source>
+            </trans-unit>
 
             <trans-unit id="entrytype.article">
                 <source>Article in journal, newspaper, or magazine</source>
@@ -56,7 +57,7 @@
                 <source>Inproceedings</source>
             </trans-unit>
             <trans-unit id="entrytype.phdthesis">
-                <source>PhD or Master Thesis </source>
+                <source>PhD or Master Thesis</source>
             </trans-unit>
             <trans-unit id="entrytype.phdthesis.short">
                 <source>Thesis</source>
@@ -167,7 +168,9 @@
                 <source>Select content via tags (space separated)</source>
             </trans-unit>
             <trans-unit id="flexform.content.tags.unselect">
-                <source>Unselect content via tags (space separated), excludes all publications which have at least one of these tags</source>
+                <source>Unselect content via tags (space separated), excludes all publications which have at least one
+                    of these tags
+                </source>
             </trans-unit>
             <trans-unit id="flexform.content.search">
                 <source>Select content fulltext search</source>
@@ -176,9 +179,11 @@
                 <source>Maximum number of publications</source>
             </trans-unit>
             <trans-unit id="flexform.content.custom.apiquery">
-                <source>Alternatively, define your own BibSonomy/PUMA API query to fetch a set of publications.\n(Ignores previous settings!)</source>
+                <source>Alternatively, define your own BibSonomy/PUMA API query to fetch a set of
+                    publications.\n(Ignores previous settings!)
+                </source>
             </trans-unit>
-			<!-- PLUGIN Publication List -->
+            <!-- PLUGIN Publication List -->
             <!-- Sorting/Ordering Tab -->
             <trans-unit id="flexform.ordering.tab">
                 <source>Grouping and Sorting</source>
@@ -220,7 +225,9 @@
                 <source>ascending</source>
             </trans-unit>
             <trans-unit id="flexform.ordering.type.order">
-                <source>Choose and order document types here if you have selected sorting by document type. Keep it empty to select all types and use the default order</source>
+                <source>Choose and order document types here if you have selected sorting by document type. Keep it
+                    empty to select all types and use the default order
+                </source>
             </trans-unit>
             <trans-unit id="flexform.ordering.filter.year">
                 <source>Show only Publications of following year</source>
@@ -258,7 +265,9 @@
                 <source>Check this to show a DOI link of the publication</source>
             </trans-unit>
             <trans-unit id="flexform.layout.link.misc">
-                <source>The following keys from misc fields contain URLs. These URLs should be rendered as links (insert a comma-separated list of keys)</source>
+                <source>The following keys from misc fields contain URLs. These URLs should be rendered as links (insert
+                    a comma-separated list of keys)
+                </source>
             </trans-unit>
             <trans-unit id="flexform.layout.link.doc">
                 <source>Show thumbnails/links of private documents of your publications</source>
@@ -283,43 +292,48 @@
                 <source>Details</source>
             </trans-unit>
             <trans-unit id="flexform.details.tab.description">
-                <source>Here you can configure a link to a details page on which the publication details should be displayed. Don't forget to to insert the Details View Plugin on the selected target page.</source>
+                <source>Here you can configure a link to a details page on which the publication details should be
+                    displayed. Don't forget to to insert the Details View Plugin on the selected target page.
+                </source>
             </trans-unit>
-			<trans-unit id="flexform.details.enable">
-				<source>Create a link to a Details Page View for each publication.</source>
-			</trans-unit>
-			<trans-unit id="flexform.details.page.select">
-				<source>Choose a target page on which to display the details view</source>
-			</trans-unit>
+            <trans-unit id="flexform.details.enable">
+                <source>Create a link to a Details Page View for each publication.</source>
+            </trans-unit>
+            <trans-unit id="flexform.details.page.select">
+                <source>Choose a target page on which to display the details view</source>
+            </trans-unit>
 
-			<!-- PLUGINS ALL Login -->
-			<trans-unit id="flexform.login.tab">
-				<source>Login</source>
-			</trans-unit>
-			<trans-unit id="flexform.login.tab.description">
-				<source>Setup the  PUMA/BibSonomy API credentials for this Plugin. You can select your pre-configured settings from the PUMA/BibSonomy Backend Module. Alternatively configure a custom API access below (Choose Host System and insert user name and API key).</source>
-			</trans-unit>
-			<trans-unit id="flexform.login.enable.beauth.label">
-				<source>Use API credentials from PUMA/BibSonomy Backend Module</source>
-			</trans-unit>
-			<trans-unit id="flexform.login.beauth.label">
-				<source>Choose your account</source>
-			</trans-unit>
-			<trans-unit id="flexform.login.enable.beauth.select.beauth">
-				<source>pre-configured API configuration</source>
-			</trans-unit>
-			<trans-unit id="flexform.login.enable.beauth.select.custom">
-				<source>custom API configuration</source>
-			</trans-unit>
-			<trans-unit id="flexform.login.host">
-				<source>Choose your preferred Host System</source>
-			</trans-unit>
-			<trans-unit id="flexform.login.username">
-				<source>Your user name on the Host System</source>
-			</trans-unit>
-			<trans-unit id="flexform.login.apikey">
-				<source>Your API Key on the Host System</source>
-			</trans-unit>
+            <!-- PLUGINS ALL Login -->
+            <trans-unit id="flexform.login.tab">
+                <source>Login</source>
+            </trans-unit>
+            <trans-unit id="flexform.login.tab.description">
+                <source>Setup the PUMA/BibSonomy API credentials for this Plugin. You can select your pre-configured
+                    settings from the PUMA/BibSonomy Backend Module. Alternatively configure a custom API access below
+                    (Choose Host System and insert user name and API key).
+                </source>
+            </trans-unit>
+            <trans-unit id="flexform.login.enable.beauth.label">
+                <source>Use API credentials from PUMA/BibSonomy Backend Module</source>
+            </trans-unit>
+            <trans-unit id="flexform.login.beauth.label">
+                <source>Choose your account</source>
+            </trans-unit>
+            <trans-unit id="flexform.login.enable.beauth.select.beauth">
+                <source>pre-configured API configuration</source>
+            </trans-unit>
+            <trans-unit id="flexform.login.enable.beauth.select.custom">
+                <source>custom API configuration</source>
+            </trans-unit>
+            <trans-unit id="flexform.login.host">
+                <source>Choose your preferred Host System</source>
+            </trans-unit>
+            <trans-unit id="flexform.login.username">
+                <source>Your user name on the Host System</source>
+            </trans-unit>
+            <trans-unit id="flexform.login.apikey">
+                <source>Your API Key on the Host System</source>
+            </trans-unit>
 
             <trans-unit id="flexform.tags.related">
                 <source>Show related tags of (separate more than one tag by a space character)</source>
@@ -385,13 +399,19 @@
                 <source>API access using OAuth</source>
             </trans-unit>
             <trans-unit id="be.menu.oauth.desc">
-                <source>If you use OAuth, the PUMA/BibSonomy CSL TYPO3 extension gains full access to your PUMA or BibSonomy identity and resources. Thus, the extension is able to send requests to the API without the requirement of any API key or user credentials. More Information about OAuth you will find at https://en.wikipedia.org/wiki/OAuth.</source>
+                <source>If you use OAuth, the PUMA/BibSonomy CSL TYPO3 extension gains full access to your PUMA or
+                    BibSonomy identity and resources. Thus, the extension is able to send requests to the API without
+                    the requirement of any API key or user credentials. More Information about OAuth you will find at
+                    https://en.wikipedia.org/wiki/OAuth.
+                </source>
             </trans-unit>
             <trans-unit id="be.menu.oauth.add">
                 <source>Add new OAuth access</source>
             </trans-unit>
             <trans-unit id="be.authentication.overview.desc">
-                <source>Use this Backend Module to save your API Credentials and to manage your custom CSL Stylesheets.</source>
+                <source>Use this Backend Module to save your API Credentials and to manage your custom CSL
+                    Stylesheets.
+                </source>
             </trans-unit>
             <trans-unit id="be.authentication.exist">
                 <source>API access for %0 for host %1 already exist.</source>
@@ -445,7 +465,11 @@
                 <source>Your CSL Styles</source>
             </trans-unit>
             <trans-unit id="be.style.list.desc">
-                <source>Citation Styles means in this context stylesheet files of the most popular open XML-based language CSL (Citation Style Language). This Styles describe the formatting of citations and bibliographies. There are hundreds of different stylesheets, which you can import here. This helps you to get an excellent presentation of your publication list on webpages. More information at: </source>
+                <source>Citation Styles means in this context stylesheet files of the most popular open XML-based
+                    language CSL (Citation Style Language). This Styles describe the formatting of citations and
+                    bibliographies. There are hundreds of different stylesheets, which you can import here. This helps
+                    you to get an excellent presentation of your publication list on webpages. More information at:
+                </source>
             </trans-unit>
             <trans-unit id="be.style.list.table.title">
                 <source>Title</source>
@@ -483,7 +507,7 @@
             <trans-unit id="be.style.upload.submit">
                 <source>Upload stylesheet</source>
             </trans-unit>
-		</body>
-	</file>
+        </body>
+    </file>
 
 </xliff>

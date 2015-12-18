@@ -1,29 +1,33 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <T3locallang>
-  <meta type="array">
-    <description>CSH labels for FlexForm fields</description>
-    <type>CSH</type>
-    <csh_table></csh_table>
-    <fileId>EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_csh_flexform.xml</fileId>
-    <labelContext type="array"></labelContext>
-  </meta>
- 
-  <data type="array">
-    <languageKey index="default" type="array">
-      <label index="bib_content_key.description">Select Bibsonomy content source type</label>
-      <label index="bib_content_key.details">You can choose between user, group and viewable</label>
+    <meta type="array">
+        <description>CSH labels for FlexForm fields</description>
+        <type>CSH</type>
+        <csh_table></csh_table>
+        <fileId>EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_csh_flexform.xml</fileId>
+        <labelContext type="array"></labelContext>
+    </meta>
 
-      <label index="bib_content_value.description">You can specify the value of the content source type. Insert an user id, a group id for example.</label>
-      <label index="bib_content_value.details">Hui</label>
-    </languageKey>
-	<languageKey index="en" type="array">
-      <label index="bib_content_key.description">Select Bibsonomy content source type</label>
-      <label index="bib_content_key.details">You can choose between user, group and viewable</label>
+    <data type="array">
+        <languageKey index="default" type="array">
+            <label index="bib_content_key.description">Select Bibsonomy content source type</label>
+            <label index="bib_content_key.details">You can choose between user, group and viewable</label>
 
-      <label index="bib_content_value.description">You can specify the value of the content source type. Insert an user id, a group id for example.</label>
-      <label index="bib_content_value.details">Hui</label>
-    </languageKey>
-  </data>
+            <label index="bib_content_value.description">You can specify the value of the content source type. Insert an
+                user id, a group id for example.
+            </label>
+            <label index="bib_content_value.details">Hui</label>
+        </languageKey>
+        <languageKey index="en" type="array">
+            <label index="bib_content_key.description">Select Bibsonomy content source type</label>
+            <label index="bib_content_key.details">You can choose between user, group and viewable</label>
 
-  
+            <label index="bib_content_value.description">You can specify the value of the content source type. Insert an
+                user id, a group id for example.
+            </label>
+            <label index="bib_content_value.details">Hui</label>
+        </languageKey>
+    </data>
+
+
 </T3locallang>

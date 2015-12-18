@@ -1,4 +1,4 @@
-<f:layout name="Default" />
+<f:layout name="Default"/>
 
 This Template is responsible for creating a table of domain objects.
 
@@ -14,55 +14,67 @@ Otherwise your changes will be overwritten the next time you save the extension 
 {namespace bib = AcademicPuma\ExtBibsonomyCsl\ViewHelpers}
 <f:section name="main">
 
-    <f:flashMessages />
+    <f:flashMessages/>
 
-        <div class="bibsonomy_publication">
-            <h2 class="tx-extbibsonomycsl-pub-header">{post.resource.title}</h2>
-            <p><f:render partial="DetailsDesc" arguments="{post: post}"/></p>
-            <div class="tx-extbibsonomycsl-abstract">
-                <f:format.nl2br>{post.resource.bibtexAbstract}</f:format.nl2br>
-            </div>
-            <table id="tx-extbibsonomycsl-detailstable">
-                <caption><f:translate key="fe.details.table.caption" /></caption>
-                <tbody>
-                    <f:if condition="{post.resource.editor}">
-                        <f:then>
-                            <tr>
-                                <td><f:translate key="fe.details.table.editors" /></td>
-                                <td><bib:Author author="{post.resource.editor}" /></td>
-                            </tr>
-                        </f:then>
-                    </f:if>
-                    <f:if condition="{post.resource.miscFields.doi}">
-                        <f:then>
-                            <tr>
-                                <td>DOI</td>
-                                <td><a href="http://dx.doi.org/{post.resource.miscFields.doi}">{post.resource.miscFields.doi}</a></td>
-                            </tr>
-                        </f:then>
-                    </f:if>
-                    <f:if condition="{post.resource.miscFields.urn}">
-                        <f:then>
-                            <tr>
-                                <td>URN</td>
-                                <td><a href="http://nbn-resolving.org/{post.resource.miscFields.urn -> f:format.urlencode()}" title="urn">{post.resource.miscFields.urn}</a></td>
-                            </tr>
-                        </f:then>
-                    </f:if>
-                    <f:if condition="{post.tag}">
-                        <f:then>
-                            <tr>
-                                <td>Tags</td>
-                                <td>
-                                    <f:for each="{post.tag}" as="tag">
-                                        <a href="{host}/user/{post.user.name}/{tag.name}">{tag.name}</a>
-                                    </f:for>
-                                </td>
-                            </tr>
-                        </f:then>
-                    </f:if>
-                </tbody>
-            </table>
+    <div class="bibsonomy_publication">
+        <h2 class="tx-extbibsonomycsl-pub-header">{post.resource.title}</h2>
+
+        <p>
+            <f:render partial="DetailsDesc" arguments="{post: post}"/>
+        </p>
+        <div class="tx-extbibsonomycsl-abstract">
+            <f:format.nl2br>{post.resource.bibtexAbstract}</f:format.nl2br>
         </div>
+        <table id="tx-extbibsonomycsl-detailstable">
+            <caption>
+                <f:translate key="fe.details.table.caption"/>
+            </caption>
+            <tbody>
+            <f:if condition="{post.resource.editor}">
+                <f:then>
+                    <tr>
+                        <td>
+                            <f:translate key="fe.details.table.editors"/>
+                        </td>
+                        <td>
+                            <bib:Author author="{post.resource.editor}"/>
+                        </td>
+                    </tr>
+                </f:then>
+            </f:if>
+            <f:if condition="{post.resource.miscFields.doi}">
+                <f:then>
+                    <tr>
+                        <td>DOI</td>
+                        <td>
+                            <a href="http://dx.doi.org/{post.resource.miscFields.doi}">{post.resource.miscFields.doi}</a>
+                        </td>
+                    </tr>
+                </f:then>
+            </f:if>
+            <f:if condition="{post.resource.miscFields.urn}">
+                <f:then>
+                    <tr>
+                        <td>URN</td>
+                        <td><a href="http://nbn-resolving.org/{post.resource.miscFields.urn -> f:format.urlencode()}"
+                               title="urn">{post.resource.miscFields.urn}</a></td>
+                    </tr>
+                </f:then>
+            </f:if>
+            <f:if condition="{post.tag}">
+                <f:then>
+                    <tr>
+                        <td>Tags</td>
+                        <td>
+                            <f:for each="{post.tag}" as="tag">
+                                <a href="{host}/user/{post.user.name}/{tag.name}">{tag.name}</a>
+                            </f:for>
+                        </td>
+                    </tr>
+                </f:then>
+            </f:if>
+            </tbody>
+        </table>
+    </div>
 
 </f:section>

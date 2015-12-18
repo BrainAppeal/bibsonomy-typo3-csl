@@ -16,12 +16,8 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPlugin(
-	array(
-		'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xml:tt_content.list_type_pi1',
-		'rx_extkey_pi1',
-		\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extRelPath('ext_bibsonomy_csl') . 'ext_icon.png'
-	),
-	'list_type',
-	'ext_bibsonomy_csl'
-);
+\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPlugin(array(
+    'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xml:tt_content.list_type_pi1',
+    'rx_extkey_pi1',
+    \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extRelPath('ext_bibsonomy_csl') . 'ext_icon.png'
+), 'list_type', 'ext_bibsonomy_csl');

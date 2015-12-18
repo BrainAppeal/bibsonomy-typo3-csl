@@ -1,38 +1,39 @@
 <?php
-namespace AcademicPuma\ExtBibsonomyCsl\Lib;
 
-/* * *************************************************************
- *  Copyright notice
+/*
+ *  PUMA/BibSonomy CSL (ext_bibsonomy_csl) is a TYPO3 extension which
+ *  enables users to render publication lists from PUMA or BibSonomy in
+ *  various styles.
  *
- *  (c) 2012 
+ *  Copyright notice
+ *  (c) 2015 Sebastian Böttger <seboettg@gmail.com>
+ *
+ *  HothoData GmbH (http://www.academic-puma.de)
+ *  Knowledge and Data Engineering Group (University of Kassel)
+ *
  *  All rights reserved
  *
- *  This script is part of the TYPO3 project. The TYPO3 project is
- *  free software; you can redistribute it and/or modify
+ *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 3 of the License, or
+ *  the Free Software Foundation, either version 3 of the License, or
  *  (at your option) any later version.
  *
- *  The GNU General Public License can be found at
- *  http://www.gnu.org/copyleft/gpl.html.
- *
- *  This script is distributed in the hope that it will be useful,
+ *  This program is distributed in the hope that it will be useful,
  *  but WITHOUT ANY WARRANTY; without even the implied warranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
- *  This copyright notice MUST APPEAR in all copies of the script!
- * ************************************************************* */
+ *  You should have received a copy of the GNU General Public License
+ *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
 
-use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
+namespace AcademicPuma\ExtBibsonomyCsl\Lib;
+
+
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
-use Academicpuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
-use AcademicPuma\RestClient\Accessor\BasicAuthAccessor;
-use AcademicPuma\RestClient\Accessor\OAuthAccessor;
 use AcademicPuma\RestClient\Model\Posts;
 use \TYPO3\CMS\Core\Utility\GeneralUtility;
 use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
-use TYPO3\CMS\Extbase\Utility\DebuggerUtility;
 
 /**
  * Helper Class
@@ -41,33 +42,38 @@ use TYPO3\CMS\Extbase\Utility\DebuggerUtility;
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger
  */
-class Helper {
+class Helper
+{
 
-	const URL_PATTERN = '#((https?|ftp)://(\S*?\.\S*?))([\s)\[\]{},;"\':<]|\.\s|$)#i';
+    const URL_PATTERN = '#((https?|ftp)://(\S*?\.\S*?))([\s)\[\]{},;"\':<]|\.\s|$)#i';
 
     /**
-     * creates list of citation stylesheet items for the flexform in frontend 
+     * creates list of citation stylesheet items for the flexform in frontend
      * plugin.
-     * 
+     *
      * @param array $config
-     * @return array 
+     *
+     * @return array
      */
-    public function user_getLayouts($config) {
+    public function user_getLayouts($config)
+    {
 
         global $GLOBALS;
         $userId = $GLOBALS["BE_USER"]->user["uid"];
 
         //$select_fields, $from_table, $where_clause, $groupBy = '', $orderBy = '', $limit = ''
-        $defaultResult = $GLOBALS['TYPO3_DB']->exec_SELECTquery(
-                'id,title', 'tx_extbibsonomycsl_domain_model_citationstylesheet', '`cruser_id` = 0 AND `deleted` = 0', '', 'cruser_id ASC', '');
-        $i = 0;
+        $defaultResult = $GLOBALS['TYPO3_DB']->exec_SELECTquery('id,title',
+            'tx_extbibsonomycsl_domain_model_citationstylesheet', '`cruser_id` = 0 AND `deleted` = 0', '',
+            'cruser_id ASC', '');
+        $i             = 0;
 
         while ($row = $defaultResult->fetch_row()) {
             $config['items'][$i++] = array($row[1], $row[0]);
         }
 
-        $result = $GLOBALS['TYPO3_DB']->exec_SELECTquery(
-            'id,title', 'tx_extbibsonomycsl_domain_model_citationstylesheet', '`cruser_id` = '.$userId.' AND `deleted` = 0', '', 'cruser_id ASC', '');
+        $result = $GLOBALS['TYPO3_DB']->exec_SELECTquery('id,title',
+            'tx_extbibsonomycsl_domain_model_citationstylesheet', '`cruser_id` = ' . $userId . ' AND `deleted` = 0', '',
+            'cruser_id ASC', '');
 
         if ($result->num_rows > 0) {
             $config['items'][$i++] = array('---------------------', '');
@@ -81,35 +87,39 @@ class Helper {
         return $config;
     }
 
-	/**
-	 *
-	 * @param array $config
-	 *
-	 * @return array
-	 */
-    public function user_getLocales($config) {
-        
-        $path = \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/academicpuma/locales';
+    /**
+     *
+     * @param array $config
+     *
+     * @return array
+     */
+    public function user_getLocales($config)
+    {
+
+        $path   = \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/academicpuma/locales';
         $handle = opendir($path);
         if ($handle) {
             $i = 0;
             while (false !== ($file = readdir($handle))) {
                 if (false !== strpos($file, 'xml')) {
-                    $lang = substr($file, 8, 5);
+                    $lang                  = substr($file, 8, 5);
                     $config['items'][$i++] = array($lang, $lang);
                 }
             }
             closedir($handle);
         }
+
         return $config;
     }
-    
-    public function user_getHosts($config) {
-	    $confArray = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl']);
+
+    public function user_getHosts($config)
+    {
+
+        $confArray = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl']);
 
         $serverListUrl = $confArray['instanceListUrl'];
 
-        $ch = curl_init();
+        $ch       = curl_init();
         $header[] = 'Cache-Control: no-transform,public,max-age=86400,s-maxage=259200';
 
         curl_setopt($ch, CURLOPT_URL, $serverListUrl);
@@ -122,52 +132,59 @@ class Helper {
 
         $serverList = json_decode($responseBody);
 
-        $i = 0;
+        $i                   = 0;
         $config['items'][$i] = array('BibSonomy', 'http://www.bibsonomy.org/');
 
-        foreach($serverList->server as $server) {
+        foreach ($serverList->server as $server) {
             $config['items'][++$i] = array($server->instanceName, $server->instanceUrl);
         }
 
         return $config;
     }
 
-	public function getHosts() {
-		$res = [];
-		$arr = $this->user_getHosts([]);
-		foreach ($arr['items'] as $item) {
-			$host = new \stdClass();
-			$host->key = $item[1];
-			$host->value = $item[0];
-			$res[] = $host;
-		}
-		return $res;
-	}
+    public function getHosts()
+    {
+
+        $res = [];
+        $arr = $this->user_getHosts([]);
+        foreach ($arr['items'] as $item) {
+            $host        = new \stdClass();
+            $host->key   = $item[1];
+            $host->value = $item[0];
+            $res[]       = $host;
+        }
+
+        return $res;
+    }
 
     /**
      * @param array $config
+     *
      * @return array
      */
-    public function user_getAuth($config) {
+    public function user_getAuth($config)
+    {
 
         global $GLOBALS;
         $userId = $GLOBALS["BE_USER"]->user["uid"];
 
         //$select_fields, $from_table, $where_clause, $groupBy = '', $orderBy = '', $limit = ''
-        $result = $GLOBALS['TYPO3_DB']->exec_SELECTquery(
-            'host_address, host_user_name,host_api_key,enable_o_auth,uid', 'tx_extbibsonomycsl_domain_model_authentication', "`cruser_id` = '".$userId."'", '', 'cruser_id', '');
-        $i = 0;
+        $result = $GLOBALS['TYPO3_DB']->exec_SELECTquery('host_address, host_user_name,host_api_key,enable_o_auth,uid',
+            'tx_extbibsonomycsl_domain_model_authentication', "`cruser_id` = '" . $userId . "'", '', 'cruser_id', '');
+        $i      = 0;
         while ($row = $result->fetch_row()) {
             if ($row[3] == 0) {
-                $config['items'][$i++] = array($row[0].": ".$row[1]." (API KEY)", $row[4]);
+                $config['items'][$i++] = array($row[0] . ": " . $row[1] . " (API KEY)", $row[4]);
             } else {
-                $config['items'][$i++] = array($row[0].": ".$row[1]." (OAuth)", $row[4]);
+                $config['items'][$i++] = array($row[0] . ": " . $row[1] . " (OAuth)", $row[4]);
             }
         }
 
         $result->close();
+
         return $config;
     }
+
     /**
      * Creates an object of type Tx_ExtBibsonomyCsl_Domain_Model_CitationStylesheet
      * from the given xml code and PID. The xml code will be parsed for a
@@ -179,14 +196,15 @@ class Helper {
      * @return \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet
      * @throws InvalidStylesheetException
      */
-    public static function createStylesheetObject($xmlSource, $pid = 0) {
+    public static function createStylesheetObject($xmlSource, $pid = 0)
+    {
 
         $xml = new \DOMDocument();
         if (!$xml->loadXML($xmlSource)) {
             throw new InvalidStylesheetException('Stylesheet is not valid');
         }
         $title = $xml->getElementsByTagName("title")->item(0)->nodeValue;
-        $id = $xml->getElementsByTagName("id")->item(0)->nodeValue;
+        $id    = $xml->getElementsByTagName("id")->item(0)->nodeValue;
 
         if (empty($title) || empty($id)) {
             throw new InvalidStylesheetException('Stylesheet is not valid: Title and ID missing.');
@@ -201,9 +219,10 @@ class Helper {
         return $stylesheet;
     }
 
+    public static function createAuthenticationObject($hostUserName, $hostApiKey)
+    {
 
-    public static function createAuthenticationObject($hostUserName, $hostApiKey) {
-        /** @var Authentication  $authentication */
+        /** @var Authentication $authentication */
         $authentication = GeneralUtility::makeInstance('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Model\\Authentication');
         $authentication->setHostUserName($hostUserName);
         $authentication->setHostApiKey($hostApiKey);
@@ -211,19 +230,22 @@ class Helper {
         $authentication->setSerializedAccessToken('');
         $authentication->setAccessTokenCreateDate(new \DateTime());
         $authentication->setPid(0);
+
         return $authentication;
     }
 
-
     /**
-     * Opens and reads a file into a variable. Then, the charset will be checked 
+     * Opens and reads a file into a variable. Then, the charset will be checked
      * and adjusted if necessary. It returns the variable.
-     * 
+     *
      * @param string $filename name with path to the file
-     * @param string $charset = 'UTF-8' 
-     * @return string 
+     * @param string $charset = 'UTF-8'
+     *
+     * @return string
      */
-    public static function getDataFromCSLFile($filename, $charset = 'UTF-8') {
+    public static function getDataFromCSLFile($filename, $charset = 'UTF-8')
+    {
+
         //debug($filename);
         if (floatval(phpversion()) >= 4.3) {
             $data = file_get_contents($filename);
@@ -248,7 +270,7 @@ class Helper {
             fclose($filehandle);
         }
 
-        if (( $encoding = mb_detect_encoding($data, 'auto', true) ) != $charset) {
+        if (($encoding = mb_detect_encoding($data, 'auto', true)) != $charset) {
 
             $data = mb_convert_encoding($data, $charset, $encoding);
         }
@@ -257,24 +279,29 @@ class Helper {
     }
 
     /**
-     * replaces all characters that are not a-z, A-Z, 0-9 with 
+     * replaces all characters that are not a-z, A-Z, 0-9 with
      * underscore character _
-     * 
+     *
      * @param string $string
+     *
      * @return string
      */
-    public static function replaceSpecialCharacters($string) {
+    public static function replaceSpecialCharacters($string)
+    {
 
         return preg_replace(array("![,./\ ]!", "![^a-zA-Z0-9]!"), "_", $string);
     }
 
     /**
-     * 
+     *
      * expects author stdClass with attribute family (for lastname) and given for (given name)
-     * @param array<stdClass> $authors
+     *
+     * @param array <stdClass> $authors
+     *
      * @return string
      */
-    public static function concatAuthors(array $authors) {
+    public static function concatAuthors(array $authors)
+    {
 
         $str = "";
 
@@ -290,11 +317,16 @@ class Helper {
      *
      * @param \TYPO3\CMS\Extbase\Persistence\Generic\QueryResult $queryResult
      * @param boolean $explainOutput
+     *
      * @return void
      */
-    public static function debugQuery(\TYPO3\CMS\Extbase\Persistence\Generic\QueryResult $queryResult, $explainOutput = FALSE){
+    public static function debugQuery(
+        \TYPO3\CMS\Extbase\Persistence\Generic\QueryResult $queryResult,
+        $explainOutput = false
+    ) {
+
         $GLOBALS['TYPO3_DB']->debugOuput = 2;
-        if($explainOutput){
+        if ($explainOutput) {
             $GLOBALS['TYPO3_DB']->explainOutput = true;
         }
         $GLOBALS['TYPO3_DB']->store_lastBuiltQuery = true;
@@ -304,18 +336,23 @@ class Helper {
         print_r($GLOBALS['TYPO3_DB']->debug_lastBuiltQuery);
         echo "</pre>";
         $GLOBALS['TYPO3_DB']->store_lastBuiltQuery = false;
-        $GLOBALS['TYPO3_DB']->explainOutput = false;
-        $GLOBALS['TYPO3_DB']->debugOuput = false;
+        $GLOBALS['TYPO3_DB']->explainOutput        = false;
+        $GLOBALS['TYPO3_DB']->debugOuput           = false;
     }
 
     /**
      * Cleans up a string containing LaTeX markup
      *
      * @param string $bibtex a bibtex string
+     *
      * @return string
      */
-    public static function cleanBibTex($bibtex) {
-        if (empty($bibtex)) return "";
+    public static function cleanBibTex($bibtex)
+    {
+
+        if (empty($bibtex)) {
+            return "";
+        }
 
         $pattern = '/\{([^\}]+)/';
         // replace markup
@@ -325,29 +362,32 @@ class Helper {
         return trim($bibtex);
     }
 
+    public static function generateListHash(Posts $posts)
+    {
 
-	public static function generateListHash(Posts $posts) {
-		$titles = '';
-		foreach ($posts as $post) {
-			$titles .= $post->getResource()->getTitle();
-		}
-		return md5($titles);
-	}
+        $titles = '';
+        foreach ($posts as $post) {
+            $titles .= $post->getResource()->getTitle();
+        }
 
-	/**
-	 * @param $string
-	 *
-	 * @return bool
-	 * @throws \Exception
-	 */
-	public static function isUrl($string){
+        return md5($titles);
+    }
 
-		$match = preg_match(self::URL_PATTERN, $string);
+    /**
+     * @param $string
+     *
+     * @return bool
+     * @throws \Exception
+     */
+    public static function isUrl($string)
+    {
 
-		if ($match === false) {
-			throw new \Exception('Invalid regular expression');
-		}
+        $match = preg_match(self::URL_PATTERN, $string);
 
-		return ($match > 0) ? true : false;
-	}
+        if ($match === false) {
+            throw new \Exception('Invalid regular expression');
+        }
+
+        return ($match > 0) ? true : false;
+    }
 }

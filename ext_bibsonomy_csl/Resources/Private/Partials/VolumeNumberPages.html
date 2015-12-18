@@ -5,7 +5,13 @@
             <f:then>
                 <f:if condition="{post.resource.page}">
                     <f:then>
-                        <em><bib:CleanOut value="{post.resource.volume}" />(<bib:CleanOut value="{post.resource.number}"/>):<c:out value="{post.resource.page}" /></em>
+                        <em>
+                            <bib:CleanOut value="{post.resource.volume}"/>
+                            (
+                            <bib:CleanOut value="{post.resource.number}"/>
+                            ):
+                            <c:out value="{post.resource.page}"/>
+                        </em>
                     </f:then>
                 </f:if>
             </f:then>

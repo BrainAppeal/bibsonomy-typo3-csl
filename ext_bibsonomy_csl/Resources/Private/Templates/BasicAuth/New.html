@@ -1,4 +1,4 @@
-<f:layout name="Backend" />
+<f:layout name="Backend"/>
 
 This Template is responsible for creating a table of domain objects.
 
@@ -18,23 +18,25 @@ Otherwise your changes will be overwritten the next time you save the extension 
 
 </f:section>
 <f:section name="docheader-buttons">
-    <f:be.buttons.icon uri="{f:uri.action(action:'list')}" icon="actions-document-close" title="Discard and return to list" />
+    <f:be.buttons.icon uri="{f:uri.action(action:'list')}" icon="actions-document-close"
+                       title="Discard and return to list"/>
 </f:section>
 
-<f:section name="breadcrumbs"><span class="typo3-docheader-pagePath">PUMA/BibSonomy CSL > <f:translate key="be.menu.basic_auth" /></span></f:section>
+<f:section name="breadcrumbs"><span class="typo3-docheader-pagePath">PUMA/BibSonomy CSL > <f:translate
+        key="be.menu.basic_auth"/></span></f:section>
 
 <f:section name="title">Add a new API KEY Access for PUMA or BibSonomy</f:section>
 
 <f:section name="main">
 
-<f:flashMessages renderMode="div" />
+    <f:flashMessages renderMode="div"/>
 
-<f:render partial="FormErrors" arguments="{object:Authentication}" />
+    <f:render partial="FormErrors" arguments="{object:Authentication}"/>
 
-<f:form action="create" name="newAuthentication" object="{newAuthentication}">
+    <f:form action="create" name="newAuthentication" object="{newAuthentication}">
 
-    <f:render partial="Authentication/FormFields" arguments="{hosts: hosts}" />
+        <f:render partial="Authentication/FormFields" arguments="{hosts: hosts}"/>
 
-    <f:form.submit value="Create new" />
-</f:form>
+        <f:form.submit value="Create new"/>
+    </f:form>
 </f:section>

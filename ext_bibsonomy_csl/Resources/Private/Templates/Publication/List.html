@@ -1,4 +1,4 @@
-<f:layout name="Default" />
+<f:layout name="Default"/>
 
 This Template is responsible for creating a table of domain objects.
 
@@ -14,170 +14,206 @@ Otherwise your changes will be overwritten the next time you save the extension 
 <div xmlns:f="http://typo3.org/ns/TYPO3/Fluid/ViewHelpers"
      f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd">
 
-    <v:asset.script path="EXT:ext_bibsonomy_csl/Resources/Public/Script/tx_extbibsonomycsl.js" name="bibsonomy" dependencies="jquery,script" />
-    <v:asset.style  path="EXT:ext_bibsonomy_csl/Resources/Public/Style/tx_extbibsonomycsl.css" name="bibsonomy" dependencies="font" />
+    <v:asset.script path="EXT:ext_bibsonomy_csl/Resources/Public/Script/tx_extbibsonomycsl.js" name="bibsonomy"
+                    dependencies="jquery,script"/>
+    <v:asset.style path="EXT:ext_bibsonomy_csl/Resources/Public/Style/tx_extbibsonomycsl.css" name="bibsonomy"
+                   dependencies="font"/>
 
 
     <f:section name="main">
 
-    <f:flashMessages />
-    <!-- <div id="trailimageid"><f:image src="EXT:ext_bibsonomy_csl/Resources/Public/Icons/loading.gif" id="ttimg" alt="loading" /></div> -->
-    <!-- css attribute for list -->
-    <div xmlns:f="http://typo3.org/ns/TYPO3/Fluid/ViewHelpers"
-         f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd">
-        <div class="bibsonomy_publications">
+        <f:flashMessages/>
+        <!-- <div id="trailimageid"><f:image src="EXT:ext_bibsonomy_csl/Resources/Public/Icons/loading.gif" id="ttimg" alt="loading" /></div> -->
+        <!-- css attribute for list -->
+        <div xmlns:f="http://typo3.org/ns/TYPO3/Fluid/ViewHelpers"
+             f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd">
+            <div class="bibsonomy_publications">
 
-            <!-- Citation Style: {citationStylesheet.title}, {citationStylesheet.id} -->
+                <!-- Citation Style: {citationStylesheet.title}, {citationStylesheet.id} -->
 
-            <f:if condition="{grouping} != 'none'">
-                <f:if condition="{displayJumpLabels}">
-                    <f:then>
-                        <div id="tx-extbibsonomycsl-list-{listHash}">
-                        <f:for each="{posts}" as="groups" key="group">
-                            <f:if condition="{grouping} == 'type'">
-                                <f:then>
-                                    [<a href="{url}#jmp_{group}"><f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.{group}.short" /></a>]
-                                </f:then>
-                                <f:else>
-                                    [<a href="{url}#jmp_{group}">{group}</a>]
-                                </f:else>
-                            </f:if>
-                        </f:for>
-                        </div>
-                    </f:then>
-                </f:if>
-            </f:if>
-
-
-            <f:for each="{posts}" as="groups" key="group">
                 <f:if condition="{grouping} != 'none'">
-                    <f:then>
-                        <p class="tx-extbibsonomy-csl-group" id="jmp_{group}">
-                            <f:if condition="{grouping} == 'type'">
-                                <f:then>
-                                    <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.{group}" />
-                                </f:then>
-                                <f:else>
-                                    <span>{group}</span>
-                                </f:else>
-                            </f:if>
-                            <f:if condition="{displayJumpLabels}">
-                                <f:then>
-                                    <small style="font-weight:normal;">[<a href="{url}#tx-extbibsonomycsl-list-{listHash}"><f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:fe.list.link.toTop" /></a>]</small>
-                                </f:then>
-                            </f:if>
-                        </p>
-                    </f:then>
+                    <f:if condition="{displayJumpLabels}">
+                        <f:then>
+                            <div id="tx-extbibsonomycsl-list-{listHash}">
+                                <f:for each="{posts}" as="groups" key="group">
+                                    <f:if condition="{grouping} == 'type'">
+                                        <f:then>
+                                            [<a href="{url}#jmp_{group}">
+                                            <f:translate
+                                                    key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.{group}.short"/>
+                                        </a>]
+                                        </f:then>
+                                        <f:else>
+                                            [<a href="{url}#jmp_{group}">{group}</a>]
+                                        </f:else>
+                                    </f:if>
+                                </f:for>
+                            </div>
+                        </f:then>
+                    </f:if>
                 </f:if>
-                <ul>
-                <f:for each="{groups}" as="post">
 
-                    <!-- css attribute for list item -->
-                    <li class="tx-extbibsonomycsl-publication">
-                        <f:if condition="{thumbDocument}">
-                            <f:if condition="{post.documents -> f:count()} > 0">
-                                <f:then>
-                                    <div class="tx-extbibsonomycsl-preview-thumb">
-                                        <bib:CslThumbnailRenderer
-                                            post="{post}"
-                                            preview="SMALL"
-                                            width="57"
-                                            linkDocument="{linkDocument}" />
-                                    </div>
-                                </f:then>
-                                <f:else>
-                                    <div class="tx-extbibsonomycsl-preview-thumb">
+
+                <f:for each="{posts}" as="groups" key="group">
+                    <f:if condition="{grouping} != 'none'">
+                        <f:then>
+                            <p class="tx-extbibsonomy-csl-group" id="jmp_{group}">
+                                <f:if condition="{grouping} == 'type'">
+                                    <f:then>
+                                        <f:translate
+                                                key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.{group}"/>
+                                    </f:then>
+                                    <f:else>
+                                        <span>{group}</span>
+                                    </f:else>
+                                </f:if>
+                                <f:if condition="{displayJumpLabels}">
+                                    <f:then>
+                                        <small style="font-weight:normal;">[<a
+                                                href="{url}#tx-extbibsonomycsl-list-{listHash}">
+                                            <f:translate
+                                                    key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:fe.list.link.toTop"/>
+                                        </a>]
+                                        </small>
+                                    </f:then>
+                                </f:if>
+                            </p>
+                        </f:then>
+                    </f:if>
+                    <ul>
+                        <f:for each="{groups}" as="post">
+
+                            <!-- css attribute for list item -->
+                            <li class="tx-extbibsonomycsl-publication">
+                                <f:if condition="{thumbDocument}">
+                                    <f:if condition="{post.documents -> f:count()} > 0">
+                                        <f:then>
+                                            <div class="tx-extbibsonomycsl-preview-thumb">
+                                                <bib:CslThumbnailRenderer
+                                                        post="{post}"
+                                                        preview="SMALL"
+                                                        width="57"
+                                                        linkDocument="{linkDocument}"/>
+                                            </div>
+                                        </f:then>
+                                        <f:else>
+                                            <div class="tx-extbibsonomycsl-preview-thumb">
                                         <span>
-                                            <bib:CslThumbnailRendererDummy type="{post.resource.entrytype}" />
+                                            <bib:CslThumbnailRendererDummy type="{post.resource.entrytype}"/>
                                         </span>
+                                            </div>
+                                        </f:else>
+                                    </f:if>
+                                </f:if>
+                                <f:if condition="{thumbDocument}">
+                                    <f:then>
+                                        <div class="tx-extbibsonomycsl-rendered-pub thumb-margin">
+                                            <bib:CslPublicationRenderer
+                                                    post="{post}"
+                                                    xmlSource="{citationStylesheet.xmlSource}"
+                                                    lang="{renderLanguage}"
+                                                    />
+
+                                        </div>
+                                    </f:then>
+                                    <f:else>
+                                        <div class="tx-extbibsonomycsl-rendered-pub">
+                                            <bib:CslPublicationRenderer
+                                                    post="{post}"
+                                                    xmlSource="{citationStylesheet.xmlSource}"
+                                                    lang="{renderLanguage}"
+                                                    />
+
+                                        </div>
+                                    </f:else>
+                                </f:if>
+                                <div class="tx-extbibsonomycsl-bib-links">
+                                    <f:if condition="{linkAbstract}">
+                                        <f:if condition="{post.resource.bibtexAbstract}">
+                                            <span class="tx-extbibsonomycsl-bib-link abstract">[<a
+                                                    rel="abs-{post.resource.intraHash}" href="#">
+                                                <f:translate key="fe.list.link.abstract"/>
+                                            </a>]</span>
+                                        </f:if>
+                                    </f:if>
+                                    <f:if condition="{linkBibtex}">
+                                        <span class="tx-extbibsonomycsl-bib-link bibtex">[<a
+                                                rel="bib-{post.resource.intraHash}" href="#">
+                                            <f:translate key="fe.list.link.bibtex"/>
+                                        </a>]</span>
+                                    </f:if>
+                                    <f:if condition="{linkEndnote}">
+                                        <span class="tx-extbibsonomycsl-bib-link bibtex">[<a
+                                                rel="end-{post.resource.intraHash}" href="#">
+                                            <f:translate key="fe.list.link.endnote"/>
+                                        </a>]</span>
+                                    </f:if>
+                                    <f:if condition="{linkUrl}">
+                                        <f:if condition="{post.resource.URL}">
+                                            <span class="tx-extbibsonomycsl-bib-link url">[<a href="{post.resource.URL}"
+                                                                                              target="_blank">
+                                                <f:translate key="fe.list.link.url"/>
+                                            </a>]</span>
+                                        </f:if>
+                                    </f:if>
+                                    <f:if condition="{linkDoi}">
+                                        <bib:PrintDoi post="{post}"/>
+                                    </f:if>
+                                    <f:if condition="{linkMisc}">
+                                        <bib:GenerateLinksFromMiscFields post="{post}" settings="{settings}"/>
+                                    </f:if>
+
+
+                                    <f:if condition="{linkDocument}">
+                                        <f:alias
+                                                map="{userName: post.user.name, intraHash: post.resource.IntraHash, fileName: post.documents.0.fileName}">
+                                            <span class="tx-extbibsonomycsl-bib-link url">[<a
+                                                    href="{f:uri.action(action:'download', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Document')}"
+                                                    target="_blank">
+                                                <f:translate key="fe.list.link.download"/>
+                                            </a>]</span>
+                                        </f:alias>
+                                    </f:if>
+                                    <f:if condition="{enableDetailsPage}">
+                                        <f:alias map="{userName: post.user.name, intraHash: post.resource.IntraHash}">
+                                            <span class="tx-extbibsonomycsl-bib-link url">[<a
+                                                    href="{f:uri.action(action:'details', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Publication')}">
+                                                <f:translate key="fe.list.link.details"/>
+                                            </a>]</span>
+                                        </f:alias>
+                                    </f:if>
+                                </div>
+                                <div class="clearfix">&nbsp;</div>
+
+                                <f:if condition="{linkAbstract}">
+                                    <f:if condition="{post.resource.bibtexAbstract}">
+                                        <div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-abstract"
+                                             style="display:none;" id="abs-{post.resource.intraHash}">
+                                            <f:format.nl2br>{post.resource.bibtexAbstract}</f:format.nl2br>
+                                        </div>
+                                    </f:if>
+                                </f:if>
+                                <f:if condition="{linkBibtex}">
+                                    <div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-bibtex"
+                                         style="display:none;" id="bib-{post.resource.intraHash}">
+                                        <textarea style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}"
+                                                                                                       type="bibtex"/></textarea>
                                     </div>
-                                </f:else>
-                            </f:if>
-                        </f:if>
-                        <f:if condition="{thumbDocument}">
-                            <f:then>
-                                <div class="tx-extbibsonomycsl-rendered-pub thumb-margin">
-                                    <bib:CslPublicationRenderer
-                                        post="{post}"
-                                        xmlSource="{citationStylesheet.xmlSource}"
-                                        lang="{renderLanguage}"
-                                        />
-
-                                </div>
-                            </f:then>
-                            <f:else>
-                                <div class="tx-extbibsonomycsl-rendered-pub">
-                                    <bib:CslPublicationRenderer
-                                        post="{post}"
-                                        xmlSource="{citationStylesheet.xmlSource}"
-                                        lang="{renderLanguage}"
-                                        />
-
-                                </div>
-                            </f:else>
-                        </f:if>
-                        <div class="tx-extbibsonomycsl-bib-links">
-                            <f:if condition="{linkAbstract}">
-                                <f:if condition="{post.resource.bibtexAbstract}">
-                                    <span class="tx-extbibsonomycsl-bib-link abstract">[<a rel="abs-{post.resource.intraHash}" href="#"><f:translate key="fe.list.link.abstract" /></a>]</span>
                                 </f:if>
-                            </f:if>
-                            <f:if condition="{linkBibtex}">
-                                <span class="tx-extbibsonomycsl-bib-link bibtex">[<a rel="bib-{post.resource.intraHash}" href="#"><f:translate key="fe.list.link.bibtex" /></a>]</span>
-                            </f:if>
-                            <f:if condition="{linkEndnote}">
-                                <span class="tx-extbibsonomycsl-bib-link bibtex">[<a rel="end-{post.resource.intraHash}" href="#"><f:translate key="fe.list.link.endnote" /></a>]</span>
-                            </f:if>
-                            <f:if condition="{linkUrl}">
-                                <f:if condition="{post.resource.URL}">
-                                    <span class="tx-extbibsonomycsl-bib-link url">[<a href="{post.resource.URL}" target="_blank"><f:translate key="fe.list.link.url" /></a>]</span>
+                                <f:if condition="{linkEndnote}">
+                                    <div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-endnote"
+                                         style="display:none;" id="end-{post.resource.intraHash}">
+                                        <textarea style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}"
+                                                                                                       type="endnote"/></textarea>
+                                    </div>
                                 </f:if>
-                            </f:if>
-                            <f:if condition="{linkDoi}">
-                                <bib:PrintDoi post="{post}"/>
-                            </f:if>
-                            <f:if condition="{linkMisc}">
-                                <bib:GenerateLinksFromMiscFields post="{post}" settings="{settings}" />
-                            </f:if>
 
-
-                            <f:if condition="{linkDocument}">
-                                <f:alias map="{userName: post.user.name, intraHash: post.resource.IntraHash, fileName: post.documents.0.fileName}">
-                                    <span class="tx-extbibsonomycsl-bib-link url">[<a href="{f:uri.action(action:'download', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Document')}" target="_blank"><f:translate key="fe.list.link.download" /></a>]</span>
-                                </f:alias>
-                            </f:if>
-                            <f:if  condition="{enableDetailsPage}">
-                                <f:alias map="{userName: post.user.name, intraHash: post.resource.IntraHash}">
-                                    <span class="tx-extbibsonomycsl-bib-link url">[<a href="{f:uri.action(action:'details', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Publication')}"><f:translate key="fe.list.link.details" /></a>]</span>
-                                </f:alias>
-                            </f:if>
-                        </div>
-                        <div class="clearfix">&nbsp;</div>
-
-                        <f:if condition="{linkAbstract}">
-                            <f:if condition="{post.resource.bibtexAbstract}">
-                                <div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-abstract" style="display:none;" id="abs-{post.resource.intraHash}">
-                                    <f:format.nl2br>{post.resource.bibtexAbstract}</f:format.nl2br>
-                                </div>
-                            </f:if>
-                        </f:if>
-                        <f:if condition="{linkBibtex}">
-                            <div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-bibtex" style="display:none;" id="bib-{post.resource.intraHash}">
-                                <textarea style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}" type="bibtex" /></textarea>
-                            </div>
-                        </f:if>
-                        <f:if condition="{linkEndnote}">
-                            <div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-endnote" style="display:none;" id="end-{post.resource.intraHash}">
-                                <textarea style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}" type="endnote" /></textarea>
-                            </div>
-                        </f:if>
-
-                    </li>
+                            </li>
+                        </f:for>
+                    </ul>
                 </f:for>
                 </ul>
-            </f:for>
-            </ul>
+            </div>
         </div>
-    </div>
-</f:section>
+    </f:section>
 </div>

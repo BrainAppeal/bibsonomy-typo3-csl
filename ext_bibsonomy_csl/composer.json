@@ -1,15 +1,15 @@
 {
-    "name": "acamdemicpuma/ext-bibsonomy-csl",
-    "description": "TYPO3 extension for PUMA and BibSonomy using CSL",
-    "license": "GPLv3",
-    "authors": [
-        {
-            "name": "Sebastian Böttger",
-            "email": "boettger@cs.uni-kassel.de"
-        }
-    ],
-    "require": {
-        "php": ">=5.4",
-        "academicpuma/restclient-php": "^1.0"
+  "name": "acamdemicpuma/ext-bibsonomy-csl",
+  "description": "TYPO3 extension for PUMA and BibSonomy using CSL",
+  "license": "GPLv3",
+  "authors": [
+    {
+      "name": "Sebastian Böttger",
+      "email": "boettger@cs.uni-kassel.de"
     }
+  ],
+  "require": {
+    "php": ">=5.4",
+    "academicpuma/restclient-php": "^1.0"
+  }
 }

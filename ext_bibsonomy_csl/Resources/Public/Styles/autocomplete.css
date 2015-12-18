@@ -2,6 +2,7 @@
     font-size: 1.2em;
     line-height: 1.5;
 }
+
 .tt-suggestion {
     font-size: 1.2em;
     padding: 5px 10px 5px 10px;
@@ -11,6 +12,7 @@
     border-left: 1px #efefef solid;
     background-color: #fff;
 }
+
 .tt-suggestion:last-child {
     border-bottom: 1px #efefef solid;
 }

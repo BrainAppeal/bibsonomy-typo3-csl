@@ -1,38 +1,39 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <xliff version="1.0">
-	<file source-language="en" datatype="plaintext" original="messages" date="2015-08-08T11:11:06Z" product-name="ext_bibsonomy_csl">
-		<header/>
-		<body>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet">
-				<source>Citation Stylesheet</source>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet.id">
-				<source>Id</source>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet.title">
-				<source>Title</source>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet.xml_source">
-				<source>Xml Source</source>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication">
-				<source>Authentication</source>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.host_user_name">
-				<source>Host User Name</source>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.host_api_key">
-				<source>Host Api Key</source>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.serialized_access_token">
-				<source>Serialized Access Token</source>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.enable_o_auth">
-				<source>Enable O Auth</source>
-			</trans-unit>
-			<trans-unit id="tx_extbibsonomycsl_domain_model_authentication.create_date">
-				<source>Access Token Create Date</source>
-			</trans-unit>
-		</body>
-	</file>
+    <file source-language="en" datatype="plaintext" original="messages" date="2015-08-08T11:11:06Z"
+          product-name="ext_bibsonomy_csl">
+        <header/>
+        <body>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet">
+                <source>Citation Stylesheet</source>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet.id">
+                <source>Id</source>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet.title">
+                <source>Title</source>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet.xml_source">
+                <source>Xml Source</source>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_authentication">
+                <source>Authentication</source>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.host_user_name">
+                <source>Host User Name</source>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.host_api_key">
+                <source>Host Api Key</source>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.serialized_access_token">
+                <source>Serialized Access Token</source>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.enable_o_auth">
+                <source>Enable O Auth</source>
+            </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.create_date">
+                <source>Access Token Create Date</source>
+            </trans-unit>
+        </body>
+    </file>
 </xliff>

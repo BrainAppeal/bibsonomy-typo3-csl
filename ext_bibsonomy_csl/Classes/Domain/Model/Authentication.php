@@ -1,212 +1,251 @@
 <?php
-namespace AcademicPuma\ExtBibsonomyCsl\Domain\Model;
 
-
-/***************************************************************
+/*
+ *  PUMA/BibSonomy CSL (ext_bibsonomy_csl) is a TYPO3 extension which
+ *  enables users to render publication lists from PUMA or BibSonomy in
+ *  various styles.
  *
  *  Copyright notice
+ *  (c) 2015 Sebastian Böttger <seboettg@gmail.com>
  *
- *  (c) 2015 Sebastian Böttger <boettger@cs.uni-kassel.de>, HothoData GmbH (http://www.academic-puma.de)
+ *  HothoData GmbH (http://www.academic-puma.de)
+ *  Knowledge and Data Engineering Group (University of Kassel)
  *
  *  All rights reserved
  *
- *  This script is part of the TYPO3 project. The TYPO3 project is
- *  free software; you can redistribute it and/or modify
+ *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 3 of the License, or
+ *  the Free Software Foundation, either version 3 of the License, or
  *  (at your option) any later version.
  *
- *  The GNU General Public License can be found at
- *  http://www.gnu.org/copyleft/gpl.html.
- *
- *  This script is distributed in the hope that it will be useful,
+ *  This program is distributed in the hope that it will be useful,
  *  but WITHOUT ANY WARRANTY; without even the implied warranty of
  *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  *  GNU General Public License for more details.
  *
- *  This copyright notice MUST APPEAR in all copies of the script!
- ***************************************************************/
+ *  You should have received a copy of the GNU General Public License
+ *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+namespace AcademicPuma\ExtBibsonomyCsl\Domain\Model;
 
 /**
  * Authentication
  */
-class Authentication extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity {
+class Authentication extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
+{
 
-	/**
-	 * hostAddress
-	 *
-	 * @var string
-	 */
-	protected $hostAddress = '';
+    /**
+     * hostAddress
+     *
+     * @var string
+     */
+    protected $hostAddress = '';
 
-	/**
-	 * hostUserName
-	 *
-	 * @var string
-	 */
-	protected $hostUserName = '';
+    /**
+     * hostUserName
+     *
+     * @var string
+     */
+    protected $hostUserName = '';
 
-	/**
-	 * hostApiKey
-	 *
-	 * @var string
-	 */
-	protected $hostApiKey = '';
+    /**
+     * hostApiKey
+     *
+     * @var string
+     */
+    protected $hostApiKey = '';
 
-	/**
-	 * serializedAccessToken
-	 *
-	 * @var string
-	 */
-	protected $serializedAccessToken = '';
+    /**
+     * serializedAccessToken
+     *
+     * @var string
+     */
+    protected $serializedAccessToken = '';
 
-	/**
-	 * enableOAuth
-	 *
-	 * @var boolean
-	 */
-	protected $enableOAuth = FALSE;
+    /**
+     * enableOAuth
+     *
+     * @var boolean
+     */
+    protected $enableOAuth = false;
 
-	/**
-	 * createDate
-	 *
-	 * @var \DateTime
-	 */
-	protected $createDate = NULL;
+    /**
+     * createDate
+     *
+     * @var \DateTime
+     */
+    protected $createDate = null;
 
-	/**
-	 * @var int
-	 */
-	protected $cruserId = 0;
+    /**
+     * @var int
+     */
+    protected $cruserId = 0;
 
-	/**
-	 * Returns the hostAddress
-	 *
-	 * @return string
-	 */
-	public function getHostAddress() {
-		return $this->hostAddress;
-	}
+    /**
+     * Returns the hostAddress
+     *
+     * @return string
+     */
+    public function getHostAddress()
+    {
 
-	/**
-	 * Sets the hostAddress
-	 *
-	 * @param string $hostAddress
-	 * @return void
-	 */
-	public function setHostAddress($hostAddress) {
-		$this->hostAddress = $hostAddress;
-	}
+        return $this->hostAddress;
+    }
 
-	/**
-	 * Returns the hostUserName
-	 *
-	 * @return string $hostUserName
-	 */
-	public function getHostUserName() {
-		return $this->hostUserName;
-	}
+    /**
+     * Sets the hostAddress
+     *
+     * @param string $hostAddress
+     *
+     * @return void
+     */
+    public function setHostAddress($hostAddress)
+    {
 
-	/**
-	 * Sets the hostUserName
-	 *
-	 * @param string $hostUserName
-	 * @return void
-	 */
-	public function setHostUserName($hostUserName) {
-		$this->hostUserName = $hostUserName;
-	}
+        $this->hostAddress = $hostAddress;
+    }
 
-	/**
-	 * Returns the hostApiKey
-	 *
-	 * @return string $hostApiKey
-	 */
-	public function getHostApiKey() {
-		return $this->hostApiKey;
-	}
+    /**
+     * Returns the hostUserName
+     *
+     * @return string $hostUserName
+     */
+    public function getHostUserName()
+    {
 
-	/**
-	 * Sets the hostApiKey
-	 *
-	 * @param string $hostApiKey
-	 * @return void
-	 */
-	public function setHostApiKey($hostApiKey) {
-		$this->hostApiKey = $hostApiKey;
-	}
+        return $this->hostUserName;
+    }
 
-	/**
-	 * Returns the serializedAccessToken
-	 *
-	 * @return string $serializedAccessToken
-	 */
-	public function getSerializedAccessToken() {
-		return $this->serializedAccessToken;
-	}
+    /**
+     * Sets the hostUserName
+     *
+     * @param string $hostUserName
+     *
+     * @return void
+     */
+    public function setHostUserName($hostUserName)
+    {
 
-	/**
-	 * Sets the serializedAccessToken
-	 *
-	 * @param string $serializedAccessToken
-	 * @return void
-	 */
-	public function setSerializedAccessToken($serializedAccessToken) {
-		$this->serializedAccessToken = $serializedAccessToken;
-	}
+        $this->hostUserName = $hostUserName;
+    }
 
-	/**
-	 * Returns the enableOAuth
-	 *
-	 * @return boolean $enableOAuth
-	 */
-	public function getEnableOAuth() {
-		return $this->enableOAuth;
-	}
+    /**
+     * Returns the hostApiKey
+     *
+     * @return string $hostApiKey
+     */
+    public function getHostApiKey()
+    {
 
-	/**
-	 * Sets the enableOAuth
-	 *
-	 * @param boolean $enableOAuth
-	 * @return void
-	 */
-	public function setEnableOAuth($enableOAuth) {
-		$this->enableOAuth = $enableOAuth;
-	}
+        return $this->hostApiKey;
+    }
 
-	/**
-	 * Returns the boolean state of enableOAuth
-	 *
-	 * @return boolean
-	 */
-	public function isEnableOAuth() {
-		return $this->enableOAuth;
-	}
+    /**
+     * Sets the hostApiKey
+     *
+     * @param string $hostApiKey
+     *
+     * @return void
+     */
+    public function setHostApiKey($hostApiKey)
+    {
 
-	/**
-	 * Returns the createDate
-	 *
-	 * @return \DateTime $createDate
-	 */
-	public function getCreateDate() {
-		return $this->createDate;
-	}
+        $this->hostApiKey = $hostApiKey;
+    }
 
-	/**
-	 * Sets the createDate
-	 *
-	 * @param \DateTime $createDate
-	 * @return void
-	 */
-	public function setCreateDate(\DateTime $createDate) {
-		$this->createDate = $createDate;
-	}
+    /**
+     * Returns the serializedAccessToken
+     *
+     * @return string $serializedAccessToken
+     */
+    public function getSerializedAccessToken()
+    {
 
-	public function getCruserId() {
-		return $this->cruserId;
-	}
+        return $this->serializedAccessToken;
+    }
 
-	public function setCruserId($cruserId) {
-		$this->cruserId = $cruserId;
-	}
- }
+    /**
+     * Sets the serializedAccessToken
+     *
+     * @param string $serializedAccessToken
+     *
+     * @return void
+     */
+    public function setSerializedAccessToken($serializedAccessToken)
+    {
+
+        $this->serializedAccessToken = $serializedAccessToken;
+    }
+
+    /**
+     * Returns the enableOAuth
+     *
+     * @return boolean $enableOAuth
+     */
+    public function getEnableOAuth()
+    {
+
+        return $this->enableOAuth;
+    }
+
+    /**
+     * Sets the enableOAuth
+     *
+     * @param boolean $enableOAuth
+     *
+     * @return void
+     */
+    public function setEnableOAuth($enableOAuth)
+    {
+
+        $this->enableOAuth = $enableOAuth;
+    }
+
+    /**
+     * Returns the boolean state of enableOAuth
+     *
+     * @return boolean
+     */
+    public function isEnableOAuth()
+    {
+
+        return $this->enableOAuth;
+    }
+
+    /**
+     * Returns the createDate
+     *
+     * @return \DateTime $createDate
+     */
+    public function getCreateDate()
+    {
+
+        return $this->createDate;
+    }
+
+    /**
+     * Sets the createDate
+     *
+     * @param \DateTime $createDate
+     *
+     * @return void
+     */
+    public function setCreateDate(\DateTime $createDate)
+    {
+
+        $this->createDate = $createDate;
+    }
+
+    public function getCruserId()
+    {
+
+        return $this->cruserId;
+    }
+
+    public function setCruserId($cruserId)
+    {
+
+        $this->cruserId = $cruserId;
+    }
+}

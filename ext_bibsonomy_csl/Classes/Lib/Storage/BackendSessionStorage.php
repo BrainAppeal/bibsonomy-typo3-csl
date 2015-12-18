@@ -1,22 +1,30 @@
 <?php
+
 /*
- * citeproc-php is a citation and bibliography formatter based on 
- * the Citation Style Language (CSL).
+ *  PUMA/BibSonomy CSL (ext_bibsonomy_csl) is a TYPO3 extension which
+ *  enables users to render publication lists from PUMA or BibSonomy in
+ *  various styles.
  *
- * Copyright (C) 2015 Sebastian Böttger
+ *  Copyright notice
+ *  (c) 2015 Sebastian Böttger <seboettg@gmail.com>
  *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ *  HothoData GmbH (http://www.academic-puma.de)
+ *  Knowledge and Data Engineering Group (University of Kassel)
  *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ *  All rights reserved
  *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ *  This program is free software: you can redistribute it and/or modify
+ *  it under the terms of the GNU General Public License as published by
+ *  the Free Software Foundation, either version 3 of the License, or
+ *  (at your option) any later version.
+ *
+ *  This program is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU General Public License for more details.
+ *
+ *  You should have received a copy of the GNU General Public License
+ *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 namespace AcademicPuma\ExtBibsonomyCsl\Lib\Storage;
@@ -29,72 +37,90 @@ use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
  * @since 11/09/15
  * @author Sebastian Böttger / boettger@cs.uni-kassel.de
  */
-class BackendSessionStorage extends AbstractSessionStorage {
+class BackendSessionStorage extends AbstractSessionStorage
+{
 
-	/**
-	 * Get session data
-	 *
-	 * @param string $key
-	 * @param string $type
-	 *
-	 * @return mixed
-	 */
-	public function read($key, $type = '') {
-		return $this->getBeUser()->getSessionData($this->getKey($key));
-	}
+    /**
+     * Get session data
+     *
+     * @param string $key
+     * @param string $type
+     *
+     * @return mixed
+     */
+    public function read($key, $type = '')
+    {
 
-	/**
-	 * Write data to session
-	 * @param string $key
-	 * @param mixed $data
-	 * @return void
-	 */
-	public function write($key, $data, $type = '') {
-		$this->getBeUser()->setAndSaveSessionData($this->getKey($key), $data);
-	}
+        return $this->getBeUser()->getSessionData($this->getKey($key));
+    }
 
-	/**
-	 * Remove data from session
-	 *
-	 * @param string $key
-	 * @param string $type
-	 */
-	public function remove($key, $type = '') {
-		if ($this->has($key, $type)) {
-			$sesDat = $this->read($key, $type);
-			//unset($sesDat[$this->getKey($key)]);
-			$this->getBeUser()->user['ses_data'] = (!empty($sesDat) ? serialize($sesDat) : '');
-			$GLOBALS['TYPO3_DB']->exec_UPDATEquery($this->getBeUser()->session_table, 'ses_id=' . $GLOBALS['TYPO3_DB']->fullQuoteStr($this->getBeUser()->user['ses_id'], $this->getBeUser()->session_table), array('ses_data' => $this->getBeUser()->user['ses_data']));
-		}
-	}
+    /**
+     * Write data to session
+     *
+     * @param string $key
+     * @param mixed $data
+     *
+     * @return void
+     */
+    public function write($key, $data, $type = '')
+    {
 
-	/**
-	 * Has key in session or not
-	 *
-	 * @param string $key
-	 * @param string $type
-	 *
-	 * @return bool
-	 */
-	public function has($key, $type = '') {
-		$sesDat = unserialize($this->getBeUser()->user['ses_data']);
-		return isset($sesDat[$this->getKey($key)]) ? TRUE : FALSE;
-	}
+        $this->getBeUser()->setAndSaveSessionData($this->getKey($key), $data);
+    }
 
-	/**
-	 *
-	 * @return BackendUserAuthentication
-	 */
-	protected function getBeUser() {
-		return $GLOBALS['BE_USER'];
-	}
+    /**
+     * Remove data from session
+     *
+     * @param string $key
+     * @param string $type
+     */
+    public function remove($key, $type = '')
+    {
 
-	/**
-	 *
-	 * @return BackendUserAuthentication
-	 */
-	public function getUser() {
-		return $this->getBeUser();
-	}
+        if ($this->has($key, $type)) {
+            $sesDat = $this->read($key, $type);
+            //unset($sesDat[$this->getKey($key)]);
+            $this->getBeUser()->user['ses_data'] = (!empty($sesDat) ? serialize($sesDat) : '');
+            $GLOBALS['TYPO3_DB']->exec_UPDATEquery($this->getBeUser()->session_table,
+                'ses_id=' . $GLOBALS['TYPO3_DB']->fullQuoteStr($this->getBeUser()->user['ses_id'],
+                    $this->getBeUser()->session_table), array('ses_data' => $this->getBeUser()->user['ses_data']));
+        }
+    }
+
+    /**
+     * Has key in session or not
+     *
+     * @param string $key
+     * @param string $type
+     *
+     * @return bool
+     */
+    public function has($key, $type = '')
+    {
+
+        $sesDat = unserialize($this->getBeUser()->user['ses_data']);
+
+        return isset($sesDat[$this->getKey($key)]) ? true : false;
+    }
+
+    /**
+     *
+     * @return BackendUserAuthentication
+     */
+    protected function getBeUser()
+    {
+
+        return $GLOBALS['BE_USER'];
+    }
+
+    /**
+     *
+     * @return BackendUserAuthentication
+     */
+    public function getUser()
+    {
+
+        return $this->getBeUser();
+    }
 
 }
