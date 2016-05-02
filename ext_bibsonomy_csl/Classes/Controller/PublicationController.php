@@ -130,7 +130,7 @@ class PublicationController extends DefaultActionController
 
         if (empty($this->settings["bib_ownstylesheet"])) {
 
-            $this->citationStylesheetRepository = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
+            $this->citationStylesheetRepository = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
             $stylesheetId                       = $this->settings['bib_stylesheet'];
             $citationStylesheet                 = $this->citationStylesheetRepository->findById($stylesheetId);
 
@@ -218,17 +218,16 @@ class PublicationController extends DefaultActionController
      */
     public function listAction()
     {
-
         global $GLOBALS;
-
-        /** @var Posts $posts $posts */
 
         $accessor = $this->makeAccessor();
 
+        /** @var Posts $posts */
         $posts = $this->publicationRepository->fetchPosts($this->settings, $accessor);
 
         $listHash = $this->publicationRepository->getListHash();
 
+        // YEAR FILTER
         if (!empty($this->settings['bib_year_filter'])) {
 
             $filter = new PostYearComparatorAndFilter($this->settings['bib_sorting'], Sorting::ORDER_ASC,
@@ -237,6 +236,7 @@ class PublicationController extends DefaultActionController
             PublicationFilter::filterPublicationsByYear($posts, $filter);
         }
 
+        // GROUPING / SORTING
         if ($this->settings['bib_grouping'] !== 'none') {
             $posts = $this->prepareGrouping($posts);
         } else {
