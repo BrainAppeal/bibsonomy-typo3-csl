@@ -227,6 +227,9 @@ class PublicationController extends DefaultActionController
 
         $listHash = $this->publicationRepository->getListHash();
 
+        // First filter duplicates and non numeric years to avoid further grouping or filtering those posts.
+        $this->filterDuplicatesAndYears($posts);
+
         // YEAR FILTER
         if (!empty($this->settings['bib_year_filter'])) {
 
@@ -254,6 +257,8 @@ class PublicationController extends DefaultActionController
 
         $this->addAdditionalHeaderData();
     }
+
+
 
     /**
      * @param string $userName
@@ -422,6 +427,53 @@ class PublicationController extends DefaultActionController
                 $groupedPosts[$year][] = $post;
             }
             $posts->setArray($groupedPosts);
+        }
+    }
+
+    /**
+     * Filters duplicate publications according to the plugin settings. (by inter- or intrahash)
+     * If the removed publications are of any interest, comment in the corresponding lines containing removedPublications.
+     * Also filters publications with non-numeric year specifications when the option to allow them is not activated.
+     *
+     * @param Posts $posts not grouped list of publications.
+     */
+    private function filterDuplicatesAndYears(Posts &$posts) {
+
+        // Do something when filter duplicates is either 1 = filter by intrahash or 2 = filter by interhash
+        // or when non numeric values in the year field are not allowed.
+        if ($this->settings["bib_filter_duplicates"] > 0 || $this->settings["non_numeric_year"] == false) {
+
+            $hashes = array();
+//        $removedPublications = array();
+
+            // Iterate over all publications and either add them to the hashes array or remove them when already added.
+            /* @var Tx_ExtBibsonomyCsl_Domain_Model_Publication $pub */
+            foreach ($posts as $key => $pub) {
+
+                // YEAR SPECIFICATION FILTERING
+                if ($this->settings["non_numeric_year"] == false) {
+                    if (!is_numeric($pub->getResource()->getYear())) {
+                        unset($posts[$key]);
+                        //$removedPublications[] = $posts[$key]->getAuthor() . "<br />" . $posts[$key]->getTitle() . "<br />" . $posts[$key]->getIntraHash();
+                    }
+                }
+
+                // DUPLICATE FILTERING
+                if ($this->settings["bib_filter_duplicates"] > 0 && $pub != null) {
+
+                    // Either use inter- or intrahash depending on the plugin settings.
+                    $hash = $this->settings["bib_filter_duplicates"] == 1 ? $pub->getResource()->getIntraHash() : $pub->getResource()->getInterHash();
+
+                    if (in_array($hash, $hashes)) {
+                        unset($posts[$key]);
+                        //$removedPublications[] = $posts[$key]->getAuthor() . "<br />" . $posts[$key]->getTitle() . "<br />" . $posts[$key]->getIntraHash();
+                    } else {
+                        $hashes[] = $hash;
+                    }
+                }
+            }
+
+            //var_dump($removedPublications);
         }
     }
 }

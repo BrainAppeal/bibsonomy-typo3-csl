@@ -233,6 +233,26 @@
                 <source>Show only Publications of following year</source>
             </trans-unit>
 
+            <trans-unit id="flexform.ordering.filter.numericyear">
+                 <source>Allow non-numeric year specifications</source>
+            </trans-unit>
+
+            <trans-unit id="flexform.ordering.filter.duplicates">
+                 <source>Filter Duplicates (See http://www.bibsonomy.org/help/doc/inside.html for more information.)</source>
+            </trans-unit>
+
+            <trans-unit id="flexform.ordering.filter.duplicates.0">
+                 <source>Soft Filter (by intrahash)</source>
+            </trans-unit>
+
+            <trans-unit id="flexform.ordering.filter.duplicates.1">
+                 <source>Hard Filter (by interhash)</source>
+            </trans-unit>
+
+            <trans-unit id="flexform.ordering.filter.duplicates.2">
+                 <source>No Filter</source>
+            </trans-unit>
+
             <!-- Layout Tab -->
             <trans-unit id="flexform.layout.tab">
                 <source>Layout</source>

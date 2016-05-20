@@ -327,6 +327,7 @@
                             </config>
                         </TCEforms>
                     </settings.bib_type_order>
+
                     <settings.bib_year_filter>
                         <TCEforms>
                             <label>
@@ -340,6 +341,45 @@
                             </config>
                         </TCEforms>
                     </settings.bib_year_filter>
+
+
+                    <!-- Non-Numeric year specification. -->
+                    <settings.non_numeric_year>
+                        <TCEforms>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.filter.numericyear</label>
+                            <config>
+                                <type>check</type>
+                                <default>1</default>
+                            </config>
+                        </TCEforms>
+                    </settings.non_numeric_year>
+
+                    <!-- FILTER DUPLICATES -->
+                    <settings.bib_filter_duplicates>
+                        <TCEforms>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.filter.duplicates</label>
+                            <config>
+                                <type>select</type>
+                                <default>0</default>
+                                <items>
+                                    <numIndex index="0" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.filter.duplicates.0</numIndex>
+                                        <numIndex index="1">1</numIndex>
+                                    </numIndex>
+                                    <numIndex index="1" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.filter.duplicates.1</numIndex>
+                                        <numIndex index="1">2</numIndex>
+                                    </numIndex>
+                                    <numIndex index="2" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.filter.duplicates.2</numIndex>
+                                        <numIndex index="1">0</numIndex>
+                                    </numIndex>
+                                </items>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_filter_duplicates>
+
+
                 </el>
             </ROOT>
         </bib_ordering>
