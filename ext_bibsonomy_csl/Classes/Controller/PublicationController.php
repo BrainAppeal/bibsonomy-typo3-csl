@@ -35,6 +35,7 @@ use AcademicPuma\ExtBibsonomyCsl\Lib\PublicationFilter;
 use AcademicPuma\RestClient\Config\Sorting;
 use AcademicPuma\RestClient\Model\Post;
 use AcademicPuma\RestClient\Model\Posts;
+use AcademicPuma\RestClient\Util\Collection\PostComparator;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
@@ -241,9 +242,22 @@ class PublicationController extends DefaultActionController
 
         // GROUPING / SORTING
         if ($this->settings['bib_grouping'] !== 'none') {
-            $posts = $this->prepareGrouping($posts);
-        } else {
 
+            $posts = $this->prepareGrouping($posts);
+
+            // sort within sublists of groups
+            $groups = array_keys($posts->toArray()); //get groups
+            foreach($groups as $group) {
+                $sublist = $posts[$group];
+
+                $comparator = new PostComparator($this->settings['bib_sorting'],
+                    $this->settings['bib_sorting_order'] === 'asc' ? Sorting::ORDER_ASC : Sorting::ORDER_DESC, []);
+                usort($sublist, [$comparator, "compare"]);
+
+                $posts[$group] = $sublist;
+            }
+
+        } else {
             $posts->sort($this->settings['bib_sorting'],
                 $this->settings['bib_sorting_order'] === 'asc' ? Sorting::ORDER_ASC : Sorting::ORDER_DESC);
             $p = clone $posts;
