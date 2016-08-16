@@ -354,6 +354,18 @@
             <trans-unit id="flexform.login.apikey">
                 <source>Your API Key on the Host System</source>
             </trans-unit>
+            <trans-unit id="flexform.login.ssl.verify">
+                <source>Verify SSL CA</source>
+            </trans-unit>
+            <trans-unit id="flexform.true">
+                <source>true</source>
+            </trans-unit>
+            <trans-unit id="flexform.false">
+                <source>false</source>
+            </trans-unit>
+            <trans-unit id="flexform.login.ssl.path">
+                <source>Custom path for SSL certificates</source>
+            </trans-unit>
 
             <trans-unit id="flexform.tags.related">
                 <source>Show related tags of (separate more than one tag by a space character)</source>

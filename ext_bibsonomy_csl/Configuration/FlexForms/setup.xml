@@ -709,6 +709,48 @@
                             </config>
                         </TCEforms>
                     </settings.bib_api_key>
+
+                    <settings.ssl_verify>
+                        <TCEforms>
+                            <label>
+                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.ssl.verify
+                            </label>
+                            <config>
+                                <type>select</type>
+                                <items>
+                                    <numIndex index="0" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.true</numIndex>
+                                        <numIndex index="1">true</numIndex>
+                                    </numIndex>
+                                    <numIndex index="1" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.false</numIndex>
+                                        <numIndex index="1">false</numIndex>
+                                    </numIndex>
+                                    <numIndex index="2" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.ssl.path</numIndex>
+                                        <numIndex index="1">path</numIndex>
+                                    </numIndex>
+                                </items>
+                                <maxitems>1</maxitems>
+                                <size>1</size>
+                            </config>
+                        </TCEforms>
+                    </settings.ssl_verify>
+
+                    <settings.ssl_ca_path>
+                        <TCEforms>
+                            <label>
+                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.ssl.path
+                            </label>
+                            <displayCond>FIELD:settings.ssl_verify:=:path</displayCond>
+                            <config>
+                                <type>input</type>
+                                <size>32</size>
+                                <max>256</max>
+                            </config>
+                        </TCEforms>
+                    </settings.ssl_ca_path>
+
                 </el>
             </ROOT>
         </bib_login>
