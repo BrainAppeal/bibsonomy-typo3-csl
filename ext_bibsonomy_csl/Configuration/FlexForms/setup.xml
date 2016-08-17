@@ -383,6 +383,7 @@
                 </el>
             </ROOT>
         </bib_ordering>
+
         <bib_layout>
             <ROOT>
                 <TCEforms>
@@ -587,6 +588,33 @@
                             </config>
                         </TCEforms>
                     </settings.bib_css_attribute_for_list_item>
+
+                    <settings.curly_braces>
+                        <TCEforms>
+                            <label>
+                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.curlybraces.label
+                            </label>
+                            <config>
+                                <type>select</type>
+                                <items>
+                                    <numIndex index="0" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.curlybraces.remove</numIndex>
+                                        <numIndex index="1">0</numIndex>
+                                    </numIndex>
+                                    <numIndex index="1" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.curlybraces.keep</numIndex>
+                                        <numIndex index="1">2</numIndex>
+                                    </numIndex>
+                                    <numIndex index="2" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.curlybraces.keepmath</numIndex>
+                                        <numIndex index="1">1</numIndex>
+                                    </numIndex>
+                                </items>
+                                <maxitems>1</maxitems>
+                                <size>1</size>
+                            </config>
+                        </TCEforms>
+                    </settings.curly_braces>
                 </el>
             </ROOT>
         </bib_layout>

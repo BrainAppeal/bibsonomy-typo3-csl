@@ -310,6 +310,18 @@
             <trans-unit id="flexform.layout.link.css">
                 <target>Definieren Sie Layout-Modifikationen mit CSS</target>
             </trans-unit>
+            <trans-unit id="flexform.layout.curlybraces.label">
+                                        <source>Behandle geschweifte Klammern</source>
+                                    </trans-unit>
+            <trans-unit id="flexform.layout.curlybraces.remove">
+                            <source>Entferne alle geschweiften Klammern</source>
+                        </trans-unit>
+                        <trans-unit id="flexform.layout.curlybraces.keep">
+                            <source>Behalte alle geschweiften Klammern</source>
+                        </trans-unit>
+                        <trans-unit id="flexform.layout.curlybraces.keepmath">
+                            <source>Behalte geschweifte Klammern in TeXs Mathe Modus</source>
+                        </trans-unit>
             <!-- Details Tab -->
             <trans-unit id="flexform.details.tab">
                 <target>Detail-Seite</target>

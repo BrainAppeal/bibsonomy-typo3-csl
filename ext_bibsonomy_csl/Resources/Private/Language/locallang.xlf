@@ -307,6 +307,18 @@
             <trans-unit id="flexform.layout.link.css">
                 <source>Define layout modification using CSS</source>
             </trans-unit>
+            <trans-unit id="flexform.layout.curlybraces.label">
+                            <source>Handle curly braces</source>
+                        </trans-unit>
+            <trans-unit id="flexform.layout.curlybraces.remove">
+                <source>Remove all curly braces</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.curlybraces.keep">
+                <source>Keep all curly braces</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.curlybraces.keepmath">
+                <source>Keep curly braces in TeXs math mode</source>
+            </trans-unit>
             <!-- Details Tab -->
             <trans-unit id="flexform.details.tab">
                 <source>Details</source>
