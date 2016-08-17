@@ -84,7 +84,14 @@ class PublicationRepository extends Repository
         /** @var \TYPO3\CMS\Core\Log\Logger $logger */
         $logger = Logger::getLogger(__CLASS__);
 
-        $this->restClient = new RESTClient($accessor);
+        $sslVerify = ($settings['ssl_verify'] === 'true');
+
+        if ($settings['ssl_verify'] != 'path') {
+            $this->restClient = new RESTClient($accessor, ['verify' => $sslVerify]);
+        } else {
+            $this->restClient = new RESTClient($accessor, ['verify' => $settings['ssl_ca_path']]);
+        }
+
         $grouping         = $groupingName = $search = "";
         $tags             = [];
         $start            = $limit = 0;
