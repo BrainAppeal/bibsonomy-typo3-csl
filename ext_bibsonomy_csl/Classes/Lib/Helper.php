@@ -139,6 +139,8 @@ class Helper
             $config['items'][++$i] = array($server->instanceName, $server->instanceUrl);
         }
 
+//        $config['items'][++$i] = array('http://www.biblicious.org/', 'http://www.biblicious.org/');
+
         return $config;
     }
 

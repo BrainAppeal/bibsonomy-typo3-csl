@@ -35,10 +35,10 @@ use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\BadResponseException;
 use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use AcademicPuma\ExtBibsonomyCsl\Log\Logger;
 use AcademicPuma\RestClient\Accessor\Accessor;
-use \AcademicPuma\RestClient\Config\Resourcetype;
+use AcademicPuma\RestClient\Config\Resourcetype;
 use AcademicPuma\RestClient\Model\Posts;
-use \TYPO3\CMS\Extbase\Persistence\Repository;
-use \AcademicPuma\RestClient\RESTClient;
+use TYPO3\CMS\Extbase\Persistence\Repository;
+use AcademicPuma\RestClient\RESTClient;
 
 /**
  *
@@ -92,9 +92,10 @@ class PublicationRepository extends Repository
             $this->restClient = new RESTClient($accessor, ['verify' => $settings['ssl_ca_path']]);
         }
 
-        $grouping         = $groupingName = $search = "";
-        $tags             = [];
-        $start            = $limit = 0;
+        $grouping = $groupingName = $search = "";
+        $tags = [];
+        $limit = 0;
+
         if (!empty($settings["bib_content_value"])) {
             $grouping     = $settings["bib_content_key"];
             $groupingName = $settings["bib_content_value"];
@@ -135,12 +136,12 @@ class PublicationRepository extends Repository
                     $this->restClient = new RESTClient($accessor);
                     $this->restClient->getPosts($resourceType, $grouping, $groupingName, $tags, "", $search, "xml",
                         $start, $end);
-                    $resArr = array_merge($resArr, $this->restClient->model()->toArray());
+                    $resArr = array_merge($resArr, $this->restClient->model($settings['curly_braces'])->toArray());
                 }
             } else {
                 $this->restClient->getPosts($resourceType, $grouping, $groupingName, $tags, "", $search, "xml", 0,
                     $limit);
-                $resArr = $this->restClient->model()->toArray();
+                $resArr = $this->restClient->model($settings['curly_braces'])->toArray();
             }
 
             if ($debug) {
