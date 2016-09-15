@@ -109,6 +109,7 @@ class Helper
             closedir($handle);
         }
 
+        asort($config['items']);
         return $config;
     }
 
