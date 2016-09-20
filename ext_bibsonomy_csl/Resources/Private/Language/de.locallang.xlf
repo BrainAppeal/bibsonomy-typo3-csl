@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <xliff version="1.2" xmlns="xliff-core-1.2-strict.xsd">
-    <file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2015-08-09T11:11:06Z"
+    <file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2015-08-08T11:11:06Z"
           product-name="ext_bibsonomy_csl">
         <header/>
         <body>
@@ -120,7 +120,6 @@
             <trans-unit id="fe.details.table.caption">
                 <target>Weitere Informationen</target>
             </trans-unit>
-
             <trans-unit id="fe.details.table.editors">
                 <target>Herausgeber</target>
             </trans-unit>
@@ -239,7 +238,7 @@
             </trans-unit>
 
             <trans-unit id="flexform.ordering.filter.duplicates">
-                 <target>Duplikate entfernen (Für mehr Informationen siehe: http://www.bibsonomy.org/help/doc/inside.html)</target>
+                 <target>Duplikate entfernen (Für mehr Informationen siehe: http://www.bibsonomy.org/help_de/InterIntraHash)</target>
             </trans-unit>
 
             <trans-unit id="flexform.ordering.filter.duplicates.0">
@@ -321,6 +320,10 @@
             <trans-unit id="flexform.layout.curlybraces.keepmath">
                  <target>Behalte geschweifte Klammern in TeXs Mathe Modus</target>
             </trans-unit>
+            <trans-unit id="flexform.layout.bibtexcleaning.label">
+                 <source>BibTex Bereinigung (Z.B. Umwandlung von {\"a} zu ä, Texs Mathe Modus wird in keinem Fall umgewandelt)</source>
+            </trans-unit>
+
             <!-- Details Tab -->
             <trans-unit id="flexform.details.tab">
                 <target>Detail-Seite</target>
@@ -410,6 +413,9 @@
                 <target>Seite</target>
             </trans-unit>
 
+            <trans-unit id="be.menu.discard">
+                <target>Discard and return to list</target>
+            </trans-unit>
             <trans-unit id="be.menu.overview">
                 <target>Überblick</target>
             </trans-unit>
@@ -453,6 +459,9 @@
                     Informationen über OAuth finden Sie unter https://en.wikipedia.org/wiki/OAuth.
                 </target>
             </trans-unit>
+            <trans-unit id="be.menu.oauth.add">
+                            <target>Add new OAuth access</target>
+            </trans-unit>
             <trans-unit id="be.authentication.overview.desc">
                 <target>Mit diesem Backend-Modul, haben Sie die Möglichkeit Ihre API-Zugänge zu speichern. Darüber
                     hinaus können Sie eine persönliche Sammlung von CSL Stylesheets (Zitierstilen) anlegen und
@@ -461,11 +470,6 @@
             </trans-unit>
             <trans-unit id="be.authentication.exist">
                 <target>API Zugang für %0 auf %1 existiert bereits.</target>
-            </trans-unit>
-            <trans-unit id="be.authentication.overview.desc">
-                <target>Nutzen Sie dieses Backend-Modul um Ihren API-Zugang zu speichern sowie persönliche
-                    CSL-Stylesheets zu speichern und zu verwalten.
-                </target>
             </trans-unit>
 
             <trans-unit id="be.basic_auth.list">
@@ -505,7 +509,7 @@
             <trans-unit id="be.menu.oauth_auth.remove">
                 <target>Entferne diesen OAuth AccessToken</target>
             </trans-unit>
-            <trans-unit id="be.menu.oauth_auth.remove">
+            <trans-unit id="be.menu.oauth_auth.refresh">
                 <target>Diesen OAuth AccessToken erneuern</target>
             </trans-unit>
 

@@ -7,18 +7,14 @@
         <bib_general>
             <ROOT>
                 <TCEforms>
-                    <sheetTitle>
-                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.tab
-                    </sheetTitle>
+                    <sheetTitle>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.tab</sheetTitle>
                     <cshFile>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_csh_flexform.xml</cshFile>
                 </TCEforms>
                 <type>array</type>
                 <el>
                     <settings.bib_content_key>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.source
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.source</label>
                             <config>
                                 <type>select</type>
                                 <items>
@@ -40,9 +36,7 @@
                     </settings.bib_content_key>
                     <settings.bib_content_value>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.source.value
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.source.value</label>
                             <config>
                                 <type>input</type>
                                 <size>30</size>
@@ -53,9 +47,7 @@
                     </settings.bib_content_value>
                     <settings.bib_tags>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.tags
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.tags</label>
                             <config>
                                 <type>input</type>
                                 <size>30</size>
@@ -66,9 +58,7 @@
                     </settings.bib_tags>
                     <settings.bib_unselect_tags>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.tags.unselect
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.tags.unselect</label>
                             <config>
                                 <type>input</type>
                                 <size>30</size>
@@ -79,9 +69,7 @@
                     </settings.bib_unselect_tags>
                     <settings.bib_search>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.search
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.search</label>
                             <config>
                                 <type>input</type>
                                 <size>30</size>
@@ -92,9 +80,7 @@
                     </settings.bib_search>
                     <settings.bib_maxcount>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.maxcount
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.maxcount</label>
                             <config>
                                 <type>input</type>
                                 <size>6</size>
@@ -109,8 +95,7 @@
         <bib_ordering>
             <ROOT>
                 <TCEforms>
-                    <sheetTitle>
-                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.tab
+                    <sheetTitle>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.tab
                     </sheetTitle>
                     <!-- Grouping and Sorting -->
 
@@ -119,35 +104,25 @@
                 <el>
                     <settings.bib_grouping>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.grouping.by
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.grouping.by</label>
                             <onChange>reload</onChange>
                             <config>
                                 <type>select</type>
                                 <items>
                                     <numIndex index="0" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.grouping.by.none
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.grouping.by.none</numIndex>
                                         <numIndex index="1">none</numIndex>
                                     </numIndex>
                                     <numIndex index="1" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.grouping.by.year.asc
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.grouping.by.year.asc</numIndex>
                                         <numIndex index="1">year_asc</numIndex>
                                     </numIndex>
                                     <numIndex index="2" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.grouping.by.year.desc
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.grouping.by.year.desc</numIndex>
                                         <numIndex index="1">year_desc</numIndex>
                                     </numIndex>
                                     <numIndex index="3" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.grouping.by.type
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.grouping.by.type</numIndex>
                                         <numIndex index="1">type</numIndex>
                                     </numIndex>
                                 </items>
@@ -156,9 +131,7 @@
                     </settings.bib_grouping>
                     <settings.bib_display_anchors>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.anchors
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.anchors</label>
                             <displayCond>FIELD:settings.bib_grouping:!=:none</displayCond>
                             <config>
                                 <type>check</type>
@@ -167,9 +140,7 @@
                     </settings.bib_display_anchors>
                     <settings.bib_sorting>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.by
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.by</label>
                             <!-- <displayCond>FIELD:settings.bib_grouping:!=:type</displayCond> -->
                             <displayCond>
                                 <AND>
@@ -181,22 +152,16 @@
                                 <type>select</type>
                                 <items>
                                     <numIndex index="0" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.by.year
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.by.year</numIndex>
                                         <numIndex index="1">year</numIndex>
                                     </numIndex>
                                     <numIndex index="1" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.by.title
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.by.title</numIndex>
                                         <numIndex index="1">title</numIndex>
                                     </numIndex>
 
                                     <numIndex index="2" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.by.author
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.by.author</numIndex>
                                         <numIndex index="1">author</numIndex>
                                     </numIndex>
                                 </items>
@@ -216,15 +181,11 @@
                                 <type>select</type>
                                 <items>
                                     <numIndex index="0" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.order.desc
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.order.desc</numIndex>
                                         <numIndex index="1">desc</numIndex>
                                     </numIndex>
                                     <numIndex index="1" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.order.asc
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.order.asc</numIndex>
                                         <numIndex index="1">asc</numIndex>
                                     </numIndex>
                                 </items>
@@ -236,9 +197,7 @@
                     <!-- startingpoint -->
                     <settings.bib_type_order>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.type.order
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.type.order</label>
                             <displayCond>FIELD:settings.bib_grouping:=:type</displayCond>
                             <config>
                                 <type>select</type>
@@ -246,81 +205,55 @@
                                 <maxitems>20</maxitems>
                                 <items>
                                     <numIndex index="0" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.article
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.article</numIndex>
                                         <numIndex index="1">article</numIndex>
                                     </numIndex>
                                     <numIndex index="1" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.book
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.book</numIndex>
                                         <numIndex index="1">book</numIndex>
                                     </numIndex>
                                     <numIndex index="2" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.inproceedings
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.inproceedings</numIndex>
                                         <numIndex index="1">inproceedings</numIndex>
                                     </numIndex>
                                     <numIndex index="3" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.phdthesis
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.phdthesis</numIndex>
                                         <numIndex index="1">phdthesis</numIndex>
                                     </numIndex>
                                     <numIndex index="4" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.incollection
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.incollection</numIndex>
                                         <numIndex index="1">incollection</numIndex>
                                     </numIndex>
                                     <numIndex index="5" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.techreport
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.techreport</numIndex>
                                         <numIndex index="1">techreport</numIndex>
                                     </numIndex>
                                     <numIndex index="6" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.patent
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.patent</numIndex>
                                         <numIndex index="1">patent</numIndex>
                                     </numIndex>
                                     <numIndex index="7" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.standard
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.standard</numIndex>
                                         <numIndex index="1">standard</numIndex>
                                     </numIndex>
                                     <numIndex index="8" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.booklet
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.booklet</numIndex>
                                         <numIndex index="1">booklet</numIndex>
                                     </numIndex>
                                     <numIndex index="9" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.presentation
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.presentation</numIndex>
                                         <numIndex index="1">presentation</numIndex>
                                     </numIndex>
                                     <numIndex index="10" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.electronic
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.electronic</numIndex>
                                         <numIndex index="1">electronic</numIndex>
                                     </numIndex>
                                     <numIndex index="11" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.unpublished
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.unpublished</numIndex>
                                         <numIndex index="1">unpublished</numIndex>
                                     </numIndex>
                                     <numIndex index="12" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.misc
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.misc</numIndex>
                                         <numIndex index="1">misc</numIndex>
                                     </numIndex>
                                 </items>
@@ -330,9 +263,7 @@
 
                     <settings.bib_year_filter>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.filter.year
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.filter.year</label>
                             <config>
                                 <type>input</type>
                                 <size>4</size>
@@ -390,17 +321,13 @@
                 <TCEforms>
                     <sheetTitle>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.tab
                     </sheetTitle>
-                    <sheetDescription>
-                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.description
-                    </sheetDescription>
+                    <sheetDescription>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.description</sheetDescription>
                 </TCEforms>
                 <type>array</type>
                 <el>
                     <settings.bib_stylesheet>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.select.style
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.select.style</label>
                             <!--  Select citation style... -->
                             <config>
                                 <type>select</type>
@@ -412,9 +339,7 @@
                     </settings.bib_stylesheet>
                     <settings.bib_language>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.select.lang
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.select.lang</label>
                             <!-- Select language... -->
                             <config>
                                 <type>select</type>
@@ -426,9 +351,7 @@
                     </settings.bib_language>
                     <settings.bib_ownstylesheet>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.select.custom.style
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.select.custom.style</label>
                             <config>
                                 <type>text</type>
                                 <cols>45</cols>
@@ -438,9 +361,7 @@
                     </settings.bib_ownstylesheet>
                     <settings.bib_link_abstract>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.abstract
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.abstract</label>
                             <!-- Show link for abstract, when abstract available -->
                             <config>
                                 <type>check</type>
@@ -450,9 +371,7 @@
 
                     <settings.bib_link_bibtex>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.bibtex
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.bibtex</label>
                             <!-- Show link for BibTeX export -->
                             <config>
                                 <type>check</type>
@@ -462,9 +381,7 @@
 
                     <settings.bib_link_endnote>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.endnote
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.endnote</label>
                             <!-- Show link for Endnote export -->
                             <config>
                                 <type>check</type>
@@ -474,9 +391,7 @@
 
                     <settings.bib_link_url>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.url
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.url</label>
                             <!-- Show links to URL of the publications, when URL available -->
                             <config>
                                 <type>check</type>
@@ -486,9 +401,7 @@
 
                     <settings.bib_link_doi>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.doi
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.doi</label>
                             <!-- Show links to DOI of the publications, when URL available -->
                             <config>
                                 <type>check</type>
@@ -498,9 +411,7 @@
 
                     <settings.bib_link_misc>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.misc
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.misc</label>
                             <!-- Show links to DOI of the publications, when URL available -->
                             <config>
                                 <type>input</type>
@@ -512,38 +423,28 @@
 
                     <settings.bib_link_doc>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.doc
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.doc</label>
                             <!-- Show thumbnails and links of private documents of your publications, when documents available -->
                             <config>
                                 <type>select</type>
                                 <items>
                                     <numIndex index="0" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.doc.nothing
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.doc.nothing</numIndex>
                                         <!-- No thumbnails/no document links -->
                                         <numIndex index="1">nothing</numIndex>
                                     </numIndex>
                                     <numIndex index="1" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.doc.thumbs
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.doc.thumbs</numIndex>
                                         <!-- Show thumbnails but do not link documents -->
                                         <numIndex index="1">thumbs</numIndex>
                                     </numIndex>
                                     <numIndex index="2" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.doc.thumbs.links
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.doc.thumbs.links</numIndex>
                                         <!-- Show thumbnails and link documents -->
                                         <numIndex index="1">thumbs-links</numIndex>
                                     </numIndex>
                                     <numIndex index="3" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.doc.links
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.doc.links</numIndex>
                                         <!-- Only show links to documents -->
                                         <numIndex index="1">links</numIndex>
                                     </numIndex>
@@ -552,11 +453,55 @@
                         </TCEforms>
                     </settings.bib_link_doc>
 
+                    <settings.curly_braces>
+                        <TCEforms>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.curlybraces.label</label>
+                            <config>
+                                <type>select</type>
+                                <items>
+                                    <numIndex index="0" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.curlybraces.remove</numIndex>
+                                        <numIndex index="1">0</numIndex>
+                                    </numIndex>
+                                    <numIndex index="1" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.curlybraces.keep</numIndex>
+                                        <numIndex index="1">2</numIndex>
+                                    </numIndex>
+                                    <numIndex index="2" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.curlybraces.keepmath</numIndex>
+                                        <numIndex index="1">1</numIndex>
+                                    </numIndex>
+                                </items>
+                                <maxitems>1</maxitems>
+                                <size>1</size>
+                            </config>
+                        </TCEforms>
+                    </settings.curly_braces>
+
+                    <settings.bibtex_cleaning>
+                        <TCEforms>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.bibtexcleaning.label</label>
+                            <config>
+                                <type>select</type>
+                                <items>
+                                    <numIndex index="0" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.true</numIndex>
+                                        <numIndex index="1">true</numIndex>
+                                    </numIndex>
+                                    <numIndex index="1" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.false</numIndex>
+                                        <numIndex index="1">false</numIndex>
+                                    </numIndex>
+                                </items>
+                                <maxitems>1</maxitems>
+                                <size>1</size>
+                            </config>
+                        </TCEforms>
+                    </settings.bibtex_cleaning>
+
                     <settings.bib_css_attribute_for_list_item>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform-layout-link-css
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform-layout-link-css</label>
                             <!-- Define layout modifications with CSS -->
                             <config>
                                 <type>text</type>
@@ -590,52 +535,21 @@
                         </TCEforms>
                     </settings.bib_css_attribute_for_list_item>
 
-                    <settings.curly_braces>
-                        <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.curlybraces.label
-                            </label>
-                            <config>
-                                <type>select</type>
-                                <items>
-                                    <numIndex index="0" type="array">
-                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.curlybraces.remove</numIndex>
-                                        <numIndex index="1">0</numIndex>
-                                    </numIndex>
-                                    <numIndex index="1" type="array">
-                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.curlybraces.keep</numIndex>
-                                        <numIndex index="1">2</numIndex>
-                                    </numIndex>
-                                    <numIndex index="2" type="array">
-                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.curlybraces.keepmath</numIndex>
-                                        <numIndex index="1">1</numIndex>
-                                    </numIndex>
-                                </items>
-                                <maxitems>1</maxitems>
-                                <size>1</size>
-                            </config>
-                        </TCEforms>
-                    </settings.curly_braces>
                 </el>
             </ROOT>
         </bib_layout>
         <bib_details>
             <ROOT>
                 <TCEforms>
-                    <sheetTitle>
-                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.details.tab
+                    <sheetTitle>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.details.tab
                     </sheetTitle>
-                    <sheetDescription>
-                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.details.tab.description
-                    </sheetDescription>
+                    <sheetDescription>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.details.tab.description</sheetDescription>
                 </TCEforms>
                 <type>array</type>
                 <el>
                     <settings.enable_details_page>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.details.enable
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.details.enable</label>
                             <config>
                                 <type>check</type>
                             </config>
@@ -649,32 +563,24 @@
                 <TCEforms>
                     <sheetTitle>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.tab
                     </sheetTitle>
-                    <sheetDescription>
-                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.tab.description
-                    </sheetDescription>
+                    <sheetDescription>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.tab.description</sheetDescription>
                 </TCEforms>
                 <type>array</type>
                 <el>
 
                     <settings.authconfig>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.enable.beauth.label
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.enable.beauth.label</label>
                             <onChange>reload</onChange>
                             <config>
                                 <type>select</type>
                                 <items>
                                     <numIndex index="0" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.enable.beauth.select.custom
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.enable.beauth.select.custom</numIndex>
                                         <numIndex index="1">custom</numIndex>
                                     </numIndex>
                                     <numIndex index="1" type="array">
-                                        <numIndex index="0">
-                                            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.enable.beauth.select.beauth
-                                        </numIndex>
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.enable.beauth.select.beauth</numIndex>
                                         <numIndex index="1">beauth</numIndex>
                                     </numIndex>
                                 </items>
@@ -683,9 +589,7 @@
                     </settings.authconfig>
                     <settings.authentication>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.beauth.label
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.beauth.label</label>
                             <displayCond>FIELD:settings.authconfig:=:beauth</displayCond>
                             <config>
                                 <type>select</type>
@@ -698,9 +602,7 @@
 
                     <settings.bib_server>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.host
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.host</label>
                             <displayCond>FIELD:settings.authconfig:=:custom</displayCond>
                             <config>
                                 <type>select</type>
@@ -713,9 +615,7 @@
 
                     <settings.bib_login_name>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.username
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.username</label>
                             <displayCond>FIELD:settings.authconfig:=:custom</displayCond>
                             <config>
                                 <type>input</type>
@@ -727,9 +627,7 @@
 
                     <settings.bib_api_key>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.apikey
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.apikey</label>
                             <displayCond>FIELD:settings.authconfig:=:custom</displayCond>
                             <config>
                                 <type>input</type>
@@ -741,9 +639,7 @@
 
                     <settings.ssl_verify>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.ssl.verify
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.ssl.verify</label>
                             <config>
                                 <type>select</type>
                                 <items>
@@ -768,9 +664,7 @@
 
                     <settings.ssl_ca_path>
                         <TCEforms>
-                            <label>
-                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.ssl.path
-                            </label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.ssl.path</label>
                             <displayCond>FIELD:settings.ssl_verify:=:path</displayCond>
                             <config>
                                 <type>input</type>

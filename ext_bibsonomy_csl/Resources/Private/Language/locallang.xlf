@@ -110,7 +110,6 @@
             <trans-unit id="entrytype.unpublished.short">
                 <source>Unpublished</source>
             </trans-unit>
-
             <trans-unit id="entrytype.misc">
                 <source>Miscellaneous</source>
             </trans-unit>
@@ -238,7 +237,7 @@
             </trans-unit>
 
             <trans-unit id="flexform.ordering.filter.duplicates">
-                 <source>Filter Duplicates (See http://www.bibsonomy.org/help/doc/inside.html for more information.)</source>
+                 <source>Filter Duplicates (See http://www.bibsonomy.org/help_en/InterIntraHash for more information.)</source>
             </trans-unit>
 
             <trans-unit id="flexform.ordering.filter.duplicates.0">
@@ -308,8 +307,8 @@
                 <source>Define layout modification using CSS</source>
             </trans-unit>
             <trans-unit id="flexform.layout.curlybraces.label">
-                            <source>Handle curly braces</source>
-                        </trans-unit>
+                <source>Handle curly braces</source>
+            </trans-unit>
             <trans-unit id="flexform.layout.curlybraces.remove">
                 <source>Remove all curly braces</source>
             </trans-unit>
@@ -319,6 +318,10 @@
             <trans-unit id="flexform.layout.curlybraces.keepmath">
                 <source>Keep curly braces in TeXs math mode</source>
             </trans-unit>
+            <trans-unit id="flexform.layout.bibtexcleaning.label">
+                <source>BibTex cleaning (e.g. conversion from {\"a} to ä, Texs math mode will stay untouched either way)</source>
+            </trans-unit>
+
             <!-- Details Tab -->
             <trans-unit id="flexform.details.tab">
                 <source>Details</source>
@@ -498,7 +501,7 @@
             <trans-unit id="be.menu.oauth_auth.remove">
                 <source>Remove this OAuth AccessToken</source>
             </trans-unit>
-            <trans-unit id="be.menu.oauth_auth.remove">
+            <trans-unit id="be.menu.oauth_auth.refresh">
                 <source>Refresh this OAuth AccessToken</source>
             </trans-unit>
 
