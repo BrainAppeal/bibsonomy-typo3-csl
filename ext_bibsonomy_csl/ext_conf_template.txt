@@ -1,3 +1,4 @@
+
 # cat=Main Configuration; type=string; label=Puma instances list URL
 instanceListUrl = http://www.bibsonomy.org/resources_puma/addons/list.json
 

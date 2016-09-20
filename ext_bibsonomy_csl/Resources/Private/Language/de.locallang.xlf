@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <xliff version="1.2" xmlns="xliff-core-1.2-strict.xsd">
-    <file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2015-08-08T11:11:06Z"
+    <file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2015-08-09T11:11:06Z"
           product-name="ext_bibsonomy_csl">
         <header/>
         <body>
@@ -234,25 +234,24 @@
                 <target>Nur Publikationen des folgenden Jahres anzeigen</target>
             </trans-unit>
 
-
             <trans-unit id="flexform.ordering.filter.numericyear">
-                 <source>Nicht numerische Jahresangaben erlauben.</source>
+                 <target>Nicht numerische Jahresangaben erlauben.</target>
             </trans-unit>
 
             <trans-unit id="flexform.ordering.filter.duplicates">
-                 <source>Duplikate entfernen ( Für mehr Informationen siehe: http://www.bibsonomy.org/help/doc/inside.html )</source>
+                 <target>Duplikate entfernen (Für mehr Informationen siehe: http://www.bibsonomy.org/help/doc/inside.html)</target>
             </trans-unit>
 
             <trans-unit id="flexform.ordering.filter.duplicates.0">
-                 <source>Weicher Filter (nach intrahash)</source>
+                 <target>Weicher Filter (nach intrahash)</target>
             </trans-unit>
 
             <trans-unit id="flexform.ordering.filter.duplicates.1">
-                 <source>Harter Filter (nach interhash)</source>
+                 <target>Harter Filter (nach interhash)</target>
             </trans-unit>
 
             <trans-unit id="flexform.ordering.filter.duplicates.2">
-                 <source>Kein Filter</source>
+                 <target>Kein Filter</target>
             </trans-unit>
 
 
@@ -299,7 +298,7 @@
                 <target>Kein Vorschaubilder/keine Links zu den Dokumenten</target>
             </trans-unit>
             <trans-unit id="flexform.layout.link.doc.thumbs">
-                <target>Zeige Vorschaubild eraber zeige keinen Link zum Download der privaten Dokumente</target>
+                <target>Zeige Vorschaubilder aber zeige keinen Link zum Download der privaten Dokumente</target>
             </trans-unit>
             <trans-unit id="flexform.layout.link.doc.thumbs.links">
                 <target>Zeige die Vorschaubilder und zeige die Links zum Download der privaten Dokumente</target>
@@ -311,17 +310,17 @@
                 <target>Definieren Sie Layout-Modifikationen mit CSS</target>
             </trans-unit>
             <trans-unit id="flexform.layout.curlybraces.label">
-                                        <source>Behandle geschweifte Klammern</source>
-                                    </trans-unit>
+                <target>Behandle geschweifte Klammern</target>
+            </trans-unit>
             <trans-unit id="flexform.layout.curlybraces.remove">
-                            <source>Entferne alle geschweiften Klammern</source>
-                        </trans-unit>
-                        <trans-unit id="flexform.layout.curlybraces.keep">
-                            <source>Behalte alle geschweiften Klammern</source>
-                        </trans-unit>
-                        <trans-unit id="flexform.layout.curlybraces.keepmath">
-                            <source>Behalte geschweifte Klammern in TeXs Mathe Modus</source>
-                        </trans-unit>
+                 <target>Entferne alle geschweiften Klammern</target>
+            </trans-unit>
+            <trans-unit id="flexform.layout.curlybraces.keep">
+                 <target>Behalte alle geschweiften Klammern</target>
+            </trans-unit>
+            <trans-unit id="flexform.layout.curlybraces.keepmath">
+                 <target>Behalte geschweifte Klammern in TeXs Mathe Modus</target>
+            </trans-unit>
             <!-- Details Tab -->
             <trans-unit id="flexform.details.tab">
                 <target>Detail-Seite</target>
@@ -371,16 +370,16 @@
                 <target>Ihr API-Key in dem gewählten Host-System</target>
             </trans-unit>
             <trans-unit id="flexform.login.ssl.verify">
-                <source>SSL CA Verifizieren</source>
+                <target>SSL CA Verifizieren</target>
             </trans-unit>
             <trans-unit id="flexform.true">
-                <source>true</source>
+                <target>true</target>
             </trans-unit>
             <trans-unit id="flexform.false">
-                <source>false</source>
+                <target>false</target>
             </trans-unit>
             <trans-unit id="flexform.login.ssl.path">
-                <source>Eigener Pfad für SSL Zertifikate</source>
+                <target>Eigener Pfad für SSL Zertifikate</target>
             </trans-unit>
 
             <trans-unit id="flexform.tags.related">

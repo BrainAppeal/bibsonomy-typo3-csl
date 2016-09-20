@@ -84,6 +84,7 @@ class PublicationRepository extends Repository
         /** @var \TYPO3\CMS\Core\Log\Logger $logger */
         $logger = Logger::getLogger(__CLASS__);
 
+        // Convert string to bool.
         $sslVerify = ($settings['ssl_verify'] === 'true');
 
         if ($settings['ssl_verify'] != 'path') {
