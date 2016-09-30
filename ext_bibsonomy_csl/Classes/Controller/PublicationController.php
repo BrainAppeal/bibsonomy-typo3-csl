@@ -246,15 +246,13 @@ class PublicationController extends DefaultActionController
             $posts = $this->prepareGrouping($posts);
 
             // sort within sublists of groups
-            $groups = array_keys($posts->toArray()); //get groups
-            foreach($groups as $group) {
-                $sublist = $posts[$group];
+            $groupKeys = array_keys($posts->toArray()); //get groups
+            foreach($groupKeys as $groupKey) {
+                $sublist = new Posts($posts[$groupKey]);
+                $sublist->sort($this->settings['bib_sorting'],
+                    $this->settings['bib_sorting_order'] === 'asc' ? Sorting::ORDER_ASC : Sorting::ORDER_DESC);
 
-                $comparator = new PostComparator($this->settings['bib_sorting'],
-                    $this->settings['bib_sorting_order'] === 'asc' ? Sorting::ORDER_ASC : Sorting::ORDER_DESC, []);
-                usort($sublist, [$comparator, "compare"]);
-
-                $posts[$group] = $sublist;
+                $posts[$groupKey] = $sublist;
             }
 
         } else {
