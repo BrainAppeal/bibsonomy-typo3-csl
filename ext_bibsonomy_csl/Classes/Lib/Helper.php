@@ -109,6 +109,7 @@ class Helper
             closedir($handle);
         }
 
+        asort($config['items']);
         return $config;
     }
 
@@ -133,11 +134,13 @@ class Helper
         $serverList = json_decode($responseBody);
 
         $i                   = 0;
-        $config['items'][$i] = array('BibSonomy', 'http://www.bibsonomy.org/');
+        $config['items'][$i] = array('BibSonomy', 'https://www.bibsonomy.org/');
 
         foreach ($serverList->server as $server) {
             $config['items'][++$i] = array($server->instanceName, $server->instanceUrl);
         }
+
+        //$config['items'][++$i] = array('https://www.biblicious.org/', 'https://www.biblicious.org/');
 
         return $config;
     }

@@ -120,7 +120,6 @@
             <trans-unit id="fe.details.table.caption">
                 <target>Weitere Informationen</target>
             </trans-unit>
-
             <trans-unit id="fe.details.table.editors">
                 <target>Herausgeber</target>
             </trans-unit>
@@ -234,6 +233,27 @@
                 <target>Nur Publikationen des folgenden Jahres anzeigen</target>
             </trans-unit>
 
+            <trans-unit id="flexform.ordering.filter.numericyear">
+                 <target>Nicht numerische Jahresangaben erlauben.</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.ordering.filter.duplicates">
+                 <target>Duplikate entfernen (Für mehr Informationen siehe: http://www.bibsonomy.org/help_de/InterIntraHash)</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.ordering.filter.duplicates.0">
+                 <target>Weicher Filter (nach intrahash)</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.ordering.filter.duplicates.1">
+                 <target>Harter Filter (nach interhash)</target>
+            </trans-unit>
+
+            <trans-unit id="flexform.ordering.filter.duplicates.2">
+                 <target>Kein Filter</target>
+            </trans-unit>
+
+
             <!-- Layout Tab -->
             <trans-unit id="flexform.layout.tab">
                 <target>Layout</target>
@@ -277,7 +297,7 @@
                 <target>Kein Vorschaubilder/keine Links zu den Dokumenten</target>
             </trans-unit>
             <trans-unit id="flexform.layout.link.doc.thumbs">
-                <target>Zeige Vorschaubild eraber zeige keinen Link zum Download der privaten Dokumente</target>
+                <target>Zeige Vorschaubilder aber zeige keinen Link zum Download der privaten Dokumente</target>
             </trans-unit>
             <trans-unit id="flexform.layout.link.doc.thumbs.links">
                 <target>Zeige die Vorschaubilder und zeige die Links zum Download der privaten Dokumente</target>
@@ -288,6 +308,22 @@
             <trans-unit id="flexform.layout.link.css">
                 <target>Definieren Sie Layout-Modifikationen mit CSS</target>
             </trans-unit>
+            <trans-unit id="flexform.layout.curlybraces.label">
+                <target>Behandle geschweifte Klammern</target>
+            </trans-unit>
+            <trans-unit id="flexform.layout.curlybraces.remove">
+                 <target>Entferne alle geschweiften Klammern</target>
+            </trans-unit>
+            <trans-unit id="flexform.layout.curlybraces.keep">
+                 <target>Behalte alle geschweiften Klammern</target>
+            </trans-unit>
+            <trans-unit id="flexform.layout.curlybraces.keepmath">
+                 <target>Behalte geschweifte Klammern in TeXs Mathe Modus</target>
+            </trans-unit>
+            <trans-unit id="flexform.layout.bibtexcleaning.label">
+                 <source>BibTex Bereinigung (Z.B. Umwandlung von {\"a} zu ä, Texs Mathe Modus wird in keinem Fall umgewandelt)</source>
+            </trans-unit>
+
             <!-- Details Tab -->
             <trans-unit id="flexform.details.tab">
                 <target>Detail-Seite</target>
@@ -336,6 +372,18 @@
             <trans-unit id="flexform.login.apikey">
                 <target>Ihr API-Key in dem gewählten Host-System</target>
             </trans-unit>
+            <trans-unit id="flexform.login.ssl.verify">
+                <target>SSL CA Verifizieren</target>
+            </trans-unit>
+            <trans-unit id="flexform.true">
+                <target>true</target>
+            </trans-unit>
+            <trans-unit id="flexform.false">
+                <target>false</target>
+            </trans-unit>
+            <trans-unit id="flexform.login.ssl.path">
+                <target>Eigener Pfad für SSL Zertifikate</target>
+            </trans-unit>
 
             <trans-unit id="flexform.tags.related">
                 <target>Zeige nur verwandte Tags von (nutzen Sie ein Leerzeichen als Trenner, um mehr als ein Tag
@@ -365,6 +413,9 @@
                 <target>Seite</target>
             </trans-unit>
 
+            <trans-unit id="be.menu.discard">
+                <target>Discard and return to list</target>
+            </trans-unit>
             <trans-unit id="be.menu.overview">
                 <target>Überblick</target>
             </trans-unit>
@@ -408,6 +459,9 @@
                     Informationen über OAuth finden Sie unter https://en.wikipedia.org/wiki/OAuth.
                 </target>
             </trans-unit>
+            <trans-unit id="be.menu.oauth.add">
+                            <target>Add new OAuth access</target>
+            </trans-unit>
             <trans-unit id="be.authentication.overview.desc">
                 <target>Mit diesem Backend-Modul, haben Sie die Möglichkeit Ihre API-Zugänge zu speichern. Darüber
                     hinaus können Sie eine persönliche Sammlung von CSL Stylesheets (Zitierstilen) anlegen und
@@ -416,11 +470,6 @@
             </trans-unit>
             <trans-unit id="be.authentication.exist">
                 <target>API Zugang für %0 auf %1 existiert bereits.</target>
-            </trans-unit>
-            <trans-unit id="be.authentication.overview.desc">
-                <target>Nutzen Sie dieses Backend-Modul um Ihren API-Zugang zu speichern sowie persönliche
-                    CSL-Stylesheets zu speichern und zu verwalten.
-                </target>
             </trans-unit>
 
             <trans-unit id="be.basic_auth.list">
@@ -460,7 +509,7 @@
             <trans-unit id="be.menu.oauth_auth.remove">
                 <target>Entferne diesen OAuth AccessToken</target>
             </trans-unit>
-            <trans-unit id="be.menu.oauth_auth.remove">
+            <trans-unit id="be.menu.oauth_auth.refresh">
                 <target>Diesen OAuth AccessToken erneuern</target>
             </trans-unit>
 

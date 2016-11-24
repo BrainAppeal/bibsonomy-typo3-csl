@@ -66,7 +66,7 @@ class BackendController extends DefaultActionController
     protected function initializeAction()
     {
 
-        $this->citationStylesheetRepository =& $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
+        $this->citationStylesheetRepository =& $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
 
         $this->pageId = intval(GeneralUtility::_GP('id'));
     }

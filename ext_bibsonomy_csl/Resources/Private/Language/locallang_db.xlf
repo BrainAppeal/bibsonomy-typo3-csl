@@ -29,7 +29,7 @@
                 <source>Serialized Access Token</source>
             </trans-unit>
             <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.enable_o_auth">
-                <source>Enable O Auth</source>
+                <source>Enable OAuth</source>
             </trans-unit>
             <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.create_date">
                 <source>Access Token Create Date</source>

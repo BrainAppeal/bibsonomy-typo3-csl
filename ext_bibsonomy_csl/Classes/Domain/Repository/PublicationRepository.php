@@ -35,10 +35,10 @@ use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\BadResponseException;
 use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use AcademicPuma\ExtBibsonomyCsl\Log\Logger;
 use AcademicPuma\RestClient\Accessor\Accessor;
-use \AcademicPuma\RestClient\Config\Resourcetype;
+use AcademicPuma\RestClient\Config\Resourcetype;
 use AcademicPuma\RestClient\Model\Posts;
-use \TYPO3\CMS\Extbase\Persistence\Repository;
-use \AcademicPuma\RestClient\RESTClient;
+use TYPO3\CMS\Extbase\Persistence\Repository;
+use AcademicPuma\RestClient\RESTClient;
 
 /**
  *
@@ -77,17 +77,26 @@ class PublicationRepository extends Repository
      */
     public function fetchPosts($settings, $accessor)
     {
-
         $confArray = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl']);
         $debug     = $confArray['enableDebugLog'];
 
         /** @var \TYPO3\CMS\Core\Log\Logger $logger */
         $logger = Logger::getLogger(__CLASS__);
 
-        $this->restClient = new RESTClient($accessor);
-        $grouping         = $groupingName = $search = "";
-        $tags             = [];
-        $start            = $limit = 0;
+        // Convert string to bool.
+        $sslVerify = ($settings['ssl_verify'] === 'true');
+        $bibtexCleaning = ($settings['bibtex_cleaning'] === 'true');
+
+        if ($settings['ssl_verify'] != 'path') {
+            $this->restClient = new RESTClient($accessor, ['verify' => $sslVerify]);
+        } else {
+            $this->restClient = new RESTClient($accessor, ['verify' => $settings['ssl_ca_path']]);
+        }
+
+        $grouping = $groupingName = $search = "";
+        $tags = [];
+        $limit = 0;
+
         if (!empty($settings["bib_content_value"])) {
             $grouping     = $settings["bib_content_key"];
             $groupingName = $settings["bib_content_value"];
@@ -120,20 +129,21 @@ class PublicationRepository extends Repository
 
             if ($limit > self::POST_COUNT_LIMIT) {
                 for ($i = 1; ($i * self::POST_COUNT_LIMIT) <= $limit + self::POST_COUNT_LIMIT; ++$i) {
+
                     $start = ($i - 1) * self::POST_COUNT_LIMIT;
                     $end   = $start + self::POST_COUNT_LIMIT;
                     if ($end > $limit) {
                         $end = $limit;
                     }
-                    $this->restClient = new RESTClient($accessor);
+
                     $this->restClient->getPosts($resourceType, $grouping, $groupingName, $tags, "", $search, "xml",
                         $start, $end);
-                    $resArr = array_merge($resArr, $this->restClient->model()->toArray());
+                    $resArr = array_merge($resArr, $this->restClient->model($settings['curly_braces'], $bibtexCleaning)->toArray());
                 }
             } else {
                 $this->restClient->getPosts($resourceType, $grouping, $groupingName, $tags, "", $search, "xml", 0,
                     $limit);
-                $resArr = $this->restClient->model()->toArray();
+                $resArr = $this->restClient->model($settings['curly_braces'], $bibtexCleaning)->toArray();
             }
 
             if ($debug) {

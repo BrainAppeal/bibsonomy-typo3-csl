@@ -110,7 +110,6 @@
             <trans-unit id="entrytype.unpublished.short">
                 <source>Unpublished</source>
             </trans-unit>
-
             <trans-unit id="entrytype.misc">
                 <source>Miscellaneous</source>
             </trans-unit>
@@ -233,6 +232,26 @@
                 <source>Show only Publications of following year</source>
             </trans-unit>
 
+            <trans-unit id="flexform.ordering.filter.numericyear">
+                 <source>Allow non-numeric year specifications</source>
+            </trans-unit>
+
+            <trans-unit id="flexform.ordering.filter.duplicates">
+                 <source>Filter Duplicates (See http://www.bibsonomy.org/help_en/InterIntraHash for more information.)</source>
+            </trans-unit>
+
+            <trans-unit id="flexform.ordering.filter.duplicates.0">
+                 <source>Soft Filter (by intrahash)</source>
+            </trans-unit>
+
+            <trans-unit id="flexform.ordering.filter.duplicates.1">
+                 <source>Hard Filter (by interhash)</source>
+            </trans-unit>
+
+            <trans-unit id="flexform.ordering.filter.duplicates.2">
+                 <source>No Filter</source>
+            </trans-unit>
+
             <!-- Layout Tab -->
             <trans-unit id="flexform.layout.tab">
                 <source>Layout</source>
@@ -287,6 +306,22 @@
             <trans-unit id="flexform.layout.link.css">
                 <source>Define layout modification using CSS</source>
             </trans-unit>
+            <trans-unit id="flexform.layout.curlybraces.label">
+                <source>Handle curly braces</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.curlybraces.remove">
+                <source>Remove all curly braces</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.curlybraces.keep">
+                <source>Keep all curly braces</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.curlybraces.keepmath">
+                <source>Keep curly braces in TeXs math mode</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.bibtexcleaning.label">
+                <source>BibTex cleaning (e.g. conversion from {\"a} to ä, Texs math mode will stay untouched either way)</source>
+            </trans-unit>
+
             <!-- Details Tab -->
             <trans-unit id="flexform.details.tab">
                 <source>Details</source>
@@ -333,6 +368,18 @@
             </trans-unit>
             <trans-unit id="flexform.login.apikey">
                 <source>Your API Key on the Host System</source>
+            </trans-unit>
+            <trans-unit id="flexform.login.ssl.verify">
+                <source>Verify SSL CA</source>
+            </trans-unit>
+            <trans-unit id="flexform.true">
+                <source>true</source>
+            </trans-unit>
+            <trans-unit id="flexform.false">
+                <source>false</source>
+            </trans-unit>
+            <trans-unit id="flexform.login.ssl.path">
+                <source>Custom path for SSL certificates</source>
             </trans-unit>
 
             <trans-unit id="flexform.tags.related">
@@ -454,7 +501,7 @@
             <trans-unit id="be.menu.oauth_auth.remove">
                 <source>Remove this OAuth AccessToken</source>
             </trans-unit>
-            <trans-unit id="be.menu.oauth_auth.remove">
+            <trans-unit id="be.menu.oauth_auth.refresh">
                 <source>Refresh this OAuth AccessToken</source>
             </trans-unit>
 
