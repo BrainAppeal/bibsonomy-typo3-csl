@@ -24,6 +24,14 @@ Before starting development of ext_bibsonomy_csl it is recommended to study the 
 Change log
 ----------
 
+### Version 2.1.2 ###
+
+* Fixed bug where the curly brace options would be ignored.
+
+### Version 2.1.1 ###
+
+* Fixed bug where the curly braces of misc fields would be removed, which resulted in not working custom links.
+
 ### Version 2.1.0 ###
 
 * New options to determine how curly braces will be handled (remove/keep/keep in math mode).
