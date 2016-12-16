@@ -35,7 +35,6 @@ use AcademicPuma\ExtBibsonomyCsl\Lib\PublicationFilter;
 use AcademicPuma\RestClient\Config\Sorting;
 use AcademicPuma\RestClient\Model\Post;
 use AcademicPuma\RestClient\Model\Posts;
-use AcademicPuma\RestClient\Util\Collection\PostComparator;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
@@ -56,7 +55,6 @@ use AcademicPuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils;
  */
 class PublicationController extends DefaultActionController
 {
-
     /**
      *
      * @var array
@@ -248,7 +246,13 @@ class PublicationController extends DefaultActionController
             // sort within sublists of groups
             $groupKeys = array_keys($posts->toArray()); //get groups
             foreach($groupKeys as $groupKey) {
-                $sublist = new Posts($posts[$groupKey]);
+
+                if ($posts[$groupKey] instanceof Posts) {
+                    $sublist = new Posts($posts[$groupKey]->toArray());
+                } else {
+                    $sublist = new Posts($posts[$groupKey]);
+                }
+
                 $sublist->sort($this->settings['bib_sorting'],
                     $this->settings['bib_sorting_order'] === 'asc' ? Sorting::ORDER_ASC : Sorting::ORDER_DESC);
 
