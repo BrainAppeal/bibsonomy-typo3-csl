@@ -181,7 +181,6 @@ class PublicationRepository extends Repository
 
     public function getListHash()
     {
-
         if (empty($this->listHash)) {
             $this->listHash = Helper::generateListHash($this->restClient->model());
         }
@@ -199,7 +198,6 @@ class PublicationRepository extends Repository
      */
     public function findByUserAndHash($userName, $intraHash, Accessor $accessor)
     {
-
         // Initialize RESTClient
         $this->restClient = new RESTClient($accessor);
         try {

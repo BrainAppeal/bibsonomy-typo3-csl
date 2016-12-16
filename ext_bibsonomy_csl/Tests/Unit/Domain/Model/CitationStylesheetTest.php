@@ -44,7 +44,6 @@ class CitationStylesheetTest extends \TYPO3\CMS\Core\Tests\UnitTestCase
 
     protected function setUp()
     {
-
         $this->subject = new \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet();
     }
 

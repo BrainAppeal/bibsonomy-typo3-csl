@@ -140,7 +140,7 @@ class Helper
             $config['items'][++$i] = array($server->instanceName, $server->instanceUrl);
         }
 
-        //$config['items'][++$i] = array('https://www.biblicious.org/', 'https://www.biblicious.org/');
+        $config['items'][++$i] = array('https://www.biblicious.org/', 'https://www.biblicious.org/');
 
         return $config;
     }
@@ -213,7 +213,7 @@ class Helper
             throw new InvalidStylesheetException('Stylesheet is not valid: Title and ID missing.');
         }
 
-        $stylesheet = GeneralUtility::makeInstance('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Model\\CitationStylesheet');
+        $stylesheet = GeneralUtility::makeInstance('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Model\\CitationStylesheet');
         $stylesheet->setTitle($title);
         $stylesheet->setId($id);
         $stylesheet->setXmlSource($xmlSource);
@@ -226,7 +226,7 @@ class Helper
     {
 
         /** @var Authentication $authentication */
-        $authentication = GeneralUtility::makeInstance('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Model\\Authentication');
+        $authentication = GeneralUtility::makeInstance('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Model\\Authentication');
         $authentication->setHostUserName($hostUserName);
         $authentication->setHostApiKey($hostApiKey);
         $authentication->setEnableOAuth(false);
