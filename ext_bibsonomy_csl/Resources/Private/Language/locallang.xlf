@@ -163,14 +163,27 @@
             <trans-unit id="flexform.content.source.value">
                 <source>Insert the id of user, group or viewable source</source>
             </trans-unit>
+
             <trans-unit id="flexform.content.tags">
-                <source>Select content via tags (space separated)</source>
+                <source>Select content via tags (whitespace separated)</source>
             </trans-unit>
+
+            <trans-unit id="flexform.content.concepts">
+                <source>Select content via concepts (whitespace separated)</source>
+            </trans-unit>
+
             <trans-unit id="flexform.content.tags.unselect">
-                <source>Unselect content via tags (space separated), excludes all publications which have at least one
+                <source>Unselect content via tags (whitespace separated), excludes all publications which have at least one
                     of these tags
                 </source>
             </trans-unit>
+
+            <trans-unit id="flexform.content.concepts.unselect">
+                 <source>Unselect content via concepts (whitespace separated), excludes all publications which have at least one
+                    of the subtags of a concept.
+                 </source>
+            </trans-unit>
+
             <trans-unit id="flexform.content.search">
                 <source>Select content fulltext search</source>
             </trans-unit>

@@ -421,7 +421,7 @@ class PublicationController extends DefaultActionController
     private function transformToYearGroupedArray(Posts &$posts)
     {
         $groupedPosts = [];
-        if (!empty($posts)) {
+        if (!empty($posts->toArray())) {
             $year = $posts[0]->getResource()->getYear();
             foreach ($posts as $post) {
                 if ($post->getResource()->getYear() !== $year) {

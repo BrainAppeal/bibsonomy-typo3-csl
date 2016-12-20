@@ -45,6 +45,7 @@
                             </config>
                         </TCEforms>
                     </settings.bib_content_value>
+
                     <settings.bib_tags>
                         <TCEforms>
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.tags</label>
@@ -56,6 +57,19 @@
                             </config>
                         </TCEforms>
                     </settings.bib_tags>
+
+                    <settings.bib_concepts>
+                        <TCEforms>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.concepts</label>
+                            <config>
+                                <type>input</type>
+                                <size>30</size>
+                                <max>255</max>
+                                <default></default>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_concepts>
+
                     <settings.bib_unselect_tags>
                         <TCEforms>
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.tags.unselect</label>
@@ -67,6 +81,19 @@
                             </config>
                         </TCEforms>
                     </settings.bib_unselect_tags>
+
+                    <settings.bib_unselect_concepts>
+                        <TCEforms>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.concepts.unselect</label>
+                            <config>
+                                <type>input</type>
+                                <size>30</size>
+                                <max>255</max>
+                                <default></default>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_unselect_concepts>
+
                     <settings.bib_search>
                         <TCEforms>
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.search</label>
