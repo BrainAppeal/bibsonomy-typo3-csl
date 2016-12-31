@@ -67,7 +67,7 @@ class PublicationRepository extends Repository
      * Fetches publications from Bibsonomy API, depending on the settings of the
      * front-end plugin.
      *
-     * @param array $settings an object containing all information from Configuration/FlexForms/setup.xml
+     * @param array    $settings an object containing all information from Configuration/FlexForms/setup.xml
      * @param Accessor $accessor an object holding authentication information, e.g. basic auth credentials
      *
      * @return Posts
@@ -83,7 +83,7 @@ class PublicationRepository extends Repository
 
         $grouping = $groupingName = $search = "";
         if (!empty($settings["bib_content_value"])) {
-            $grouping     = $settings["bib_content_key"];
+            $grouping = $settings["bib_content_key"];
             $groupingName = $settings["bib_content_value"];
         }
 
@@ -101,7 +101,7 @@ class PublicationRepository extends Repository
                 for ($i = 1; ($i * self::POST_COUNT_LIMIT) <= $limit + self::POST_COUNT_LIMIT; ++$i) {
 
                     $start = ($i - 1) * self::POST_COUNT_LIMIT;
-                    $end   = $start + self::POST_COUNT_LIMIT;
+                    $end = $start + self::POST_COUNT_LIMIT;
                     if ($end > $limit) {
                         $end = $limit;
                     }
@@ -131,7 +131,7 @@ class PublicationRepository extends Repository
      * Creates a RESTClient object in order to make http requests.
      * Sets the verify ssl curl option.
      *
-     * @param array $settings an object containing all information from Configuration/FlexForms/setup.xml
+     * @param array    $settings an object containing all information from Configuration/FlexForms/setup.xml
      * @param Accessor $accessor an object holding authentication information, e.g. basic auth credentials
      *
      * @return RESTClient client used for making http requests
@@ -164,12 +164,19 @@ class PublicationRepository extends Repository
             $concepts = explode(" ", $settings["bib_concepts"]);
 
             foreach ($concepts as $concept) {
-                $query = $this->restClient->getConceptDetails($concept, $settings['bib_content_value']);
 
-                if ($query != null) {
-                    foreach ($query->model()->getSubTags() as $subtag) {
-                        $tags[] = $subtag->getName();
+                try {
+                    $query = $this->restClient->getConceptDetails($concept, $settings['bib_content_value']);
+
+                    if ($query != null) {
+                        foreach ($query->model()->getSubTags() as $subtag) {
+                            $tags[] = $subtag->getName();
+                        }
                     }
+                } catch (\GuzzleHttp\Exception\BadResponseException $e) {
+                    $this->handleBadResponse($e);
+                } catch (\Exception $e) {
+                    $this->handleException($e);
                 }
             }
         }
@@ -192,12 +199,19 @@ class PublicationRepository extends Repository
             $concepts = explode(" ", $settings["bib_unselect_concepts"]);
 
             foreach ($concepts as $concept) {
-                $query = $this->restClient->getConceptDetails($concept, $settings['bib_content_value']);
 
-                if ($query != null) {
-                    foreach ($query->model()->getSubTags() as $subtag) {
-                        $tags[] = 'sys:not:' . trim(filter_var($subtag, FILTER_SANITIZE_URL));
+                try {
+                    $query = $this->restClient->getConceptDetails($concept, $settings['bib_content_value']);
+
+                    if ($query != null) {
+                        foreach ($query->model()->getSubTags() as $subtag) {
+                            $tags[] = 'sys:not:' . trim(filter_var($subtag, FILTER_SANITIZE_URL));
+                        }
                     }
+                } catch (\GuzzleHttp\Exception\BadResponseException $e) {
+                    $this->handleBadResponse($e);
+                } catch (\Exception $e) {
+                    $this->handleException($e);
                 }
             }
         }
@@ -219,8 +233,8 @@ class PublicationRepository extends Repository
     }
 
     /**
-     * @param string $userName
-     * @param string $intraHash
+     * @param string   $userName
+     * @param string   $intraHash
      * @param Accessor $accessor
      *
      * @return \AcademicPuma\RestClient\Model\Post
@@ -289,7 +303,7 @@ class PublicationRepository extends Repository
      * Log what's happened when debug log is enabled.
      * Legend says debug log can be turned on, somewhere.
      *
-     * @param array $settings an object containing all information from Configuration/FlexForms/setup.xml
+     * @param array    $settings an object containing all information from Configuration/FlexForms/setup.xml
      * @param Accessor $accessor an object holding authentication information, e.g. basic auth credentials
      */
     private function DebugLog($settings, $accessor)
