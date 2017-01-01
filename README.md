@@ -24,6 +24,31 @@ Before starting development of ext_bibsonomy_csl it is recommended to study the 
 Change log
 ----------
 
+### Version 2.1.4 ###
+
+* Thumbnails now have a fixed height which should avoid the layout from shifting while loading.
+
+### Version 2.1.2 ###
+
+* Fixed bug where the curly brace options would be ignored.
+
+### Version 2.1.1 ###
+
+* Fixed bug where the curly braces of misc fields would be removed, which resulted in not working custom links.
+
+### Version 2.1.0 ###
+
+* New options to determine how curly braces will be handled (remove/keep/keep in math mode).
+* New option to determine whether BibTex cleaning should be applied.
+* New option to either keep or remove non-numeric year information. (coming 2017 e.g.)
+* New option to remove duplicates either by intra- or by interhash.
+* New option to enable and disable SSL ca verification. You can also specify a custom path to the certificates.
+* Fixed bug where curly braces of the misc field would be removed resulting in not working misc field links.
+
+### Version 2.0.0 ####
+
+* Nearly completely rewritten (using powerful libraries) / Redesigned BE Module / Even more comfortable way to import CSL Stylesheets in BE Module / Possibility to save API Credentials in BE Module in order to simplify usage of FE Plugins / New "Details View
+
 ### Version 1.4.1 ###
 
 * Restored backwards compatibility for using stored plugin settings of extension version 1.3.1.
