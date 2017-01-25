@@ -162,7 +162,9 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                     <f:if condition="{linkMisc}">
                                         <bib:GenerateLinksFromMiscFields post="{post}" settings="{settings}"/>
                                     </f:if>
-
+                                    <f:if condition="{showNotes}">
+                                        <bib:PrintNote post="{post}"/>
+                                    </f:if>
 
                                     <f:if condition="{linkDocument}">
                                         <f:alias

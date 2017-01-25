@@ -298,6 +298,9 @@
             <trans-unit id="flexform.layout.link.doi">
                 <target>DOI-Link anzeigen</target>
             </trans-unit>
+            <trans-unit id="flexform.layout.show.notes">
+                <target>Notizen anzeigen</target>
+            </trans-unit>
             <trans-unit id="flexform.layout.link.misc">
                 <target>Die Werte folgender Keys aus "Weitere Felder" (misc fields) sind URLs, die als Links dargestellt
                     werden sollen (geben Sie eine kommaseparierte Liste der betreffenden Keys ein)

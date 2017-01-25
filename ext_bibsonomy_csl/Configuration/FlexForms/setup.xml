@@ -436,6 +436,16 @@
                         </TCEforms>
                     </settings.bib_link_doi>
 
+                    <settings.bib_show_notes>
+                        <TCEforms>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.show.notes</label>
+                            <!-- Show notes of the publications, when available -->
+                            <config>
+                                <type>check</type>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_show_notes>
+
                     <settings.bib_link_misc>
                         <TCEforms>
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.misc</label>
