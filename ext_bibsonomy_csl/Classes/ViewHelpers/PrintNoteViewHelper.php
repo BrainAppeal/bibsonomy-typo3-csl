@@ -49,12 +49,11 @@ class PrintNoteViewHelper extends AbstractViewHelper
     /**
      *
      * @param Post $post
-     * @param String $label
      *
      * @return string
      *
      */
-    public function render(Post $post, $label)
+    public function render(Post $post)
     {
 
         if (!empty($post->getResource()->getNote())) {
