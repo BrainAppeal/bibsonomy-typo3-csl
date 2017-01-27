@@ -571,6 +571,8 @@
                                     .citeproc-collection-title {
                                         font-style:italic;
                                     }
+
+
                                 </default>
                             </config>
                         </TCEforms>

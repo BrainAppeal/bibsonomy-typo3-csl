@@ -127,6 +127,10 @@
                 <source>Eds.</source>
             </trans-unit>
 
+            <trans-unit id="fe.notes.label">
+                <source>Note:</source>
+            </trans-unit>
+
             <trans-unit id="fe.list.link.toTop">
                 <source>to top</source>
             </trans-unit>

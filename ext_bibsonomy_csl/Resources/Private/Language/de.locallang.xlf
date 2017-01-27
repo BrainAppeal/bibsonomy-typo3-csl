@@ -127,6 +127,10 @@
                 <target>Hrsg.</target>
             </trans-unit>
 
+            <trans-unit id="fe.notes.label">
+                <target>Notiz:</target>
+            </trans-unit>
+
             <trans-unit id="fe.list.link.toTop">
                 <target>nach oben</target>
             </trans-unit>
