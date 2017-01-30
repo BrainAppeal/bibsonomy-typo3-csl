@@ -50,7 +50,6 @@ use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
  */
 class DefaultActionController extends ActionController
 {
-
     /**
      * Custom error view
      *
@@ -58,7 +57,6 @@ class DefaultActionController extends ActionController
      */
     protected function handleError(\Exception $e)
     {
-
         $controllerContext = $this->buildControllerContext();
         $controllerContext->getRequest()->setControllerName('Default');
         $controllerContext->getRequest()->setControllerActionName('error');
@@ -73,7 +71,6 @@ class DefaultActionController extends ActionController
      */
     protected function callActionMethod()
     {
-
         try {
             parent::callActionMethod();
         } catch (\Exception $e) {
@@ -109,7 +106,6 @@ class DefaultActionController extends ActionController
      */
     public function makeAccessor()
     {
-
         $host      = '';
         $apiUser   = $apiKey = '';
         $basicAuth = true;

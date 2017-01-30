@@ -35,7 +35,6 @@ use AcademicPuma\ExtBibsonomyCsl\Lib\PublicationFilter;
 use AcademicPuma\RestClient\Config\Sorting;
 use AcademicPuma\RestClient\Model\Post;
 use AcademicPuma\RestClient\Model\Posts;
-use AcademicPuma\RestClient\Util\Collection\PostComparator;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
@@ -56,7 +55,6 @@ use AcademicPuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils;
  */
 class PublicationController extends DefaultActionController
 {
-
     /**
      *
      * @var array
@@ -92,7 +90,6 @@ class PublicationController extends DefaultActionController
      */
     public function injectPublicationRepository(PublicationRepository $publicationRepository)
     {
-
         $this->publicationRepository = $publicationRepository;
     }
 
@@ -101,7 +98,6 @@ class PublicationController extends DefaultActionController
      */
     public function initializeAction()
     {
-
         if ($this->publicationRepository == null) {
             /**
              * @var PublicationRepository
@@ -113,7 +109,6 @@ class PublicationController extends DefaultActionController
 
     private function prepareTypeOrder()
     {
-
         if (empty($this->userDefinedTypeOrder)) {
 
             if (!empty($this->settings['bib_type_order'])) {
@@ -128,7 +123,6 @@ class PublicationController extends DefaultActionController
 
     private function getCitationStylesheet()
     {
-
         if (empty($this->settings["bib_ownstylesheet"])) {
 
             $this->citationStylesheetRepository = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
@@ -153,7 +147,6 @@ class PublicationController extends DefaultActionController
      */
     private function viewAssignments(Posts $posts, CitationStylesheet $citationStylesheet, $listHash)
     {
-
         $this->view->assign('settings', $this->settings);
 
         $this->view->assign('linkAbstract', $this->settings['bib_link_abstract']);
@@ -162,6 +155,7 @@ class PublicationController extends DefaultActionController
         $this->view->assign('linkUrl', $this->settings['bib_link_url']);
         $this->view->assign('linkDoi', $this->settings['bib_link_doi']);
         $this->view->assign('linkMisc', !empty($this->settings['bib_link_misc']));
+        $this->view->assign('showNotes', $this->settings['bib_show_notes']);
 
         $this->view->assign('enableDetailsPage', $this->settings['enable_details_page']);
         $this->view->assign('detailsPageUid', $this->settings['details_page']);
@@ -174,7 +168,6 @@ class PublicationController extends DefaultActionController
 
         if (!is_numeric($gr)) {
             $this->view->assign('grouping', $this->settings['bib_grouping']);
-
         } else if ($gr == 1 || $sr === 'type') {
             $this->view->assign('oldGrouping', 1);
 
@@ -198,7 +191,6 @@ class PublicationController extends DefaultActionController
 
     private function addAdditionalHeaderData()
     {
-
         $this->response->addAdditionalHeaderData('<script type="text/javascript">loadingImg = "' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Icons/loading.gif";</script>');
 
         $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tx_extbibsonomycsl.js" /></script>');
@@ -209,7 +201,6 @@ class PublicationController extends DefaultActionController
 
         //appending custom style in html head
         $this->response->addAdditionalHeaderData('<style type="text/css">' . "\n" . $this->settings['bib_css_attribute_for_list_item'] . "\n" . '</style>');
-
     }
 
     /**
@@ -248,7 +239,13 @@ class PublicationController extends DefaultActionController
             // sort within sublists of groups
             $groupKeys = array_keys($posts->toArray()); //get groups
             foreach($groupKeys as $groupKey) {
-                $sublist = new Posts($posts[$groupKey]);
+
+                if ($posts[$groupKey] instanceof Posts) {
+                    $sublist = new Posts($posts[$groupKey]->toArray());
+                } else {
+                    $sublist = new Posts($posts[$groupKey]);
+                }
+
                 $sublist->sort($this->settings['bib_sorting'],
                     $this->settings['bib_sorting_order'] === 'asc' ? Sorting::ORDER_ASC : Sorting::ORDER_DESC);
 
@@ -278,7 +275,6 @@ class PublicationController extends DefaultActionController
      */
     public function detailsAction($userName, $intraHash)
     {
-
         $accessor = $this->makeAccessor();
 
         /** @var Post $post */
@@ -297,7 +293,6 @@ class PublicationController extends DefaultActionController
      */
     public function bibtexAction($userName, $intraHash)
     {
-
         try {
             $url    = $this->buildExportUrl($userName, $intraHash, 'bibtex');
             $bibtex = $this->publicationRepository->getBibsonomyResponseBody($url);
@@ -319,7 +314,6 @@ class PublicationController extends DefaultActionController
      */
     public function endnoteAction($userName, $intraHash)
     {
-
         try {
             $url     = $this->buildExportUrl($userName, $intraHash, 'endnote');
             $endnote = $this->publicationRepository->getBibsonomyResponseBody($url);
@@ -357,7 +351,6 @@ class PublicationController extends DefaultActionController
      */
     private function prepareGrouping(Posts &$posts)
     {
-
         //backward compatibility
         if (!is_numeric($this->settings['bib_grouping'])) {
 
@@ -428,9 +421,8 @@ class PublicationController extends DefaultActionController
      */
     private function transformToYearGroupedArray(Posts &$posts)
     {
-
         $groupedPosts = [];
-        if (!empty($posts)) {
+        if (!empty($posts->toArray())) {
             $year = $posts[0]->getResource()->getYear();
             foreach ($posts as $post) {
                 if ($post->getResource()->getYear() !== $year) {
@@ -449,8 +441,8 @@ class PublicationController extends DefaultActionController
      *
      * @param Posts $posts not grouped list of publications.
      */
-    private function filterDuplicatesAndYears(Posts &$posts) {
-
+    private function filterDuplicatesAndYears(Posts &$posts)
+    {
         // Do something when filter duplicates is either 1 = filter by intrahash or 2 = filter by interhash
         // or when non numeric values in the year field are not allowed.
         if ($this->settings["bib_filter_duplicates"] > 0 || $this->settings["non_numeric_year"] == false) {

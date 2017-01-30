@@ -45,6 +45,7 @@
                             </config>
                         </TCEforms>
                     </settings.bib_content_value>
+
                     <settings.bib_tags>
                         <TCEforms>
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.tags</label>
@@ -56,6 +57,19 @@
                             </config>
                         </TCEforms>
                     </settings.bib_tags>
+
+                    <settings.bib_concepts>
+                        <TCEforms>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.concepts</label>
+                            <config>
+                                <type>input</type>
+                                <size>30</size>
+                                <max>255</max>
+                                <default></default>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_concepts>
+
                     <settings.bib_unselect_tags>
                         <TCEforms>
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.tags.unselect</label>
@@ -67,6 +81,19 @@
                             </config>
                         </TCEforms>
                     </settings.bib_unselect_tags>
+
+                    <settings.bib_unselect_concepts>
+                        <TCEforms>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.concepts.unselect</label>
+                            <config>
+                                <type>input</type>
+                                <size>30</size>
+                                <max>255</max>
+                                <default></default>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_unselect_concepts>
+
                     <settings.bib_search>
                         <TCEforms>
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.search</label>
@@ -409,6 +436,16 @@
                         </TCEforms>
                     </settings.bib_link_doi>
 
+                    <settings.bib_show_notes>
+                        <TCEforms>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.show.notes</label>
+                            <!-- Show notes of the publications, when available -->
+                            <config>
+                                <type>check</type>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_show_notes>
+
                     <settings.bib_link_misc>
                         <TCEforms>
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.misc</label>
@@ -509,27 +546,33 @@
                                 <rows>15</rows>
                                 <default>
 
+                                    .tx-extbibsonomycsl-bib-links {
+                                        clear: left;
+                                    }
+
                                     .bibsonomy_publications {
-                                    font-size: 1.0em;
+                                        font-size: 1.0em;
                                     }
 
                                     .bibsonomy_publications span.citeproc-title {
-                                    text-decoration: none;
-                                    font-weight: bold;
-                                    font-size: 1.1em;
+                                        text-decoration: none;
+                                        font-weight: bold;
+                                        font-size: 1.1em;
                                     }
 
                                     .bibsonomy_publications span.biblink {
-                                    display: block;
-                                    font-size: 1.0em;
-                                    line-height: 2em;
-                                    margin-right: 1.5em;
-                                    float: left;
+                                        display: block;
+                                        font-size: 1.0em;
+                                        line-height: 2em;
+                                        margin-right: 1.5em;
+                                        float: left;
                                     }
 
                                     .citeproc-collection-title {
-                                    font-style:italic;
+                                        font-style:italic;
                                     }
+
+
                                 </default>
                             </config>
                         </TCEforms>

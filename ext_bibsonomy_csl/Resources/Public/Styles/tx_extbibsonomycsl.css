@@ -73,7 +73,7 @@ p.tx-extbibsonomy-csl-group small {
 div.tx-extbibsonomycsl-preview-thumb {
     box-sizing: border-box;
     position: absolute;
-    min-height: 85px !important;
+    height: 85px;
 }
 
 .thumb-margin {

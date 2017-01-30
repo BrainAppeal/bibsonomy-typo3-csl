@@ -24,6 +24,10 @@ Before starting development of ext_bibsonomy_csl it is recommended to study the 
 Change log
 ----------
 
+### Version 2.1.4 ###
+
+* Thumbnails now have a fixed height which should avoid the layout from shifting while loading.
+
 ### Version 2.1.2 ###
 
 * Fixed bug where the curly brace options would be ignored.

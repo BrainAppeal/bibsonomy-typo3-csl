@@ -127,6 +127,16 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                         </div>
                                     </f:else>
                                 </f:if>
+
+
+                                <div class="tx-extbibsonomycsl-biblinks">
+                                    <f:if condition="{showNotes}">
+                                        <!-- <span><f:translate key="fe.notes.label"/></span> -->
+                                        <bib:PrintNote post="{post}"/>
+                                    </f:if>
+                                </div>
+
+
                                 <div class="tx-extbibsonomycsl-bib-links">
                                     <f:if condition="{linkAbstract}">
                                         <f:if condition="{post.resource.bibtexAbstract}">
@@ -162,8 +172,6 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                     <f:if condition="{linkMisc}">
                                         <bib:GenerateLinksFromMiscFields post="{post}" settings="{settings}"/>
                                     </f:if>
-
-
                                     <f:if condition="{linkDocument}">
                                         <f:alias
                                                 map="{userName: post.user.name, intraHash: post.resource.IntraHash, fileName: post.documents.0.fileName}">
