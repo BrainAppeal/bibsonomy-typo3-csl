@@ -23,6 +23,13 @@ Before starting development of ext_bibsonomy_csl it is recommended to study the 
 
 Change log
 ----------
+### Version 2.1.6 ###
+
+* New option to display content of the BibTex field "note" under the Layout tab.
+
+### Version 2.1.5 ###
+
+* Minor bugfixes and beatifications.
 
 ### Version 2.1.4 ###
 
