@@ -71,7 +71,7 @@ class TagController extends DefaultActionController
     {
 
         if ($this->tagRepository == null) {
-            $this->tagRepository = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\TagRepository');
+            $this->tagRepository = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\TagRepository');
         }
     }
 
