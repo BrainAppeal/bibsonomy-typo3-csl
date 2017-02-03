@@ -627,6 +627,7 @@
                                         <numIndex index="1">beauth</numIndex>
                                     </numIndex>
                                 </items>
+                                <default>custom</default>
                             </config>
                         </TCEforms>
                     </settings.authconfig>
@@ -701,6 +702,7 @@
                                 </items>
                                 <maxitems>1</maxitems>
                                 <size>1</size>
+                                <default>true</default>
                             </config>
                         </TCEforms>
                     </settings.ssl_verify>
