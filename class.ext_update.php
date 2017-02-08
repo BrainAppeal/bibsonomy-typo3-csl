@@ -132,7 +132,7 @@ class ext_update
     function access()
     {
 
-        return true;
+        return false;
     }
 
 }
