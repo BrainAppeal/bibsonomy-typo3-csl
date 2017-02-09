@@ -1,5 +1,5 @@
 syntax: glob
-ext_bibsonomy_csl/vendor
+vendor
 .idea/
-ext_bibsonomy_csl/_composer.json
-ext_bibsonomy_csl/composer.lock
+_composer.json
+composer.lock
