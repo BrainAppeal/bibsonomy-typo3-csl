@@ -155,6 +155,12 @@
             <trans-unit id="fe.list.link.details">
                 <target>Details</target>
             </trans-unit>
+            <trans-unit id="fe.list.link.personal">
+                <target>Autor</target>
+            </trans-unit>
+            <trans-unit id="fe.list.link.details">
+                <target>Persönliche Links von den Autoren(s)</target>
+             </trans-unit>
 
             <!-- FlexForm -->
             <!-- Content Selection -->

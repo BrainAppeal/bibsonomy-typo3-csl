@@ -126,11 +126,9 @@
             <trans-unit id="fe.details.editor">
                 <source>Eds.</source>
             </trans-unit>
-
             <trans-unit id="fe.notes.label">
                 <source>Note:</source>
             </trans-unit>
-
             <trans-unit id="fe.list.link.toTop">
                 <source>to top</source>
             </trans-unit>
@@ -154,6 +152,12 @@
             </trans-unit>
             <trans-unit id="fe.list.link.details">
                 <source>Details</source>
+            </trans-unit>
+            <trans-unit id="fe.list.link.personal">
+                <source>Author</source>
+            </trans-unit>
+            <trans-unit id="fe.list.link.personal.title">
+                <source>Personal links of the author(s)</source>
             </trans-unit>
 
             <!-- FlexForm -->

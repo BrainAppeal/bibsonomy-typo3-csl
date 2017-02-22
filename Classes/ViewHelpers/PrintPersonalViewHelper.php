@@ -29,9 +29,9 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
-
+use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use AcademicPuma\RestClient\Model\Post;
-use AcademicPuma\RestClient\Util\Person;
+use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/autoload.php';
@@ -57,14 +57,18 @@ class PrintPersonalViewHelper extends AbstractViewHelper
     {
         $array = explode("\n", $settings['bib_link_personal']);
         $content = '';
-        $authors = Person::createPersonsListFromString($post->getResource()->getAuthor());
+        $authors = explode(' and ', $post->getResource()->getAuthor());
         foreach($authors as $author) {
             foreach($array as $entry) {
                 $entry = explode('; ', $entry);
-                if (strpos($entry[0], substr($author, 0, strpos($author, ','))) === 0) {
-                    $content .= '<p>' . $entry[0]
-                        . ' Website: <a href="http://' . $entry[1] . '">' . $entry[1] . '</a>'
-                        . ' E-Mail: <a href="mailto:' . $entry[2] . '">' . $entry[2] . '</a></p>';
+                // Check, if the entry starts with the same lastname and first letter of the firstname as the author
+                if (count($entry) === 3 && strpos($entry[0], substr($author, 0, strpos($author, ', ') + 1)) === 0) {
+                    $url = (Helper::isUrl('https://' . $entry[1])) ? ' Website: <a href="https://'
+                        . $entry[1] . '">' . $entry[1] . '</a>' : '';
+                    $email = (filter_var($entry[2], FILTER_VALIDATE_EMAIL)) ? ' E-Mail: <a href="mailto:'
+                        . $entry[2] . '">' . $entry[2] . '</a>' : '';
+                    $content .= '<p>' . $entry[0] . ' -' . $url . $email . '</p>';
+                    break;
                 }
             }
         }
@@ -73,7 +77,7 @@ class PrintPersonalViewHelper extends AbstractViewHelper
             return $this->createModal($content, $post->getResource()->getInterHash());
         }
 
-        return ' ';
+        return '';
     }
 
 
@@ -85,18 +89,21 @@ class PrintPersonalViewHelper extends AbstractViewHelper
      */
     public function createModal($content, $modalid)
     {
-        return '<span class="tx-extbibsonomycsl-bib-link">[<a href="#" data-toggle="modal" data-target="#modal' .
-            $modalid . '"> Personal </a>]</span>
-            <div id="modal' . $modalid . '" class="modal fade" role="dialog">
+        $button = '<span class="tx-extbibsonomycsl-bib-link">[<a href="#" data-toggle="modal" data-target="#modal' .
+            $modalid . '"> ' . LocalizationUtility::translate("fe.list.link.personal", "ext_bibsonomy_csl") . ' </a>]</span>';
+
+        $modal = '<div id="modal' . $modalid . '" class="modal fade" role="dialog">
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-header">
                             <button type="button" class="close" data-dismiss="modal">&times;</button>
-                            <h4 class="modal-title">Personal information of the authors</h4>
+                            <h4 class="modal-title">' . LocalizationUtility::translate("fe.list.link.personal.title", "ext_bibsonomy_csl") . '</h4>
                         </div>
                         <div class="modal-body">' . $content . '</div>
                     </div>
                 </div>
             </div>';
+
+        return $button . $modal;
     }
 }
