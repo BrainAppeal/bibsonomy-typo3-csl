@@ -436,6 +436,19 @@
                         </TCEforms>
                     </settings.bib_link_doi>
 
+                    <settings.bib_link_personal>
+                        <TCEforms>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.personal</label>
+                            <!-- Define personal websites and e-mail of authors -->
+                            <config>
+                                <type>text</type>
+                                <cols>45</cols>
+                                <rows>10</rows>
+                                <default></default>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_link_personal>
+
                     <settings.bib_show_notes>
                         <TCEforms>
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.show.notes</label>
@@ -538,7 +551,7 @@
 
                     <settings.bib_css_attribute_for_list_item>
                         <TCEforms>
-                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform-layout-link-css</label>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.css</label>
                             <!-- Define layout modifications with CSS -->
                             <config>
                                 <type>text</type>
@@ -569,9 +582,12 @@
                                     }
 
                                     .citeproc-collection-title {
-                                        font-style:italic;
+                                        font-style: italic;
                                     }
 
+                                    .tx-extbibsonomycsl-biblinks {
+                                        font-style: italic;
+                                    }
 
                                 </default>
                             </config>

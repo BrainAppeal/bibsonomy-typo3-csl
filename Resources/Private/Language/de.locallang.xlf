@@ -302,6 +302,11 @@
             <trans-unit id="flexform.layout.link.doi">
                 <target>DOI-Link anzeigen</target>
             </trans-unit>
+            <trans-unit id="flexform.layout.link.personal">
+                <target>Definieren Sie persönliche Webseiten und E-Mail-Adressen von Autoren
+                    (Beispiel: Nachname, Vorname; www.example.com; example@example.com - in seperaten Zeilen)
+                </target>
+            </trans-unit>
             <trans-unit id="flexform.layout.show.notes">
                 <target>Notizen anzeigen</target>
             </trans-unit>

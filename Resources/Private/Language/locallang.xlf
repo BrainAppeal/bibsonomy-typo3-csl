@@ -300,8 +300,13 @@
             <trans-unit id="flexform.layout.link.doi">
                 <source>Check this to show a DOI link of the publication</source>
             </trans-unit>
+            <trans-unit id="flexform.layout.link.personal">
+                <source>Define personal websites and e-mails of the authors
+                    (Example: Lastname, Firstname; www.example.com; example@example.com - in seperated lines)
+                </source>
+            </trans-unit>
             <trans-unit id="flexform.layout.show.notes">
-                            <source>Check this to show notes of the publication</source>
+                <source>Check this to show notes of the publication</source>
             </trans-unit>
             <trans-unit id="flexform.layout.link.misc">
                 <source>The following keys from misc fields contain URLs. These URLs should be rendered as links (insert

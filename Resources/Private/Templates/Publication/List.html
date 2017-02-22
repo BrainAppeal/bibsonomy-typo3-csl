@@ -128,13 +128,11 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                     </f:else>
                                 </f:if>
 
-
                                 <div class="tx-extbibsonomycsl-biblinks">
                                     <f:if condition="{showNotes}">
                                         <bib:PrintNote post="{post}"/>
                                     </f:if>
                                 </div>
-
 
                                 <div class="tx-extbibsonomycsl-bib-links">
                                     <f:if condition="{linkAbstract}">
@@ -167,6 +165,9 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                     </f:if>
                                     <f:if condition="{linkDoi}">
                                         <bib:PrintDoi post="{post}"/>
+                                    </f:if>
+                                    <f:if condition="{linkPersonal}">
+                                        <bib:PrintPersonal post="{post}" settings="{settings}"/>
                                     </f:if>
                                     <f:if condition="{linkMisc}">
                                         <bib:GenerateLinksFromMiscFields post="{post}" settings="{settings}"/>
