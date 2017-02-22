@@ -584,11 +584,6 @@
                                     .citeproc-collection-title {
                                         font-style: italic;
                                     }
-
-                                    .tx-extbibsonomycsl-biblinks {
-                                        font-style: italic;
-                                    }
-
                                 </default>
                             </config>
                         </TCEforms>

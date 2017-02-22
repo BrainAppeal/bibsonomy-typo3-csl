@@ -32,6 +32,10 @@
     text-transform: lowercase;
 }
 
+.tx-extbibsonomycsl-notes {
+    font-style: italic;
+}
+
 .tx-extbibsonomycsl-pub-abstract,
 .tx-extbibsonomycsl-pub-bibtex {
     margin-bottom: 1em;
