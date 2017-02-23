@@ -32,10 +32,6 @@
     text-transform: lowercase;
 }
 
-.tx-extbibsonomycsl-notes {
-    font-style: italic;
-}
-
 .tx-extbibsonomycsl-pub-abstract,
 .tx-extbibsonomycsl-pub-bibtex {
     margin-bottom: 1em;
@@ -116,4 +112,24 @@ div.tx-extbibsonomycsl-preview-thumb span {
 #tx-extbibsonomycsl-detailstable td {
     padding: 1em;
     border: 1px solid #999;
+}
+
+/*  Modal Window  */
+.modal {
+    text-align: center;
+}
+
+@media screen and (min-width: 768px) {
+    .modal:before {
+        display: inline-block;
+        vertical-align: middle;
+        content: " ";
+        height: 100%;
+    }
+}
+
+.modal-dialog {
+    display: inline-block;
+    text-align: left;
+    vertical-align: middle;
 }

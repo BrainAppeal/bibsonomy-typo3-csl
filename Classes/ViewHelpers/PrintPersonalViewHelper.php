@@ -74,7 +74,7 @@ class PrintPersonalViewHelper extends AbstractViewHelper
         }
 
         if (!empty($content)) {
-            return $this->createModal($content, $post->getResource()->getInterHash());
+            return $this->createModal($authors, $content, $post->getResource()->getInterHash());
         }
 
         return '';
@@ -83,21 +83,30 @@ class PrintPersonalViewHelper extends AbstractViewHelper
 
     /**
      * Generates a HTML modal with bootstrap, which is already used in TYPO3
+     * @param $authors  Array   Authors of the publication
      * @param $content  string  Websites and e-mails of the authors involved in this post
      * @param $modalid  string  Unique id for the modal using the interhash of bibsonomy
      * @return          string  HTML modal
      */
-    public function createModal($content, $modalid)
+    public function createModal($authors, $content, $modalid)
     {
-        $button = '<span class="tx-extbibsonomycsl-bib-link">[<a href="#" data-toggle="modal" data-target="#modal' .
-            $modalid . '"> ' . LocalizationUtility::translate("fe.list.link.personal", "ext_bibsonomy_csl") . ' </a>]</span>';
+        // Label and title of modal are depending on the amount of authors
+        $mode = ".single";
+        if (sizeof($authors) > 1) {
+            $mode = ".multiple";
+        }
 
+        // Link entry for opening the modal
+        $button = '<span class="tx-extbibsonomycsl-bib-link">[<a data-toggle="modal" href="#modal' .
+            $modalid . '"> ' . LocalizationUtility::translate("fe.list.link.personal" . $mode, "ext_bibsonomy_csl") . ' </a>]</span>';
+
+        // Modal
         $modal = '<div id="modal' . $modalid . '" class="modal fade" role="dialog">
                 <div class="modal-dialog">
                     <div class="modal-content">
                         <div class="modal-header">
                             <button type="button" class="close" data-dismiss="modal">&times;</button>
-                            <h4 class="modal-title">' . LocalizationUtility::translate("fe.list.link.personal.title", "ext_bibsonomy_csl") . '</h4>
+                            <h4 class="modal-title">' . LocalizationUtility::translate("fe.list.link.personal.title" . $mode, "ext_bibsonomy_csl") . '</h4>
                         </div>
                         <div class="modal-body">' . $content . '</div>
                     </div>

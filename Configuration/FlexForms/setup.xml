@@ -563,6 +563,10 @@
                                         clear: left;
                                     }
 
+                                    .tx-extbibsonomycsl-notes {
+                                        font-style: italic;
+                                    }
+
                                     .bibsonomy_publications {
                                         font-size: 1.0em;
                                     }

@@ -127,7 +127,7 @@
                 <source>Eds.</source>
             </trans-unit>
             <trans-unit id="fe.notes.label">
-                <source>Note:</source>
+                <source>Note</source>
             </trans-unit>
             <trans-unit id="fe.list.link.toTop">
                 <source>to top</source>
@@ -153,11 +153,17 @@
             <trans-unit id="fe.list.link.details">
                 <source>Details</source>
             </trans-unit>
-            <trans-unit id="fe.list.link.personal">
+            <trans-unit id="fe.list.link.personal.single">
                 <source>Author</source>
             </trans-unit>
-            <trans-unit id="fe.list.link.personal.title">
-                <source>Personal links of the author(s)</source>
+            <trans-unit id="fe.list.link.personal.multiple">
+                 <source>Authors</source>
+            </trans-unit>
+            <trans-unit id="fe.list.link.personal.title.single">
+                <source>Personal links of the author</source>
+            </trans-unit>
+            <trans-unit id="fe.list.link.personal.title.multiple">
+                <source>Personal links of the authors</source>
             </trans-unit>
 
             <!-- FlexForm -->
@@ -305,8 +311,8 @@
                 <source>Check this to show a DOI link of the publication</source>
             </trans-unit>
             <trans-unit id="flexform.layout.link.personal">
-                <source>Define personal websites and e-mails of the authors
-                    (Example: Lastname, Firstname; www.example.com; example@example.com - in seperated lines)
+                <source>Define personal websites and e-mails of authors,
+                e.g. Lastname, Firstname; www.example.com; example@example.com (separated by lines, use 'none' for not available)
                 </source>
             </trans-unit>
             <trans-unit id="flexform.layout.show.notes">
