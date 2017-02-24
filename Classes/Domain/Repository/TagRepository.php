@@ -126,7 +126,9 @@ class TagRepository extends Repository
     private function filterTags(Tags $tagList, array $blacklist)
     {
 
-        for ($i = 0; $i < $tagList->count(); ++$i) {
+    	$count =  $tagList->count();
+    	
+        for ($i = 0; $i < $count; ++$i) {
 
             /** @var Tag $tagItem */
             $tagItem = $tagList[$i];

@@ -88,12 +88,17 @@ class TagController extends DefaultActionController
 
         $maxcount = 0;
 
-        if (!empty($tags)) {
+        if (!empty($tags) && $tags->count() > 0) {
             /** @var Tag $tag */
             $tag = $tags[0];
 
             $maxcount = $tag->getUsercount();
             $tags->sort('name', Sorting::ORDER_ASC);
+        } else {
+        	// in case the list is empty, return "no tags" tag
+        	$newTag = new Tag();
+        	$newTag->setName("no_tags_found");
+        	$tags[] = $newTag;
         }
 
         $this->view->assign('tags', $tags);
