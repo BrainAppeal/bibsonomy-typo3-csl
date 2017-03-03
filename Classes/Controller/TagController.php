@@ -89,10 +89,10 @@ class TagController extends DefaultActionController
         $maxcount = 0;
 
         if (!empty($tags) && $tags->count() > 0) {
-            /** @var Tag $tag */
-            $tag = $tags[0];
-
-            $maxcount = $tag->getUsercount();
+        	foreach ($tags as $currTag) {
+        		$count = $currTag->getUsercount();
+        		$maxcount = ($count > $maxcount) ? $count : $maxcount;
+        	}
             $tags->sort('name', Sorting::ORDER_ASC);
         } else {
         	// in case the list is empty, return "no tags" tag
