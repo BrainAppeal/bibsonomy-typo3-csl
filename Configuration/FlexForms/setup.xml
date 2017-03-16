@@ -559,10 +559,6 @@
                                 <rows>15</rows>
                                 <default>
 
-                                    .tx-extbibsonomycsl-bib-links {
-                                        clear: left;
-                                    }
-
                                     .tx-extbibsonomycsl-notes {
                                         font-style: italic;
                                     }

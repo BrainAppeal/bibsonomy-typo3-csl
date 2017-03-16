@@ -1,7 +1,10 @@
-/* 
+/*
+    CSS Document
     Created on : 22.02.2014, 14:53:49
     Author     : Sebastian Böttger <boettger@cs.uni-kassel.de>
 */
+
+/* Publication */
 
 .clearfix:after {
     content: "";
@@ -20,8 +23,14 @@
     margin-bottom: 1.5em;
 }
 
+.tx-extbibsonomycsl-bib-notes {
+    overflow: hidden;
+    padding-right: 1px;
+}
+
 .tx-extbibsonomycsl-bib-links {
     float: right;
+    clear: right;
 }
 
 .tx-extbibsonomycsl-bib-link {
@@ -52,9 +61,7 @@ p.tx-extbibsonomy-csl-group small {
     float: right;
 }
 
-/* CSS Document */
-
-/* thumbs*/
+/* Thumbnails */
 #trailimageid {
     position: absolute;
     display: none;
@@ -114,7 +121,7 @@ div.tx-extbibsonomycsl-preview-thumb span {
     border: 1px solid #999;
 }
 
-/*  Modal Window  */
+/* Modal Window */
 .modal {
     text-align: center;
 }
