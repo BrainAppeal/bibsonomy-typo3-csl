@@ -126,11 +126,9 @@
             <trans-unit id="fe.details.editor">
                 <target>Hrsg.</target>
             </trans-unit>
-
             <trans-unit id="fe.notes.label">
-                <target>Notiz:</target>
+                <target>Notiz</target>
             </trans-unit>
-
             <trans-unit id="fe.list.link.toTop">
                 <target>nach oben</target>
             </trans-unit>
@@ -154,6 +152,18 @@
             </trans-unit>
             <trans-unit id="fe.list.link.details">
                 <target>Details</target>
+            </trans-unit>
+            <trans-unit id="fe.list.link.personal.single">
+                <target>Autor</target>
+            </trans-unit>
+            <trans-unit id="fe.list.link.personal.multiple">
+                <target>Autoren</target>
+            </trans-unit>
+            <trans-unit id="fe.list.link.personal.title.single">
+                <target>Persönliche Links vom Autor</target>
+            </trans-unit>
+            <trans-unit id="fe.list.link.personal.title.multiple">
+                <target>Persönliche Links von den Autoren</target>
             </trans-unit>
 
             <!-- FlexForm -->
@@ -301,6 +311,11 @@
             </trans-unit>
             <trans-unit id="flexform.layout.link.doi">
                 <target>DOI-Link anzeigen</target>
+            </trans-unit>
+            <trans-unit id="flexform.layout.link.personal">
+                <target>Definieren Sie persönliche Webseiten and E-Mail-Adressen von Autoren,
+                     e.g. Nachname, Vorname; www.example.com; example@example.com (separiert über Zeilen, 'none' für nicht vorhanden)
+                </target>
             </trans-unit>
             <trans-unit id="flexform.layout.show.notes">
                 <target>Notizen anzeigen</target>

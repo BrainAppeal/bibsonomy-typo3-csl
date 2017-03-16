@@ -31,7 +31,6 @@ namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 
 use AcademicPuma\RestClient\Model\Post;
-use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/autoload.php';
@@ -59,7 +58,7 @@ class PrintNoteViewHelper extends AbstractViewHelper
         if (!empty($post->getResource()->getNote())) {
             $note = $post->getResource()->getNote();
 
-            return LocalizationUtility::translate("fe.notes.label", "ext_bibsonomy_csl") . " " . $note ;
+            return $note ;
         }
 
         return '';
