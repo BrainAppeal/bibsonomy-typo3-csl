@@ -88,7 +88,7 @@ class PublicationRepository extends Repository
         }
 
         if (!empty($settings["bib_search"])) {
-            $search = filter_var($settings["bib_search"], FILTER_SANITIZE_ENCODED);
+            $search = $settings["bib_search"];
         }
 
         try {
