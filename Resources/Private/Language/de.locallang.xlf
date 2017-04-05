@@ -244,6 +244,9 @@
             <trans-unit id="flexform.ordering.sorting.by.author">
                 <target>Autor (alphabetisch)</target>
             </trans-unit>
+            <trans-unit id="flexform.ordering.sorting.by.type">
+                <target>Publikationstyp</target>
+            </trans-unit>
             <trans-unit id="flexform.ordering.sorting.order.desc">
                 <target>absteigend</target>
             </trans-unit>

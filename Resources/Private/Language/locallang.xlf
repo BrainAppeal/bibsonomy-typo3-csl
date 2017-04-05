@@ -244,6 +244,9 @@
             <trans-unit id="flexform.ordering.sorting.by.author">
                 <source>author (alphabetical order)</source>
             </trans-unit>
+            <trans-unit id="flexform.ordering.sorting.by.type">
+                <source>type</source>
+            </trans-unit>
             <trans-unit id="flexform.ordering.sorting.order.desc">
                 <source>descending</source>
             </trans-unit>
