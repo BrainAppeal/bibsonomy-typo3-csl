@@ -359,6 +359,9 @@
             <trans-unit id="flexform.layout.bibtexcleaning.label">
                 <source>BibTex cleaning (e.g. conversion from {\"a} to ä, Texs math mode will stay untouched either way)</source>
             </trans-unit>
+            <trans-unit id="flexform.layout.bibtex.escape.special">
+                <source>Escape special characters in the BibTeX of the publications</source>
+            </trans-unit>
 
             <!-- Details Tab -->
             <trans-unit id="flexform.details.tab">

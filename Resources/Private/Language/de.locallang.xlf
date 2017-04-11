@@ -361,6 +361,9 @@
             <trans-unit id="flexform.layout.bibtexcleaning.label">
                  <source>BibTex Bereinigung (Z.B. Umwandlung von {\"a} zu ä, Texs Mathe Modus wird in keinem Fall umgewandelt)</source>
             </trans-unit>
+            <trans-unit id="flexform.layout.bibtex.escape.special">
+                 <source>Maskierungszeichen für Sonderzeichen im BibTeX</source>
+            </trans-unit>
 
             <!-- Details Tab -->
             <trans-unit id="flexform.details.tab">

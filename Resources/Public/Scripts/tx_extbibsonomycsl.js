@@ -36,7 +36,19 @@ function triggered(objnev) {
     }
 }
 
-window.addEventListener("load", function () {
+function escapeBibtex() {
+    var items = document.getElementsByClassName('tx-extbibsonomycsl-pub-bibtex-content');
+    for (var i = 0; i < items.length; i++) {
+        var item = items[i];
+        item.value = item.value.replace(/%/g, '\\%');
+        item.value = item.value.replace(/~/g, '\\~');
+        item.value = item.value.replace(/&/g, '\\&');
+        item.value = item.value.replace(/#/g, '\\#');
+        item.value = item.value.replace(/_/g, '\\_');
+    }
+}
+
+function linkDisplay() {
     var items = document.getElementsByClassName('tx-extbibsonomycsl-bib-link');
 
     for (i = 0; i < items.length; i++) {
@@ -63,7 +75,7 @@ window.addEventListener("load", function () {
             //get id
             var id = this.childNodes[1].getAttribute("rel").substr(4);
 
-            // toggle 
+            // toggle
             var show = area + '-' + id; // element id to show
 
             var hide = new Array();
@@ -108,4 +120,10 @@ window.addEventListener("load", function () {
             return false;
         });
     }
+}
+
+window.addEventListener("load", function () {
+
+    linkDisplay();
+    escapeBibtex();
 });

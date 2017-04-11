@@ -552,6 +552,16 @@
                         </TCEforms>
                     </settings.bibtex_cleaning>
 
+                    <settings.bibtex_escape_special>
+                        <TCEforms>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.bibtex.escape.special</label>
+                            <!-- Escape special characters in the BibTeX -->
+                            <config>
+                                <type>check</type>
+                            </config>
+                        </TCEforms>
+                    </settings.bibtex_escape_special>
+
                     <settings.bib_css_attribute_for_list_item>
                         <TCEforms>
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.css</label>
