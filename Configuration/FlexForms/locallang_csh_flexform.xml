@@ -30,6 +30,10 @@
                 you want to select more than one tag you have to separate them by a space character.
             </label>
 
+            <label index="settings.bib_concepts.description">Filter the publication list by choosing one or more concepts. Result
+                is the same as adding all the subtags of a concept to filter via tags.
+            </label>
+
             <label index="settings.bib_search.description">You can also filter the result list by using free fulltext
                 search.
             </label>

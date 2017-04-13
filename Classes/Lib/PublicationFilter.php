@@ -58,8 +58,9 @@ class PublicationFilter
     }
 
     /**
-     *
      * @param Posts $posts
+     * @param array $settings
+     * @param $userDefinedTypeOrder
      */
     public static function filterPublicationsByType(Posts &$posts, array $settings, $userDefinedTypeOrder)
     {

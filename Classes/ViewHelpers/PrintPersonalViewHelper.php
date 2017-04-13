@@ -63,11 +63,11 @@ class PrintPersonalViewHelper extends AbstractViewHelper
                 $entry = explode('; ', $entry);
                 // Check, if the entry starts with the same lastname and first letter of the firstname as the author
                 if (count($entry) === 3 && strpos($entry[0], substr($author, 0, strpos($author, ', ') + 1)) === 0) {
-                    $url = (Helper::isUrl('https://' . $entry[1])) ? ' Website: <a href="https://'
+                    $url = (Helper::isUrl('https://' . $entry[1])) ? '<br/> Website: <a href="https://'
                         . $entry[1] . '">' . $entry[1] . '</a>' : '';
-                    $email = (filter_var($entry[2], FILTER_VALIDATE_EMAIL)) ? ' E-Mail: <a href="mailto:'
+                    $email = (filter_var($entry[2], FILTER_VALIDATE_EMAIL)) ? '<br/> E-Mail: <a href="mailto:'
                         . $entry[2] . '">' . $entry[2] . '</a>' : '';
-                    $content .= '<p>' . $entry[0] . ' -' . $url . $email . '</p>';
+                    $content .= '<p><label>' . $entry[0] . '</label>' . $url . $email . '</p>';
                     break;
                 }
             }
@@ -97,21 +97,17 @@ class PrintPersonalViewHelper extends AbstractViewHelper
         }
 
         // Link entry for opening the modal
-        $button = '<span class="tx-extbibsonomycsl-bib-link">[<a data-toggle="modal" href="#modal' .
-            $modalid . '"> ' . LocalizationUtility::translate("fe.list.link.personal" . $mode, "ext_bibsonomy_csl") . ' </a>]</span>';
+        $button = '<span class="tx-extbibsonomycsl-bib-link">[<a onClick="document.getElementById(\'modal-' . $modalid . '\').style.display=\'inline-block\'" href="#"> '
+            . LocalizationUtility::translate("fe.list.link.personal" . $mode, "ext_bibsonomy_csl") . ' </a>]</span>';
 
         // Modal
-        $modal = '<div id="modal' . $modalid . '" class="modal fade" role="dialog">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <button type="button" class="close" data-dismiss="modal">&times;</button>
+        $modal =    '<div id="modal-' . $modalid . '" class="modal">
+                        <div class="modal-content">
+                            <button class="close" onClick="document.getElementById(\'modal-' . $modalid . '\').style.display=\'none\'" href="#">&times;</button>
                             <h4 class="modal-title">' . LocalizationUtility::translate("fe.list.link.personal.title" . $mode, "ext_bibsonomy_csl") . '</h4>
+                            <div class="modal-body">' . $content . '</div>
                         </div>
-                        <div class="modal-body">' . $content . '</div>
-                    </div>
-                </div>
-            </div>';
+                    </div>';
 
         return $button . $modal;
     }

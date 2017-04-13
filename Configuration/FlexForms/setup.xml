@@ -186,10 +186,13 @@
                                         <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.by.title</numIndex>
                                         <numIndex index="1">title</numIndex>
                                     </numIndex>
-
                                     <numIndex index="2" type="array">
                                         <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.by.author</numIndex>
                                         <numIndex index="1">author</numIndex>
+                                    </numIndex>
+                                    <numIndex index="3" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.by.type</numIndex>
+                                        <numIndex index="1">entrytype</numIndex>
                                     </numIndex>
                                 </items>
                             </config>
@@ -548,6 +551,16 @@
                             </config>
                         </TCEforms>
                     </settings.bibtex_cleaning>
+
+                    <settings.bibtex_escape_special>
+                        <TCEforms>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.bibtex.escape.special</label>
+                            <!-- Escape special characters in the BibTeX -->
+                            <config>
+                                <type>check</type>
+                            </config>
+                        </TCEforms>
+                    </settings.bibtex_escape_special>
 
                     <settings.bib_css_attribute_for_list_item>
                         <TCEforms>

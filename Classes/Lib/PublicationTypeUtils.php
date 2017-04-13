@@ -66,6 +66,7 @@ class PublicationTypeUtils
         Entrytype::PRESENTATION  => 'Presentation',
         Entrytype::ELECTRONIC    => 'Web page',
         Entrytype::PREPRINT      => 'Manuscript',
+        Entrytype::UNPUBLISHED   => 'Unpublished',
         Entrytype::MISC          => 'Misc'
     ];
 
@@ -82,6 +83,7 @@ class PublicationTypeUtils
         Entrytype::PRESENTATION,
         Entrytype::ELECTRONIC,
         Entrytype::PREPRINT,
+        Entrytype::UNPUBLISHED,
         Entrytype::MISC
     ];
 
@@ -98,7 +100,8 @@ class PublicationTypeUtils
         Entrytype::PRESENTATION  => [Entrytype::PRESENTATION],
         Entrytype::ELECTRONIC    => [Entrytype::ELECTRONIC],
         Entrytype::PREPRINT      => [Entrytype::PREPRINT],
-        Entrytype::MISC          => [Entrytype::MISC],
+        Entrytype::UNPUBLISHED   => [Entrytype::UNPUBLISHED],
+        Entrytype::MISC          => [Entrytype::MISC]
     ];
 
     private static $typeMapLikeCSL = [
@@ -119,7 +122,8 @@ class PublicationTypeUtils
         Entrytype::PRESENTATION  => Entrytype::PRESENTATION,
         Entrytype::ELECTRONIC    => Entrytype::ELECTRONIC,
         Entrytype::PREPRINT      => Entrytype::PREPRINT,
-        Entrytype::MISC          => Entrytype::MISC,
+        Entrytype::UNPUBLISHED   => Entrytype::UNPUBLISHED,
+        Entrytype::MISC          => Entrytype::MISC
     ];
 
     public static function getTypeOfType($type)

@@ -206,8 +206,16 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                 <f:if condition="{linkBibtex}">
                                     <div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-bibtex"
                                          style="display:none;" id="bib-{post.resource.intraHash}">
-                                        <textarea style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}"
-                                                                                                       type="bibtex"/></textarea>
+                                        <f:if condition="{escapeBibtex}">
+                                            <f:then>
+                                                <textarea class="tx-extbibsonomycsl-pub-bibtex-content" style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}"
+                                                                                                               type="bibtex"/></textarea>
+                                            </f:then>
+                                            <f:else>
+                                                <textarea style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}"
+                                                                                                               type="bibtex"/></textarea>
+                                            </f:else>
+                                        </f:if>
                                     </div>
                                 </f:if>
                                 <f:if condition="{linkEndnote}">
