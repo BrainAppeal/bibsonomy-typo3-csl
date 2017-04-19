@@ -152,6 +152,10 @@
                                         <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.grouping.by.type</numIndex>
                                         <numIndex index="1">type</numIndex>
                                     </numIndex>
+                                    <numIndex index="4" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.grouping.by.dblp</numIndex>
+                                        <numIndex index="1">dblp</numIndex>
+                                    </numIndex>
                                 </items>
                             </config>
                         </TCEforms>
@@ -168,13 +172,7 @@
                     <settings.bib_sorting>
                         <TCEforms>
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.by</label>
-                            <!-- <displayCond>FIELD:settings.bib_grouping:!=:type</displayCond> -->
-                            <displayCond>
-                                <AND>
-                                    <numIndex index="0">FIELD:bib_grouping:!=:year_asc</numIndex>
-                                    <numIndex index="1">FIELD:bib_grouping:!=:year_desc</numIndex>
-                                </AND>
-                            </displayCond>
+                            <displayCond>FIELD:settings.bib_grouping:!=:dblp</displayCond>
                             <config>
                                 <type>select</type>
                                 <items>
@@ -200,13 +198,8 @@
                     </settings.bib_sorting>
                     <settings.bib_sorting_order>
                         <TCEforms>
-                            <label>Sorting order</label>
-                            <displayCond>
-                                <AND>
-                                    <numIndex index="0">FIELD:bib_grouping:!=:year_asc</numIndex>
-                                    <numIndex index="1">FIELD:bib_grouping:!=:year_desc</numIndex>
-                                </AND>
-                            </displayCond>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.order</label>
+                            <displayCond>FIELD:settings.bib_grouping:!=:dblp</displayCond>
                             <config>
                                 <type>select</type>
                                 <items>

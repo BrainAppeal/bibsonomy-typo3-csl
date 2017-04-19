@@ -247,6 +247,12 @@
             <trans-unit id="flexform.ordering.sorting.by.type">
                 <target>Publikationstyp</target>
             </trans-unit>
+            <trans-unit id="flexform.ordering.sorting.by.dblp">
+                <target>DBLP</target>
+            </trans-unit>
+            <trans-unit id="flexform.ordering.sorting.order">
+                <target>Sortierungsreihenfolge</target>
+            </trans-unit>
             <trans-unit id="flexform.ordering.sorting.order.desc">
                 <target>absteigend</target>
             </trans-unit>
@@ -359,10 +365,10 @@
                  <target>Behalte geschweifte Klammern in TeXs Mathe Modus</target>
             </trans-unit>
             <trans-unit id="flexform.layout.bibtexcleaning.label">
-                 <source>BibTex Bereinigung (Z.B. Umwandlung von {\"a} zu ä, Texs Mathe Modus wird in keinem Fall umgewandelt)</source>
+                 <source>BibTex Bereinigung (z.B. Umwandlung von {\"a} zu ä, Texs Mathe Modus wird in keinem Fall umgewandelt)</source>
             </trans-unit>
             <trans-unit id="flexform.layout.bibtex.escape.special">
-                 <source>Maskierungszeichen für Sonderzeichen im BibTeX</source>
+                 <source>Maskierungszeichen für Sonderzeichen im BibTeX Code (z.B. %, &amp;, ~, #, _)</source>
             </trans-unit>
 
             <!-- Details Tab -->

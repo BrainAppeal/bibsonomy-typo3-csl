@@ -229,6 +229,9 @@
             <trans-unit id="flexform.ordering.grouping.by.type">
                 <source>type (define a filter and a order at the bottom)</source>
             </trans-unit>
+            <trans-unit id="flexform.ordering.grouping.by.dblp">
+                <source>DBLP</source>
+            </trans-unit>
             <trans-unit id="flexform.ordering.anchors">
                 <source>Display jump labels on top of the list (if grouping is selected)</source>
             </trans-unit>
@@ -246,6 +249,9 @@
             </trans-unit>
             <trans-unit id="flexform.ordering.sorting.by.type">
                 <source>type</source>
+            </trans-unit>
+            <trans-unit id="flexform.ordering.sorting.order">
+                <source>Sorting order</source>
             </trans-unit>
             <trans-unit id="flexform.ordering.sorting.order.desc">
                 <source>descending</source>
@@ -360,7 +366,7 @@
                 <source>BibTex cleaning (e.g. conversion from {\"a} to ä, Texs math mode will stay untouched either way)</source>
             </trans-unit>
             <trans-unit id="flexform.layout.bibtex.escape.special">
-                <source>Escape special characters in the BibTeX of the publications</source>
+                <source>Escape special characters in the BibTeX code of the publications (e.g. %, &amp;, ~, #, _)</source>
             </trans-unit>
 
             <!-- Details Tab -->

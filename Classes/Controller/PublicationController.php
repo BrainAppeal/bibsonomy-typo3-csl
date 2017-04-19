@@ -238,6 +238,12 @@ class PublicationController extends DefaultActionController
 
             $posts = $this->prepareGrouping($posts);
 
+            // Set/overwrite the sorting within the group for DBLP sort
+            if ($this->settings['bib_grouping'] == 'dblp') {
+                $this->settings['bib_sorting'] = 'entrytype';
+                $this->settings['bib_sorting_order'] = 'asc';
+            }
+
             // sort within sublists of groups
             $groupKeys = array_keys($posts->toArray()); //get groups
             foreach($groupKeys as $groupKey) {
@@ -363,7 +369,10 @@ class PublicationController extends DefaultActionController
                     $posts->sort('entrytype', null, $this->userDefinedTypeOrder);
                     PublicationFilter::filterPublicationsByType($posts, $this->settings, $this->userDefinedTypeOrder);
                     break;
-
+                case 'dblp':
+                    $posts->sort('year', Sorting::ORDER_DESC);
+                    $this->transformToYearGroupedArray($posts);
+                    break;
                 case 'year_asc': //pre-sorting (asc) for year grouping
 
                     $posts->sort('year', Sorting::ORDER_ASC);
