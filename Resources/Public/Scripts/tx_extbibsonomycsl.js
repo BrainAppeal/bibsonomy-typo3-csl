@@ -45,6 +45,7 @@ function escapeBibtex() {
         item.value = item.value.replace(/&/g, '\\&');
         item.value = item.value.replace(/#/g, '\\#');
         item.value = item.value.replace(/_/g, '\\_');
+        item.value = item.value.replace(/\\\\/g, '\\');
     }
 }
 
