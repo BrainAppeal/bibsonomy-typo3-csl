@@ -321,7 +321,9 @@
             </trans-unit>
             <trans-unit id="flexform.layout.link.personal">
                 <source>Define personal websites and e-mails of authors,
-                e.g. Lastname, Firstname; www.example.com; example@example.com (separated by lines, use 'none' for not available)
+                escaped e-mails can simply be entered in any chosen form \n
+                e.g. Lastname, Firstname; www.example.com; example(at)example.com
+                (separated by lines, use 'none' for not available)
                 </source>
             </trans-unit>
             <trans-unit id="flexform.layout.show.notes">
