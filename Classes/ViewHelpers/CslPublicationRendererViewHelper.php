@@ -63,9 +63,6 @@ class CslPublicationRendererViewHelper extends AbstractViewHelper
         $citeproc   = new CiteProc($xmlSource, $lang_short);
 
         $out = $citeproc->render($csl);
-
-        // Remove backslashes from escaped characters due to the BibTeX code.
-        $out = str_replace('\\', '', $out);
         
         return $out;
 

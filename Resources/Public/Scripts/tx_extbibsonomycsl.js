@@ -45,6 +45,7 @@ function escapeBibtex() {
         item.value = item.value.replace(/&/g, '\\&');
         item.value = item.value.replace(/#/g, '\\#');
         item.value = item.value.replace(/_/g, '\\_');
+        // Remove backslashes of double escaped characters, till a better regex is found
         item.value = item.value.replace(/\\\\/g, '\\');
     }
 }
