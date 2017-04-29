@@ -366,6 +366,18 @@
             <trans-unit id="flexform.layout.curlybraces.keepmath">
                  <target>Behalte geschweifte Klammern in TeXs Mathe Modus</target>
             </trans-unit>
+            <trans-unit id="flexform.layout.backslashes.label">
+                <target>Behandle Backslashes</target>
+            </trans-unit>
+            <trans-unit id="flexform.layout.backslashes.remove">
+                 <target>Entferne alle Backslashes</target>
+            </trans-unit>
+            <trans-unit id="flexform.layout.backslashes.keep">
+                 <target>Behalte alle Backslashes</target>
+            </trans-unit>
+            <trans-unit id="flexform.layout.backslashes.keepmath">
+                 <target>Behalte Backslashes in TeXs Mathe Modus</target>
+            </trans-unit>
             <trans-unit id="flexform.layout.bibtexcleaning.label">
                  <source>BibTex Bereinigung (z.B. Umwandlung von {\"a} zu ä, Texs Mathe Modus wird in keinem Fall umgewandelt)</source>
             </trans-unit>

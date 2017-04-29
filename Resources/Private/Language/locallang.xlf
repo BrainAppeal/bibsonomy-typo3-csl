@@ -364,6 +364,18 @@
             <trans-unit id="flexform.layout.curlybraces.keepmath">
                 <source>Keep curly braces in TeXs math mode</source>
             </trans-unit>
+            <trans-unit id="flexform.layout.backslashes.label">
+                <source>Handle backslashes</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.backslashes.remove">
+                <source>Remove all backslashes</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.backslashes.keep">
+                <source>Keep all backslashes</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.backslashes.keepmath">
+                <source>Keep backslashes in TeXs math mode</source>
+            </trans-unit>
             <trans-unit id="flexform.layout.bibtexcleaning.label">
                 <source>BibTex cleaning (e.g. conversion from {\"a} to ä, Texs math mode will stay untouched either way)</source>
             </trans-unit>
