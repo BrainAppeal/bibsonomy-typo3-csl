@@ -575,7 +575,8 @@
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.bibtex.escape.special</label>
                             <!-- Escape special characters in the BibTeX -->
                             <config>
-                                <type>check</type>
+                              <type>check</type>
+			      <default>1</default>
                             </config>
                         </TCEforms>
                     </settings.bibtex_escape_special>
