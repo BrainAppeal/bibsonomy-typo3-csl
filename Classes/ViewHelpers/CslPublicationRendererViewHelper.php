@@ -63,7 +63,7 @@ class CslPublicationRendererViewHelper extends AbstractViewHelper
         $citeproc   = new CiteProc($xmlSource, $lang_short);
 
         $out = $citeproc->render($csl);
-
+        
         return $out;
 
     }

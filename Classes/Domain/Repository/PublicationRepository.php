@@ -108,12 +108,12 @@ class PublicationRepository extends Repository
 
                     $this->restClient->getPosts(Resourcetype::BIBTEX, $grouping, $groupingName, $tags, "", $search, "xml",
                         $start, $end);
-                    $resArr = array_merge($resArr, $this->restClient->model($settings['curly_braces'], $bibtexCleaning)->toArray());
+                    $resArr = array_merge($resArr, $this->restClient->model($settings['curly_braces'], $settings['backslashes'], $bibtexCleaning)->toArray());
                 }
             } else {
                 $this->restClient->getPosts(Resourcetype::BIBTEX, $grouping, $groupingName, $tags, "", $search, "xml", 0,
                     $limit);
-                $resArr = $this->restClient->model($settings['curly_braces'], $bibtexCleaning)->toArray();
+                $resArr = $this->restClient->model($settings['curly_braces'], $settings['treat_backslashes'], $bibtexCleaning)->toArray();
             }
 
             $this->DebugLog($settings, $accessor);

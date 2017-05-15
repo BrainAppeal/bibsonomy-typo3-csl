@@ -66,7 +66,7 @@ class PrintPersonalViewHelper extends AbstractViewHelper
                     $url = (Helper::isUrl('https://' . $entry[1])) ? '<br/> Website: <a href="https://'
                         . $entry[1] . '">' . $entry[1] . '</a>' : '';
                     $email = (filter_var($entry[2], FILTER_VALIDATE_EMAIL)) ? '<br/> E-Mail: <a href="mailto:'
-                        . $entry[2] . '">' . $entry[2] . '</a>' : '';
+                        . $entry[2] . '">' . $entry[2] . '</a>' : '<br/> E-Mail: ' . $entry[2];
                     $content .= '<p><label>' . $entry[0] . '</label>' . $url . $email . '</p>';
                     break;
                 }

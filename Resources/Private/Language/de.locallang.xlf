@@ -247,6 +247,12 @@
             <trans-unit id="flexform.ordering.sorting.by.type">
                 <target>Publikationstyp</target>
             </trans-unit>
+            <trans-unit id="flexform.ordering.sorting.by.dblp">
+                <target>DBLP</target>
+            </trans-unit>
+            <trans-unit id="flexform.ordering.sorting.order">
+                <target>Sortierungsreihenfolge</target>
+            </trans-unit>
             <trans-unit id="flexform.ordering.sorting.order.desc">
                 <target>absteigend</target>
             </trans-unit>
@@ -317,7 +323,9 @@
             </trans-unit>
             <trans-unit id="flexform.layout.link.personal">
                 <target>Definieren Sie persönliche Webseiten and E-Mail-Adressen von Autoren,
-                     e.g. Nachname, Vorname; www.example.com; example@example.com (separiert über Zeilen, 'none' für nicht vorhanden)
+                    maskierte E-Mails werden einfach, wie eingetragen, übernommen \n
+                    e.g. Nachname, Vorname; www.example.com; example(at)example.com
+                    (separiert über Zeilen, 'none' für nicht vorhanden)
                 </target>
             </trans-unit>
             <trans-unit id="flexform.layout.show.notes">
@@ -358,11 +366,23 @@
             <trans-unit id="flexform.layout.curlybraces.keepmath">
                  <target>Behalte geschweifte Klammern in TeXs Mathe Modus</target>
             </trans-unit>
+            <trans-unit id="flexform.layout.backslashes.label">
+                <target>Behandle Backslashes</target>
+            </trans-unit>
+            <trans-unit id="flexform.layout.backslashes.remove">
+                 <target>Entferne alle Backslashes</target>
+            </trans-unit>
+            <trans-unit id="flexform.layout.backslashes.keep">
+                 <target>Behalte alle Backslashes</target>
+            </trans-unit>
+            <trans-unit id="flexform.layout.backslashes.keepmath">
+                 <target>Behalte Backslashes in TeXs Mathe Modus</target>
+            </trans-unit>
             <trans-unit id="flexform.layout.bibtexcleaning.label">
-                 <source>BibTex Bereinigung (Z.B. Umwandlung von {\"a} zu ä, Texs Mathe Modus wird in keinem Fall umgewandelt)</source>
+                 <source>BibTex Bereinigung (z.B. Umwandlung von {\"a} zu ä, Texs Mathe Modus wird in keinem Fall umgewandelt)</source>
             </trans-unit>
             <trans-unit id="flexform.layout.bibtex.escape.special">
-                 <source>Maskierungszeichen für Sonderzeichen im BibTeX</source>
+                 <source>Maskierungszeichen für Sonderzeichen im BibTeX Code (z.B. %, &amp;, ~, #, _)</source>
             </trans-unit>
 
             <!-- Details Tab -->

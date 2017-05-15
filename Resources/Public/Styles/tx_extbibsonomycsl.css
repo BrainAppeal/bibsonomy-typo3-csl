@@ -97,6 +97,7 @@ div.tx-extbibsonomycsl-preview-thumb span {
     display: block;
     margin: 0 1em 0.5em 0;
     overflow: hidden;
+    max-width: 65px;
 }
 
 #tx-extbibsonomycsl-detailstable {
