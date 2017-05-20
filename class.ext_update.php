@@ -32,12 +32,10 @@ use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 class ext_update
 {
 
-    const EXTKEY = 'ext_bibsonomy_csl';
-
     /**
      * @var string Name of the extension this controller belongs to
      */
-    protected $extensionName = 'StaticInfoTables';
+    protected $extensionName = 'ext_bibsonomy_csl';
 
     /**
      * @var TYPO3\CMS\Extbase\Object\ObjectManager Extbase Object Manager
@@ -61,17 +59,21 @@ class ext_update
 
         $this->objectManager = \TYPO3\CMS\Core\Utility\GeneralUtility::makeInstance('TYPO3\\CMS\\Extbase\\Object\\ObjectManager');
         $this->installTool   = $this->objectManager->get('TYPO3\\CMS\\ExtensionManager\\Utility\\InstallUtility');
+        $installToolSqlParser = GeneralUtility::makeInstance(SqlSchemaMigrationService::class);
+        $this->installTool->injectInstallToolSqlParser($installToolSqlParser);
+        $databaseUpdateUtility = GeneralUtility::makeInstance(DatabaseUpdateUtility::class);
 
         // Clear the class cache
         //$classCacheManager = $this->objectManager->get('SJBR\\StaticInfoTables\\Cache\\ClassCacheManager');
         //$classCacheManager->reBuild();
 
-        $extensionSitePath = ExtensionManagementUtility::extPath(self::EXTKEY);
-
-        $this->processDatabaseUpdates(self::EXTKEY);
+        $extensionSitePath = ExtensionManagementUtility::extPath($this->extensionName);
+        // Extention only uses one table, so no table iteration?
+        $this->processDatabaseUpdates($this->extensionName);
         $content .= '<p>Processing database updates</p>';
-        //$content .= '<p>Importing static table data...</p>';
-        //$this->importStaticSqlFile($extensionSitePath);
+        // Now we process the static data updates (ext_tables_static+adt)
+        // Note: The Install Tool Utility does not handle sql update statements
+        $databaseUpdateUtility->doUpdate($this->extentionName);
 
         return $content;
     }
@@ -88,21 +90,25 @@ class ext_update
 
         $extensionSitePath = ExtensionManagementUtility::extPath($extensionKey);
 
-        /*
-        $extTablesSqlFile = $extensionSitePath . 'ext_tables.sql';
-        $extTablesSqlContent = '';
-        if (file_exists($extTablesSqlFile)) {
-            $extTablesSqlContent .= GeneralUtility::getUrl($extTablesSqlFile);
-        }
-        if ($extTablesSqlContent !== '') {
-            $this->installTool->updateDbWithExtTablesSql($extTablesSqlContent);
-        }
-        */
-
         $extTablesSqlFile    = $extensionSitePath . 'ext_tables_update-2.0.0-beta.sql';
         $extTablesSqlContent = '';
         if (file_exists($extTablesSqlFile)) {
             $extTablesSqlContent .= GeneralUtility::getUrl($extTablesSqlFile);
+
+            /*
+            // Load XML with settings
+            $xml= new DOMDocument();
+            $xml->loadXML("", LIBXML_NOBLANKS); // Or load if filename required
+            // Validate against schema XSD
+            if (!$xml->schemaValidate($extensionSitePath . "test.xsd" )) // Or schemaValidateSource if string used.
+            {
+                // You have an error in the XML file
+                // Extract basic infomation (API key, username, host system, source)
+                // Insert in valid XML format
+                // Save
+                $extTablesSqlContent = fixExtDatabase($extTablesSqlContent);
+            }
+            */
         }
         if (!empty($extTablesSqlContent)) {
             $this->installTool->$this->installTool->updateDbWithExtTablesSql($extTablesSqlContent);
@@ -131,8 +137,11 @@ class ext_update
 
     function access()
     {
-
         return false;
+    }
+
+    function fixExtDatabase($extTablesSqlContent) {
+
     }
 
 }
