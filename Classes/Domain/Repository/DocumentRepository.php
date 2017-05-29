@@ -86,7 +86,27 @@ class DocumentRepository extends Repository
 
         $restClient = new RESTClient($accessor);
         header('Content-Type: ' . MimeTypeMapper::getMimeType($fileName));
-        header("Content-Disposition: attachment; filename=" . $fileName);
+        header("Content-Disposition: inline; filename=" . $fileName);
+        print $restClient->getDocumentFile($userName, $intraHash, $fileName, DocumentType::FILE)->file();
+        exit();
+    }
+
+    /**
+     *
+     * @param Accessor $accessor
+     * @param string $userName
+     * @param string $intraHash
+     * @param string $fileName
+     *
+     * @throws AuthenticationException
+     * @throws \AcademicPuma\RestClient\Exceptions\UnsupportedOperationException
+     */
+    public function getView($accessor, $userName, $intraHash, $fileName)
+    {
+
+        $restClient = new RESTClient($accessor);
+        header('Content-Type: ' . MimeTypeMapper::getMimeType($fileName));
+        header("Content-Disposition: inline; filename=" . $fileName);
         print $restClient->getDocumentFile($userName, $intraHash, $fileName, DocumentType::FILE)->file();
         exit();
     }
