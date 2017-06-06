@@ -102,4 +102,16 @@ class DocumentController extends DefaultActionController
         $this->documentRepository->getDownload($accessor, $userName, $intraHash, $fileName);
     }
 
+    /**
+     *
+     * @param string $intraHash
+     * @param string $fileName
+     * @param string $userName
+     */
+    public function viewAction($intraHash, $fileName, $userName)
+    {
+
+        $accessor = $this->makeAccessor();
+        $this->documentRepository->getView($accessor, $userName, $intraHash, $fileName);
+    }
 }

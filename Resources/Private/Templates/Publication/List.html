@@ -113,7 +113,11 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                                     xmlSource="{citationStylesheet.xmlSource}"
                                                     lang="{renderLanguage}"
                                                     />
-
+                                            <div class="tx-extbibsonomycsl-notes">
+                                                <f:if condition="{showNotes}">
+                                                    <bib:PrintNote post="{post}"/>
+                                                </f:if>
+                                            </div>
                                         </div>
                                     </f:then>
                                     <f:else>
@@ -123,16 +127,14 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                                     xmlSource="{citationStylesheet.xmlSource}"
                                                     lang="{renderLanguage}"
                                                     />
-
+                                            <div class="tx-extbibsonomycsl-notes">
+                                                <f:if condition="{showNotes}">
+                                                    <bib:PrintNote post="{post}"/>
+                                                </f:if>
+                                            </div>
                                         </div>
                                     </f:else>
                                 </f:if>
-
-                                <div class="tx-extbibsonomycsl-notes">
-                                    <f:if condition="{showNotes}">
-                                        <bib:PrintNote post="{post}"/>
-                                    </f:if>
-                                </div>
 
                                 <div class="tx-extbibsonomycsl-bib-links">
                                     <f:if condition="{linkAbstract}">
