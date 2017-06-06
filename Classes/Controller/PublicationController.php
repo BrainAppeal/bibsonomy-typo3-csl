@@ -240,8 +240,8 @@ class PublicationController extends DefaultActionController
 
             // Set/overwrite the sorting within the group for DBLP sort
             if ($this->settings['bib_grouping'] == 'dblp') {
-                $this->settings['bib_sorting'] = 'entrytype';
-                $this->settings['bib_sorting_order'] = 'asc';
+                $this->settings['bib_sorting'] = 'dblp';
+                $this->settings['bib_sorting_order'] = 'desc';
             }
 
             // sort within sublists of groups
