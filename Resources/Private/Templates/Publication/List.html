@@ -113,11 +113,9 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                                     xmlSource="{citationStylesheet.xmlSource}"
                                                     lang="{renderLanguage}"
                                                     />
-                                            <div class="tx-extbibsonomycsl-notes">
-                                                <f:if condition="{showNotes}">
-                                                    <bib:PrintNote post="{post}"/>
-                                                </f:if>
-                                            </div>
+                                            <f:if condition="{showNotes}">
+                                                <bib:PrintNote post="{post}"/>
+                                            </f:if>
                                         </div>
                                     </f:then>
                                     <f:else>
@@ -127,11 +125,9 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                                     xmlSource="{citationStylesheet.xmlSource}"
                                                     lang="{renderLanguage}"
                                                     />
-                                            <div class="tx-extbibsonomycsl-notes">
-                                                <f:if condition="{showNotes}">
-                                                    <bib:PrintNote post="{post}"/>
-                                                </f:if>
-                                            </div>
+                                            <f:if condition="{showNotes}">
+                                                <bib:PrintNote post="{post}"/>
+                                            </f:if>
                                         </div>
                                     </f:else>
                                 </f:if>
