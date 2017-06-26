@@ -34,19 +34,21 @@ Otherwise your changes will be overwritten the next time you save the extension 
                 <f:if condition="{grouping} != 'none'">
                     <f:if condition="{displayJumpLabels}">
                         <f:then>
-                            <div id="tx-extbibsonomycsl-list-{listHash}">
+                            <div class="tx-extbibsonomycsl-jump-list" id="tx-extbibsonomycsl-list-{listHash}">
                                 <f:for each="{posts}" as="groups" key="group">
-                                    <f:if condition="{grouping} == 'type'">
-                                        <f:then>
-                                            [<a href="{url}#jmp_{group}">
-                                            <f:translate
-                                                    key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.{group}.short"/>
-                                        </a>]
-                                        </f:then>
-                                        <f:else>
-                                            [<a href="{url}#jmp_{group}">{group}</a>]
-                                        </f:else>
-                                    </f:if>
+                                    <span class="tx-extbibsonomycsl-jump-item">
+                                        <f:if condition="{grouping} == 'type'">
+                                            <f:then>
+                                                [ <a href="{url}#jmp_{group}">
+                                                <f:translate
+                                                        key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.{group}.short"/>
+                                                </a> ]
+                                            </f:then>
+                                            <f:else>
+                                                [ <a href="{url}#jmp_{group}">{group}</a> ]
+                                            </f:else>
+                                        </f:if>
+                                    </span>
                                 </f:for>
                             </div>
                         </f:then>

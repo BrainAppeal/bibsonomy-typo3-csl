@@ -41,6 +41,13 @@
     text-transform: lowercase;
 }
 
+.tx-extbibsonomycsl-jump-item {
+    display: inline-block;
+    font-size: 1.1em;
+    line-height: 2em;
+    margin-right: 1em;
+}
+
 .tx-extbibsonomycsl-pub-abstract,
 .tx-extbibsonomycsl-pub-bibtex {
     margin-bottom: 1em;
