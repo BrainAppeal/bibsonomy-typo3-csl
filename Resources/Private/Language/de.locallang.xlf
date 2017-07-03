@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <xliff version="1.2" xmlns="xliff-core-1.2-strict.xsd">
-    <file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2015-08-08T11:11:06Z"
-          product-name="ext_bibsonomy_csl">
+    <file source-language="en" target-language="de" datatype="plaintext" original="messages" date="2015-08-08T11:11:06Z" product-name="ext_bibsonomy_csl">
         <header/>
+
         <body>
             <trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet">
                 <target>Ziatation-/Bibliographie-Style</target>
@@ -37,7 +37,6 @@
             <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.create_date">
                 <target>Access Token Create Date</target>
             </trans-unit>
-
             <trans-unit id="entrytype.article">
                 <target>Artikel in einem Journal, einer Zeitung oder einem Magazin</target>
             </trans-unit>
@@ -116,7 +115,6 @@
             <trans-unit id="entrytype.misc.short">
                 <target>Sonstiges</target>
             </trans-unit>
-
             <trans-unit id="fe.details.table.caption">
                 <target>Weitere Informationen</target>
             </trans-unit>
@@ -165,7 +163,6 @@
             <trans-unit id="fe.list.link.personal.title.multiple">
                 <target>Persönliche Links von den Autoren</target>
             </trans-unit>
-
             <!-- FlexForm -->
             <!-- Content Selection -->
             <trans-unit id="flexform.content.tab">
@@ -177,27 +174,20 @@
             <trans-unit id="flexform.content.source.value">
                 <target>Fügen Sie die ID des ausgewählten Quellen-Typs (Nutzer, Gruppe oder Viewable) ein</target>
             </trans-unit>
-
             <trans-unit id="flexform.content.tags">
                 <target>Filtern Sie die Einträge nach Tags (mehrere Tags mit Leerzeichen trennen)</target>
             </trans-unit>
-
             <trans-unit id="flexform.content.concepts">
                 <source>Filtern Sie die Einträge nach Concepts (mehrere Concepts mit Leerzeichen trennen)</source>
             </trans-unit>
-
             <trans-unit id="flexform.content.tags.unselect">
-                <target>Entfernen Sie Inhalte die mit bestimmten Tags annotiert sind (mehrere Tags mit Leerzeichen
-                    trennen). Filtert alle Einträge die mindestens eines dieser Tags verwenden.
+                <target>Entfernen Sie Inhalte die mit bestimmten Tags annotiert sind (mehrere Tags mit Leerzeichen trennen). Filtert alle Einträge die mindestens eines dieser Tags verwenden.
                 </target>
             </trans-unit>
-
             <trans-unit id="flexform.content.concepts.unselect">
-                 <source>Entfernen Sie Inhalte die mit bestimmten Subtags von Concepts annotiert sind (mehrere Concepts mit Leerzeichen
-                                             trennen). Filtert alle Einträge die mindestens eines der Subtags verwenden.
-                 </source>
+                <source>Entfernen Sie Inhalte die mit bestimmten Subtags von Concepts annotiert sind (mehrere Concepts mit Leerzeichen trennen). Filtert alle Einträge die mindestens eines der Subtags verwenden.
+                </source>
             </trans-unit>
-
             <trans-unit id="flexform.content.search">
                 <target>Filtern Sie Einträge nach bestimmten Suchkriterien</target>
             </trans-unit>
@@ -205,8 +195,7 @@
                 <target>Maximale Anzahl an Publikationen</target>
             </trans-unit>
             <trans-unit id="flexform.content.custom.apiquery">
-                <target>Alternatively, define your own BibSonomy/PUMA API query to fetch a set of
-                    publications.\n(Ignores previous settings!)
+                <target>Alternatively, define your own BibSonomy/PUMA API query to fetch a set of publications.\n(Ignores previous settings!)
                 </target>
             </trans-unit>
             <!-- PLUGIN Publication List -->
@@ -260,36 +249,27 @@
                 <target>aufsteigend</target>
             </trans-unit>
             <trans-unit id="flexform.ordering.type.order">
-                <target>Wählen und ordnen Sie hier die Publikationstypen, wenn Sie "Gruppieren nach Publikationstyp"
-                    ausgewählt haben. Lassen Sie die Einstellungen leer, um alle Dokumententypen und die Standardordnung
-                    zu verwenden. Mehr Informationen unter:
+                <target>Wählen und ordnen Sie hier die Publikationstypen, wenn Sie "Gruppieren nach Publikationstyp" ausgewählt haben. Lassen Sie die Einstellungen leer, um alle Dokumententypen und die Standardordnung zu verwenden. Mehr Informationen unter:
                 </target>
             </trans-unit>
             <trans-unit id="flexform.ordering.filter.year">
                 <target>Nur Publikationen des folgenden Jahres anzeigen</target>
             </trans-unit>
-
             <trans-unit id="flexform.ordering.filter.numericyear">
-                 <target>Nicht numerische Jahresangaben erlauben.</target>
+                <target>Nicht numerische Jahresangaben erlauben.</target>
             </trans-unit>
-
             <trans-unit id="flexform.ordering.filter.duplicates">
-                 <target>Duplikate entfernen (Für mehr Informationen siehe: http://www.bibsonomy.org/help_de/InterIntraHash)</target>
+                <target>Duplikate entfernen (Für mehr Informationen siehe: http://www.bibsonomy.org/help_de/InterIntraHash)</target>
             </trans-unit>
-
             <trans-unit id="flexform.ordering.filter.duplicates.0">
-                 <target>Weicher Filter (nach intrahash)</target>
+                <target>Weicher Filter (nach intrahash)</target>
             </trans-unit>
-
             <trans-unit id="flexform.ordering.filter.duplicates.1">
-                 <target>Harter Filter (nach interhash)</target>
+                <target>Harter Filter (nach interhash)</target>
             </trans-unit>
-
             <trans-unit id="flexform.ordering.filter.duplicates.2">
-                 <target>Kein Filter</target>
+                <target>Kein Filter</target>
             </trans-unit>
-
-
             <!-- Layout Tab -->
             <trans-unit id="flexform.layout.tab">
                 <target>Layout</target>
@@ -322,18 +302,26 @@
                 <target>DOI-Link anzeigen</target>
             </trans-unit>
             <trans-unit id="flexform.layout.link.personal">
-                <target>Definieren Sie persönliche Webseiten and E-Mail-Adressen von Autoren,
-                    maskierte E-Mails werden einfach, wie eingetragen, übernommen \n
-                    e.g. Nachname, Vorname; www.example.com; example(at)example.com
-                    (separiert über Zeilen, 'none' für nicht vorhanden)
+                <target>Definieren Sie persönliche Webseiten and E-Mail-Adressen von Autoren, maskierte E-Mails werden einfach, wie eingetragen, übernommen \n e.g. Nachname, Vorname; www.example.com; example(at)example.com (separiert über Zeilen, 'none' für nicht vorhanden)
                 </target>
+            </trans-unit>
+            <trans-unit id="flexform.layout.link.personal.mode">
+                <target>Modus für persönliche Webseiten der Autoren</target>
+            </trans-unit>
+            <trans-unit id="flexform.layout.link.personal.none">
+                <target>None</target>
+            </trans-unit>
+            <trans-unit id="flexform.layout.link.personal.modal">
+                <target>Modal</target>
+            </trans-unit>
+            <trans-unit id="flexform.layout.link.personal.publication">
+                <target>Publikation</target>
             </trans-unit>
             <trans-unit id="flexform.layout.show.notes">
                 <target>Notizen anzeigen</target>
             </trans-unit>
             <trans-unit id="flexform.layout.link.misc">
-                <target>Die Werte folgender Keys aus "Weitere Felder" (misc fields) sind URLs, die als Links dargestellt
-                    werden sollen (geben Sie eine kommaseparierte Liste der betreffenden Keys ein)
+                <target>Die Werte folgender Keys aus "Weitere Felder" (misc fields) sind URLs, die als Links dargestellt werden sollen (geben Sie eine kommaseparierte Liste der betreffenden Keys ein)
                 </target>
             </trans-unit>
             <trans-unit id="flexform.layout.link.doc">
@@ -358,40 +346,38 @@
                 <target>Behandle geschweifte Klammern</target>
             </trans-unit>
             <trans-unit id="flexform.layout.curlybraces.remove">
-                 <target>Entferne alle geschweiften Klammern</target>
+                <target>Entferne alle geschweiften Klammern</target>
             </trans-unit>
             <trans-unit id="flexform.layout.curlybraces.keep">
-                 <target>Behalte alle geschweiften Klammern</target>
+                <target>Behalte alle geschweiften Klammern</target>
             </trans-unit>
             <trans-unit id="flexform.layout.curlybraces.keepmath">
-                 <target>Behalte geschweifte Klammern in TeXs Mathe Modus</target>
+                <target>Behalte geschweifte Klammern in TeXs Mathe Modus</target>
             </trans-unit>
             <trans-unit id="flexform.layout.backslashes.label">
                 <target>Behandle Backslashes</target>
             </trans-unit>
             <trans-unit id="flexform.layout.backslashes.remove">
-                 <target>Entferne alle Backslashes</target>
+                <target>Entferne alle Backslashes</target>
             </trans-unit>
             <trans-unit id="flexform.layout.backslashes.keep">
-                 <target>Behalte alle Backslashes</target>
+                <target>Behalte alle Backslashes</target>
             </trans-unit>
             <trans-unit id="flexform.layout.backslashes.keepmath">
-                 <target>Behalte Backslashes in TeXs Mathe Modus</target>
+                <target>Behalte Backslashes in TeXs Mathe Modus</target>
             </trans-unit>
             <trans-unit id="flexform.layout.bibtexcleaning.label">
-                 <source>BibTex Bereinigung (z.B. Umwandlung von {\"a} zu ä, Texs Mathe Modus wird in keinem Fall umgewandelt)</source>
+                <source>BibTex Bereinigung (z.B. Umwandlung von {\"a} zu ä, Texs Mathe Modus wird in keinem Fall umgewandelt)</source>
             </trans-unit>
             <trans-unit id="flexform.layout.bibtex.escape.special">
-                 <source>Maskierungszeichen für Sonderzeichen im BibTeX Code (z.B. %, &amp;, ~, #, _)</source>
+                <source>Maskierungszeichen für Sonderzeichen im BibTeX Code (z.B. %, &amp;, ~, #, _)</source>
             </trans-unit>
-
             <!-- Details Tab -->
             <trans-unit id="flexform.details.tab">
                 <target>Detail-Seite</target>
             </trans-unit>
             <trans-unit id="flexform.details.tab.description">
-                <target>Hier können Sie einen Link zu einer Detail-Seite einstellen. Wenn Sie dies nutzen, vergessen Sie
-                    nicht das Details-View-Plugin auf der gewählten Seite einzufügen.
+                <target>Hier können Sie einen Link zu einer Detail-Seite einstellen. Wenn Sie dies nutzen, vergessen Sie nicht das Details-View-Plugin auf der gewählten Seite einzufügen.
                 </target>
             </trans-unit>
             <trans-unit id="flexform.details.enable">
@@ -400,16 +386,12 @@
             <trans-unit id="flexform.details.page.select">
                 <target>Wählen Sie die Zielseite, auf der die Publikationsdetails dargestellt werden sollen</target>
             </trans-unit>
-
             <!-- PLUGINS ALL Login -->
             <trans-unit id="flexform.login.tab">
                 <target>API-Zugang</target>
             </trans-unit>
             <trans-unit id="flexform.login.tab.description">
-                <target>Stellen Sie die PUMA/BibSonomy API Berechtigung für dieses Plugin ein. Sie haben die Wahl, ihre
-                    vorkonfigurierten Einstellungen aus dem Backend-Modul zu verwenden (sofern Sie die getan haben),
-                    oder individuell ihre Login-Daten hier zu speichern. Für zweiteres wählen Sie das Host-System (PUMA
-                    oder BibSonomy) und geben Sie Benutzernamen und API-Key ein.
+                <target>Stellen Sie die PUMA/BibSonomy API Berechtigung für dieses Plugin ein. Sie haben die Wahl, ihre vorkonfigurierten Einstellungen aus dem Backend-Modul zu verwenden (sofern Sie die getan haben), oder individuell ihre Login-Daten hier zu speichern. Für zweiteres wählen Sie das Host-System (PUMA oder BibSonomy) und geben Sie Benutzernamen und API-Key ein.
                 </target>
             </trans-unit>
             <trans-unit id="flexform.login.enable.beauth.label">
@@ -445,10 +427,8 @@
             <trans-unit id="flexform.login.ssl.path">
                 <target>Eigener Pfad für SSL Zertifikate</target>
             </trans-unit>
-
             <trans-unit id="flexform.tags.related">
-                <target>Zeige nur verwandte Tags von (nutzen Sie ein Leerzeichen als Trenner, um mehr als ein Tag
-                    anzugeben)
+                <target>Zeige nur verwandte Tags von (nutzen Sie ein Leerzeichen als Trenner, um mehr als ein Tag anzugeben)
                 </target>
             </trans-unit>
             <trans-unit id="flexform.tags.ignore">
@@ -457,7 +437,6 @@
             <trans-unit id="flexform.tags.max">
                 <target>Maximale Anzahl von Tags</target>
             </trans-unit>
-
             <trans-unit id="bibtex.edition">
                 <target>Edition</target>
             </trans-unit>
@@ -473,7 +452,6 @@
             <trans-unit id="bibtex.pages">
                 <target>Seite</target>
             </trans-unit>
-
             <trans-unit id="be.menu.discard">
                 <target>Discard and return to list</target>
             </trans-unit>
@@ -501,38 +479,30 @@
             <trans-unit id="be.menu.style.create">
                 <target>CSL Stylesheet einfügen</target>
             </trans-unit>
-
             <trans-unit id="be.menu.basic_auth">
                 <target>API-Zugang über API-Key</target>
             </trans-unit>
             <trans-unit id="be.menu.basic_auth.desc">
-                <target>Konfigurieren Sie Ihren API-Zugang für PUMA und/oder BibSonomy (Nutzername und API-Key werden
-                    benötigt)
+                <target>Konfigurieren Sie Ihren API-Zugang für PUMA und/oder BibSonomy (Nutzername und API-Key werden benötigt)
                 </target>
             </trans-unit>
             <trans-unit id="be.menu.oauth">
                 <target>API-Zugang über OAuth</target>
             </trans-unit>
             <trans-unit id="be.menu.oauth.desc">
-                <target>Wenn Sie OAuth benutzen, bekommt diese TYPO3-Extension vollen Zugang zu Ihrer PUMA- oder
-                    BibSonomy-Identität und zu Ihren dort gespeicherten Ressourcen. Dadurch kann die Extension mit der
-                    API kommunizieren, ohne dass Sie einen API-Key oder Ihren Benutzerzugang speichern müssen. Mehr
-                    Informationen über OAuth finden Sie unter https://en.wikipedia.org/wiki/OAuth.
+                <target>Wenn Sie OAuth benutzen, bekommt diese TYPO3-Extension vollen Zugang zu Ihrer PUMA- oder BibSonomy-Identität und zu Ihren dort gespeicherten Ressourcen. Dadurch kann die Extension mit der API kommunizieren, ohne dass Sie einen API-Key oder Ihren Benutzerzugang speichern müssen. Mehr Informationen über OAuth finden Sie unter https://en.wikipedia.org/wiki/OAuth.
                 </target>
             </trans-unit>
             <trans-unit id="be.menu.oauth.add">
-                            <target>Add new OAuth access</target>
+                <target>Add new OAuth access</target>
             </trans-unit>
             <trans-unit id="be.authentication.overview.desc">
-                <target>Mit diesem Backend-Modul, haben Sie die Möglichkeit Ihre API-Zugänge zu speichern. Darüber
-                    hinaus können Sie eine persönliche Sammlung von CSL Stylesheets (Zitierstilen) anlegen und
-                    verwalten.
+                <target>Mit diesem Backend-Modul, haben Sie die Möglichkeit Ihre API-Zugänge zu speichern. Darüber hinaus können Sie eine persönliche Sammlung von CSL Stylesheets (Zitierstilen) anlegen und verwalten.
                 </target>
             </trans-unit>
             <trans-unit id="be.authentication.exist">
                 <target>API Zugang für %0 auf %1 existiert bereits.</target>
             </trans-unit>
-
             <trans-unit id="be.basic_auth.list">
                 <target>Ihre API Zugänge (API Key – Basic Authentication)</target>
             </trans-unit>
@@ -542,7 +512,6 @@
             <trans-unit id="be.basic_auth.remove">
                 <target>Diesen API-Zugang entfernen</target>
             </trans-unit>
-
             <trans-unit id="be.oauth.list.consumers">
                 <target>Ihr OAuth Consumer</target>
             </trans-unit>
@@ -573,7 +542,6 @@
             <trans-unit id="be.menu.oauth_auth.refresh">
                 <target>Diesen OAuth AccessToken erneuern</target>
             </trans-unit>
-
             <trans-unit id="be.style.list">
                 <target>Verwalten Sie Ihre Citation Styles (CSL Stylesheets)</target>
             </trans-unit>
@@ -581,11 +549,7 @@
                 <target>Ihre CSL-Stile</target>
             </trans-unit>
             <trans-unit id="be.style.list.desc">
-                <target>Mit Citation Styles sind Stile der populären, offenen und XML-basierten Sprache CSL (Citation
-                    Style Language) gemeint. Diese Sprache beschreibt Formatierungen von Zitationen und
-                    Publikationslisten. Es gibt hunderte von diesen so genannten Stylesheets, welche Sie hier
-                    importieren und verwalten können. Die CSL-Technologie ist eine hervorragende Hilfe, um
-                    Veröffentlichungen auf Webseiten nach Ihren Wünschen darzustellen. Weitere Informationen unter:
+                <target>Mit Citation Styles sind Stile der populären, offenen und XML-basierten Sprache CSL (Citation Style Language) gemeint. Diese Sprache beschreibt Formatierungen von Zitationen und Publikationslisten. Es gibt hunderte von diesen so genannten Stylesheets, welche Sie hier importieren und verwalten können. Die CSL-Technologie ist eine hervorragende Hilfe, um Veröffentlichungen auf Webseiten nach Ihren Wünschen darzustellen. Weitere Informationen unter:
                 </target>
             </trans-unit>
             <trans-unit id="be.style.list.table.title">
@@ -626,5 +590,4 @@
             </trans-unit>
         </body>
     </file>
-
 </xliff>

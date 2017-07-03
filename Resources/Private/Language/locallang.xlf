@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <xliff version="1.2" xmlns="xliff-core-1.2-strict.xsd">
-    <file source-language="en" datatype="plaintext" original="messages" date="2015-08-08T11:11:06Z"
-          product-name="ext_bibsonomy_csl">
+    <file source-language="en" datatype="plaintext" original="messages" date="2015-08-08T11:11:06Z" product-name="ext_bibsonomy_csl">
         <header/>
+
         <body>
             <trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet">
                 <source>Citation Stylesheet</source>
@@ -37,7 +37,6 @@
             <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.create_date">
                 <source>Access Token Create Date</source>
             </trans-unit>
-
             <trans-unit id="entrytype.article">
                 <source>Article in journal, newspaper, or magazine</source>
             </trans-unit>
@@ -116,7 +115,6 @@
             <trans-unit id="entrytype.misc.short">
                 <source>Misc</source>
             </trans-unit>
-
             <trans-unit id="fe.details.table.caption">
                 <source>Further Information</source>
             </trans-unit>
@@ -157,7 +155,7 @@
                 <source>Author</source>
             </trans-unit>
             <trans-unit id="fe.list.link.personal.multiple">
-                 <source>Authors</source>
+                <source>Authors</source>
             </trans-unit>
             <trans-unit id="fe.list.link.personal.title.single">
                 <source>Personal links of the author</source>
@@ -165,7 +163,6 @@
             <trans-unit id="fe.list.link.personal.title.multiple">
                 <source>Personal links of the authors</source>
             </trans-unit>
-
             <!-- FlexForm -->
             <!-- Content Selection -->
             <trans-unit id="flexform.content.tab">
@@ -177,27 +174,20 @@
             <trans-unit id="flexform.content.source.value">
                 <source>Insert the id of user, group or viewable source</source>
             </trans-unit>
-
             <trans-unit id="flexform.content.tags">
                 <source>Select content via tags (whitespace separated)</source>
             </trans-unit>
-
             <trans-unit id="flexform.content.concepts">
                 <source>Select content via concepts (whitespace separated)</source>
             </trans-unit>
-
             <trans-unit id="flexform.content.tags.unselect">
-                <source>Unselect content via tags (whitespace separated), excludes all publications which have at least one
-                    of these tags
+                <source>Unselect content via tags (whitespace separated), excludes all publications which have at least one of these tags
                 </source>
             </trans-unit>
-
             <trans-unit id="flexform.content.concepts.unselect">
-                 <source>Unselect content via concepts (whitespace separated), excludes all publications which have at least one
-                    of the subtags of a concept.
-                 </source>
+                <source>Unselect content via concepts (whitespace separated), excludes all publications which have at least one of the subtags of a concept.
+                </source>
             </trans-unit>
-
             <trans-unit id="flexform.content.search">
                 <source>Select content fulltext search</source>
             </trans-unit>
@@ -205,8 +195,7 @@
                 <source>Maximum number of publications</source>
             </trans-unit>
             <trans-unit id="flexform.content.custom.apiquery">
-                <source>Alternatively, define your own BibSonomy/PUMA API query to fetch a set of
-                    publications.\n(Ignores previous settings!)
+                <source>Alternatively, define your own BibSonomy/PUMA API query to fetch a set of publications.\n(Ignores previous settings!)
                 </source>
             </trans-unit>
             <!-- PLUGIN Publication List -->
@@ -260,34 +249,27 @@
                 <source>ascending</source>
             </trans-unit>
             <trans-unit id="flexform.ordering.type.order">
-                <source>Choose and order document types here if you have selected sorting by document type. Keep it
-                    empty to select all types and use the default order
+                <source>Choose and order document types here if you have selected sorting by document type. Keep it empty to select all types and use the default order
                 </source>
             </trans-unit>
             <trans-unit id="flexform.ordering.filter.year">
                 <source>Show only Publications of following year</source>
             </trans-unit>
-
             <trans-unit id="flexform.ordering.filter.numericyear">
-                 <source>Allow non-numeric year specifications</source>
+                <source>Allow non-numeric year specifications</source>
             </trans-unit>
-
             <trans-unit id="flexform.ordering.filter.duplicates">
-                 <source>Filter Duplicates (See http://www.bibsonomy.org/help_en/InterIntraHash for more information.)</source>
+                <source>Filter Duplicates (See http://www.bibsonomy.org/help_en/InterIntraHash for more information.)</source>
             </trans-unit>
-
             <trans-unit id="flexform.ordering.filter.duplicates.0">
-                 <source>Soft Filter (by intrahash)</source>
+                <source>Soft Filter (by intrahash)</source>
             </trans-unit>
-
             <trans-unit id="flexform.ordering.filter.duplicates.1">
-                 <source>Hard Filter (by interhash)</source>
+                <source>Hard Filter (by interhash)</source>
             </trans-unit>
-
             <trans-unit id="flexform.ordering.filter.duplicates.2">
-                 <source>No Filter</source>
+                <source>No Filter</source>
             </trans-unit>
-
             <!-- Layout Tab -->
             <trans-unit id="flexform.layout.tab">
                 <source>Layout</source>
@@ -320,18 +302,26 @@
                 <source>Check this to show a DOI link of the publication</source>
             </trans-unit>
             <trans-unit id="flexform.layout.link.personal">
-                <source>Define personal websites and e-mails of authors,
-                escaped e-mails can simply be entered in any chosen form \n
-                e.g. Lastname, Firstname; www.example.com; example(at)example.com
-                (separated by lines, use 'none' for not available)
+                <source>Define personal websites and e-mails of authors, escaped e-mails can simply be entered in any chosen form \n e.g. Lastname, Firstname; www.example.com; example(at)example.com (separated by lines, use 'none' for not available)
                 </source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.link.personal.mode">
+                <source>Mode for personal author website</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.link.personal.none">
+                <source>None</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.link.personal.modal">
+                <source>Modal</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.link.personal.publication">
+                <source>Publication</source>
             </trans-unit>
             <trans-unit id="flexform.layout.show.notes">
                 <source>Check this to show notes of the publication</source>
             </trans-unit>
             <trans-unit id="flexform.layout.link.misc">
-                <source>The following keys from misc fields contain URLs. These URLs should be rendered as links (insert
-                    a comma-separated list of keys)
+                <source>The following keys from misc fields contain URLs. These URLs should be rendered as links (insert a comma-separated list of keys)
                 </source>
             </trans-unit>
             <trans-unit id="flexform.layout.link.doc">
@@ -382,14 +372,12 @@
             <trans-unit id="flexform.layout.bibtex.escape.special">
                 <source>Escape special characters in the BibTeX code of the publications (e.g. %, &amp;, ~, #, _)</source>
             </trans-unit>
-
             <!-- Details Tab -->
             <trans-unit id="flexform.details.tab">
                 <source>Details</source>
             </trans-unit>
             <trans-unit id="flexform.details.tab.description">
-                <source>Here you can configure a link to a details page on which the publication details should be
-                    displayed. Don't forget to to insert the Details View Plugin on the selected target page.
+                <source>Here you can configure a link to a details page on which the publication details should be displayed. Don't forget to to insert the Details View Plugin on the selected target page.
                 </source>
             </trans-unit>
             <trans-unit id="flexform.details.enable">
@@ -398,15 +386,12 @@
             <trans-unit id="flexform.details.page.select">
                 <source>Choose a target page on which to display the details view</source>
             </trans-unit>
-
             <!-- PLUGINS ALL Login -->
             <trans-unit id="flexform.login.tab">
                 <source>Login</source>
             </trans-unit>
             <trans-unit id="flexform.login.tab.description">
-                <source>Setup the PUMA/BibSonomy API credentials for this Plugin. You can select your pre-configured
-                    settings from the PUMA/BibSonomy Backend Module. Alternatively configure a custom API access below
-                    (Choose Host System and insert user name and API key).
+                <source>Setup the PUMA/BibSonomy API credentials for this Plugin. You can select your pre-configured settings from the PUMA/BibSonomy Backend Module. Alternatively configure a custom API access below (Choose Host System and insert user name and API key).
                 </source>
             </trans-unit>
             <trans-unit id="flexform.login.enable.beauth.label">
@@ -442,7 +427,6 @@
             <trans-unit id="flexform.login.ssl.path">
                 <source>Custom path for SSL certificates</source>
             </trans-unit>
-
             <trans-unit id="flexform.tags.related">
                 <source>Show related tags of (separate more than one tag by a space character)</source>
             </trans-unit>
@@ -452,7 +436,6 @@
             <trans-unit id="flexform.tags.max">
                 <source>Maximum number of tags</source>
             </trans-unit>
-
             <trans-unit id="bibtex.edition">
                 <source>edition</source>
             </trans-unit>
@@ -468,8 +451,6 @@
             <trans-unit id="bibtex.pages">
                 <source>page</source>
             </trans-unit>
-
-
             <trans-unit id="be.menu.discard">
                 <source>Discard and return to list</source>
             </trans-unit>
@@ -507,24 +488,19 @@
                 <source>API access using OAuth</source>
             </trans-unit>
             <trans-unit id="be.menu.oauth.desc">
-                <source>If you use OAuth, the PUMA/BibSonomy CSL TYPO3 extension gains full access to your PUMA or
-                    BibSonomy identity and resources. Thus, the extension is able to send requests to the API without
-                    the requirement of any API key or user credentials. More Information about OAuth you will find at
-                    https://en.wikipedia.org/wiki/OAuth.
+                <source>If you use OAuth, the PUMA/BibSonomy CSL TYPO3 extension gains full access to your PUMA or BibSonomy identity and resources. Thus, the extension is able to send requests to the API without the requirement of any API key or user credentials. More Information about OAuth you will find at https://en.wikipedia.org/wiki/OAuth.
                 </source>
             </trans-unit>
             <trans-unit id="be.menu.oauth.add">
                 <source>Add new OAuth access</source>
             </trans-unit>
             <trans-unit id="be.authentication.overview.desc">
-                <source>Use this Backend Module to save your API Credentials and to manage your custom CSL
-                    Stylesheets.
+                <source>Use this Backend Module to save your API Credentials and to manage your custom CSL Stylesheets.
                 </source>
             </trans-unit>
             <trans-unit id="be.authentication.exist">
                 <source>API access for %0 for host %1 already exist.</source>
             </trans-unit>
-
             <trans-unit id="be.basic_auth.list">
                 <source>Your API Access (Basic Authentication)</source>
             </trans-unit>
@@ -534,7 +510,6 @@
             <trans-unit id="be.basic_auth.remove">
                 <source>Remove this API Key access</source>
             </trans-unit>
-
             <trans-unit id="be.oauth.list.consumers">
                 <source>Your OAuth Consumer</source>
             </trans-unit>
@@ -565,7 +540,6 @@
             <trans-unit id="be.menu.oauth_auth.refresh">
                 <source>Refresh this OAuth AccessToken</source>
             </trans-unit>
-
             <trans-unit id="be.style.list">
                 <source>Manage your Citation Styles (CSL stylesheets)</source>
             </trans-unit>
@@ -573,10 +547,7 @@
                 <source>Your CSL Styles</source>
             </trans-unit>
             <trans-unit id="be.style.list.desc">
-                <source>Citation Styles means in this context stylesheet files of the most popular open XML-based
-                    language CSL (Citation Style Language). This Styles describe the formatting of citations and
-                    bibliographies. There are hundreds of different stylesheets, which you can import here. This helps
-                    you to get an excellent presentation of your publication list on webpages. More information at:
+                <source>Citation Styles means in this context stylesheet files of the most popular open XML-based language CSL (Citation Style Language). This Styles describe the formatting of citations and bibliographies. There are hundreds of different stylesheets, which you can import here. This helps you to get an excellent presentation of your publication list on webpages. More information at:
                 </source>
             </trans-unit>
             <trans-unit id="be.style.list.table.title">
@@ -617,5 +588,4 @@
             </trans-unit>
         </body>
     </file>
-
 </xliff>

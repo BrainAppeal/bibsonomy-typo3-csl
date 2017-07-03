@@ -55,7 +55,9 @@ Otherwise your changes will be overwritten the next time you save the extension 
                     </f:if>
                 </f:if>
 
-                <bib:PrintAuthorLinks settings="{settings}"/>
+                <f:if condition="{authorLinks}">
+                    <bib:PrintAuthorLinks mode="{authorLinksMode}" settings="{settings}"/>
+                </f:if>
 
                 <f:for each="{posts}" as="groups" key="group">
                     <f:if condition="{grouping} != 'none'">
@@ -167,8 +169,8 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                     <f:if condition="{linkDoi}">
                                         <bib:PrintDoi post="{post}"/>
                                     </f:if>
-                                    <f:if condition="{linkPersonal}">
-                                        <bib:PrintPersonal post="{post}" settings="{settings}"/>
+                                    <f:if condition="{authorLinks}">
+                                        <bib:PrintPersonal post="{post}" mode="{authorLinksMode}" settings="{settings}"/>
                                     </f:if>
                                     <f:if condition="{linkMisc}">
                                         <bib:GenerateLinksFromMiscFields post="{post}" settings="{settings}"/>
@@ -187,7 +189,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                     </f:if>
                                     <f:if condition="{enableDetailsPage}">
                                         <f:alias map="{userName: post.user.name, intraHash: post.resource.IntraHash}">
-                                            <span class="tx-extbibsonomycsl-bib-link url">[<a target="_blank" 
+                                            <span class="tx-extbibsonomycsl-bib-link url">[<a target="_blank"
                                                     href="{f:uri.action(action:'details', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Publication')}">
                                                 <f:translate key="fe.list.link.details"/>
                                             </a>]</span>

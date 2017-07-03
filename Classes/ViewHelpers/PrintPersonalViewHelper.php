@@ -48,33 +48,36 @@ class PrintPersonalViewHelper extends AbstractViewHelper
 
     /**
      * @param Post $post
+     * @param string $mode
      * @param array $settings
      *
      * @return string
      * @throws \Exception
      */
-    public function render(Post $post, array $settings)
+    public function render(Post $post, $mode, array $settings)
     {
-        $array = explode("\n", $settings['bib_link_personal']);
-        $content = '';
-        $authors = explode(' and ', $post->getResource()->getAuthor());
-        foreach($authors as $author) {
-            foreach($array as $entry) {
-                $entry = explode('; ', $entry);
-                // Check, if the entry starts with the same lastname and first letter of the firstname as the author
-                if (count($entry) === 3 && strpos($entry[0], substr($author, 0, strpos($author, ', ') + 1)) === 0) {
-                    $url = (Helper::isUrl('https://' . $entry[1])) ? '<br/> Website: <a href="https://'
-                        . $entry[1] . '">' . $entry[1] . '</a>' : '';
-                    $email = (filter_var($entry[2], FILTER_VALIDATE_EMAIL)) ? '<br/> E-Mail: <a href="mailto:'
-                        . $entry[2] . '">' . $entry[2] . '</a>' : '<br/> E-Mail: ' . $entry[2];
-                    $content .= '<p><label>' . $entry[0] . '</label>' . $url . $email . '</p>';
-                    break;
+        if ($mode == 'modal') {
+            $array = explode("\n", $settings['bib_link_personal']);
+            $content = '';
+            $authors = explode(' and ', $post->getResource()->getAuthor());
+            foreach($authors as $author) {
+                foreach($array as $entry) {
+                    $entry = explode('; ', $entry);
+                    // Check, if the entry starts with the same lastname and first letter of the firstname as the author
+                    if (count($entry) === 3 && strpos($entry[0], substr($author, 0, strpos($author, ', ') + 1)) === 0) {
+                        $url = (Helper::isUrl('https://' . $entry[1])) ? '<br/> Website: <a href="https://'
+                            . $entry[1] . '">' . $entry[1] . '</a>' : '';
+                        $email = (filter_var($entry[2], FILTER_VALIDATE_EMAIL)) ? '<br/> E-Mail: <a href="mailto:'
+                            . $entry[2] . '">' . $entry[2] . '</a>' : '<br/> E-Mail: ' . $entry[2];
+                        $content .= '<p><label>' . $entry[0] . '</label>' . $url . $email . '</p>';
+                        break;
+                    }
                 }
             }
-        }
 
-        if (!empty($content)) {
-            return $this->createModal($authors, $content, $post->getResource()->getInterHash());
+            if (!empty($content)) {
+                return $this->createModal($authors, $content, $post->getResource()->getInterHash());
+            }
         }
 
         return '';

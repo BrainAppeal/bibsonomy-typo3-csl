@@ -47,15 +47,16 @@ class PrintAuthorLinksViewHelper extends AbstractViewHelper
 {
 
     /**
+     * @param string mode
      * @param array $settings
      *
      * @return string
      * @throws \Exception
      */
-    public function render(array $settings)
+    public function render($mode, array $settings)
     {
 
-        if (!ctype_space($settings['bib_link_personal'])) {
+        if ($mode == 'publication') {
             $listOfAuthorLinks = explode("\n", $settings['bib_link_personal']);
             $content = '';
             foreach($listOfAuthorLinks as $entry) {
