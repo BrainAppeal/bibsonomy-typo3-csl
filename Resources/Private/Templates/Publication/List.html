@@ -187,7 +187,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                     </f:if>
                                     <f:if condition="{enableDetailsPage}">
                                         <f:alias map="{userName: post.user.name, intraHash: post.resource.IntraHash}">
-                                            <span class="tx-extbibsonomycsl-bib-link url">[<a
+                                            <span class="tx-extbibsonomycsl-bib-link url">[<a target="_blank" 
                                                     href="{f:uri.action(action:'details', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Publication')}">
                                                 <f:translate key="fe.list.link.details"/>
                                             </a>]</span>
