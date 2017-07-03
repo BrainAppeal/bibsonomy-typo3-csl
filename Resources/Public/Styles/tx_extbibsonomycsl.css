@@ -23,6 +23,10 @@
     margin-bottom: 1.5em;
 }
 
+.tx-extbibsonomy-csl-author-links {
+    display: none;
+}
+
 .tx-extbibsonomycsl-bib-notes {
     overflow: hidden;
     padding-right: 1px;

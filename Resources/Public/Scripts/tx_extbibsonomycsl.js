@@ -36,6 +36,44 @@ function triggered(objnev) {
     }
 }
 
+function generatePersonalAuthorLinks() {
+    var personalLinks = document.getElementById('tx-extbibsonomy-csl-author-links').textContent.split('#');
+    var lastNames = new Array();
+    var links = new Array();
+    // Creating map with last name and their link
+    for (var i = 0; i < personalLinks.length - 1; i++) {
+        lastNames.push(personalLinks[i].substring(0, personalLinks[i].indexOf(',')).trim());
+        var linkStart = personalLinks[i].indexOf(';') + 1;
+        links.push(personalLinks[i].substring(linkStart, personalLinks[i].indexOf(';', linkStart + 1)).trim());
+    }
+    console.log(lastNames[0]);
+
+    var publications = document.getElementsByClassName('csl-entry');
+    for (var i = 0; i < publications.length; i++) {
+        var authorsWithLinks = '';
+        var authors = '';
+        authors += publications[i].getElementsByClassName('citeproc-author')[0].innerHTML;
+        // Check, if CSL used a author span
+        if (authors != '') {
+            authors = authors.split(';');
+            for (var j = 0; j < authors.length; j++) {
+                var lastName = authors[j].substring(0, authors[j].indexOf(',')).trim();
+                if (lastNames.indexOf(lastName) > -1) {
+                    authorsWithLinks += '<a target="_blank" href="https://' + links[lastNames.indexOf(lastName)] +
+                        '">' + authors[j] + '</a>';
+                } else {
+                    authorsWithLinks += authors[j];
+                }
+                authorsWithLinks += '; ';
+            }
+            publications[i].getElementsByClassName('citeproc-author')[0].innerHTML =
+                authorsWithLinks.substring(0, authorsWithLinks.length - 2);
+        } else {
+            // No author span
+        }
+    }
+}
+
 function escapeBibtex() {
     var items = document.getElementsByClassName('tx-extbibsonomycsl-pub-bibtex-content');
     for (var i = 0; i < items.length; i++) {
@@ -126,6 +164,7 @@ function linkDisplay() {
 
 window.addEventListener("load", function () {
 
+    generatePersonalAuthorLinks();
     linkDisplay();
     escapeBibtex();
 });
