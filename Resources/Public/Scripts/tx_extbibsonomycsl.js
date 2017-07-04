@@ -51,11 +51,9 @@ function generatePersonalAuthorLinks() {
         var publications = document.getElementsByClassName('csl-entry');
         for (var i = 0; i < publications.length; i++) {
             var authorsWithLinks = '';
-            var authors = '';
-            authors += publications[i].getElementsByClassName('citeproc-author')[0].innerHTML;
             // Check, if CSL used a author span
-            if (authors != '') {
-                authors = authors.split(';');
+            if (publications[i].getElementsByClassName('citeproc-author').length > 0) {
+                var authors = publications[i].getElementsByClassName('citeproc-author')[0].innerHTML.split(';');
                 for (var j = 0; j < authors.length; j++) {
                     var lastName = authors[j].substring(0, authors[j].indexOf(',')).trim();
                     if (lastNames.indexOf(lastName) > -1) {
