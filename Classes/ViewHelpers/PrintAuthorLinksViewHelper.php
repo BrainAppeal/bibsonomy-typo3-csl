@@ -41,7 +41,7 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
  *
  * @package ext_bibsonomy_csl
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
- * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
+ * @author Kevin Choong <kevin.choong@ymail.com>
  */
 class PrintAuthorLinksViewHelper extends AbstractViewHelper
 {
