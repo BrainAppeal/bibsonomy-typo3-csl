@@ -58,7 +58,7 @@ class PrintDoiViewHelper extends AbstractViewHelper
         if ($post->getResource()->hasMiscField('doi')) {
             $doi = $post->getResource()->getMiscField('doi');
 
-            return '<span class="tx-extbibsonomycsl-bib-link doi">[<a href="http://dx.doi.org/' . $doi . '">DOI</a>]</span>';
+            return '<span class="tx-extbibsonomycsl-bib-link doi">[ <a target="_blank" href="http://dx.doi.org/' . $doi . '">DOI</a> ]</span>';
         }
 
         return '';

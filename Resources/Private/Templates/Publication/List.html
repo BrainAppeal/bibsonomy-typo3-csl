@@ -160,8 +160,8 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                     </f:if>
                                     <f:if condition="{linkUrl}">
                                         <f:if condition="{post.resource.URL}">
-                                            <span class="tx-extbibsonomycsl-bib-link url">[<a href="{post.resource.URL}"
-                                                                                              target="_blank">
+                                            <span class="tx-extbibsonomycsl-bib-link url">
+                                                [<a target="_blank" href="{post.resource.URL}">
                                                 <f:translate key="fe.list.link.url"/>
                                             </a>]</span>
                                         </f:if>
@@ -179,9 +179,9 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                     	<f:if condition="{post.documents}">
                                     		<f:alias
                                                 map="{userName: post.user.name, intraHash: post.resource.IntraHash, fileName: post.documents.0.fileName}">
-                                            <span class="tx-extbibsonomycsl-bib-link url">[<a
-                                                    href="{f:uri.action(action:'download', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Document')}"
-                                                    target="_blank">
+                                            <span class="tx-extbibsonomycsl-bib-link url">
+                                                [<a target="_blank"
+                                                    href="{f:uri.action(action:'download', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Document')}">
                                                 <f:translate key="fe.list.link.download"/>
                                             </a>]</span>
                                         </f:alias>
