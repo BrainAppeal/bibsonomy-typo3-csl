@@ -111,6 +111,12 @@
                 documents«.
             </label>
 
+            <label index="settings.bib_link_personal_mode.description">
+                Having personal author links appear directly in the publication is currently experimental.
+                CSL must be processed by the CSL-Processor with a specific author HTML span-class and use
+                semi-colons to seperate each author.
+            </label>
+
 
         </languageKey>
     </data>

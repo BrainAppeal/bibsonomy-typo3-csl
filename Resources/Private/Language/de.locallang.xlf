@@ -306,7 +306,7 @@
                 </target>
             </trans-unit>
             <trans-unit id="flexform.layout.link.personal.mode">
-                <target>Modus für persönliche Webseiten der Autoren</target>
+                <target>Modus für persönliche Webseiten der Autoren (Hinweis: Experimentell für Publikation)</target>
             </trans-unit>
             <trans-unit id="flexform.layout.link.personal.none">
                 <target>None</target>

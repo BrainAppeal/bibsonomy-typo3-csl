@@ -306,7 +306,7 @@
                 </source>
             </trans-unit>
             <trans-unit id="flexform.layout.link.personal.mode">
-                <source>Mode for personal author website</source>
+                <source>Mode for personal author website (Warning: Experimental for publication)</source>
             </trans-unit>
             <trans-unit id="flexform.layout.link.personal.none">
                 <source>None</source>
