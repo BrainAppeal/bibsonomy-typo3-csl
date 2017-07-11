@@ -23,6 +23,10 @@
     margin-bottom: 1.5em;
 }
 
+.tx-extbibsonomy-csl-author-links {
+    display: none;
+}
+
 .tx-extbibsonomycsl-bib-notes {
     overflow: hidden;
     padding-right: 1px;
@@ -39,6 +43,13 @@
     line-height: 2em;
     margin-left: 1.5em;
     text-transform: lowercase;
+}
+
+.tx-extbibsonomycsl-jump-item {
+    display: inline-block;
+    font-size: 1.1em;
+    line-height: 2em;
+    margin-right: 1em;
 }
 
 .tx-extbibsonomycsl-pub-abstract,

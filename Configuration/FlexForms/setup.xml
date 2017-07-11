@@ -432,6 +432,28 @@
                         </TCEforms>
                     </settings.bib_link_doi>
 
+                    <settings.bib_link_personal_mode>
+                        <TCEforms>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.personal.mode</label>
+                            <config>
+                                <type>select</type>
+                                <items>
+                                    <numIndex index="0" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.personal.none</numIndex>
+                                        <numIndex index="1">none</numIndex>
+                                    </numIndex>
+                                    <numIndex index="1" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.personal.modal</numIndex>
+                                        <numIndex index="1">modal</numIndex>
+                                    </numIndex>
+                                    <numIndex index="2" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.personal.publication</numIndex>
+                                        <numIndex index="1">publication</numIndex>
+                                    </numIndex>
+                                </items>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_link_personal_mode>
                     <settings.bib_link_personal>
                         <TCEforms>
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.personal</label>

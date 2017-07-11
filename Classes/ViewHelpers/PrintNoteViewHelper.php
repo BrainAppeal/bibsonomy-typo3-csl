@@ -57,8 +57,12 @@ class PrintNoteViewHelper extends AbstractViewHelper
 
         if (!empty($post->getResource()->getNote())) {
             $note = $post->getResource()->getNote();
-
-            return $note ;
+            if (ctype_space($note)) {
+                // Note is empty or whitespace, not generating note field
+                return '';
+            } else {
+                return '<div class="tx-extbibsonomycsl-notes">' . $note . '</div>';
+            }
         }
 
         return '';

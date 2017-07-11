@@ -68,7 +68,7 @@ class GenerateLinksFromMiscFieldsViewHelper extends AbstractViewHelper
 
             if (!empty($miscValue)) {
                 if (Helper::isUrl($miscValue)) {
-                    $resultArray[] = '<span class="' . self::CSS_CLASS . '">[<a href="' . $miscValue . '" title="' . $miscKey . '">' . $miscKey . '</a>]</span>';
+                    $resultArray[] = '<span class="' . self::CSS_CLASS . '">[<a target="_blank" href="' . $miscValue . '" title="' . $miscKey . '">' . $miscKey . '</a>]</span>';
                 }
             }
         }

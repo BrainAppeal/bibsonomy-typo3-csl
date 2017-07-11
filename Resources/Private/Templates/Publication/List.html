@@ -34,25 +34,30 @@ Otherwise your changes will be overwritten the next time you save the extension 
                 <f:if condition="{grouping} != 'none'">
                     <f:if condition="{displayJumpLabels}">
                         <f:then>
-                            <div id="tx-extbibsonomycsl-list-{listHash}">
+                            <div class="tx-extbibsonomycsl-jump-list" id="tx-extbibsonomycsl-list-{listHash}">
                                 <f:for each="{posts}" as="groups" key="group">
-                                    <f:if condition="{grouping} == 'type'">
-                                        <f:then>
-                                            [<a href="{url}#jmp_{group}">
-                                            <f:translate
-                                                    key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.{group}.short"/>
-                                        </a>]
-                                        </f:then>
-                                        <f:else>
-                                            [<a href="{url}#jmp_{group}">{group}</a>]
-                                        </f:else>
-                                    </f:if>
+                                    <span class="tx-extbibsonomycsl-jump-item">
+                                        <f:if condition="{grouping} == 'type'">
+                                            <f:then>
+                                                [ <a href="{url}#jmp_{group}">
+                                                <f:translate
+                                                        key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.{group}.short"/>
+                                                </a> ]
+                                            </f:then>
+                                            <f:else>
+                                                [ <a href="{url}#jmp_{group}">{group}</a> ]
+                                            </f:else>
+                                        </f:if>
+                                    </span>
                                 </f:for>
                             </div>
                         </f:then>
                     </f:if>
                 </f:if>
 
+                <f:if condition="{authorLinks}">
+                    <bib:PrintAuthorLinks mode="{authorLinksMode}" settings="{settings}"/>
+                </f:if>
 
                 <f:for each="{posts}" as="groups" key="group">
                     <f:if condition="{grouping} != 'none'">
@@ -113,11 +118,9 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                                     xmlSource="{citationStylesheet.xmlSource}"
                                                     lang="{renderLanguage}"
                                                     />
-                                            <div class="tx-extbibsonomycsl-notes">
-                                                <f:if condition="{showNotes}">
-                                                    <bib:PrintNote post="{post}"/>
-                                                </f:if>
-                                            </div>
+                                            <f:if condition="{showNotes}">
+                                                <bib:PrintNote post="{post}"/>
+                                            </f:if>
                                         </div>
                                     </f:then>
                                     <f:else>
@@ -127,11 +130,9 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                                     xmlSource="{citationStylesheet.xmlSource}"
                                                     lang="{renderLanguage}"
                                                     />
-                                            <div class="tx-extbibsonomycsl-notes">
-                                                <f:if condition="{showNotes}">
-                                                    <bib:PrintNote post="{post}"/>
-                                                </f:if>
-                                            </div>
+                                            <f:if condition="{showNotes}">
+                                                <bib:PrintNote post="{post}"/>
+                                            </f:if>
                                         </div>
                                     </f:else>
                                 </f:if>
@@ -159,8 +160,8 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                     </f:if>
                                     <f:if condition="{linkUrl}">
                                         <f:if condition="{post.resource.URL}">
-                                            <span class="tx-extbibsonomycsl-bib-link url">[<a href="{post.resource.URL}"
-                                                                                              target="_blank">
+                                            <span class="tx-extbibsonomycsl-bib-link url">
+                                                [<a target="_blank" href="{post.resource.URL}">
                                                 <f:translate key="fe.list.link.url"/>
                                             </a>]</span>
                                         </f:if>
@@ -168,8 +169,8 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                     <f:if condition="{linkDoi}">
                                         <bib:PrintDoi post="{post}"/>
                                     </f:if>
-                                    <f:if condition="{linkPersonal}">
-                                        <bib:PrintPersonal post="{post}" settings="{settings}"/>
+                                    <f:if condition="{authorLinks}">
+                                        <bib:PrintPersonal post="{post}" mode="{authorLinksMode}" settings="{settings}"/>
                                     </f:if>
                                     <f:if condition="{linkMisc}">
                                         <bib:GenerateLinksFromMiscFields post="{post}" settings="{settings}"/>
@@ -178,9 +179,9 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                     	<f:if condition="{post.documents}">
                                     		<f:alias
                                                 map="{userName: post.user.name, intraHash: post.resource.IntraHash, fileName: post.documents.0.fileName}">
-                                            <span class="tx-extbibsonomycsl-bib-link url">[<a
-                                                    href="{f:uri.action(action:'download', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Document')}"
-                                                    target="_blank">
+                                            <span class="tx-extbibsonomycsl-bib-link url">
+                                                [<a target="_blank"
+                                                    href="{f:uri.action(action:'download', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Document')}">
                                                 <f:translate key="fe.list.link.download"/>
                                             </a>]</span>
                                         </f:alias>
@@ -188,7 +189,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                     </f:if>
                                     <f:if condition="{enableDetailsPage}">
                                         <f:alias map="{userName: post.user.name, intraHash: post.resource.IntraHash}">
-                                            <span class="tx-extbibsonomycsl-bib-link url">[<a
+                                            <span class="tx-extbibsonomycsl-bib-link url">[<a target="_blank"
                                                     href="{f:uri.action(action:'details', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Publication')}">
                                                 <f:translate key="fe.list.link.details"/>
                                             </a>]</span>
