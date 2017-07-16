@@ -145,7 +145,7 @@ class PublicationController extends DefaultActionController
      *
      * @internal param array $publications
      */
-    private function viewAssignments(Posts $posts, CitationStylesheet $citationStylesheet, $listHash)
+    private function viewAssignments(Posts $posts, Posts $rawPosts, CitationStylesheet $citationStylesheet, $listHash)
     {
         $this->view->assign('settings', $this->settings);
 
@@ -184,6 +184,7 @@ class PublicationController extends DefaultActionController
             ($this->settings['bib_display_anchors'] && $this->settings['bib_grouping']));
 
         $this->view->assign('posts', $posts);
+        $this->view->assign('rawPosts', $rawPosts);
         $this->view->assign('listHash', $listHash);
         $this->view->assign('citationStylesheet', $citationStylesheet);
         $this->view->assign('host', $this->settings['bib_server']);
@@ -220,6 +221,11 @@ class PublicationController extends DefaultActionController
 
         /** @var Posts $posts */
         $posts = $this->publicationRepository->fetchPosts($this->settings, $accessor);
+        /*
+         * Raw posts don't need to be sorted, after they are fetched.
+         * Since they will only be used for the raw BibTeX in the publication.
+         */
+        $rawPosts = $this->publicationRepository->fetchRawPosts($this->settings, $accessor);
 
         $listHash = $this->publicationRepository->getListHash();
 
@@ -272,7 +278,7 @@ class PublicationController extends DefaultActionController
 
         $citationStylesheet = $this->getCitationStylesheet();
 
-        $this->viewAssignments($posts, $citationStylesheet, $listHash);
+        $this->viewAssignments($posts, $rawPosts, $citationStylesheet, $listHash);
 
         $this->addAdditionalHeaderData();
     }

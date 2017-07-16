@@ -30,6 +30,7 @@
 namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 use AcademicPuma\RestClient\Model\Post;
+use AcademicPuma\RestClient\Model\Posts;
 use AcademicPuma\RestClient\Renderer\BibtexModelRenderer;
 use AcademicPuma\RestClient\Renderer\CSLModelRenderer;
 use AcademicPuma\RestClient\Renderer\EndnoteModelRenderer;
@@ -50,13 +51,13 @@ class RendererViewHelper extends AbstractViewHelper
     /**
      *
      * @param Post $post
+     * @param Posts $rawPosts
      * @param string $type
      *
      * @return string
      */
-    public function render(Post $post, $type)
+    public function render(Post $post, Posts $rawPosts, $type)
     {
-
         switch ($type) {
             case 'csl':
                 $renderer = new CSLModelRenderer();
@@ -65,11 +66,20 @@ class RendererViewHelper extends AbstractViewHelper
                 $renderer = new EndnoteModelRenderer();
                 break;
             case 'bibtex':
+                $renderer = new BibtexModelRenderer();
+                $intraHash = $post->getResource()->getIntraHash();
+                foreach ($rawPosts as $raw) {
+                    if ($intraHash == $raw->getResource()->getIntraHash()) {
+                        return $renderer->render($raw);
+                    }
+                }
+                break;
             default:
                 $renderer = new BibtexModelRenderer();
+                break;
         }
-
         return $renderer->render($post);
+
 
     }
 }

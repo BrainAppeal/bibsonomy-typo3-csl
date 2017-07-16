@@ -36,6 +36,7 @@ use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use AcademicPuma\ExtBibsonomyCsl\Log\Logger;
 use AcademicPuma\RestClient\Accessor\Accessor;
 use AcademicPuma\RestClient\Config\Resourcetype;
+use AcademicPuma\RestClient\Config\RESTConfig;
 use AcademicPuma\RestClient\Model\Posts;
 use TYPO3\CMS\Extbase\Persistence\Repository;
 use AcademicPuma\RestClient\RESTClient;
@@ -114,6 +115,74 @@ class PublicationRepository extends Repository
                 $this->restClient->getPosts(Resourcetype::BIBTEX, $grouping, $groupingName, $tags, "", $search, "xml", 0,
                     $limit);
                 $resArr = $this->restClient->model($settings['curly_braces'], $settings['treat_backslashes'], $bibtexCleaning)->toArray();
+            }
+
+            $this->DebugLog($settings, $accessor);
+
+            return new Posts($resArr);
+
+        } catch (\GuzzleHttp\Exception\BadResponseException $e) {
+            $this->handleBadResponse($e);
+        } catch (\Exception $e) {
+            $this->handleException($e);
+        }
+    }
+
+    /**
+     * Fetches publications from Bibsonomy API, depending on the settings of the
+     * front-end plugin.
+     *
+     * @param array    $settings an object containing all information from Configuration/FlexForms/setup.xml
+     * @param Accessor $accessor an object holding authentication information, e.g. basic auth credentials
+     *
+     * @return Posts
+     * @throws BadResponseException
+     * @throws \Exception
+     */
+    public function fetchRawPosts($settings, $accessor)
+    {
+        /*
+         * Only used after the first posts are fetched,
+         * where the RestClient is already created.
+         */
+        //$this->restClient = $this->createRESTClient($settings, $accessor);
+
+        $tags = $this->getFilterTags($settings);
+        $limit = $this->getLimit($settings);
+
+        $grouping = $groupingName = $search = "";
+        if (!empty($settings["bib_content_value"])) {
+            $grouping = $settings["bib_content_key"];
+            $groupingName = $settings["bib_content_value"];
+        }
+
+        if (!empty($settings["bib_search"])) {
+            $search = $settings["bib_search"];
+        }
+
+        try {
+            $resArr = [];
+
+            // Convert string to bool.
+            $bibtexCleaning = ($settings['bibtex_cleaning'] === 'true');
+
+            if ($limit > self::POST_COUNT_LIMIT) {
+                for ($i = 1; ($i * self::POST_COUNT_LIMIT) <= $limit + self::POST_COUNT_LIMIT; ++$i) {
+
+                    $start = ($i - 1) * self::POST_COUNT_LIMIT;
+                    $end = $start + self::POST_COUNT_LIMIT;
+                    if ($end > $limit) {
+                        $end = $limit;
+                    }
+
+                    $this->restClient->getPosts(Resourcetype::BIBTEX, $grouping, $groupingName, $tags, "", $search, "xml",
+                        $start, $end);
+                    $resArr = array_merge($resArr, $this->restClient->model(RESTConfig::CB_KEEP, RESTConfig::BS_KEEP, $bibtexCleaning)->toArray());
+                }
+            } else {
+                $this->restClient->getPosts(Resourcetype::BIBTEX, $grouping, $groupingName, $tags, "", $search, "xml", 0,
+                    $limit);
+                $resArr = $this->restClient->model(RESTConfig::CB_KEEP, RESTConfig::BS_KEEP, $bibtexCleaning)->toArray();
             }
 
             $this->DebugLog($settings, $accessor);
