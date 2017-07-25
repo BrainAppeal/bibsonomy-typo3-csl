@@ -45,6 +45,10 @@
     text-transform: lowercase;
 }
 
+.bib-link-no-lowercase {
+    text-transform: none;
+}
+
 .tx-extbibsonomycsl-jump-item {
     display: inline-block;
     font-size: 1.1em;
