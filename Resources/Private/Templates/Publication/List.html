@@ -211,14 +211,12 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                          style="display:none;" id="bib-{post.resource.intraHash}">
                                         <f:if condition="{escapeBibtex}">
                                             <f:then>
-                                                <textarea class="tx-extbibsonomycsl-pub-bibtex-content" style="width: 100%" cols="40" rows="6">
-                                                    <bib:renderer post="{post}" rawPosts="{rawPosts}" type="bibtex"/>
-                                                </textarea>
+                                                <textarea class="tx-extbibsonomycsl-pub-bibtex-content" style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}" rawPosts="{rawPosts}"
+                                                                                                               type="bibtex"/></textarea>
                                             </f:then>
                                             <f:else>
-                                                <textarea style="width: 100%" cols="40" rows="6">
-                                                   <bib:renderer post="{post}" rawPosts="{rawPosts}" type="bibtex"/>
-                                                </textarea>
+                                                <textarea style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}" rawPosts="{rawPosts}"
+                                                                                                               type="bibtex"/></textarea>
                                             </f:else>
                                         </f:if>
                                     </div>
@@ -226,8 +224,8 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                 <f:if condition="{linkEndnote}">
                                     <div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-endnote"
                                          style="display:none;" id="end-{post.resource.intraHash}">
-                                        <textarea style="width: 100%" cols="40" rows="6">
-                                            <bib:renderer post="{post}" rawPosts="{rawPosts}" type="endnote"/></textarea>
+                                        <textarea style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}" rawPosts="{rawPosts}"
+                                                                                                       type="endnote"/></textarea>
                                     </div>
                                 </f:if>
 
