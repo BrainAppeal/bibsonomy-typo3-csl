@@ -51,12 +51,12 @@ class RendererViewHelper extends AbstractViewHelper
     /**
      *
      * @param Post $post
-     * @param Posts $rawPosts
+     * @param array $rawPostsMap
      * @param string $type
      *
      * @return string
      */
-    public function render(Post $post, Posts $rawPosts, $type)
+    public function render(Post $post, array $rawPostsMap, $type)
     {
         switch ($type) {
             case 'csl':
@@ -68,18 +68,13 @@ class RendererViewHelper extends AbstractViewHelper
             case 'bibtex':
                 $renderer = new BibtexModelRenderer();
                 $intraHash = $post->getResource()->getIntraHash();
-                foreach ($rawPosts as $raw) {
-                    if ($intraHash == $raw->getResource()->getIntraHash()) {
-                        return $renderer->render($raw);
-                    }
-                }
+                return $renderer->render($rawPostsMap[$intraHash]);
                 break;
             default:
                 $renderer = new BibtexModelRenderer();
                 break;
         }
         return $renderer->render($post);
-
 
     }
 }

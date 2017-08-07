@@ -142,10 +142,11 @@ class PublicationController extends DefaultActionController
      * @param \AcademicPuma\RestClient\Model\Posts $posts
      * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet|CitationStylesheet $citationStylesheet
      * @param string $listHash
+     * @param array $rawPostsMap
      *
      * @internal param array $publications
      */
-    private function viewAssignments(Posts $posts, Posts $rawPosts, CitationStylesheet $citationStylesheet, $listHash)
+    private function viewAssignments(Posts $posts, array $rawPostsMap, CitationStylesheet $citationStylesheet, $listHash)
     {
         $this->view->assign('settings', $this->settings);
 
@@ -184,7 +185,7 @@ class PublicationController extends DefaultActionController
             ($this->settings['bib_display_anchors'] && $this->settings['bib_grouping']));
 
         $this->view->assign('posts', $posts);
-        $this->view->assign('rawPosts', $rawPosts);
+        $this->view->assign('rawPostsMap', $rawPostsMap);
         $this->view->assign('listHash', $listHash);
         $this->view->assign('citationStylesheet', $citationStylesheet);
         $this->view->assign('host', $this->settings['bib_server']);
@@ -226,6 +227,12 @@ class PublicationController extends DefaultActionController
          * Since they will only be used for the raw BibTeX in the publication.
          */
         $rawPosts = $this->publicationRepository->fetchRawPosts($this->settings, $accessor);
+        // creating a map for better performance, when looking up the raw posts with the intrahash as key
+        $rawPostsMap = [];
+        foreach ($rawPosts as $raw) {
+            $intraHash = $raw->getResource()->getIntraHash();
+            $rawPostsMap[$intraHash] = $raw;
+        }
 
         $listHash = $this->publicationRepository->getListHash();
 
@@ -278,7 +285,7 @@ class PublicationController extends DefaultActionController
 
         $citationStylesheet = $this->getCitationStylesheet();
 
-        $this->viewAssignments($posts, $rawPosts, $citationStylesheet, $listHash);
+        $this->viewAssignments($posts, $rawPostsMap, $citationStylesheet, $listHash);
 
         $this->addAdditionalHeaderData();
     }
