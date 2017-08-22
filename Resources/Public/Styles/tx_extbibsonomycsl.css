@@ -32,6 +32,12 @@
     padding-right: 1px;
 }
 
+.tx-extbibsonomycsl-host {
+    text-align: right;
+    border-top: 1px solid #ccc;
+    padding-top: 10px;
+}
+
 .tx-extbibsonomycsl-bib-links {
     float: right;
     clear: right;
