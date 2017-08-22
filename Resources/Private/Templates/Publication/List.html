@@ -235,8 +235,9 @@ Otherwise your changes will be overwritten the next time you save the extension 
                 </f:for>
                 </ul>
 
-                <bib:PrintHost host="{host}"/>
-
+                <f:if condition="{linkHost}">
+                    <bib:PrintHost host="{host}"/>
+                </f:if>
             </div>
         </div>
     </f:section>

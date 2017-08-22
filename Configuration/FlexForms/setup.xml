@@ -432,6 +432,16 @@
                         </TCEforms>
                     </settings.bib_link_doi>
 
+                    <settings.bib_link_host>
+                        <TCEforms>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.host</label>
+                            <!-- Show link to publication host -->
+                            <config>
+                                <type>check</type>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_link_host>
+
                     <settings.bib_link_personal_mode>
                         <TCEforms>
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.personal.mode</label>

@@ -301,6 +301,9 @@
             <trans-unit id="flexform.layout.link.doi">
                 <target>DOI-Link anzeigen</target>
             </trans-unit>
+            <trans-unit id="flexform.layout.link.doi">
+                <target>Link zu Publikation-Host anzeigen</target>
+            </trans-unit>
             <trans-unit id="flexform.layout.link.personal">
                 <target>Definieren Sie persönliche Webseiten and E-Mail-Adressen von Autoren, maskierte E-Mails werden einfach, wie eingetragen, übernommen \n e.g. Nachname, Vorname; www.example.com; example(at)example.com (separiert über Zeilen, 'none' für nicht vorhanden)
                 </target>
