@@ -29,7 +29,6 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
-
 use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/autoload.php';
@@ -50,6 +49,12 @@ class PrintHostViewHelper extends AbstractViewHelper
      */
     public function render($host)
     {
-        return '<div class="tx-extbibsonomycsl-host">' . '[ <a href="' . $host . '" target="_blank">BibSonomy</a> ]</div>';
+        // Parse host link and get the name, e.g www.host.com => host
+        $parse = parse_url($host);
+        $arr = explode('.', $parse['host']);
+        if (count($arr) == 3) {
+            return '<div class="tx-extbibsonomycsl-host">' . '[ <a href="' . $host . '" target="_blank">' . $arr[1] . '</a> ]</div>';
+        }
+        return '<div class="tx-extbibsonomycsl-host">' . '[ <a href="' . $host . '" target="_blank">' . $host . '</a> ]</div>';
     }
 }
