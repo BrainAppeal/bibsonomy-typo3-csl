@@ -29,7 +29,7 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
-use Seboettg\CiteProc\CiteProc;
+use AcademicPuma\CiteProc\CiteProc;
 use AcademicPuma\RestClient\Model\Post;
 use AcademicPuma\RestClient\Renderer\CSLModelRenderer;
 use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
@@ -59,9 +59,10 @@ class CslPublicationRendererViewHelper extends AbstractViewHelper
 
         $renderer   = new CSLModelRenderer();
         $csl        = $renderer->render($post->getResource());
-        $citeproc   = new CiteProc($xmlSource, $lang);
+        $lang_short = substr($lang, 0, 2);
+        $citeproc   = new CiteProc($xmlSource, $lang_short);
 
-        $out = $citeproc->render($csl, 'bibliography');
+        $out = $citeproc->render($csl);
         
         return $out;
 

@@ -10,6 +10,6 @@
   ],
   "require": {
     "php": ">=5.4",
-    "academicpuma/restclient-php": "^1.0.26"
+    "academicpuma/restclient-php": "^1.0.25"
   }
 }

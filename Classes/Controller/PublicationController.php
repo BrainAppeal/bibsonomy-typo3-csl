@@ -191,7 +191,7 @@ class PublicationController extends DefaultActionController
         $this->view->assign('host', $this->settings['bib_server']);
         $this->view->assign('extpath',
             ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()));
-        $this->view->assign('renderLanguage', $this->settings['bib_language'] ? $this->settings['bib_language'] : 'en-US');
+        $this->view->assign('renderLanguage', $this->settings['bib_language'] ? $this->settings['bib_language'] : 'en');
         $this->view->assign('url', $this->uriBuilder->getRequest()->getRequestUri());
     }
 
