@@ -29,6 +29,7 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
+use AcademicPuma\RestClient\Model\Post;
 use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/autoload.php';
@@ -44,17 +45,30 @@ class PrintHostViewHelper extends AbstractViewHelper
 {
 
     /**
+     * @param Post $post
      * @param string $host
      * @return string
      */
-    public function render($host)
+    public function render(Post $post, $host)
     {
-        // Parse host link and get the name, e.g www.host.com => host
-        $parse = parse_url($host);
-        $arr = explode('.', $parse['host']);
-        if (count($arr) == 3) {
-            return '<div class="tx-extbibsonomycsl-host">' . '[ <a href="' . $host . '" target="_blank">' . $arr[1] . '</a> ]</div>';
+
+        $href = $post->getResource()->getHref();
+        if (strpos($href, 'bibsonomy.org') >= 0) {
+            /*
+             * If clause for BibSonomy, because of API-links in each individual link for posts
+             * and a seperate label for the post link
+             */
+            if (strpos($href, 'bibsonomy.org/api/') >= 0 ) {
+                // API-Link, example: https://www.bibsonomy.org/api/users/username/posts/intrahash
+                $hrefArr = explode('/', $href);
+                $bibHref = 'https://www.bibsonomy.org/bibtex/' . $hrefArr[7] . '/' . $hrefArr[5];
+            } else {
+                $bibHref = $href;
+            }
+            return '<span class="tx-extbibsonomycsl-bib-link host">' . '[ <a href="' . $bibHref . '" target="_blank">BibSonomy-Post</a> ]</span>';
+        } else {
+            return '<span class="tx-extbibsonomycsl-bib-link host">' . '[ <a href="' . $href . '" target="_blank">PUMA-Post</a> ]</span>';
         }
-        return '<div class="tx-extbibsonomycsl-host">' . '[ <a href="' . $host . '" target="_blank">' . $host . '</a> ]</div>';
+
     }
 }
