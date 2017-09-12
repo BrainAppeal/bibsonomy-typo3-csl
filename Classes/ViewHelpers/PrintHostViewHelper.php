@@ -46,10 +46,9 @@ class PrintHostViewHelper extends AbstractViewHelper
 
     /**
      * @param Post $post
-     * @param string $host
      * @return string
      */
-    public function render(Post $post, $host)
+    public function render(Post $post)
     {
 
         $href = $post->getResource()->getHref();
