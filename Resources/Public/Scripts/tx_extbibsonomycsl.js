@@ -56,8 +56,8 @@ function generatePersonalAuthorLinks() {
                 var authors = publications[i].getElementsByClassName('citeproc-author')[0].innerHTML.split(';');
                 for (var j = 0; j < authors.length; j++) {
                     var lastName = authors[j].substring(0, authors[j].indexOf(',')).trim();
-                    if (lastNames.indexOf(lastName) > -1) {
-                        authorsWithLinks += '<a target="_blank" href="https://' + links[lastNames.indexOf(lastName)] +
+                    if (lastNames.indexOf(lastName) > -1 && links[lastNames.indexOf(lastName)] != 'none') {
+                        authorsWithLinks += '<a target="_blank" href="' + links[lastNames.indexOf(lastName)] +
                             '">' + authors[j] + '</a>';
                     } else {
                         authorsWithLinks += authors[j];

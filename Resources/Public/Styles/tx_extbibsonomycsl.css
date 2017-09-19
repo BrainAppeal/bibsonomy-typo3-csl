@@ -24,7 +24,7 @@
 }
 
 .tx-extbibsonomy-csl-author-links {
-    display: none;
+    display: none !important;
 }
 
 .tx-extbibsonomycsl-bib-notes {
