@@ -472,7 +472,7 @@
                                 <type>text</type>
                                 <cols>45</cols>
                                 <rows>10</rows>
-                                <default></default>
+                                <default>Lastname, Firstname; http://www.example.com; example(at)example.com</default>
                             </config>
                         </TCEforms>
                     </settings.bib_link_personal>

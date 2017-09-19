@@ -60,6 +60,7 @@ class PrintPersonalViewHelper extends AbstractViewHelper
             $array = explode("\n", $settings['bib_link_personal']);
             $content = '';
             $authors = explode(' and ', $post->getResource()->getAuthor());
+            $amountOfAuthorsWithLinks = 0;
             foreach($authors as $author) {
                 foreach($array as $entry) {
                     $entry = explode('; ', $entry);
@@ -70,13 +71,18 @@ class PrintPersonalViewHelper extends AbstractViewHelper
                         $email = (filter_var($entry[2], FILTER_VALIDATE_EMAIL)) ? '<br/> E-Mail: <a href="mailto:'
                             . $entry[2] . '">' . $entry[2] . '</a>' : '<br/> E-Mail: ' . $entry[2];
                         $content .= '<p><label>' . $entry[0] . '</label>' . $url . $email . '</p>';
+                        $amountOfAuthorsWithLinks++;
                         break;
                     }
                 }
             }
 
             if (!empty($content)) {
-                return $this->createModal($authors, $content, $post->getResource()->getInterHash());
+                $mode = ".single";
+                if ($amountOfAuthorsWithLinks > 1) {
+                    $mode = ".multiple";
+                }
+                return $this->createModal($mode, $content, $post->getResource()->getInterHash());
             }
         }
 
@@ -86,19 +92,13 @@ class PrintPersonalViewHelper extends AbstractViewHelper
 
     /**
      * Generates a HTML modal with bootstrap, which is already used in TYPO3
-     * @param $authors  Array   Authors of the publication
+     * @param $mode     string  Amount of authors with link for label
      * @param $content  string  Websites and e-mails of the authors involved in this post
      * @param $modalid  string  Unique id for the modal using the interhash of bibsonomy
      * @return          string  HTML modal
      */
-    public function createModal($authors, $content, $modalid)
+    public function createModal($mode, $content, $modalid)
     {
-        // Label and title of modal are depending on the amount of authors
-        $mode = ".single";
-        if (sizeof($authors) > 1) {
-            $mode = ".multiple";
-        }
-
         // Link entry for opening the modal
         $button = '<span class="tx-extbibsonomycsl-bib-link">[<a onClick="document.getElementById(\'modal-' . $modalid . '\').style.display=\'inline-block\'" href="#"> '
             . LocalizationUtility::translate("fe.list.link.personal" . $mode, "ext_bibsonomy_csl") . ' </a>]</span>';
