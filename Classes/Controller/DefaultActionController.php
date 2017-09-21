@@ -117,7 +117,7 @@ class DefaultActionController extends ActionController
             case 'beauth':
 
                 /** @var AuthenticationRepository $authenticationRepository */
-                $authenticationRepository = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\AuthenticationRepository');
+                $authenticationRepository = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\AuthenticationRepository');
 
                 /** @var Authentication $auth */
                 $auth = $authenticationRepository->findByUid($this->settings['authentication']);

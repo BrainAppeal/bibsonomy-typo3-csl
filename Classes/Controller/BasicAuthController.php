@@ -74,7 +74,7 @@ class BasicAuthController extends DefaultActionController
 
         if ($this->authenticationRepository == null) {
 
-            $this->authenticationRepository = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\AuthenticationRepository');
+            $this->authenticationRepository = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\AuthenticationRepository');
         }
     }
 
