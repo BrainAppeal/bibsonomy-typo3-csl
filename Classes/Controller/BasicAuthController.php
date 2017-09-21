@@ -33,7 +33,7 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
 
 use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthExistException;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
-use Academicpuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
 use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use TYPO3\CMS\Core\FormProtection\Exception;
 use TYPO3\CMS\Fluid\Core\Rendering\RenderingContext;

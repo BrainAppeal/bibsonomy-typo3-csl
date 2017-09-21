@@ -40,7 +40,7 @@ use AcademicPuma\RestClient\Model\Tags;
 use AcademicPuma\RestClient\RESTClient;
 use \TYPO3\CMS\Extbase\Persistence\Repository;
 
-use \Academicpuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
+use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
 
 /**
  *
