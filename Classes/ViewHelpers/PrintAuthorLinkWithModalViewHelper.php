@@ -43,7 +43,7 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Kevin Choong <kevin.choong@ymail.com>
  */
-class PrintPersonalViewHelper extends AbstractViewHelper
+class PrintAuthorLinkWithModalViewHelper extends AbstractViewHelper
 {
 
     /**
@@ -66,7 +66,7 @@ class PrintPersonalViewHelper extends AbstractViewHelper
                     $entry = explode('; ', $entry);
                     // Check, if the entry starts with the same lastname and first letter of the firstname as the author
                     if (count($entry) === 3 && strpos($entry[0], substr($author, 0, strpos($author, ', ') + 1)) === 0) {
-                        $url = (Helper::isUrl($entry[1])) ? '<br/> Website: <a href="'
+                        $url = (Helper::isUrl($entry[1])) ? '<br/> Website: <a target="_blank" href="'
                             . $entry[1] . '">' . $entry[1] . '</a>' : '';
                         $email = (filter_var($entry[2], FILTER_VALIDATE_EMAIL)) ? '<br/> E-Mail: <a href="mailto:'
                             . $entry[2] . '">' . $entry[2] . '</a>' : '<br/> E-Mail: ' . $entry[2];
