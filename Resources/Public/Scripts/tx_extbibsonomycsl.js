@@ -112,10 +112,10 @@ function validateAuthorLinkEntry(entry) {
     if (entryArr.length != 3) return false;
     var regExNames = new RegExp(/([A-Z])\w+, ([A-Z])\w+/);
     if(!regExNames.test(entryArr[0])) return false;
-    var regExUrl = new RegExp(/https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)/);
+    var regExUrl = new RegExp(/(https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)|none)/);
     if(!regExUrl.test(entryArr[1])) return false;
     // Not complex regular expression for email-validation, since we allow users to enter e-mails with any given escape at-character
-    var regExMail = new RegExp(/[\w\(\)\[\].-]+/);
+    var regExMail = new RegExp(/([\w\(\)\[\].-]+|none)/);
     if(!regExMail.test(entryArr[1])) return false;
     return true;
 }
