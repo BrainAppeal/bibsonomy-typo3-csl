@@ -31,7 +31,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
-use Academicpuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
 use AcademicPuma\RestClient\Accessor\BasicAuthAccessor;
 use AcademicPuma\RestClient\Accessor\OAuthAccessor;
 use TYPO3\CMS\Core\Messaging\FlashMessage;
@@ -117,7 +117,7 @@ class DefaultActionController extends ActionController
             case 'beauth':
 
                 /** @var AuthenticationRepository $authenticationRepository */
-                $authenticationRepository = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\AuthenticationRepository');
+                $authenticationRepository = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\AuthenticationRepository');
 
                 /** @var Authentication $auth */
                 $auth = $authenticationRepository->findByUid($this->settings['authentication']);

@@ -71,9 +71,9 @@ class SessionStorage implements StorageInterface
 
         if (TYPO3_MODE === 'FE') {
 
-            $this->concreteSessionManager = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Lib\\Storage\\FrontendSessionStorage');
+            $this->concreteSessionManager = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Lib\\Storage\\FrontendSessionStorage');
         } else {
-            $this->concreteSessionManager = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Lib\\Storage\\BackendSessionStorage');
+            $this->concreteSessionManager = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Lib\\Storage\\BackendSessionStorage');
         }
     }
 

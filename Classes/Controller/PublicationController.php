@@ -102,7 +102,7 @@ class PublicationController extends DefaultActionController
             /**
              * @var PublicationRepository
              */
-            $this->publicationRepository = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\PublicationRepository');
+            $this->publicationRepository = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\PublicationRepository');
 
         }
     }
