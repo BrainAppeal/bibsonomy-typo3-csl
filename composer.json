@@ -4,12 +4,16 @@
   "license": "GPLv3",
   "authors": [
     {
+      "name": "Kevin Choong",
+      "email": "kch@cs.uni-kassel.de"
+    },
+    {
       "name": "Sebastian Böttger",
       "email": "boettger@cs.uni-kassel.de"
     }
   ],
   "require": {
     "php": ">=5.4",
-    "academicpuma/restclient-php": "^1.0.25"
+    "academicpuma/restclient-php": "^1.0.26"
   }
 }
