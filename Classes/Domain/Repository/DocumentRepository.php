@@ -65,7 +65,7 @@ class DocumentRepository extends Repository
 
         $restClient = new RESTClient($accessor);
 
-        header("Content-Disposition: attachment; filename=" . basename($fileName) . ".jpg");
+        header('Content-Disposition: attachment; filename="' . basename($fileName) . '.jpg');
         print $restClient->getDocumentFile($userName, $intraHash, $fileName, $preview)->file();
 
         exit();
@@ -86,7 +86,7 @@ class DocumentRepository extends Repository
 
         $restClient = new RESTClient($accessor);
         header('Content-Type: ' . MimeTypeMapper::getMimeType($fileName));
-        header("Content-Disposition: inline; filename=" . $fileName);
+        header('Content-Disposition: inline; filename="' . $fileName . '"');
         print $restClient->getDocumentFile($userName, $intraHash, $fileName, DocumentType::FILE)->file();
         exit();
     }
@@ -106,7 +106,7 @@ class DocumentRepository extends Repository
 
         $restClient = new RESTClient($accessor);
         header('Content-Type: ' . MimeTypeMapper::getMimeType($fileName));
-        header("Content-Disposition: inline; filename=" . $fileName);
+        header('Content-Disposition: inline; filename="' . $fileName . '"');
         print $restClient->getDocumentFile($userName, $intraHash, $fileName, DocumentType::FILE)->file();
         exit();
     }

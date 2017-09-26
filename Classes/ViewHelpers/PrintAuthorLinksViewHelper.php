@@ -57,10 +57,17 @@ class PrintAuthorLinksViewHelper extends AbstractViewHelper
     {
 
         if ($mode == 'publication') {
-            $listOfAuthorLinks = explode("\n", $settings['bib_link_personal']);
+            $listOfAuthorLinks = explode("\n", trim($settings['bib_link_personal']));
             $content = '';
-            foreach($listOfAuthorLinks as $entry) {
-                $content .= $entry . '#<br/>';
+            if (sizeof($listOfAuthorLinks) > 1) {
+                // Multiple items in the list -> list of authors with links
+                foreach($listOfAuthorLinks as $entry) {
+                    $content .= $entry . '#<br/>';
+                }
+                $content = substr($content, 0, strlen($content) - 6);
+            } else {
+                // Maximum of 1 element in the list, either link to text-file or one author only
+                $content .= $listOfAuthorLinks[0];
             }
 
             return '<div id="tx-extbibsonomy-csl-author-links" class="tx-extbibsonomy-csl-author-links">' . $content .

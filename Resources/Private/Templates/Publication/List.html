@@ -138,6 +138,9 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                 </f:if>
 
                                 <div class="tx-extbibsonomycsl-bib-links">
+                                    <f:if condition="{linkHost}">
+                                        <bib:PrintHost post="{post}"/>
+                                    </f:if>
                                     <f:if condition="{linkAbstract}">
                                         <f:if condition="{post.resource.bibtexAbstract}">
                                             <span class="tx-extbibsonomycsl-bib-link abstract">[<a
@@ -147,7 +150,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                         </f:if>
                                     </f:if>
                                     <f:if condition="{linkBibtex}">
-                                        <span class="tx-extbibsonomycsl-bib-link bibtex">[<a
+                                        <span class="tx-extbibsonomycsl-bib-link bib-link-no-lowercase bibtex">[<a
                                                 rel="bib-{post.resource.intraHash}" href="#">
                                             <f:translate key="fe.list.link.bibtex"/>
                                         </a>]</span>
@@ -170,7 +173,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                         <bib:PrintDoi post="{post}"/>
                                     </f:if>
                                     <f:if condition="{authorLinks}">
-                                        <bib:PrintPersonal post="{post}" mode="{authorLinksMode}" settings="{settings}"/>
+                                        <bib:PrintAuthorLinkWithModal post="{post}" mode="{authorLinksMode}" authorLinkMap="{authorLinkMap}"/>
                                     </f:if>
                                     <f:if condition="{linkMisc}">
                                         <bib:GenerateLinksFromMiscFields post="{post}" settings="{settings}"/>
@@ -211,11 +214,11 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                          style="display:none;" id="bib-{post.resource.intraHash}">
                                         <f:if condition="{escapeBibtex}">
                                             <f:then>
-                                                <textarea class="tx-extbibsonomycsl-pub-bibtex-content" style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}"
+                                                <textarea class="tx-extbibsonomycsl-pub-bibtex-content" style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}" rawPostsMap="{rawPostsMap}"
                                                                                                                type="bibtex"/></textarea>
                                             </f:then>
                                             <f:else>
-                                                <textarea style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}"
+                                                <textarea style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}" rawPostsMap="{rawPostsMap}"
                                                                                                                type="bibtex"/></textarea>
                                             </f:else>
                                         </f:if>
@@ -224,7 +227,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                 <f:if condition="{linkEndnote}">
                                     <div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-endnote"
                                          style="display:none;" id="end-{post.resource.intraHash}">
-                                        <textarea style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}"
+                                        <textarea style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}" rawPostsMap="{rawPostsMap}"
                                                                                                        type="endnote"/></textarea>
                                     </div>
                                 </f:if>

@@ -50,8 +50,9 @@ class CslThumbnailRendererDummyViewHelper extends AbstractViewHelper
      */
     public function render($type)
     {
-
-        return '<img style="z-index: 1;" src="' . ExtensionManagementUtility::extRelPath('ext_bibsonomy_csl') . 'Resources/Public/Images/entrytypes/' . $type . '.jpg" />';
+        $path = ExtensionManagementUtility::siteRelPath('ext_bibsonomy_csl');
+        $img = $path . 'Resources/Public/Images/entrytypes/' . $type . '.jpg';
+        return '<img style="z-index: 1;" src="' . $img . '" />';
     }
 
 }

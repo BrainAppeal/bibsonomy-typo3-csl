@@ -62,10 +62,17 @@ class CslTagCloudViewHelper extends AbstractViewHelper
         $ret = '';
         /** @var Tag $tag $tag */
         foreach ($tags as $tag) {
+            $href = $tag->getHref();
+
+            // Temporary fix for REST-API returning wrong tag-links currently
+            if (strpos($href, "/api/tags/") > 0) {
+                $href = substr($href, strpos($href, "/api/tags/") + 10);
+                $href = "https://www.bibsonomy.org/tag/" . $href;
+            }
             $count = $tag->getUsercount();
             $size  = ($count / $maxcount) * ($max - $min) + $min;
             $ret .= '<span style="font-size:' . sprintf("%01.2f",
-                    $size) . 'em;"><a href="' . $tag->getHref() . '" target="_blank">' . $tag->getName() . '</a></span>' . "\n";
+                    $size) . 'em;"><a href="' . $href . '" target="_blank">' . $tag->getName() . '</a></span>' . "\n";
         }
 
         return $ret;

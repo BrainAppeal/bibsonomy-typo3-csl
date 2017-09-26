@@ -24,7 +24,7 @@
 }
 
 .tx-extbibsonomy-csl-author-links {
-    display: none;
+    display: none !important;
 }
 
 .tx-extbibsonomycsl-bib-notes {
@@ -43,6 +43,10 @@
     line-height: 2em;
     margin-left: 1.5em;
     text-transform: lowercase;
+}
+
+.bib-link-no-lowercase {
+    text-transform: none;
 }
 
 .tx-extbibsonomycsl-jump-item {

@@ -36,41 +36,89 @@ function triggered(objnev) {
     }
 }
 
-function generatePersonalAuthorLinks() {
+function readAuthorLinksContainer() {
     if (document.getElementById('tx-extbibsonomy-csl-author-links')) {
-        var personalLinks = document.getElementById('tx-extbibsonomy-csl-author-links').textContent.split('#');
-        var lastNames = new Array();
-        var links = new Array();
-        // Creating map with last name and their link
-        for (var i = 0; i < personalLinks.length - 1; i++) {
-            lastNames.push(personalLinks[i].substring(0, personalLinks[i].indexOf(',')).trim());
-            var linkStart = personalLinks[i].indexOf(';') + 1;
-            links.push(personalLinks[i].substring(linkStart, personalLinks[i].indexOf(';', linkStart + 1)).trim());
+        var textContent = document.getElementById('tx-extbibsonomy-csl-author-links').textContent.trim();
+        var contentArr = textContent.split('#');
+        var regExp = new RegExp(/https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)/);
+        if (contentArr.length == 1 && regExp.test(contentArr[0])) {
+            // only 1 entry and url => link to text file
+            readTextFile(contentArr[0]);
+        } else {
+            generateAuthorLinks(contentArr);
         }
+    }
+}
 
-        var publications = document.getElementsByClassName('csl-entry');
-        for (var i = 0; i < publications.length; i++) {
-            var authorsWithLinks = '';
-            // Check, if CSL used a author span
-            if (publications[i].getElementsByClassName('citeproc-author').length > 0) {
-                var authors = publications[i].getElementsByClassName('citeproc-author')[0].innerHTML.split(';');
-                for (var j = 0; j < authors.length; j++) {
-                    var lastName = authors[j].substring(0, authors[j].indexOf(',')).trim();
-                    if (lastNames.indexOf(lastName) > -1) {
-                        authorsWithLinks += '<a target="_blank" href="https://' + links[lastNames.indexOf(lastName)] +
-                            '">' + authors[j] + '</a>';
-                    } else {
-                        authorsWithLinks += authors[j];
-                    }
-                    authorsWithLinks += '; ';
-                }
-                publications[i].getElementsByClassName('citeproc-author')[0].innerHTML =
-                    authorsWithLinks.substring(0, authorsWithLinks.length - 2);
-            } else {
-                // No author span
+function readTextFile(url) {
+    // read text from URL location
+    var request = new XMLHttpRequest();
+    request.open('GET', url, true);
+    request.setRequestHeader('Content-Type', 'text/plain');
+    request.send();
+
+    request.onreadystatechange = function () {
+        if (request.readyState === 4 && request.status === 200) {
+            var type = request.getResponseHeader('Content-Type');
+            if (type.indexOf("text") !== 1) {
+                var authorList = request.responseText.trim().split('\n');
+                generateAuthorLinks(authorList);
             }
         }
     }
+
+}
+
+function generateAuthorLinks(authorList) {
+
+    // Validate each entry in the author list
+    for (var i = 0; i < authorList.length; i++) {
+        if (!validateAuthorLinkEntry(authorList[i])) return;
+    }
+
+    var lastNames = new Array();
+    var links = new Array();
+    // Creating map with last name and their link
+    for (var i = 0; i < authorList.length; i++) {
+        lastNames.push(authorList[i].substring(0, authorList[i].indexOf(',')).trim());
+        var linkStart = authorList[i].indexOf(';') + 1;
+        links.push(authorList[i].substring(linkStart, authorList[i].indexOf(';', linkStart + 1)).trim());
+    }
+    var publications = document.getElementsByClassName('csl-entry');
+    for (var i = 0; i < publications.length; i++) {
+        var authorsWithLinks = '';
+        // Check, if CSL used a author span
+        if (publications[i].getElementsByClassName('citeproc-author').length > 0) {
+            var authors = publications[i].getElementsByClassName('citeproc-author')[0].innerHTML.split(';');
+            for (var j = 0; j < authors.length; j++) {
+                var lastName = authors[j].substring(0, authors[j].indexOf(',')).trim();
+                if (lastNames.indexOf(lastName) > -1 && links[lastNames.indexOf(lastName)] != 'none') {
+                    authorsWithLinks += '<a target="_blank" href="' + links[lastNames.indexOf(lastName)] +
+                        '">' + authors[j] + '</a>';
+                } else {
+                    authorsWithLinks += authors[j];
+                }
+                authorsWithLinks += '; ';
+            }
+            publications[i].getElementsByClassName('citeproc-author')[0].innerHTML =
+                authorsWithLinks.substring(0, authorsWithLinks.length - 2);
+        } else {
+            // No author span
+        }
+    }
+}
+
+function validateAuthorLinkEntry(entry) {
+    var entryArr = entry.split(';');
+    if (entryArr.length != 3) return false;
+    var regExNames = new RegExp(/([A-Z])\w+, ([A-Z])\w+/);
+    if(!regExNames.test(entryArr[0])) return false;
+    var regExUrl = new RegExp(/(https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)|none)/);
+    if(!regExUrl.test(entryArr[1])) return false;
+    // Not complex regular expression for email-validation, since we allow users to enter e-mails with any given escape at-character
+    var regExMail = new RegExp(/([\w\(\)\[\].-]+|none)/);
+    if(!regExMail.test(entryArr[1])) return false;
+    return true;
 }
 
 function escapeBibtex() {
@@ -163,7 +211,7 @@ function linkDisplay() {
 
 window.addEventListener("load", function () {
 
-    generatePersonalAuthorLinks();
+    readAuthorLinksContainer();
     linkDisplay();
     escapeBibtex();
 });

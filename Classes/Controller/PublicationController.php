@@ -142,10 +142,11 @@ class PublicationController extends DefaultActionController
      * @param \AcademicPuma\RestClient\Model\Posts $posts
      * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet|CitationStylesheet $citationStylesheet
      * @param string $listHash
+     * @param array $rawPostsMap
      *
      * @internal param array $publications
      */
-    private function viewAssignments(Posts $posts, CitationStylesheet $citationStylesheet, $listHash)
+    private function viewAssignments(Posts $posts, array $rawPostsMap, CitationStylesheet $citationStylesheet, $listHash)
     {
         $this->view->assign('settings', $this->settings);
 
@@ -154,6 +155,7 @@ class PublicationController extends DefaultActionController
         $this->view->assign('linkEndnote', $this->settings['bib_link_endnote']);
         $this->view->assign('linkUrl', $this->settings['bib_link_url']);
         $this->view->assign('linkDoi', $this->settings['bib_link_doi']);
+        $this->view->assign('linkHost', $this->settings['bib_link_host']);
         $this->view->assign('linkMisc', !empty($this->settings['bib_link_misc']));
 
         $this->view->assign('showNotes', $this->settings['bib_show_notes']);
@@ -184,8 +186,22 @@ class PublicationController extends DefaultActionController
             ($this->settings['bib_display_anchors'] && $this->settings['bib_grouping']));
 
         $this->view->assign('posts', $posts);
+        $this->view->assign('rawPostsMap', $rawPostsMap);
         $this->view->assign('listHash', $listHash);
         $this->view->assign('citationStylesheet', $citationStylesheet);
+        $authorLinkList = explode("\n", $this->settings['bib_link_personal']);
+        $authorLinkMap = [];
+        foreach($authorLinkList as $entry) {
+            if ($this->validateAuthorLinkEntry($entry)) {
+                $entryArr = explode(';', $entry);
+                $lastName = substr($entryArr[0], 0, strpos($entryArr[0], ','));
+                $firstNameInitial = substr($entryArr[0], strpos($entryArr[0], ',') + 2, 1);
+                $url = (trim($entryArr[1]) == 'none') ? 'none' : trim($entryArr[1]);
+                $mail = (trim($entryArr[2]) == 'none') ? 'none' : trim($entryArr[2]);
+                $authorLinkMap[$lastName] = ["initial" => $firstNameInitial, "url" => $url, "mail" => $mail];
+            }
+        }
+        $this->view->assign('authorLinkMap', $authorLinkMap);
         $this->view->assign('host', $this->settings['bib_server']);
         $this->view->assign('extpath',
             ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()));
@@ -220,6 +236,17 @@ class PublicationController extends DefaultActionController
 
         /** @var Posts $posts */
         $posts = $this->publicationRepository->fetchPosts($this->settings, $accessor);
+        /*
+         * Raw posts don't need to be sorted, after they are fetched.
+         * Since they will only be used for the raw BibTeX in the publication.
+         */
+        $rawPosts = $this->publicationRepository->fetchRawPosts($this->settings, $accessor);
+        // creating a map for better performance, when looking up the raw posts with the intrahash as key
+        $rawPostsMap = [];
+        foreach ($rawPosts as $raw) {
+            $intraHash = $raw->getResource()->getIntraHash();
+            $rawPostsMap[$intraHash] = $raw;
+        }
 
         $listHash = $this->publicationRepository->getListHash();
 
@@ -272,7 +299,7 @@ class PublicationController extends DefaultActionController
 
         $citationStylesheet = $this->getCitationStylesheet();
 
-        $this->viewAssignments($posts, $citationStylesheet, $listHash);
+        $this->viewAssignments($posts, $rawPostsMap, $citationStylesheet, $listHash);
 
         $this->addAdditionalHeaderData();
     }
@@ -492,5 +519,24 @@ class PublicationController extends DefaultActionController
 
             //var_dump($removedPublications);
         }
+    }
+
+    /**
+     * Validate the single entry the author list with
+     * links and e-mail of individual authors
+     * @param $entry string String with Lastname, Firstname; URL; E-Mail
+     * @return bool
+     */
+    public function validateAuthorLinkEntry($entry)
+    {
+        $entryArr = explode(';', $entry);
+        if (sizeof($entryArr) != 3) return false;
+        $regExNames = '/([A-Z])\w+, ([A-Z])\w+/';
+        if(preg_match($regExNames, $entryArr[0]) == false) return false;
+        if(Helper::isUrl(trim($entryArr[1])) == false && trim($entryArr[1]) != 'none') return false;
+        // Not complex regular expression for email-validation, since we allow users to enter e-mails with any given escape at-character
+        $regExMail = '/([\w\(\)\[\].-]+|none)/';
+        if(preg_match($regExMail, trim($entryArr[2])) == false) return false;
+        return true;
     }
 }
