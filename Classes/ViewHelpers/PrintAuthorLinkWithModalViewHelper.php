@@ -49,31 +49,29 @@ class PrintAuthorLinkWithModalViewHelper extends AbstractViewHelper
     /**
      * @param Post $post
      * @param string $mode
-     * @param array $settings
+     * @param array $authorLinkMap
      *
      * @return string
      * @throws \Exception
      */
-    public function render(Post $post, $mode, array $settings)
+    public function render(Post $post, $mode, array $authorLinkMap)
     {
         if ($mode == 'modal') {
-            $array = explode("\n", $settings['bib_link_personal']);
-            $content = '';
             $authors = explode(' and ', $post->getResource()->getAuthor());
+            $content = '';
             $amountOfAuthorsWithLinks = 0;
             foreach($authors as $author) {
-                foreach($array as $entry) {
-                    $entry = explode('; ', $entry);
+                $lastName = substr($author, 0, strpos($author, ','));
+                $firstName = substr($author, strpos($author, ',') + 2);
+                $authorLinkEntry = $authorLinkMap[$lastName];
+                if ($authorLinkEntry != null && strpos($firstName, $authorLinkEntry["initial"]) == 0) {
                     // Check, if the entry starts with the same lastname and first letter of the firstname as the author
-                    if (count($entry) === 3 && strpos($entry[0], substr($author, 0, strpos($author, ', ') + 1)) === 0) {
-                        $url = (Helper::isUrl($entry[1])) ? '<br/> Website: <a target="_blank" href="'
-                            . $entry[1] . '">' . $entry[1] . '</a>' : '';
-                        $email = (filter_var($entry[2], FILTER_VALIDATE_EMAIL)) ? '<br/> E-Mail: <a href="mailto:'
-                            . $entry[2] . '">' . $entry[2] . '</a>' : '<br/> E-Mail: ' . $entry[2];
-                        $content .= '<p><label>' . $entry[0] . '</label>' . $url . $email . '</p>';
-                        $amountOfAuthorsWithLinks++;
-                        break;
-                    }
+                    $url = ($authorLinkEntry["url"] == 'none') ? '' :
+                        '<br/> Website: <a target="_blank" href="' . $authorLinkEntry["url"] . '">' . $authorLinkEntry["url"] . '</a>' ;
+                    $email = ($authorLinkEntry["mail"] == 'none') ? '' :
+                        '<br/> E-Mail: ' . $authorLinkEntry["mail"];
+                    $content .= '<p><label>' . $author . '</label>' . $url . $email . '</p>';
+                    $amountOfAuthorsWithLinks++;
                 }
             }
 
@@ -97,7 +95,7 @@ class PrintAuthorLinkWithModalViewHelper extends AbstractViewHelper
      * @param $modalid  string  Unique id for the modal using the interhash of bibsonomy
      * @return          string  HTML modal
      */
-    public function createModal($mode, $content, $modalid)
+    private function createModal($mode, $content, $modalid)
     {
         // Link entry for opening the modal
         $button = '<span class="tx-extbibsonomycsl-bib-link">[<a onClick="document.getElementById(\'modal-' . $modalid . '\').style.display=\'inline-block\'" href="#"> '
@@ -114,4 +112,5 @@ class PrintAuthorLinkWithModalViewHelper extends AbstractViewHelper
 
         return $button . $modal;
     }
+
 }

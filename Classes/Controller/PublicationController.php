@@ -189,6 +189,19 @@ class PublicationController extends DefaultActionController
         $this->view->assign('rawPostsMap', $rawPostsMap);
         $this->view->assign('listHash', $listHash);
         $this->view->assign('citationStylesheet', $citationStylesheet);
+        $authorLinkList = explode("\n", $this->settings['bib_link_personal']);
+        $authorLinkMap = [];
+        foreach($authorLinkList as $entry) {
+            if ($this->validateAuthorLinkEntry($entry)) {
+                $entryArr = explode(';', $entry);
+                $lastName = substr($entryArr[0], 0, strpos($entryArr[0], ','));
+                $firstNameInitial = substr($entryArr[0], strpos($entryArr[0], ',') + 2, 1);
+                $url = (trim($entryArr[1]) == 'none') ? 'none' : trim($entryArr[1]);
+                $mail = (trim($entryArr[2]) == 'none') ? 'none' : trim($entryArr[2]);
+                $authorLinkMap[$lastName] = ["initial" => $firstNameInitial, "url" => $url, "mail" => $mail];
+            }
+        }
+        $this->view->assign('authorLinkMap', $authorLinkMap);
         $this->view->assign('host', $this->settings['bib_server']);
         $this->view->assign('extpath',
             ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()));
@@ -506,5 +519,24 @@ class PublicationController extends DefaultActionController
 
             //var_dump($removedPublications);
         }
+    }
+
+    /**
+     * Validate the single entry the author list with
+     * links and e-mail of individual authors
+     * @param $entry string String with Lastname, Firstname; URL; E-Mail
+     * @return bool
+     */
+    public function validateAuthorLinkEntry($entry)
+    {
+        $entryArr = explode(';', $entry);
+        if (sizeof($entryArr) != 3) return false;
+        $regExNames = '/([A-Z])\w+, ([A-Z])\w+/';
+        if(preg_match($regExNames, $entryArr[0]) == false) return false;
+        if(Helper::isUrl(trim($entryArr[1])) == false && trim($entryArr[1]) != 'none') return false;
+        // Not complex regular expression for email-validation, since we allow users to enter e-mails with any given escape at-character
+        $regExMail = '/([\w\(\)\[\].-]+|none)/';
+        if(preg_match($regExMail, trim($entryArr[2])) == false) return false;
+        return true;
     }
 }
