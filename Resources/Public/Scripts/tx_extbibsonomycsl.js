@@ -41,10 +41,11 @@ function readAuthorLinksContainer() {
         var textContent = document.getElementById('tx-extbibsonomy-csl-author-links').textContent.trim();
         var contentArr = textContent.split('#');
         var regExp = new RegExp(/https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)/);
-        if (contentArr.length > 1) {
-            generateAuthorLinks(contentArr);
-        } else {
+        if (contentArr.length == 1 && regExp.test(contentArr[0])) {
+            // only 1 entry and url => link to text file
             readTextFile(contentArr[0]);
+        } else {
+            generateAuthorLinks(contentArr);
         }
     }
 }
