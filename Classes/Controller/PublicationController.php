@@ -159,8 +159,6 @@ class PublicationController extends DefaultActionController
         $this->view->assign('linkMisc', !empty($this->settings['bib_link_misc']));
 
         $this->view->assign('showNotes', $this->settings['bib_show_notes']);
-        $this->view->assign('authorLinks', !empty($this->settings['bib_link_personal']));
-        $this->view->assign('authorLinksMode', $this->settings['bib_link_personal_mode']);
 
         $this->view->assign('escapeBibtex', $this->settings['bibtex_escape_special']);
         $this->view->assign('enableDetailsPage', $this->settings['enable_details_page']);
@@ -184,29 +182,47 @@ class PublicationController extends DefaultActionController
 
         $this->view->assign('displayJumpLabels',
             ($this->settings['bib_display_anchors'] && $this->settings['bib_grouping']));
-
         $this->view->assign('posts', $posts);
         $this->view->assign('rawPostsMap', $rawPostsMap);
         $this->view->assign('listHash', $listHash);
         $this->view->assign('citationStylesheet', $citationStylesheet);
-        $authorLinkList = explode("\n", $this->settings['bib_link_personal']);
-        $authorLinkMap = [];
-        foreach($authorLinkList as $entry) {
-            if ($this->validateAuthorLinkEntry($entry)) {
-                $entryArr = explode(';', $entry);
-                $lastName = substr($entryArr[0], 0, strpos($entryArr[0], ','));
-                $firstNameInitial = substr($entryArr[0], strpos($entryArr[0], ',') + 2, 1);
-                $url = (trim($entryArr[1]) == 'none') ? 'none' : trim($entryArr[1]);
-                $mail = (trim($entryArr[2]) == 'none') ? 'none' : trim($entryArr[2]);
-                $authorLinkMap[$lastName] = ["initial" => $firstNameInitial, "url" => $url, "mail" => $mail];
-            }
-        }
-        $this->view->assign('authorLinkMap', $authorLinkMap);
         $this->view->assign('host', $this->settings['bib_server']);
         $this->view->assign('extpath',
             ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()));
         $this->view->assign('renderLanguage', $this->settings['bib_language'] ? $this->settings['bib_language'] : 'en');
         $this->view->assign('url', $this->uriBuilder->getRequest()->getRequestUri());
+
+        /**
+         * Generating Map with Author as key and their additional urls/emails as value
+         */
+        $authorLinkMap = [];
+        if (!empty($this->settings['bib_link_personal'])) {
+            $linkPersonalSettings = explode("\n", $this->settings['bib_link_personal']);
+
+            if (Helper::isUrl($linkPersonalSettings[0]) == false) {
+                // User entered additional urls and emails of authors directly in the settings
+                $authorLinkList = $linkPersonalSettings;
+            } else {
+                // User listed a url as the first element
+                // TODO Check, if text file
+                $txt_file = file_get_contents($linkPersonalSettings[0]);
+                $authorLinkList = explode("\n", $txt_file);
+            }
+
+            foreach($authorLinkList as $entry) {
+                if ($this->validateAuthorLinkEntry($entry)) {
+                    $entryArr = explode(';', $entry);
+                    $lastName = substr($entryArr[0], 0, strpos($entryArr[0], ','));
+                    $firstNameInitial = substr($entryArr[0], strpos($entryArr[0], ',') + 2, 1);
+                    $url = (trim($entryArr[1]) == 'none') ? 'none' : trim($entryArr[1]);
+                    $mail = (trim($entryArr[2]) == 'none') ? 'none' : trim($entryArr[2]);
+                    $authorLinkMap[$lastName] = ["initial" => $firstNameInitial, "url" => $url, "mail" => $mail];
+                }
+            }
+        }
+        $this->view->assign('authorLinks', !empty($this->settings['bib_link_personal']));
+        $this->view->assign('authorLinksMode', $this->settings['bib_link_personal_mode']);
+        $this->view->assign('authorLinkMap', $authorLinkMap);
     }
 
     private function addAdditionalHeaderData()

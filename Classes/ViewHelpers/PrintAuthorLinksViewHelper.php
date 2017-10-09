@@ -48,27 +48,22 @@ class PrintAuthorLinksViewHelper extends AbstractViewHelper
 
     /**
      * @param string mode
-     * @param array $settings
+     * @param array $authorLinkMap
      *
      * @return string
      * @throws \Exception
      */
-    public function render($mode, array $settings)
+    public function render($mode, array $authorLinkMap)
     {
 
         if ($mode == 'publication') {
-            $listOfAuthorLinks = explode("\n", trim($settings['bib_link_personal']));
-            $content = '';
-            if (sizeof($listOfAuthorLinks) > 1) {
-                // Multiple items in the list -> list of authors with links
-                foreach($listOfAuthorLinks as $entry) {
-                    $content .= $entry . '#<br/>';
-                }
-                $content = substr($content, 0, strlen($content) - 6);
-            } else {
-                // Maximum of 1 element in the list, either link to text-file or one author only
-                $content .= $listOfAuthorLinks[0];
+
+            $content = '{ "authors" : [';
+            foreach ($authorLinkMap as $lastname => $value) {
+                $content .= '{ "lastname":"' . $lastname . '" , "initial":"' . $value['initial'] . '" , "url":"' . $value['url'] . '" , "mail":"' . $value['mail'] . '" }, ';
             }
+            $content = rtrim($content, ", ");
+            $content .= ']}';
 
             return '<div id="tx-extbibsonomy-csl-author-links" class="tx-extbibsonomy-csl-author-links">' . $content .
                 '</div>';

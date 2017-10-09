@@ -56,7 +56,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                 </f:if>
 
                 <f:if condition="{authorLinks}">
-                    <bib:PrintAuthorLinks mode="{authorLinksMode}" settings="{settings}"/>
+                    <bib:PrintAuthorLinks mode="{authorLinksMode}" authorLinkMap="{authorLinkMap}"/>
                 </f:if>
 
                 <f:for each="{posts}" as="groups" key="group">
@@ -117,7 +117,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                                     post="{post}"
                                                     xmlSource="{citationStylesheet.xmlSource}"
                                                     lang="{renderLanguage}"
-                                                    />
+                                            />
                                             <f:if condition="{showNotes}">
                                                 <bib:PrintNote post="{post}"/>
                                             </f:if>
@@ -129,7 +129,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                                     post="{post}"
                                                     xmlSource="{citationStylesheet.xmlSource}"
                                                     lang="{renderLanguage}"
-                                                    />
+                                            />
                                             <f:if condition="{showNotes}">
                                                 <bib:PrintNote post="{post}"/>
                                             </f:if>
@@ -173,27 +173,28 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                         <bib:PrintDoi post="{post}"/>
                                     </f:if>
                                     <f:if condition="{authorLinks}">
-                                        <bib:PrintAuthorLinkWithModal post="{post}" mode="{authorLinksMode}" authorLinkMap="{authorLinkMap}"/>
+                                        <bib:PrintAuthorLinkWithModal post="{post}" mode="{authorLinksMode}"
+                                                                      authorLinkMap="{authorLinkMap}"/>
                                     </f:if>
                                     <f:if condition="{linkMisc}">
                                         <bib:GenerateLinksFromMiscFields post="{post}" settings="{settings}"/>
                                     </f:if>
                                     <f:if condition="{linkDocument}">
-                                    	<f:if condition="{post.documents}">
-                                    		<f:alias
-                                                map="{userName: post.user.name, intraHash: post.resource.IntraHash, fileName: post.documents.0.fileName}">
+                                        <f:if condition="{post.documents}">
+                                            <f:alias
+                                                    map="{userName: post.user.name, intraHash: post.resource.IntraHash, fileName: post.documents.0.fileName}">
                                             <span class="tx-extbibsonomycsl-bib-link url">
                                                 [<a target="_blank"
                                                     href="{f:uri.action(action:'download', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Document')}">
                                                 <f:translate key="fe.list.link.download"/>
                                             </a>]</span>
-                                        </f:alias>
-                                    	</f:if>
+                                            </f:alias>
+                                        </f:if>
                                     </f:if>
                                     <f:if condition="{enableDetailsPage}">
                                         <f:alias map="{userName: post.user.name, intraHash: post.resource.IntraHash}">
                                             <span class="tx-extbibsonomycsl-bib-link url">[<a target="_blank"
-                                                    href="{f:uri.action(action:'details', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Publication')}">
+                                                                                              href="{f:uri.action(action:'details', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Publication')}">
                                                 <f:translate key="fe.list.link.details"/>
                                             </a>]</span>
                                         </f:alias>
@@ -214,12 +215,15 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                          style="display:none;" id="bib-{post.resource.intraHash}">
                                         <f:if condition="{escapeBibtex}">
                                             <f:then>
-                                                <textarea class="tx-extbibsonomycsl-pub-bibtex-content" style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}" rawPostsMap="{rawPostsMap}"
-                                                                                                               type="bibtex"/></textarea>
+                                                <textarea class="tx-extbibsonomycsl-pub-bibtex-content"
+                                                          style="width: 100%" cols="40" rows="6"><bib:renderer
+                                                        post="{post}" rawPostsMap="{rawPostsMap}"
+                                                        type="bibtex"/></textarea>
                                             </f:then>
                                             <f:else>
-                                                <textarea style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}" rawPostsMap="{rawPostsMap}"
-                                                                                                               type="bibtex"/></textarea>
+                                                <textarea style="width: 100%" cols="40" rows="6"><bib:renderer
+                                                        post="{post}" rawPostsMap="{rawPostsMap}"
+                                                        type="bibtex"/></textarea>
                                             </f:else>
                                         </f:if>
                                     </div>
@@ -227,7 +231,8 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                 <f:if condition="{linkEndnote}">
                                     <div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-endnote"
                                          style="display:none;" id="end-{post.resource.intraHash}">
-                                        <textarea style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}" rawPostsMap="{rawPostsMap}"
+                                        <textarea style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}"
+                                                                                                       rawPostsMap="{rawPostsMap}"
                                                                                                        type="endnote"/></textarea>
                                     </div>
                                 </f:if>
