@@ -198,8 +198,7 @@ class PublicationController extends DefaultActionController
         $authorLinkMap = [];
         if (!empty($this->settings['bib_link_personal'])) {
             $linkPersonalSettings = explode("\n", $this->settings['bib_link_personal']);
-
-            if (Helper::isUrl($linkPersonalSettings[0]) == false) {
+            if (filter_var($linkPersonalSettings[0], FILTER_VALIDATE_URL) == false) {
                 // User entered additional urls and emails of authors directly in the settings
                 $authorLinkList = $linkPersonalSettings;
             } else {
