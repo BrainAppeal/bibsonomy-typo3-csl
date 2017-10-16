@@ -37,10 +37,14 @@ function triggered(objnev) {
 }
 
 function readAuthorLinksContainer() {
-    if (document.getElementById('tx-extbibsonomy-csl-author-links')) {
-        var textContent = document.getElementById('tx-extbibsonomy-csl-author-links').textContent.trim();
+    if (document.getElementById('tx-extbibsonomy-csl-author-links-data')) {
+        var textContent = document.getElementById('tx-extbibsonomy-csl-author-links-data').textContent.trim();
         var authorsJson = JSON.parse(textContent);
-        generateAuthorLinks(authorsJson);
+        var csl = '';
+        if (document.getElementById('tx-extbibsonomy-csl-author-links-csl')) {
+                csl = document.getElementById('tx-extbibsonomy-csl-author-links-csl').textContent.trim()
+        }
+        generateAuthorLinks(csl, authorsJson);
     }
 }
 
@@ -63,7 +67,7 @@ function readTextFile(url) {
 
 }
 
-function generateAuthorLinks(authorsJson) {
+function generateAuthorLinks(csl, authorsJson) {
 
     var publications = document.getElementsByClassName('csl-entry');
     for (var i = 0; i < publications.length; i++) {
@@ -85,16 +89,35 @@ function generateAuthorLinks(authorsJson) {
             }
             publications[i].getElementsByClassName('citeproc-author')[0].innerHTML =
                 authorsWithLinks.substring(0, authorsWithLinks.length - 2);
+        } else if (csl === 'Springer LNCS') {
+            var authors = publications[i].innerHTML.substring(0, publications[i].innerHTML.indexOf(':')).split('., ');
+            var tmp = publications[i].innerHTML.substring(publications[i].innerHTML.indexOf(':'));
+
+            for (var j = 0; j < authors.length; j++) {
+                if (authors.length > 1 && j < authors.length - 1) {
+                    authors[j] = authors[j] + '.';
+                }
+                var lastname = authors[j].substring(0, authors[j].indexOf(',')).trim();
+                var obj = getByLastname(authorsJson.authors, lastname);
+                if (obj !== undefined && obj.url != 'none') {
+                    authorsWithLinks += '<a target="_blank" href="' + obj.url +
+                        '">' + authors[j] + '</a>';
+                } else {
+                    authorsWithLinks += authors[j];
+                }
+                authorsWithLinks += ', ';
+            }
+            publications[i].innerHTML = authorsWithLinks.substring(0, authorsWithLinks.length - 2) + tmp;
         } else {
-            // No author span
+            // Not a supported CSL used
+            break;
         }
     }
 }
 
 function getByLastname(arr, lastname) {
 
-    for (var i=0; i < arr.length; i++) {
-        console.log(arr[i]);
+    for (var i = 0; i < arr.length; i++) {
         if (arr[i].lastname === lastname) return arr[i];
     }
 }

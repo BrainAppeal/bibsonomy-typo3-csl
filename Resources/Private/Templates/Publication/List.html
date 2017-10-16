@@ -56,7 +56,10 @@ Otherwise your changes will be overwritten the next time you save the extension 
                 </f:if>
 
                 <f:if condition="{authorLinks}">
-                    <bib:PrintAuthorLinks mode="{authorLinksMode}" authorLinkMap="{authorLinkMap}"/>
+                    <bib:PrintAuthorLinks
+                            mode="{authorLinksMode}"
+                            authorLinkMap="{authorLinkMap}"
+                            cslname="{citationStylesheet.title}"/>
                 </f:if>
 
                 <f:for each="{posts}" as="groups" key="group">

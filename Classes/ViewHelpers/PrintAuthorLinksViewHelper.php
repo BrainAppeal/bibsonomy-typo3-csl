@@ -29,9 +29,6 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
-use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
-use AcademicPuma\RestClient\Model\Post;
-use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/autoload.php';
@@ -41,19 +38,20 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
  *
  * @package ext_bibsonomy_csl
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
- * @author Kevin Choong <kevin.choong@ymail.com>
+ * @author Kevin Choong <kch@cs.uni-kassel.de>
  */
 class PrintAuthorLinksViewHelper extends AbstractViewHelper
 {
 
     /**
-     * @param string mode
+     * @param string $mode
      * @param array $authorLinkMap
+     * @param string $cslname
      *
      * @return string
      * @throws \Exception
      */
-    public function render($mode, array $authorLinkMap)
+    public function render($mode, array $authorLinkMap, $cslname)
     {
 
         if ($mode == 'publication') {
@@ -65,7 +63,9 @@ class PrintAuthorLinksViewHelper extends AbstractViewHelper
             $content = rtrim($content, ", ");
             $content .= ']}';
 
-            return '<div id="tx-extbibsonomy-csl-author-links" class="tx-extbibsonomy-csl-author-links">' . $content .
+            return '<div class="tx-extbibsonomy-csl-author-links">' .
+                '<div id="tx-extbibsonomy-csl-author-links-csl">' . $cslname . '</div>' .
+                '<div id="tx-extbibsonomy-csl-author-links-data">' . $content . '</div>' .
                 '</div>';
         }
 
