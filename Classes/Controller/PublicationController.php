@@ -546,7 +546,7 @@ class PublicationController extends DefaultActionController
     {
         $entryArr = explode(';', $entry);
         if (sizeof($entryArr) != 3) return false;
-        $regExNames = '/([A-Z])\w+, ([A-Z])\w+/';
+        $regExNames = '/[A-zÀ-ÿ]+, [A-zÀ-ÿ]+/';
         if(preg_match($regExNames, $entryArr[0]) == false) return false;
         if(Helper::isUrl(trim($entryArr[1])) == false && trim($entryArr[1]) != 'none') return false;
         // Not complex regular expression for email-validation, since we allow users to enter e-mails with any given escape at-character
