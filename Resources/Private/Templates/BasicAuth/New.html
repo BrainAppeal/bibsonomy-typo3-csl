@@ -18,8 +18,17 @@ Otherwise your changes will be overwritten the next time you save the extension 
 
 </f:section>
 <f:section name="docheader-buttons">
-    <f:be.buttons.icon uri="{f:uri.action(action:'list')}" icon="actions-document-close"
+	<f:comment>
+	OLD LINK
+    f:be.buttons.icon uri="{f:uri.action(action:'list')}" icon="actions-document-close"
                        title="Discard and return to list"/>
+	</f:comment>
+                       
+
+	<f:link.action action="list">
+		<core:icon identifier="actions-document-close" />
+	</f:link.action>
+                       
 </f:section>
 
 <f:section name="breadcrumbs"><span class="typo3-docheader-pagePath">PUMA/BibSonomy CSL > <f:translate

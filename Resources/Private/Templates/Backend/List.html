@@ -88,10 +88,22 @@ Otherwise your changes will be overwritten the next time you save the extension 
 
     <h4>
         <f:translate key="be.style.import"/>
-        <f:be.buttons.icon uri="{f:uri.action(action:'create')}" icon="actions-page-new"
-                           title="{f:translate(key:'be.menu.style.create')}"/>
-        <f:be.buttons.icon uri="{f:uri.action(action:'upload')}" icon="actions-edit-upload"
-                           title="{f:translate(key:'be.menu.style.upload')}"/>
+        
+        <f:comment>
+	        OLD LINKS
+	        f:be.buttons.icon uri="{f:uri.action(action:'create')}" icon="actions-page-new"
+	                           title="{f:translate(key:'be.menu.style.create')}"/>
+	        f:be.buttons.icon uri="{f:uri.action(action:'upload')}" icon="actions-edit-upload"
+	                           title="{f:translate(key:'be.menu.style.upload')}"/>
+        </f:comment> 
+                           
+		<f:link.action action="create">
+			<core:icon identifier="status-user-admin" />
+		</f:link.action>
+		
+		<f:link.action action="upload">
+			<core:icon identifier="actions-edit-upload" />
+		</f:link.action>
     </h4>
 
     <f:form action="import">
@@ -116,9 +128,11 @@ Otherwise your changes will be overwritten the next time you save the extension 
         </tr>
         <tr class="c-headLine">
             <td nowrap="nowrap" class="col-icon">
+            	<f:comment>
                 <!--
-                <f:be.buttons.icon uri="{f:uri.action(action: 'import')}" icon="actions-document-new" title="{f:translate(key: 'be.style.list.table.add')}" />
+                f:be.buttons.icon uri="{f:uri.action(action: 'import')}" icon="actions-document-new" title="{f:translate(key: 'be.style.list.table.add')}" />
                 -->
+                </f:comment>
             </td>
             <td class="col-title">
                 <strong>
@@ -136,14 +150,23 @@ Otherwise your changes will be overwritten the next time you save the extension 
         <f:for each="{styles}" as="style">
             <tr>
                 <td style="width:10%">
-                    <f:be.buttons.icon uri="{f:uri.action(action: 'delete', arguments: '{stylesheet: style}')}"
+                	<f:comment>
+                	OLD LINK
+                    f:be.buttons.icon uri="{f:uri.action(action: 'delete', arguments: '{stylesheet: style}')}"
                                        icon="actions-edit-delete" title="{f:translate(key: 'be.style.list.table.add'}"/>
+					</f:comment>  
+					      
+					<f:link.action action="delete" arguments="{stylesheet: style}">
+						<core:icon identifier="actions-edit-delete" />
+					</f:link.action>
                 </td>
                 <td style="width:30%">
                     {style.title}
                 </td>
                 <td style="width:60%">
-                    <bib:CslPublicationRenderer post="{post}" xmlSource="{style.xmlSource}" lang="en-US"/>
+                	<f:format.html>
+                    	<bib:CslPublicationRenderer post="{post}" xmlSource="{style.xmlSource}" lang="en-US"/>
+                    </f:format.html>
                 </td>
             </tr>
         </f:for>

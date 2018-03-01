@@ -312,7 +312,8 @@ class PublicationRepository extends Repository
     public function findByUserAndHash($userName, $intraHash, Accessor $accessor)
     {
         // Initialize RESTClient
-        $this->restClient = new RESTClient($accessor);
+        //$this->restClient = new RESTClient($accessor);
+        $this->restClient = $this->createRESTClient([], $accessor);
         try {
             $this->restClient->getPostDetails($userName, $intraHash);
         } catch (\GuzzleHttp\Exception\BadResponseException $e) {

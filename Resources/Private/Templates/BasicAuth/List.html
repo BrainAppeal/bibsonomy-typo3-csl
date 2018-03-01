@@ -18,8 +18,15 @@ Otherwise your changes will be overwritten the next time you save the extension 
 
 </f:section>
 <f:section name="docheader-buttons">
-    <f:be.buttons.icon uri="{f:uri.action(action:'new')}" icon="actions-page-new"
+	<f:comment>
+	OLD LINK
+    f:be.buttons.icon uri="{f:uri.action(action:'new')}" icon="actions-page-new"
                        title="{f:translate(key: 'be.basic_auth.list.add')}"/>
+	</f:comment>
+	
+	<f:link.action action="new">
+		<core:icon identifier="actions-page-new" />
+	</f:link.action>
 </f:section>
 
 <f:section name="breadcrumbs"><span class="typo3-docheader-pagePath">PUMA/BibSonomy CSL > <f:translate
@@ -27,8 +34,16 @@ Otherwise your changes will be overwritten the next time you save the extension 
 
 <f:section name="title">
     <f:translate key="be.basic_auth.list"/>
-    <f:be.buttons.icon uri="{f:uri.action(action:'new')}" icon="actions-page-new"
-                       title="{f:translate(key: 'be.basic_auth.list.add')}"/>
+	
+	<f:comment>
+	    OLD LINK
+	    f:be.buttons.icon uri="{f:uri.action(action:'new')}" icon="actions-page-new"
+	                       title="{f:translate(key: 'be.basic_auth.list.add')}"/>
+	</f:comment>
+	
+	<f:link.action action="new">
+		<core:icon identifier="actions-page-new" />
+	</f:link.action>
 </f:section>
 <f:section name="main">
 
@@ -41,12 +56,25 @@ Otherwise your changes will be overwritten the next time you save the extension 
         <f:for each="{auths}" as="auth">
             <li style="clear: left; padding-bottom: 1.5em;">
                 <div class="icons" style="float:left;width: 3em;">
-                    <f:be.buttons.icon uri="{f:uri.action(action:'edit', arguments: '{authentication: auth}')}"
+                	<f:comment>
+                	OLD LINKS
+                    f:be.buttons.icon uri="{f:uri.action(action:'edit', arguments: '{authentication: auth}')}"
                                        icon="actions-document-open"
                                        title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.basic_auth.remove')}"/>
-                    <f:be.buttons.icon uri="{f:uri.action(action:'delete', arguments: '{authentication: auth}')}"
+                    f:be.buttons.icon uri="{f:uri.action(action:'delete', arguments: '{authentication: auth}')}"
                                        icon="actions-edit-delete"
                                        title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.basic_auth.remove')}"/>
+                	</f:comment>
+                	
+                	<f:link.action action="edit" arguments="{authentication: auth}">
+						<core:icon identifier="actions-document-open" />
+					</f:link.action>
+					
+					<f:link.action action="delete" arguments="{authentication: auth}">
+						<core:icon identifier="actions-edit-delete" />
+					</f:link.action>
+                	
+                	
                 </div>
                 <div class="" style="float: left;">
                     <strong>

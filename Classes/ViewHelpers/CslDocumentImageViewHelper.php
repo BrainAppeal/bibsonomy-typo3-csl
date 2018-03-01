@@ -66,7 +66,8 @@ class CslDocumentImageViewHelper extends AbstractViewHelper
 
         $uriBuilder = $this->controllerContext->getUriBuilder();
         $uriBuilder->reset();
-        $uriBuilder->setNoCache(true);
+        // caching disabled due to errors in typo3 8
+        //$uriBuilder->setNoCache(true);
         $src = $uriBuilder->uriFor($action, $arguments, $controller, $extensionName, $pluginName);
 
         $img = new TagBuilder('img');

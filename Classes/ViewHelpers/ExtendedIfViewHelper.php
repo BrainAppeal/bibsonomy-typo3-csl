@@ -39,14 +39,20 @@ use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractConditionViewHelper;
  */
 class ExtendedIfViewHelper extends AbstractConditionViewHelper
 {
+    
+    public function initializeArguments() {
+        parent::initializeArguments();
+        $this->registerArgument('or', 'boolean', 'condition', false, false);
+        $this->registerArgument('and', 'boolean', 'condition', false, false);
+    }
 
     /**
      * 1) If 'or' is given: renders <f:then> child if $condition OR $or is true, otherwise renders <f:else> child.
      * 2) If 'and' is given: renders <f:then> child if $condition AND $and is true, otherwise renders <f:else> child.
      *
      * @param boolean $condition View helper condition
-     * @param boolean $or View helper condition
-     * @param boolean $and View helper condition
+     * @param mixed $or View helper condition
+     * @param mixed $and View helper condition
      *
      * @return string the rendered string
      */

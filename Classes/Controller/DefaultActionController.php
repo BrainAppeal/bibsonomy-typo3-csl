@@ -50,6 +50,8 @@ use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
  */
 class DefaultActionController extends ActionController
 {
+    protected $host;
+    
     /**
      * Custom error view
      *
@@ -149,7 +151,14 @@ class DefaultActionController extends ActionController
             $accessor = new BasicAuthAccessor($host, $apiUser, $apiKey);
         }
 
+        $this->host = $host;
+        
         return $accessor;
+    }
+    
+    protected function getHost()
+    {
+        return $this->getHost();
     }
 
 }
