@@ -42,7 +42,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                     </tr>
                 </f:then>
             </f:if>
-            <f:if condition="{post.resource.miscFields.doi}">
+            <f:if condition="{post.resource.miscField.doi}">
                 <f:then>
                     <tr>
                         <td>DOI</td>
@@ -52,7 +52,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                     </tr>
                 </f:then>
             </f:if>
-            <f:if condition="{post.resource.miscFields.urn}">
+            <f:if condition="{post.resource.miscField.urn}">
                 <f:then>
                     <tr>
                         <td>URN</td>
@@ -67,7 +67,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                         <td>Tags</td>
                         <td>
                             <f:for each="{post.tag}" as="tag">
-                                <a href="{host}/user/{post.user.name}/{tag.name}">{tag.name}</a>
+                                <a href="{host}/user/{post.user.name}/{tag.name}">{tag.name}</a>&nbsp;
                             </f:for>
                         </td>
                     </tr>

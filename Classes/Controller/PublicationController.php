@@ -102,7 +102,7 @@ class PublicationController extends DefaultActionController
             /**
              * @var PublicationRepository
              */
-            $this->publicationRepository = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\PublicationRepository');
+            $this->publicationRepository = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\PublicationRepository');
 
         }
     }
@@ -333,7 +333,10 @@ class PublicationController extends DefaultActionController
         $post = $this->publicationRepository->findByUserAndHash($userName, $intraHash, $accessor);
 
         $this->view->assign('post', $post);
-        $this->view->assign('host', str_replace('api', '', $accessor->getClient()->getBaseUrl()));
+        $this->view->assign('host', $this->host);
+        
+        //$this->view->assign('host', str_replace('api', '', $accessor->getClient()->getBaseUrl()));
+        
         $this->addAdditionalHeaderData();
     }
 

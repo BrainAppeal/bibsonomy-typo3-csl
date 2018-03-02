@@ -71,7 +71,7 @@ class DocumentController extends DefaultActionController
     {
 
         if ($this->documentRepository == null) {
-            $this->documentRepository = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\DocumentRepository');
+            $this->documentRepository = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\DocumentRepository');
         }
     }
 

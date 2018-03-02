@@ -33,7 +33,7 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
 
 use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthExistException;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
-use Academicpuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
 use AcademicPuma\ExtBibsonomyCsl\Lib\Storage\BackendSessionStorage;
 use AcademicPuma\OAuth\OAuthAdapter;
 use TYPO3\CMS\Extbase\Persistence\Generic\Exception\RepositoryException;
@@ -75,7 +75,7 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
 
         if ($this->authenticationRepository == null) {
 
-            $this->authenticationRepository = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\AuthenticationRepository');
+            $this->authenticationRepository = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\AuthenticationRepository');
         }
     }
 
@@ -107,7 +107,7 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
         $adapter = $this->prepareOAuthAdapter();
 
         /** @var BackendSessionStorage $sessionStorage */
-        $sessionStorage = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Lib\\Storage\\BackendSessionStorage');
+        $sessionStorage = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Lib\\Storage\\BackendSessionStorage');
 
         try {
             $requestToken = $adapter->getRequestToken(); //get Request Token
@@ -142,7 +142,7 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
         $cruserId             = $GLOBALS["BE_USER"]->user["uid"];
 
         /** @var BackendSessionStorage $sessionStorage */
-        $sessionStorage = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Lib\\Storage\\BackendSessionStorage');
+        $sessionStorage = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Lib\\Storage\\BackendSessionStorage');
         $requestToken   = $sessionStorage->getObject('REQUEST_TOKEN');
         $tokenMode      = $sessionStorage->getObject('TOKEN_MODE');
 

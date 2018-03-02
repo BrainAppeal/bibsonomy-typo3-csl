@@ -236,7 +236,7 @@ class BackendController extends DefaultActionController
             if ($file) {
 
                 /** @var \TYPO3\CMS\Core\Utility\File\BasicFileUtility $fileUtility */
-                $fileUtility = $this->objectManager->get('\\TYPO3\\CMS\\Core\\Utility\\File\\BasicFileUtility');
+                $fileUtility = $this->objectManager->get('TYPO3\\CMS\\Core\\Utility\\File\\BasicFileUtility');
                 $fileName    = $fileUtility->getUniqueName($file['name'],
                     GeneralUtility::getFileAbsFileName('uploads/'), 1);
 

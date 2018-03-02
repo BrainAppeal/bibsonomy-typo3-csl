@@ -72,7 +72,7 @@ class CitationStylesheetController extends DefaultActionController
     public function initializeAction()
     {
 
-        $this->citationStylesheetRepository = $this->objectManager->get('\\AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
+        $this->citationStylesheetRepository = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
     }
 
     /**
