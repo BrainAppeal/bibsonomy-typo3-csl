@@ -14,12 +14,6 @@ Otherwise your changes will be overwritten the next time you save the extension 
 <div xmlns:f="http://typo3.org/ns/TYPO3/Fluid/ViewHelpers"
      f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd">
 
-    <v:asset.script path="EXT:ext_bibsonomy_csl/Resources/Public/Script/tx_extbibsonomycsl.js" name="bibsonomy"
-                    dependencies="jquery,script"/>
-    <v:asset.style path="EXT:ext_bibsonomy_csl/Resources/Public/Style/tx_extbibsonomycsl.css" name="bibsonomy"
-                   dependencies="font"/>
-
-
     <f:section name="main">
 
         <f:flashMessages/>
@@ -206,7 +200,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                                     map="{userName: post.user.name, intraHash: post.resource.IntraHash, fileName: post.documents.0.fileName}">
                                             <span class="tx-extbibsonomycsl-bib-link url">
                                                 [<a target="_blank"
-                                                    href="{f:uri.action(action:'download', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Document')}">
+                                                    href="{f:uri.action(action:'download', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Document', noCacheHash: 1)}">
                                                 <f:translate key="fe.list.link.download"/>
                                             </a>]</span>
                                             </f:alias>

@@ -225,6 +225,7 @@ function linkDisplay() {
 
 window.addEventListener("load", function () {
 
+    console.log("am i alive?");
     readAuthorLinksContainer();
     linkDisplay();
     escapeBibtex();

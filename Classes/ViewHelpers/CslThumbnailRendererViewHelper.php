@@ -30,7 +30,9 @@
 namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 use AcademicPuma\RestClient\Model\Post;
-use \TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder;
+use TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder;
+use AcademicPuma\RestClient\Model\Document;
+use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 /**
  *
@@ -39,8 +41,45 @@ use \TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder;
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
-class CslThumbnailRendererViewHelper extends CslDocumentImageViewHelper
+class CslThumbnailRendererViewHelper extends AbstractViewHelper
 {
+
+    /**
+     * @param Document $document
+     * @param string $intraHash
+     * @param string $userName
+     * @param string $size
+     * @param string $width
+     *
+     * @return TagBuilder
+     */
+    protected function getImageTagBuilder(Document $document, $intraHash, $userName, $size, $width)
+    {
+
+        $fileName = $document->getFileName();
+
+        $action = "preview";
+        $controller = "Document";
+        $extensionName = str_replace('_', '', $this->controllerContext->getRequest()->getControllerExtensionKey());
+        $pluginName = $this->controllerContext->getRequest()->getPluginName();
+
+        $arguments = ["intraHash" => $intraHash, "fileName" => $fileName, "userName" => $userName, "preview" => $size];
+
+        $uriBuilder = $this->controllerContext->getUriBuilder();
+        $uriBuilder->reset();
+        $uriBuilder->setUseCacheHash(false);
+        // caching disabled due to errors in typo3 8
+        //$uriBuilder->setNoCache(true);
+        $src = $uriBuilder->uriFor($action, $arguments, $controller, $extensionName, $pluginName);
+
+        $img = new TagBuilder('img');
+        $img->addAttribute('src', $src);
+        $img->addAttribute('alt', $fileName);
+        $img->addAttribute('style', 'width: ' . $width . 'px;');
+        $img->forceClosingTag(true);
+
+        return $img;
+    }
 
     /**
      * @param Post $post
@@ -54,24 +93,25 @@ class CslThumbnailRendererViewHelper extends CslDocumentImageViewHelper
     {
 
         $documents = $post->getDocuments();
-        $fileName  = $documents[0]->getFilename();
-        $userName  = $post->getUser()->getName();
+        $fileName = $documents[0]->getFilename();
+        $userName = $post->getUser()->getName();
 
         /** @var TagBuilder $img */
-        $img = $this->getTagBuilderImage($documents[0], $post->getResource()->getIntraHash(), $userName, $preview,
+        $img = $this->getImageTagBuilder($documents[0], $post->getResource()->getIntraHash(), $userName, $preview,
             $width);
 
         $arguments = array(
             "intraHash" => $post->getResource()->getIntraHash(),
-            "fileName"  => $fileName,
-            "userName"  => $userName,
-            "preview"   => $preview
+            "fileName" => $fileName,
+            "userName" => $userName,
+            "preview" => $preview
         );
 
         $uriBuilder = $this->controllerContext->getUriBuilder();
         $uriBuilder->reset();
+        $uriBuilder->setUseCacheHash(false);
         $arguments['preview'] = "LARGE";
-        $large                = $uriBuilder->uriFor("preview", $arguments, "Document", 'extbibsonomycsl',
+        $large = $uriBuilder->uriFor("preview", $arguments, "Document", 'extbibsonomycsl',
             'publicationlist');
 
         $img->addAttribute("onmouseover", "showtrail('" . $large . "');");
@@ -79,8 +119,8 @@ class CslThumbnailRendererViewHelper extends CslDocumentImageViewHelper
 
         if ($linkDocument) {
             unset($arguments['preview']);
-            $href = $uriBuilder->uriFor("download", $arguments, 'Document', 'extbibsonomycsl', 'publicationlist');
-            $a    = new TagBuilder('a');
+            $href = $uriBuilder->uriFor("view", $arguments, 'Document', 'extbibsonomycsl', 'publicationlist');
+            $a = new TagBuilder('a');
             $a->addAttribute("href", $href);
             $a->addAttribute("title", "Download " . $fileName);
             $a->addAttribute("target", "_blank");
