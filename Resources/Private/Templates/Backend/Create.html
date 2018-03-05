@@ -14,15 +14,9 @@ Otherwise your changes will be overwritten the next time you save the extension 
 
 <f:section name="docheader-buttons">
     <div class="left">
-    	<f:comment>
-	    	OLD LINK
-	        f:be.buttons.icon uri="{f:uri.action(action:'list')}" icon="actions-document-close" title="{f:translate(key: 'be.menu.discard')}"/>
-		</f:comment>
-                           
-		<f:link.action action="list">
-			<core:icon identifier="actions-document-close" />
-		</f:link.action>
-                           
+        <f:link.action action="list" title="{f:translate(key: 'be.menu.discard')}">
+            <core:icon identifier="actions-document-close"/>
+        </f:link.action>
     </div>
 </f:section>
 <f:section name="breadcrumbs"><span class="typo3-docheader-pagePath">PUMA/BibSonomy CSL > <f:translate

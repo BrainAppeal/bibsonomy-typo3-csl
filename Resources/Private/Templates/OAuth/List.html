@@ -20,16 +20,9 @@ Otherwise your changes will be overwritten the next time you save the extension 
 <f:section name="docheader-buttons">
     <f:if condition="{auths -> f:count()} < 1">
         <f:then>
-        	<f:comment>
-        	OLD LINK
-            f:be.buttons.icon uri="{f:uri.action(action:'new')}" icon="actions-page-new"
-                               title="Insert a new Basic Auth dataset"/>
-			</f:comment>
-			
-			<f:link.action action="new">
-				<core:icon identifier="actions-page-new" />
-			</f:link.action>
-			
+            <f:link.action action="new" title="{f:translate(key: 'be.menu.oauth.add')}">
+                <core:icon identifier="actions-page-new"/>
+            </f:link.action>
         </f:then>
     </f:if>
 </f:section>
@@ -40,16 +33,9 @@ Otherwise your changes will be overwritten the next time you save the extension 
 <f:section name="title">
     <f:translate key="be.oauth.list.consumers"/>
     <f:if condition="{auths -> f:count()} < 1">
-    	<f:comment>
-    	OLD LINK
-        f:be.buttons.icon uri="{f:uri.action(action:'oauth')}" icon="actions-page-new"
-                           title="{f:translate(key: 'be.menu.auth.add')}"/>
-		</f:comment>
-		        
-		<f:link.action action="oauth">
-			<core:icon identifier="actions-page-new" />
-		</f:link.action> 
- 
+        <f:link.action action="oauth" title="{f:translate(key: 'be.menu.oauth.add')}">
+            <core:icon identifier="actions-page-new"/>
+        </f:link.action>
     </f:if>
 </f:section>
 <f:section name="main">
@@ -62,15 +48,10 @@ Otherwise your changes will be overwritten the next time you save the extension 
     <p>
         <f:translate key="be.oauth.list.consumers.hostSystem"/>
         : {hostSystem}
-        <f:comment>
-        	OLD LINK
-        	f:be.buttons.icon uri="{hostUSystem}/settings?selTab=6#selTab=6" icon="apps-pagetree-page-shortcut-external"
-                           title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.oauth.list.consumers.linkToHost')}"/>
-		</f:comment>
-		
-		<f:link.external uri="{hostUSystem}/settings?selTab=6#selTab=6">
-			<core:icon identifier="apps-pagetree-page-shortcut-external" />
-		</f:link.external> 
+        <f:link.external uri="{hostUSystem}/settings?selTab=6#selTab=6"
+                         title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.oauth.list.consumers.linkToHost')}">
+            <core:icon identifier="apps-pagetree-page-shortcut-external"/>
+        </f:link.external>
 
 
     </p>
@@ -80,25 +61,19 @@ Otherwise your changes will be overwritten the next time you save the extension 
         <f:for each="{auths}" as="auth" key="i">
             <li style="clear: left; padding-bottom: 1.5em;">
                 <div class="icons" style="float:left;width: 3em;">
-                	<f:comment>
-                	OLD LINK
-                    f:be.buttons.icon uri="{f:uri.action(action:'new', arguments: '{authentication: auth}')}"
-                                       icon="actions-system-refresh"
-                                       title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.oauth_auth.refresh')}"/>
+
+                    <f:link.action action="new" arguments="{authentication: auth}"
+                                   title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.oauth_auth.refresh')}">
+                        <core:icon identifier="actions-system-refresh"/>
+                    </f:link.action>
+
                     <br/>
-                    f:be.buttons.icon uri="{f:uri.action(action:'delete', arguments: '{authentication: auth}')}"
-                                       icon="actions-edit-delete"
-                                       title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.oauth_auth.remove')}"/>
-                	</f:comment>
-                
-                	<f:link.action action="new" arguments="{authentication: auth}">
-						<core:icon identifier="actions-system-refresh" />
-					</f:link.action> 
-					
-                	<f:link.action action="delete" arguments="{authentication: auth}">
-						<core:icon identifier="actions-edit-delete" />
-					</f:link.action> 					
-                
+
+                    <f:link.action action="delete" arguments="{authentication: auth}"
+                                   title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.oauth_auth.remove')}">
+                        <core:icon identifier="actions-edit-delete"/>
+                    </f:link.action>
+
                 </div>
                 <div class="" style="float: left;">
                     <strong>

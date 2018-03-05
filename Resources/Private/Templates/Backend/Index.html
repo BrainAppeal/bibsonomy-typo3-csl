@@ -18,35 +18,31 @@
                 <h4>CSL Stylesheets</h4>
                 <ul style="list-style: none; padding:0; margin:0">
                     <li>
-                    	<f:comment>
-                    		OLD LINK
-                        	f:be.buttons.icon uri="{f:uri.action(action:'list')}" icon="actions-system-list-open" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.styles')}"/>
-                    	</f:comment>
-                        
-						<f:link.action action="list">
-							<core:icon identifier="actions-system-list-open" />
-						</f:link.action>
-				                        
+                        <f:link.action action="list"
+                                       title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.styles')}">
+                            <core:icon identifier="actions-system-list-open"/>
+                        </f:link.action>
+
                         <a id="x" href="{f:uri.action(action:'list')}"
                            title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.styles')}">
                             <f:translate key="be.menu.styles"/>
                         </a><br/>&nbsp;
                     </li>
                     <f:comment>
-                    <!--
-                    <li>
-                        f:be.buttons.icon uri="{f:uri.action(action:'import')}" icon="actions-edit-download" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.style.import')}" />
-                        <a id="y" href="{f:uri.action(action:'import')}" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.style.import')}"><f:translate key="be.menu.style.import" /></a><br />&nbsp;
-                    </li>
-                    <li>
-                        f:be.buttons.icon uri="{f:uri.action(action:'create')}" icon="actions-page-new" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.style.create')}" />
-                        <a id="z" href="{f:uri.action(action:'create')}" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.style.create')}"><f:translate key="be.menu.style.create" /></a><br />&nbsp;
-                    </li>
-                    <li>
-                        f:be.buttons.icon uri="{f:uri.action(action:'upload')}" icon="actions-edit-upload" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.style.upload')}" />
-                        <a href="{f:uri.action(action:'upload')}" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.style.upload')}"><f:translate key="be.menu.style.upload" /></a><br />&nbsp;
-                    </li>
-                    -->
+                        <!--
+                        <li>
+                            f:be.buttons.icon uri="{f:uri.action(action:'import')}" icon="actions-edit-download" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.style.import')}" />
+                            <a id="y" href="{f:uri.action(action:'import')}" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.style.import')}"><f:translate key="be.menu.style.import" /></a><br />&nbsp;
+                        </li>
+                        <li>
+                            f:be.buttons.icon uri="{f:uri.action(action:'create')}" icon="actions-page-new" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.style.create')}" />
+                            <a id="z" href="{f:uri.action(action:'create')}" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.style.create')}"><f:translate key="be.menu.style.create" /></a><br />&nbsp;
+                        </li>
+                        <li>
+                            f:be.buttons.icon uri="{f:uri.action(action:'upload')}" icon="actions-edit-upload" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.style.upload')}" />
+                            <a href="{f:uri.action(action:'upload')}" title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.style.upload')}"><f:translate key="be.menu.style.upload" /></a><br />&nbsp;
+                        </li>
+                        -->
                     </f:comment>
                 </ul>
             </td>
@@ -57,17 +53,11 @@
                 </h4>
                 <ul style="list-style: none; padding:0; margin:0">
                     <li>
-                    	<f:comment>
-                    		OLD LINK
-                        	f:be.buttons.icon uri="{f:uri.action(controller:'BasicAuth',action:'list')}"
-                                           icon="status-user-admin"
-                                           title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.basic_auth')}"/>
-                        </f:comment>
-                        
-                        <f:link.action action="list" controller="BasicAuth">
-							<core:icon identifier="status-user-admin" />
-						</f:link.action>          
-                        
+                        <f:link.action action="list" controller="BasicAuth"
+                                       title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.basic_auth')}">
+                            <core:icon identifier="status-user-admin"/>
+                        </f:link.action>
+
                         <a href="{f:uri.action(controller:'BasicAuth',action:'list')}">
                             <f:translate key="be.menu.basic_auth"/>
                         </a><br/>
@@ -80,17 +70,12 @@
                         <br/>
                     </li>
                     <li>
-                    	<f:comment>
-                    		OLD LINK
-                        	f:be.buttons.icon uri="{f:uri.action(controller:'OAuth',action:'list')}"
-                                           icon="status-user-admin"
-                                           title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.oauth')}"/>
-                        </f:comment>
-                        
-                        <f:link.action action="list" controller="OAuth">
-							<core:icon identifier="status-user-admin" />
-						</f:link.action>
-                        
+                        <f:link.action action="list"
+                                       controller="OAuth"
+                                       title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.oauth')}">
+                            <core:icon identifier="status-user-admin"/>
+                        </f:link.action>
+
                         <a href="{f:uri.action(controller:'OAuth',action:'list')}">
                             <f:translate key="be.menu.oauth"/>
                         </a><br/>

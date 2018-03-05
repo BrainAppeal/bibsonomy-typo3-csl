@@ -513,6 +513,12 @@
             <trans-unit id="be.basic_auth.remove">
                 <source>Remove this API Key access</source>
             </trans-unit>
+            <trans-unit id="be.basic_auth.edit">
+                <source>Edit this API Key access</source>
+            </trans-unit>
+            <trans-unit id="be.basic_auth.edit.discard">
+                <source>Discard changes and return to API Key access list</source>
+            </trans-unit>
             <trans-unit id="be.oauth.list.consumers">
                 <source>Your OAuth Consumer</source>
             </trans-unit>
