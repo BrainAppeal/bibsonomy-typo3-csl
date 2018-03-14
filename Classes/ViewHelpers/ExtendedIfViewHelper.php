@@ -41,33 +41,28 @@ class ExtendedIfViewHelper extends AbstractConditionViewHelper
 {
     
     public function initializeArguments() {
-        parent::initializeArguments();
-        $this->registerArgument('or', 'boolean', 'condition', false, false);
-        $this->registerArgument('and', 'boolean', 'condition', false, false);
+        $this->registerArgument('condition', 'boolean', 'condition', true);
+        $this->registerArgument('or', 'boolean', 'or', false, false);
+        $this->registerArgument('and', 'boolean', 'and', false, false);
     }
 
     /**
      * 1) If 'or' is given: renders <f:then> child if $condition OR $or is true, otherwise renders <f:else> child.
      * 2) If 'and' is given: renders <f:then> child if $condition AND $and is true, otherwise renders <f:else> child.
      *
-     * @param boolean $condition View helper condition
-     * @param mixed $or View helper condition
-     * @param mixed $and View helper condition
-     *
      * @return string the rendered string
      */
-    public function render($condition, $or = null, $and = null)
+    public function render()
     {
-
-        if ($or !== null) {
-            if ($condition || $or) {
+        if ($this->arguments['or'] !== null) {
+            if ($this->arguments['condition'] || $this->arguments['or']) {
                 return $this->renderThenChild();
             } else {
                 return $this->renderElseChild();
             }
         }
-        if ($and !== null) {
-            if ($condition && $and) {
+        if ($this->arguments['and'] !== null) {
+            if ($this->arguments['condition'] && $this->arguments['and']) {
                 return $this->renderThenChild();
             } else {
                 return $this->renderElseChild();

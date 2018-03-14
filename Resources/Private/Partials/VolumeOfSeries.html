@@ -1,5 +1,10 @@
 {namespace bib = AcademicPuma\ExtBibsonomyCsl\ViewHelpers}
 
+<!--
+    Only works for TYPO3 v8+
+    f:if condition="{post.resource.volume} && {post.resource.series}"
+-->
+
 <bib:ExtendedIf condition="{post.resource.volume}" and="{post.resource.series}">
     <f:then>
         <em>
