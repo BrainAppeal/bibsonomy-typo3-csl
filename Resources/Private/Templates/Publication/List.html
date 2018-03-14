@@ -113,39 +113,19 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                         </f:else>
                                     </f:if>
                                 </f:if>
-                                <f:if condition="{thumbDocument}">
-                                    <f:then>
-                                        <div class="tx-extbibsonomycsl-rendered-pub thumb-margin">
-                                            <f:format.html parseFuncTSPath="">
-                                                <bib:CslPublicationRenderer
-                                                        post="{post}"
-                                                        xmlSource="{citationStylesheet.xmlSource}"
-                                                        lang="{renderLanguage}"/>
-                                            </f:format.html>
-                                            <f:if condition="{showNotes}">
-                                                <f:format.html parseFuncTSPath="">
-                                                    <bib:PrintNote post="{post}"/>
-                                                </f:format.html>
-                                            </f:if>
-                                        </div>
-                                    </f:then>
-                                    <f:else>
-                                        <div class="tx-extbibsonomycsl-rendered-pub">
-                                            <f:format.html parseFuncTSPath="">
-                                                <bib:CslPublicationRenderer
-                                                        post="{post}"
-                                                        xmlSource="{citationStylesheet.xmlSource}"
-                                                        lang="{renderLanguage}"/>
-                                            </f:format.html>
-                                            <f:if condition="{showNotes}">
-                                                <f:format.html parseFuncTSPath="">
-                                                    <bib:PrintNote post="{post}"/>
-                                                </f:format.html>
-                                            </f:if>
-                                        </div>
-                                    </f:else>
-                                </f:if>
-
+                                <div class="{f:if(condition: thumbDocument, then: 'tx-extbibsonomycsl-rendered-pub thumb-margin', else: 'tx-extbibsonomycsl-rendered-pub')}">
+                                    <f:format.html parseFuncTSPath="">
+                                        <bib:CslPublicationRenderer
+                                                post="{post}"
+                                                xmlSource="{citationStylesheet.xmlSource}"
+                                                lang="{renderLanguage}"/>
+                                    </f:format.html>
+                                    <f:if condition="{showNotes}">
+                                        <f:format.html parseFuncTSPath="">
+                                            <bib:PrintNote post="{post}"/>
+                                        </f:format.html>
+                                    </f:if>
+                                </div>
                                 <div class="tx-extbibsonomycsl-bib-links">
                                     <f:if condition="{linkHost}">
                                         <f:format.html parseFuncTSPath="">
@@ -182,7 +162,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                     </f:if>
                                     <f:if condition="{linkDoi}">
                                         <f:format.html parseFuncTSPath="">
-                                            <bib:PrintDoi post="{post}"/>
+                                            <bib:PrintDoi post="{post}" details="false"/>
                                         </f:format.html>
                                     </f:if>
                                     <f:if condition="{authorLinks}">
@@ -208,10 +188,11 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                     </f:if>
                                     <f:if condition="{enableDetailsPage}">
                                         <f:alias map="{userName: post.user.name, intraHash: post.resource.IntraHash}">
-                                            <span class="tx-extbibsonomycsl-bib-link url">[<a target="_blank"
-                                                                                              href="{f:uri.action(action:'details', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Publication')}">
-                                                <f:translate key="fe.list.link.details"/>
-                                            </a>]</span>
+                                            <span class="tx-extbibsonomycsl-bib-link url">
+                                                [<a target="_blank"
+                                                    href="{f:uri.action(action:'details', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Publication')}">
+                                                    <f:translate key="fe.list.link.details"/>
+                                                </a>]</span>
                                         </f:alias>
                                     </f:if>
                                 </div>

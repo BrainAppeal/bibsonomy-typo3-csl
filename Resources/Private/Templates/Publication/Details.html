@@ -42,25 +42,10 @@ Otherwise your changes will be overwritten the next time you save the extension 
                     </tr>
                 </f:then>
             </f:if>
-            <f:if condition="{post.resource.miscField.doi}">
-                <f:then>
-                    <tr>
-                        <td>DOI</td>
-                        <td>
-                            <a href="http://dx.doi.org/{post.resource.miscFields.doi}">{post.resource.miscFields.doi}</a>
-                        </td>
-                    </tr>
-                </f:then>
-            </f:if>
-            <f:if condition="{post.resource.miscField.urn}">
-                <f:then>
-                    <tr>
-                        <td>URN</td>
-                        <td><a href="http://nbn-resolving.org/{post.resource.miscFields.urn -> f:format.urlencode()}"
-                               title="urn">{post.resource.miscFields.urn}</a></td>
-                    </tr>
-                </f:then>
-            </f:if>
+            <f:format.html parseFuncTSPath="">
+                <bib:PrintDoi post="{post}" details="true"/>
+                <bib:PrintUrn post="{post}" details="true"/>
+            </f:format.html>
             <f:if condition="{post.tag}">
                 <f:then>
                     <tr>
