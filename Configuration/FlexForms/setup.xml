@@ -192,6 +192,10 @@
                                         <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.by.type</numIndex>
                                         <numIndex index="1">entrytype</numIndex>
                                     </numIndex>
+                                    <numIndex index="4" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.by.month</numIndex>
+                                        <numIndex index="1">month</numIndex>
+                                    </numIndex>
                                 </items>
                             </config>
                         </TCEforms>

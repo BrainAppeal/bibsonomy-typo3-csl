@@ -239,6 +239,9 @@
             <trans-unit id="flexform.ordering.sorting.by.type">
                 <source>type</source>
             </trans-unit>
+            <trans-unit id="flexform.ordering.sorting.by.month">
+                <source>month (requires month misc. field)</source>
+            </trans-unit>
             <trans-unit id="flexform.ordering.sorting.order">
                 <source>Sorting order</source>
             </trans-unit>

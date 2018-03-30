@@ -218,6 +218,9 @@
             <trans-unit id="flexform.ordering.grouping.by.type">
                 <target>Publikationstyp (Definieren Sie einen Filter und die Reihenfolge unten)</target>
             </trans-unit>
+            <trans-unit id="flexform.ordering.grouping.by.dblp">
+                <target>DBLP</target>
+            </trans-unit>
             <trans-unit id="flexform.ordering.anchors">
                 <target>Zeige Sprungmarken am Anfang der Liste (Nur wenn eine Gruppierung ausgewählt wurde)</target>
             </trans-unit>
@@ -236,8 +239,8 @@
             <trans-unit id="flexform.ordering.sorting.by.type">
                 <target>Publikationstyp</target>
             </trans-unit>
-            <trans-unit id="flexform.ordering.sorting.by.dblp">
-                <target>DBLP</target>
+            <trans-unit id="flexform.ordering.sorting.by.month">
+                <target>Monat</target>
             </trans-unit>
             <trans-unit id="flexform.ordering.sorting.order">
                 <target>Sortierungsreihenfolge</target>
