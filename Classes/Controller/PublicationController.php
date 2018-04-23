@@ -241,6 +241,8 @@ class PublicationController extends DefaultActionController
     /**
      * Assigns fetched publications to view.
      *
+     * @throws
+     *
      * @return void
      */
     public function listAction()
@@ -324,6 +326,8 @@ class PublicationController extends DefaultActionController
     /**
      * @param string $userName
      * @param string $intraHash
+     *
+     * @throws
      */
     public function detailsAction($userName, $intraHash)
     {
@@ -542,7 +546,11 @@ class PublicationController extends DefaultActionController
     /**
      * Validate the single entry the author list with
      * links and e-mail of individual authors
-     * @param $entry string String with Lastname, Firstname; URL; E-Mail
+     *
+     * @param   $entry    string String with Lastname, Firstname; URL; E-Mail
+     *
+     * @throws
+     *
      * @return bool
      */
     public function validateAuthorLinkEntry($entry)

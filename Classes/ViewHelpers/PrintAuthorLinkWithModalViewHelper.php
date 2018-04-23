@@ -88,16 +88,17 @@ class PrintAuthorLinkWithModalViewHelper extends AbstractViewHelper
 
 
     /**
-     * Generates a HTML modal with bootstrap, which is already used in TYPO3
+     * Generates a HTML modal
      * @param $mode     string  Amount of authors with link for label
      * @param $content  string  Websites and e-mails of the authors involved in this post
      * @param $modalid  string  Unique id for the modal using the interhash of bibsonomy
+     * 
      * @return          string  HTML modal
      */
     private function createModal($mode, $content, $modalid)
     {
         // Link entry for opening the modal
-        $button = '<span class="tx-extbibsonomycsl-bib-link">[<a onClick="document.getElementById(\'modal-' . $modalid . '\').style.display=\'inline-block\'" href="#"> '
+        $button = '<span class="tx-extbibsonomycsl-bib-link">[<a class="modal-link" id="modal-link-' . $modalid . '" href="#"> '
             . LocalizationUtility::translate("fe.list.link.personal" . $mode, "ext_bibsonomy_csl") . ' </a>]</span>';
 
         // Modal

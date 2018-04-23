@@ -48,25 +48,6 @@ function readAuthorLinksContainer() {
     }
 }
 
-function readTextFile(url) {
-    // read text from URL location
-    var request = new XMLHttpRequest();
-    request.open('GET', url, true);
-    request.setRequestHeader('Content-Type', 'text/plain');
-    request.send();
-
-    request.onreadystatechange = function () {
-        if (request.readyState === 4 && request.status === 200) {
-            var type = request.getResponseHeader('Content-Type');
-            if (type.indexOf("text") !== 1) {
-                var authorList = request.responseText.trim().split('\n');
-                generateAuthorLinks(authorList);
-            }
-        }
-    }
-
-}
-
 function generateAuthorLinks(csl, authorsJson) {
 
     var publications = document.getElementsByClassName('csl-entry');
@@ -115,24 +96,23 @@ function generateAuthorLinks(csl, authorsJson) {
     }
 }
 
+function initModalLinkListener() {
+    var links = document.getElementsByClassName('modal-link');
+    for (var i = 0; i < links.length; i++) {
+        var link = links[i];
+        var id = link.id.substring(link.id.lastIndexOf('-') + 1);
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.getElementById('modal-' + this.id.substring(link.id.lastIndexOf('-') + 1)).style.display = 'inline-block';
+        })
+    }
+}
+
 function getByLastname(arr, lastname) {
 
     for (var i = 0; i < arr.length; i++) {
         if (arr[i].lastname === lastname) return arr[i];
     }
-}
-
-function validateAuthorLinkEntry(entry) {
-    var entryArr = entry.split(';');
-    if (entryArr.length != 3) return false;
-    var regExNames = new RegExp(/([A-Z])\w+, ([A-Z])\w+/);
-    if (!regExNames.test(entryArr[0])) return false;
-    var regExUrl = new RegExp(/(https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)|none)/);
-    if (!regExUrl.test(entryArr[1])) return false;
-    // Not complex regular expression for email-validation, since we allow users to enter e-mails with any given escape at-character
-    var regExMail = new RegExp(/([\w\(\)\[\].-]+|none)/);
-    if (!regExMail.test(entryArr[1])) return false;
-    return true;
 }
 
 function escapeBibtex() {
@@ -152,7 +132,7 @@ function escapeBibtex() {
 function linkDisplay() {
     var items = document.getElementsByClassName('tx-extbibsonomycsl-bib-link');
 
-    for (i = 0; i < items.length; i++) {
+    for (var i = 0; i < items.length; i++) {
 
         var item = items[i];
 
@@ -225,8 +205,8 @@ function linkDisplay() {
 
 window.addEventListener("load", function () {
 
-    console.log("am i alive?");
     readAuthorLinksContainer();
     linkDisplay();
+    initModalLinkListener();
     escapeBibtex();
 });
