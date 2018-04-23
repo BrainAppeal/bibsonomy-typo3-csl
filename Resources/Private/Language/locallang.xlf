@@ -323,6 +323,9 @@
             <trans-unit id="flexform.layout.link.personal.publication">
                 <source>Publication</source>
             </trans-unit>
+            <trans-unit id="flexform.layout.link.personal.both">
+                <source>Both</source>
+            </trans-unit>
             <trans-unit id="flexform.layout.show.notes">
                 <source>Check this to show notes of the publication</source>
             </trans-unit>

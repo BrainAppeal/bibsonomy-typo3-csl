@@ -323,6 +323,9 @@
             <trans-unit id="flexform.layout.link.personal.publication">
                 <target>Publikation</target>
             </trans-unit>
+            <trans-unit id="flexform.layout.link.personal.both">
+                <target>Beide</target>
+            </trans-unit>
             <trans-unit id="flexform.layout.show.notes">
                 <target>Notizen anzeigen</target>
             </trans-unit>

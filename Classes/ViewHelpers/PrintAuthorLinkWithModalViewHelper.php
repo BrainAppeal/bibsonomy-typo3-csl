@@ -55,10 +55,11 @@ class PrintAuthorLinkWithModalViewHelper extends AbstractViewHelper
      */
     public function render(Post $post, $mode, array $authorLinkMap)
     {
-        if ($mode == 'modal') {
+        if ($mode == 'modal' || $mode == 'both') {
             $authors = explode(' and ', $post->getResource()->getAuthor());
             $content = '';
             $amountOfAuthorsWithLinks = 0;
+            // Generate the content in the modal
             foreach($authors as $author) {
                 $lastName = substr($author, 0, strpos($author, ','));
                 $firstName = substr($author, strpos($author, ',') + 2);
@@ -92,7 +93,7 @@ class PrintAuthorLinkWithModalViewHelper extends AbstractViewHelper
      * @param $mode     string  Amount of authors with link for label
      * @param $content  string  Websites and e-mails of the authors involved in this post
      * @param $modalid  string  Unique id for the modal using the interhash of bibsonomy
-     * 
+     *
      * @return          string  HTML modal
      */
     private function createModal($mode, $content, $modalid)

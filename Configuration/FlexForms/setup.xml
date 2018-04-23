@@ -464,6 +464,10 @@
                                         <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.personal.publication</numIndex>
                                         <numIndex index="1">publication</numIndex>
                                     </numIndex>
+                                    <numIndex index="3" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.personal.both</numIndex>
+                                        <numIndex index="1">both</numIndex>
+                                    </numIndex>
                                 </items>
                             </config>
                         </TCEforms>

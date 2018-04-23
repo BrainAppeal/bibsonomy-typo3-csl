@@ -54,7 +54,7 @@ class PrintAuthorLinksViewHelper extends AbstractViewHelper
     public function render($mode, array $authorLinkMap, $cslname)
     {
 
-        if ($mode == 'publication') {
+        if ($mode == 'publication' || $mode == 'both') {
 
             $content = '{ "authors" : [';
             foreach ($authorLinkMap as $lastname => $value) {
