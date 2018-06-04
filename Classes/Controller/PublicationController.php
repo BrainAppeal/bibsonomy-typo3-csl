@@ -126,8 +126,8 @@ class PublicationController extends DefaultActionController
         if (empty($this->settings["bib_ownstylesheet"])) {
 
             $this->citationStylesheetRepository = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
-            $stylesheetId                       = $this->settings['bib_stylesheet'];
-            $citationStylesheet                 = $this->citationStylesheetRepository->findById($stylesheetId);
+            $stylesheetId = $this->settings['bib_stylesheet'];
+            $citationStylesheet = $this->citationStylesheetRepository->findById($stylesheetId);
 
         } else {
 
@@ -208,7 +208,7 @@ class PublicationController extends DefaultActionController
                 $authorLinkList = explode("\n", $txt_file);
             }
 
-            foreach($authorLinkList as $entry) {
+            foreach ($authorLinkList as $entry) {
                 if ($this->validateAuthorLinkEntry($entry)) {
                     $entryArr = explode(';', $entry);
                     $lastName = substr($entryArr[0], 0, strpos($entryArr[0], ','));
@@ -292,7 +292,7 @@ class PublicationController extends DefaultActionController
 
             // sort within sublists of groups
             $groupKeys = array_keys($posts->toArray()); //get groups
-            foreach($groupKeys as $groupKey) {
+            foreach ($groupKeys as $groupKey) {
 
                 if ($posts[$groupKey] instanceof Posts) {
                     $sublist = new Posts($posts[$groupKey]->toArray());
@@ -319,8 +319,9 @@ class PublicationController extends DefaultActionController
         $this->viewAssignments($posts, $rawPostsMap, $citationStylesheet, $listHash);
 
         $this->addAdditionalHeaderData();
-    }
 
+        //$this->checkForFiles();
+    }
 
 
     /**
@@ -338,9 +339,9 @@ class PublicationController extends DefaultActionController
 
         $this->view->assign('post', $post);
         $this->view->assign('host', $this->host);
-        
+
         //$this->view->assign('host', str_replace('api', '', $accessor->getClient()->getBaseUrl()));
-        
+
         $this->addAdditionalHeaderData();
     }
 
@@ -353,7 +354,7 @@ class PublicationController extends DefaultActionController
     public function bibtexAction($userName, $intraHash)
     {
         try {
-            $url    = $this->buildExportUrl($userName, $intraHash, 'bibtex');
+            $url = $this->buildExportUrl($userName, $intraHash, 'bibtex');
             $bibtex = $this->publicationRepository->getBibsonomyResponseBody($url);
 
         } catch (AbstractException $e) {
@@ -374,7 +375,7 @@ class PublicationController extends DefaultActionController
     public function endnoteAction($userName, $intraHash)
     {
         try {
-            $url     = $this->buildExportUrl($userName, $intraHash, 'endnote');
+            $url = $this->buildExportUrl($userName, $intraHash, 'endnote');
             $endnote = $this->publicationRepository->getBibsonomyResponseBody($url);
 
         } catch (AbstractException $e) {
@@ -558,11 +559,25 @@ class PublicationController extends DefaultActionController
         $entryArr = explode(';', $entry);
         if (sizeof($entryArr) != 3) return false;
         $regExNames = '/[A-zÀ-ÿ]+, [A-zÀ-ÿ]+/';
-        if(preg_match($regExNames, $entryArr[0]) == false) return false;
-        if(Helper::isUrl(trim($entryArr[1])) == false && trim($entryArr[1]) != 'none') return false;
+        if (preg_match($regExNames, $entryArr[0]) == false) return false;
+        if (Helper::isUrl(trim($entryArr[1])) == false && trim($entryArr[1]) != 'none') return false;
         // Not complex regular expression for email-validation, since we allow users to enter e-mails with any given escape at-character
         $regExMail = '/([\w\(\)\[\].-]+|none)/';
-        if(preg_match($regExMail, trim($entryArr[2])) == false) return false;
+        if (preg_match($regExMail, trim($entryArr[2])) == false) return false;
         return true;
+    }
+
+    private function checkForFiles()
+    {
+        $resourceFactory = \TYPO3\CMS\Core\Resource\ResourceFactory::getInstance();
+        $storage = $resourceFactory->getDefaultStorage();
+        $separator = PHP_OS == "Windows" || PHP_OS == "WINNT" ? "\\" : "/";
+        $newfile = str_replace(array('/', '\\'), $separator, PATH_site . "/fileadmin/ext_bibsonomy_csl/anass.txt");
+        fopen($newfile, "w") or die('could not create file' . $newfile);
+/*        $newFile = $storage->addFile(
+            'D:\Downloads\allied.txt',
+            $storage->getRootLevelFolder(),
+            'final_file_name.foo'
+        );*/
     }
 }

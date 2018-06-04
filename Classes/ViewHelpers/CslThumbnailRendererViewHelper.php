@@ -67,9 +67,11 @@ class CslThumbnailRendererViewHelper extends AbstractViewHelper
 
         $uriBuilder = $this->controllerContext->getUriBuilder();
         $uriBuilder->reset();
-        $uriBuilder->setUseCacheHash(false);
+        // Thumpnail image link chash
+        // $uriBuilder->setUseCacheHash(false);
+
         // caching disabled due to errors in typo3 8
-        //$uriBuilder->setNoCache(true);
+        // $uriBuilder->setNoCache(true);
         $src = $uriBuilder->uriFor($action, $arguments, $controller, $extensionName, $pluginName);
 
         $img = new TagBuilder('img');
@@ -108,8 +110,8 @@ class CslThumbnailRendererViewHelper extends AbstractViewHelper
         );
 
         $uriBuilder = $this->controllerContext->getUriBuilder();
-        $uriBuilder->reset();
-        $uriBuilder->setUseCacheHash(false);
+        // Thumpnail image link chash
+        // $uriBuilder->setUseCacheHash(false);
         $arguments['preview'] = "LARGE";
         $large = $uriBuilder->uriFor("preview", $arguments, "Document", 'extbibsonomycsl',
             'publicationlist');
@@ -119,6 +121,7 @@ class CslThumbnailRendererViewHelper extends AbstractViewHelper
 
         if ($linkDocument) {
             unset($arguments['preview']);
+            $uriBuilder->setUseCacheHash(false);
             $href = $uriBuilder->uriFor("view", $arguments, 'Document', 'extbibsonomycsl', 'publicationlist');
             $a = new TagBuilder('a');
             $a->addAttribute("href", $href);

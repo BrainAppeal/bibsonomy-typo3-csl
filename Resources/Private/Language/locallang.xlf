@@ -262,7 +262,7 @@
                 <source>Allow non-numeric year specifications</source>
             </trans-unit>
             <trans-unit id="flexform.ordering.filter.duplicates">
-                <source>Filter Duplicates (See http://www.bibsonomy.org/help_en/InterIntraHash for more information.)</source>
+                <source>Filter Duplicates (See https://www.bibsonomy.org/help_en/InterIntraHash for more information.)</source>
             </trans-unit>
             <trans-unit id="flexform.ordering.filter.duplicates.0">
                 <source>Soft Filter (by intrahash)</source>

@@ -262,7 +262,7 @@
                 <target>Nicht numerische Jahresangaben erlauben.</target>
             </trans-unit>
             <trans-unit id="flexform.ordering.filter.duplicates">
-                <target>Duplikate entfernen (Für mehr Informationen siehe: http://www.bibsonomy.org/help_de/InterIntraHash)</target>
+                <target>Duplikate entfernen (Für mehr Informationen siehe: https://www.bibsonomy.org/help_de/InterIntraHash)</target>
             </trans-unit>
             <trans-unit id="flexform.ordering.filter.duplicates.0">
                 <target>Weicher Filter (nach intrahash)</target>
