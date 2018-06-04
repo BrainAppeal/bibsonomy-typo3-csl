@@ -343,7 +343,8 @@ class PublicationRepository extends Repository
         $statusCode = $e->getResponse()->getStatusCode();
 
         if ($statusCode == 401) {
-            throw new BadResponseException('User credentials not valid. ' . $e->getMessage(), $e->getCode(), $e);
+            // throw new BadResponseException('User credentials not valid. ' . $e->getMessage(), $e->getCode(), $e);
+            throw new BadResponseException('User credentials are not valid.', $e->getCode(), $e);
         } else if ($statusCode == 404) {
             throw new BadResponseException('Resource not found. ' . $e->getMessage(), $e->getCode(), $e);
         } else {
