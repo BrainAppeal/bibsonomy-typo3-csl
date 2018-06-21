@@ -75,10 +75,15 @@ class CslThumbnailRendererViewHelper extends AbstractViewHelper
         // $uriBuilder->setNoCache(true);
         $src = $uriBuilder->uriFor($action, $arguments, $controller, $extensionName, $pluginName);
 
+        // no way to gurantee line wrap for img alt-text
+        // https://stackoverflow.com/questions/2731484/can-i-wrap-img-alt-text
+        $alt = strlen($post->getResource()->getTitle()) > 25 ?
+            substr($post->getResource()->getTitle(), 0, 25) . "..." : $post->getResource()->getTitle();
+
         $img = new TagBuilder('img');
         $img->addAttribute('src', $src);
         $img->addAttribute('title', $post->getResource()->getTitle());
-        $img->addAttribute('alt', $post->getResource()->getTitle() . " - Download");
+        $img->addAttribute('alt', $alt . " - Download");
         $img->addAttribute('style', 'width: ' . $width . 'px;');
         $img->forceClosingTag(true);
 

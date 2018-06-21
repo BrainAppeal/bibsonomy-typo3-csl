@@ -115,6 +115,10 @@ div.tx-extbibsonomycsl-preview-thumb span {
     max-width: 65px;
 }
 
+div.tx-extbibsonomycsl-preview-thumb img {
+    font-size: 12px;
+}
+
 #tx-extbibsonomycsl-detailstable {
     width: 100%;
     margin-top: 2em;
