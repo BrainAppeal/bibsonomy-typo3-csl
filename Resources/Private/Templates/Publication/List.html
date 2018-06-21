@@ -129,7 +129,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                 <div class="tx-extbibsonomycsl-bib-links">
                                     <f:if condition="{linkHost}">
                                         <f:format.html parseFuncTSPath="">
-                                            <bib:PrintHost post="{post}"/>
+                                            <bib:LinkHost post="{post}"/>
                                         </f:format.html>
                                     </f:if>
                                     <f:if condition="{linkAbstract}">
@@ -162,7 +162,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                     </f:if>
                                     <f:if condition="{linkDoi}">
                                         <f:format.html parseFuncTSPath="">
-                                            <bib:PrintDoi post="{post}" details="false"/>
+                                            <bib:LinkDoi post="{post}" details="false"/>
                                         </f:format.html>
                                     </f:if>
                                     <f:if condition="{authorLinks}">
@@ -180,7 +180,8 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                                     map="{userName: post.user.name, intraHash: post.resource.IntraHash, fileName: post.documents.0.fileName}">
                                             <span class="tx-extbibsonomycsl-bib-link url">
                                                 [<a target="_blank"
-                                                    href="{f:uri.action(action:'download', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Document', noCacheHash: 1)}">
+                                                    href="{f:uri.action(action:'download', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Document', noCacheHash: 1)}"
+                                                    title="Download - {post.resource.title}">
                                                 <f:translate key="fe.list.link.download"/>
                                             </a>]</span>
                                             </f:alias>
@@ -190,7 +191,8 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                         <f:alias map="{userName: post.user.name, intraHash: post.resource.IntraHash}">
                                             <span class="tx-extbibsonomycsl-bib-link url">
                                                 [<a target="_blank"
-                                                    href="{f:uri.action(action:'details', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Publication', noCacheHash: 1)}">
+                                                    href="{f:uri.action(action:'details', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Publication', noCacheHash: 1)}"
+                                                    title="Details - {post.resource.title}">
                                                     <f:translate key="fe.list.link.details"/>
                                                 </a>]</span>
                                         </f:alias>

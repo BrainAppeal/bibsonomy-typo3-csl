@@ -45,6 +45,7 @@ class CslThumbnailRendererViewHelper extends AbstractViewHelper
 {
 
     /**
+     * @param Post $post
      * @param Document $document
      * @param string $intraHash
      * @param string $userName
@@ -53,7 +54,7 @@ class CslThumbnailRendererViewHelper extends AbstractViewHelper
      *
      * @return TagBuilder
      */
-    protected function getImageTagBuilder(Document $document, $intraHash, $userName, $size, $width)
+    protected function getImageTagBuilder(Post $post, Document $document, $intraHash, $userName, $size, $width)
     {
 
         $fileName = $document->getFileName();
@@ -76,7 +77,8 @@ class CslThumbnailRendererViewHelper extends AbstractViewHelper
 
         $img = new TagBuilder('img');
         $img->addAttribute('src', $src);
-        $img->addAttribute('alt', $fileName);
+        $img->addAttribute('title', $post->getResource()->getTitle());
+        $img->addAttribute('alt', $post->getResource()->getTitle() . " - Download");
         $img->addAttribute('style', 'width: ' . $width . 'px;');
         $img->forceClosingTag(true);
 
@@ -99,7 +101,7 @@ class CslThumbnailRendererViewHelper extends AbstractViewHelper
         $userName = $post->getUser()->getName();
 
         /** @var TagBuilder $img */
-        $img = $this->getImageTagBuilder($documents[0], $post->getResource()->getIntraHash(), $userName, $preview,
+        $img = $this->getImageTagBuilder($post, $documents[0], $post->getResource()->getIntraHash(), $userName, $preview,
             $width);
 
         $arguments = array(
@@ -125,7 +127,8 @@ class CslThumbnailRendererViewHelper extends AbstractViewHelper
             $href = $uriBuilder->uriFor("view", $arguments, 'Document', 'extbibsonomycsl', 'publicationlist');
             $a = new TagBuilder('a');
             $a->addAttribute("href", $href);
-            $a->addAttribute("title", "Download " . $fileName);
+            $a->addAttribute("title", $post->getResource()->getTitle());
+            $a->addAttribute("alt", "Download - " . $post->getResource()->getTitle());
             $a->addAttribute("target", "_blank");
             $a->setContent($img->render());
 

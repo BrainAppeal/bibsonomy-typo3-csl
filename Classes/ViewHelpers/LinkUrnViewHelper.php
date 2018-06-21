@@ -42,7 +42,7 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Kevin Choong <kch@cs.uni-kassel.de>
  */
-class PrintUrnViewHelper extends AbstractViewHelper
+class LinkUrnViewHelper extends AbstractViewHelper
 {
     /**
      *

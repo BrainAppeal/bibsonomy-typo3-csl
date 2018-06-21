@@ -37,14 +37,16 @@ Otherwise your changes will be overwritten the next time you save the extension 
                             <f:translate key="fe.details.table.editors"/>
                         </td>
                         <td>
-                            <bib:Author author="{post.resource.editor}"/>
+                            <f:format.html parseFuncTSPath="">
+                                <bib:Author author="{post.resource.editor}"/>
+                            </f:format.html>
                         </td>
                     </tr>
                 </f:then>
             </f:if>
             <f:format.html parseFuncTSPath="">
-                <bib:PrintDoi post="{post}" details="true"/>
-                <bib:PrintUrn post="{post}" details="true"/>
+                <bib:LinkDoi post="{post}" details="true"/>
+                <bib:LinkUrn post="{post}" details="true"/>
             </f:format.html>
             <f:if condition="{post.tag}">
                 <f:then>
