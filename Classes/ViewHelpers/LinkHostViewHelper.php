@@ -41,7 +41,7 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
-class PrintHostViewHelper extends AbstractViewHelper
+class LinkHostViewHelper extends AbstractViewHelper
 {
 
     /**

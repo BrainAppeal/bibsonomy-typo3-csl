@@ -239,6 +239,9 @@
             <trans-unit id="flexform.ordering.sorting.by.type">
                 <source>type</source>
             </trans-unit>
+            <trans-unit id="flexform.ordering.sorting.by.month">
+                <source>month (requires month misc. field)</source>
+            </trans-unit>
             <trans-unit id="flexform.ordering.sorting.order">
                 <source>Sorting order</source>
             </trans-unit>
@@ -259,7 +262,7 @@
                 <source>Allow non-numeric year specifications</source>
             </trans-unit>
             <trans-unit id="flexform.ordering.filter.duplicates">
-                <source>Filter Duplicates (See http://www.bibsonomy.org/help_en/InterIntraHash for more information.)</source>
+                <source>Filter Duplicates (See https://www.bibsonomy.org/help_en/InterIntraHash for more information.)</source>
             </trans-unit>
             <trans-unit id="flexform.ordering.filter.duplicates.0">
                 <source>Soft Filter (by intrahash)</source>
@@ -305,7 +308,7 @@
                 <source>Check this to show a link to the post in the publication host</source>
             </trans-unit>
             <trans-unit id="flexform.layout.link.personal">
-                <source>Define personal websites and e-mails of authors, escaped e-mails can simply be entered in any chosen form \n e.g. Lastname, Firstname; http://www.example.com; example(at)example.com (separated by lines, use 'none' for not available)
+                <source>Define personal websites and e-mails of authors (AT-sign be entered in any chosen form). \n E.g. Lastname, Firstname; http://www.example.com; example(at)example.com (separated by lines, use 'none' for not available). \n It is also possible to enter a URL to a text-file with a list in the described format.
                 </source>
             </trans-unit>
             <trans-unit id="flexform.layout.link.personal.mode">
@@ -319,6 +322,9 @@
             </trans-unit>
             <trans-unit id="flexform.layout.link.personal.publication">
                 <source>Publication</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.link.personal.both">
+                <source>Both</source>
             </trans-unit>
             <trans-unit id="flexform.layout.show.notes">
                 <source>Check this to show notes of the publication</source>
@@ -512,6 +518,12 @@
             </trans-unit>
             <trans-unit id="be.basic_auth.remove">
                 <source>Remove this API Key access</source>
+            </trans-unit>
+            <trans-unit id="be.basic_auth.edit">
+                <source>Edit this API Key access</source>
+            </trans-unit>
+            <trans-unit id="be.basic_auth.edit.discard">
+                <source>Discard changes and return to API Key access list</source>
             </trans-unit>
             <trans-unit id="be.oauth.list.consumers">
                 <source>Your OAuth Consumer</source>

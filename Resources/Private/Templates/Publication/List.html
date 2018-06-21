@@ -14,12 +14,6 @@ Otherwise your changes will be overwritten the next time you save the extension 
 <div xmlns:f="http://typo3.org/ns/TYPO3/Fluid/ViewHelpers"
      f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd">
 
-    <v:asset.script path="EXT:ext_bibsonomy_csl/Resources/Public/Script/tx_extbibsonomycsl.js" name="bibsonomy"
-                    dependencies="jquery,script"/>
-    <v:asset.style path="EXT:ext_bibsonomy_csl/Resources/Public/Style/tx_extbibsonomycsl.css" name="bibsonomy"
-                   dependencies="font"/>
-
-
     <f:section name="main">
 
         <f:flashMessages/>
@@ -56,8 +50,11 @@ Otherwise your changes will be overwritten the next time you save the extension 
                 </f:if>
 
                 <f:if condition="{authorLinks}">
-                	<f:format.html parseFuncTSPath="">
-                    <bib:PrintAuthorLinks mode="{authorLinksMode}" settings="{settings}"/>
+                    <f:format.html parseFuncTSPath="">
+                        <bib:PrintAuthorLinks
+                                mode="{authorLinksMode}"
+                                authorLinkMap="{authorLinkMap}"
+                                cslname="{citationStylesheet.title}"/>
                     </f:format.html>
                 </f:if>
 
@@ -96,13 +93,13 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                     <f:if condition="{post.documents -> f:count()} > 0">
                                         <f:then>
                                             <div class="tx-extbibsonomycsl-preview-thumb">
-                                            	<f:format.html parseFuncTSPath="">
-                                                <bib:CslThumbnailRenderer
-                                                        post="{post}"
-                                                        preview="SMALL"
-                                                        width="57"
-                                                        linkDocument="{linkDocument}"/>
-                                            	</f:format.html>
+                                                <f:format.html parseFuncTSPath="">
+                                                    <bib:CslThumbnailRenderer
+                                                            post="{post}"
+                                                            preview="SMALL"
+                                                            width="57"
+                                                            linkDocument="{linkDocument}"/>
+                                                </f:format.html>
                                             </div>
                                         </f:then>
                                         <f:else>
@@ -116,45 +113,23 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                         </f:else>
                                     </f:if>
                                 </f:if>
-                                <f:if condition="{thumbDocument}">
-                                    <f:then>
-                                        <div class="tx-extbibsonomycsl-rendered-pub thumb-margin">
-                                        	<f:format.html parseFuncTSPath="">
-                                            <bib:CslPublicationRenderer
-                                                    post="{post}"
-                                                    xmlSource="{citationStylesheet.xmlSource}"
-                                                    lang="{renderLanguage}"
-                                                    />
-                                            </f:format.html>
-                                            <f:if condition="{showNotes}">
-                                            	<f:format.html parseFuncTSPath="">
-                                                <bib:PrintNote post="{post}"/>
-                                                </f:format.html>
-                                            </f:if>
-                                        </div>
-                                    </f:then>
-                                    <f:else>
-                                        <div class="tx-extbibsonomycsl-rendered-pub">
-                                        	<f:format.html parseFuncTSPath="">
-                                            <bib:CslPublicationRenderer
-                                                    post="{post}"
-                                                    xmlSource="{citationStylesheet.xmlSource}"
-                                                    lang="{renderLanguage}"
-                                                    />
-                                            </f:format.html>
-                                            <f:if condition="{showNotes}">
-                                            	<f:format.html parseFuncTSPath="">
-                                                <bib:PrintNote post="{post}"/>
-                                                </f:format.html>
-                                            </f:if>
-                                        </div>
-                                    </f:else>
-                                </f:if>
-
+                                <div class="{f:if(condition: thumbDocument, then: 'tx-extbibsonomycsl-rendered-pub thumb-margin', else: 'tx-extbibsonomycsl-rendered-pub')}">
+                                    <f:format.html parseFuncTSPath="">
+                                        <bib:CslPublicationRenderer
+                                                post="{post}"
+                                                xmlSource="{citationStylesheet.xmlSource}"
+                                                lang="{renderLanguage}"/>
+                                    </f:format.html>
+                                    <f:if condition="{showNotes}">
+                                        <f:format.html parseFuncTSPath="">
+                                            <bib:PrintNote post="{post}"/>
+                                        </f:format.html>
+                                    </f:if>
+                                </div>
                                 <div class="tx-extbibsonomycsl-bib-links">
                                     <f:if condition="{linkHost}">
-                                    	<f:format.html parseFuncTSPath="">
-                                        <bib:PrintHost post="{post}"/>
+                                        <f:format.html parseFuncTSPath="">
+                                            <bib:LinkHost post="{post}"/>
                                         </f:format.html>
                                     </f:if>
                                     <f:if condition="{linkAbstract}">
@@ -186,36 +161,40 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                         </f:if>
                                     </f:if>
                                     <f:if condition="{linkDoi}">
-                                    	<f:format.html parseFuncTSPath="">
-                                        <bib:PrintDoi post="{post}"/>
+                                        <f:format.html parseFuncTSPath="">
+                                            <bib:LinkDoi post="{post}" details="false"/>
                                         </f:format.html>
                                     </f:if>
                                     <f:if condition="{authorLinks}">
-                                    	<f:format.html parseFuncTSPath="">
-                                        <bib:PrintAuthorLinkWithModal post="{post}" mode="{authorLinksMode}" authorLinkMap="{authorLinkMap}"/>
-                                    	</f:format.html>
+                                        <f:format.html parseFuncTSPath="">
+                                            <bib:PrintAuthorLinkWithModal post="{post}" mode="{authorLinksMode}"
+                                                                          authorLinkMap="{authorLinkMap}"/>
+                                        </f:format.html>
                                     </f:if>
                                     <f:if condition="{linkMisc}">
                                         <bib:GenerateLinksFromMiscFields post="{post}" settings="{settings}"/>
                                     </f:if>
                                     <f:if condition="{linkDocument}">
-                                    	<f:if condition="{post.documents}">
-                                    		<f:alias
-                                                map="{userName: post.user.name, intraHash: post.resource.IntraHash, fileName: post.documents.0.fileName}">
+                                        <f:if condition="{post.documents}">
+                                            <f:alias
+                                                    map="{userName: post.user.name, intraHash: post.resource.IntraHash, fileName: post.documents.0.fileName}">
                                             <span class="tx-extbibsonomycsl-bib-link url">
                                                 [<a target="_blank"
-                                                    href="{f:uri.action(action:'download', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Document')}">
+                                                    href="{f:uri.action(action:'download', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Document', noCacheHash: 1)}"
+                                                    title="Download - {post.resource.title}">
                                                 <f:translate key="fe.list.link.download"/>
                                             </a>]</span>
-                                        </f:alias>
-                                    	</f:if>
+                                            </f:alias>
+                                        </f:if>
                                     </f:if>
                                     <f:if condition="{enableDetailsPage}">
                                         <f:alias map="{userName: post.user.name, intraHash: post.resource.IntraHash}">
-                                            <span class="tx-extbibsonomycsl-bib-link url">[<a target="_blank"
-                                                    href="{f:uri.action(action:'details', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Publication')}">
-                                                <f:translate key="fe.list.link.details"/>
-                                            </a>]</span>
+                                            <span class="tx-extbibsonomycsl-bib-link url">
+                                                [<a target="_blank"
+                                                    href="{f:uri.action(action:'details', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Publication', noCacheHash: 1)}"
+                                                    title="Details - {post.resource.title}">
+                                                    <f:translate key="fe.list.link.details"/>
+                                                </a>]</span>
                                         </f:alias>
                                     </f:if>
                                 </div>
@@ -234,12 +213,15 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                          style="display:none;" id="bib-{post.resource.intraHash}">
                                         <f:if condition="{escapeBibtex}">
                                             <f:then>
-                                                <textarea class="tx-extbibsonomycsl-pub-bibtex-content" style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}" rawPostsMap="{rawPostsMap}"
-                                                                                                               type="bibtex"/></textarea>
+                                                <textarea class="tx-extbibsonomycsl-pub-bibtex-content"
+                                                          style="width: 100%" cols="40" rows="6"><bib:renderer
+                                                        post="{post}" rawPostsMap="{rawPostsMap}"
+                                                        type="bibtex"/></textarea>
                                             </f:then>
                                             <f:else>
-                                                <textarea style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}" rawPostsMap="{rawPostsMap}"
-                                                                                                               type="bibtex"/></textarea>
+                                                <textarea style="width: 100%" cols="40" rows="6"><bib:renderer
+                                                        post="{post}" rawPostsMap="{rawPostsMap}"
+                                                        type="bibtex"/></textarea>
                                             </f:else>
                                         </f:if>
                                     </div>
@@ -247,7 +229,8 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                 <f:if condition="{linkEndnote}">
                                     <div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-endnote"
                                          style="display:none;" id="end-{post.resource.intraHash}">
-                                        <textarea style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}" rawPostsMap="{rawPostsMap}"
+                                        <textarea style="width: 100%" cols="40" rows="6"><bib:renderer post="{post}"
+                                                                                                       rawPostsMap="{rawPostsMap}"
                                                                                                        type="endnote"/></textarea>
                                     </div>
                                 </f:if>

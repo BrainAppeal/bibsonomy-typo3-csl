@@ -114,6 +114,10 @@
         <f:render partial="Note" arguments="{post: post}"/>
     </f:then>
 </f:if>
+<!--
+    Only works for TYPO3 v8+
+    f:if condition="({post.resource.entrytype} == 'mastersthesis') || ({post.resource.entrytype} == 'phdthesis')"
+-->
 <bib:ExtendedIf condition="{post.resource.entrytype} == 'mastersthesis'" or="{post.resource.entrytype} == 'phdthesis'">
     <f:then>
         <bib:Author author="{post.resource.author}"/>

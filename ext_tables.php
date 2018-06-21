@@ -49,7 +49,7 @@ $TCA['tt_content']['types']['list']['subtypes_excludelist'][$pluginSignature] = 
 
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPageTSConfig('
     mod.wizards.newContentElement.wizardItems.plugins.elements.' . $pluginSignature . ' {
-            icon = EXT:' . $_EXTKEY . '/Resources/Public/Icons/plugin.png
+            icon = LLL:EXT:' . $_EXTKEY . '/Resources/Public/Icons/plugin.png
             title = PUMA/BibSonomy Publication List
             description = Renders a publication list or a bibliography from PUMA or BibSonomy
             tt_content_defValues {
@@ -70,7 +70,7 @@ $TCA['tt_content']['types']['list']['subtypes_excludelist'][$pluginSignature] = 
 
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPageTSConfig('
     mod.wizards.newContentElement.wizardItems.plugins.elements.' . $pluginSignature . ' {
-            icon = EXT:' . $_EXTKEY . '/Resources/Public/Icons/plugin.png
+            icon = LLL:EXT:' . $_EXTKEY . '/Resources/Public/Icons/plugin.png
             title = PUMA/BibSonomy Tag Cloud
             description = Renders a Tag Cloud from PUMA or BibSonomy
             tt_content_defValues {
@@ -92,7 +92,7 @@ $TCA['tt_content']['types']['list']['subtypes_excludelist'][$pluginSignature] = 
 
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPageTSConfig('
     mod.wizards.newContentElement.wizardItems.plugins.elements.' . $pluginSignature . ' {
-            icon = EXT:' . $_EXTKEY . '/Resources/Public/Icons/plugin.png
+            icon = LLL:EXT:' . $_EXTKEY . '/Resources/Public/Icons/plugin.png
             title = PUMA/BibSonomy Details View
             description = Use this plugin to display details of a single publication.
             tt_content_defValues {

@@ -12,6 +12,9 @@ plugin.tx_extbibsonomycsl {
     features {
         # uncomment the following line to enable the new Property Mapper.
         # rewrittenPropertyMapper = 1
+        requireCHashArgumentForActionArguments = 0
+        skipDefaultArguments = 1
+        ignoreAllEnableFieldsInBe = 1
     }
 }
 
@@ -71,5 +74,16 @@ plugin.tx_extbibsonomycsl.settings.asset {
     styles {
         name = styles
         path = EXT:myext/Resources/Public/Styles/tx_extbibsonomycsl.css
+    }
+}
+
+# Page configuration
+page = PAGE
+page {
+    includeCSS {
+        customStyle = EXT:myext/Resources/Public/Styles/tx_extbibsonomycsl.css
+    }
+    includeJS {
+        customScript = EXT:myext/Resources/Public/Scripts/tx_extbibsonomycsl.js
     }
 }

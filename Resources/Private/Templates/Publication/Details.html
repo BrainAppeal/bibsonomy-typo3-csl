@@ -37,30 +37,17 @@ Otherwise your changes will be overwritten the next time you save the extension 
                             <f:translate key="fe.details.table.editors"/>
                         </td>
                         <td>
-                            <bib:Author author="{post.resource.editor}"/>
+                            <f:format.html parseFuncTSPath="">
+                                <bib:Author author="{post.resource.editor}"/>
+                            </f:format.html>
                         </td>
                     </tr>
                 </f:then>
             </f:if>
-            <f:if condition="{post.resource.miscField.doi}">
-                <f:then>
-                    <tr>
-                        <td>DOI</td>
-                        <td>
-                            <a href="http://dx.doi.org/{post.resource.miscFields.doi}">{post.resource.miscFields.doi}</a>
-                        </td>
-                    </tr>
-                </f:then>
-            </f:if>
-            <f:if condition="{post.resource.miscField.urn}">
-                <f:then>
-                    <tr>
-                        <td>URN</td>
-                        <td><a href="http://nbn-resolving.org/{post.resource.miscFields.urn -> f:format.urlencode()}"
-                               title="urn">{post.resource.miscFields.urn}</a></td>
-                    </tr>
-                </f:then>
-            </f:if>
+            <f:format.html parseFuncTSPath="">
+                <bib:LinkDoi post="{post}" details="true"/>
+                <bib:LinkUrn post="{post}" details="true"/>
+            </f:format.html>
             <f:if condition="{post.tag}">
                 <f:then>
                     <tr>

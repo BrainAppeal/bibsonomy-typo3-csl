@@ -192,6 +192,10 @@
                                         <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.by.type</numIndex>
                                         <numIndex index="1">entrytype</numIndex>
                                     </numIndex>
+                                    <numIndex index="4" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.by.month</numIndex>
+                                        <numIndex index="1">month</numIndex>
+                                    </numIndex>
                                 </items>
                             </config>
                         </TCEforms>
@@ -459,6 +463,10 @@
                                     <numIndex index="2" type="array">
                                         <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.personal.publication</numIndex>
                                         <numIndex index="1">publication</numIndex>
+                                    </numIndex>
+                                    <numIndex index="3" type="array">
+                                        <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.personal.both</numIndex>
+                                        <numIndex index="1">both</numIndex>
                                     </numIndex>
                                 </items>
                             </config>

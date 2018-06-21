@@ -29,7 +29,6 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
-use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use AcademicPuma\RestClient\Model\Post;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
@@ -41,7 +40,7 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
  *
  * @package ext_bibsonomy_csl
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
- * @author Kevin Choong <kevin.choong@ymail.com>
+ * @author Kevin Choong <kch@cs.uni-kassel.de>
  */
 class PrintAuthorLinkWithModalViewHelper extends AbstractViewHelper
 {
@@ -56,10 +55,11 @@ class PrintAuthorLinkWithModalViewHelper extends AbstractViewHelper
      */
     public function render(Post $post, $mode, array $authorLinkMap)
     {
-        if ($mode == 'modal') {
+        if ($mode == 'modal' || $mode == 'both') {
             $authors = explode(' and ', $post->getResource()->getAuthor());
             $content = '';
             $amountOfAuthorsWithLinks = 0;
+            // Generate the content in the modal
             foreach($authors as $author) {
                 $lastName = substr($author, 0, strpos($author, ','));
                 $firstName = substr($author, strpos($author, ',') + 2);
@@ -89,16 +89,17 @@ class PrintAuthorLinkWithModalViewHelper extends AbstractViewHelper
 
 
     /**
-     * Generates a HTML modal with bootstrap, which is already used in TYPO3
+     * Generates a HTML modal
      * @param $mode     string  Amount of authors with link for label
      * @param $content  string  Websites and e-mails of the authors involved in this post
      * @param $modalid  string  Unique id for the modal using the interhash of bibsonomy
+     *
      * @return          string  HTML modal
      */
     private function createModal($mode, $content, $modalid)
     {
         // Link entry for opening the modal
-        $button = '<span class="tx-extbibsonomycsl-bib-link">[<a onClick="document.getElementById(\'modal-' . $modalid . '\').style.display=\'inline-block\'" href="#"> '
+        $button = '<span class="tx-extbibsonomycsl-bib-link">[<a class="modal-link" id="modal-link-' . $modalid . '" href="#"> '
             . LocalizationUtility::translate("fe.list.link.personal" . $mode, "ext_bibsonomy_csl") . ' </a>]</span>';
 
         // Modal

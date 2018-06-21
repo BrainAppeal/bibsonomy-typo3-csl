@@ -42,23 +42,28 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
-class PrintDoiViewHelper extends AbstractViewHelper
+class LinkDoiViewHelper extends AbstractViewHelper
 {
 
     /**
      *
      * @param Post $post
+     * @param boolean $details
      *
      * @return string
      *
      */
-    public function render(Post $post)
+    public function render(Post $post, $details = false)
     {
 
         if ($post->getResource()->hasMiscField('doi')) {
-            $doi = $post->getResource()->getMiscField('doi');
+            $doi_url = 'http://dx.doi.org/' . $post->getResource()->getMiscField('doi');
 
-            return '<span class="tx-extbibsonomycsl-bib-link doi">[ <a target="_blank" href="http://dx.doi.org/' . $doi . '">DOI</a> ]</span>';
+            if ($details) {
+                return '<tr><td>DOI</td><td><a target="_blank" href="' . $doi_url . '">' . $doi_url . '</a></td></tr>';
+            } else {
+                return '<span class="tx-extbibsonomycsl-bib-link doi">[ <a target="_blank" href="' . $doi_url . '">DOI</a> ]</span>';
+            }
         }
 
         return '';

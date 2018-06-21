@@ -18,27 +18,22 @@ Otherwise your changes will be overwritten the next time you save the extension 
 
 </f:section>
 <f:section name="docheader-buttons">
-	<f:comment>
-	OLD LINK
-    f:be.buttons.icon uri="{f:uri.action(action:'list')}" icon="actions-document-close"
-                       title="Discard and return to list"/>
-	</f:comment>
-                       
-
-	<f:link.action action="list">
-		<core:icon identifier="actions-document-close" />
-	</f:link.action>
-                       
+    <f:link.action action="list"
+                   title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.basic_auth.edit.discard')}">
+        <core:icon identifier="actions-document-close"/>
+    </f:link.action>
 </f:section>
 
-<f:section name="breadcrumbs"><span class="typo3-docheader-pagePath">PUMA/BibSonomy CSL > <f:translate
-        key="be.menu.basic_auth"/></span></f:section>
+<f:section name="breadcrumbs"><span class="typo3-docheader-pagePath">PUMA/BibSonomy CSL >
+    <f:translate key="be.menu.basic_auth"/></span></f:section>
 
-<f:section name="title">Add a new API KEY Access for PUMA or BibSonomy</f:section>
+<f:section name="title">
+    <f:translate key="be.basic_auth.list.add"/>
+</f:section>
 
 <f:section name="main">
 
-    <f:flashMessages />
+    <f:flashMessages/>
 
     <f:render partial="FormErrors" arguments="{object:Authentication}"/>
 

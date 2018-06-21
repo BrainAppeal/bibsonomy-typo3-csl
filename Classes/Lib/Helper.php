@@ -45,7 +45,7 @@ use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
 class Helper
 {
 
-    const URL_PATTERN = '#((https?|ftp)://(\S*?\.\S*?))([\s)\[\]{},;"\':<]|\.\s|$)#i';
+    const URL_PATTERN = '#((https?|ftp):\/\/(\S*?\.\S*?))([\s)\[\]{},;"\':<]|\.\s|$)#i';
 
     /**
      * creates list of citation stylesheet items for the flexform in frontend

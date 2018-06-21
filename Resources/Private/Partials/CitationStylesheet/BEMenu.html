@@ -1,20 +1,11 @@
-<f:comment>
-f:be.buttons.icon uri="{f:uri.action(action:'index')}" icon="actions-document-close"
-                   title="{f:translate(key: 'be.menu.overview')}"/>
-f:be.buttons.icon uri="{f:uri.action(action:'create')}" icon="actions-page-new"
-                   title="{f:translate(key:'be.menu.style.create')}"/>
-f:be.buttons.icon uri="{f:uri.action(action:'upload')}" icon="actions-edit-upload"
-                   title="{f:translate(key:'be.menu.style.upload')}"/>
- </f:comment>                  
-                   
-<f:link.action action="index">
+<f:link.action action="index" title="{f:translate(key: 'be.menu.overview')}">
 	<core:icon identifier="actions-document-close" />
 </f:link.action>
 
-<f:link.action action="create">
+<f:link.action action="create" title="{f:translate(key:'be.menu.style.create')}">
 	<core:icon identifier="actions-page-new" />
 </f:link.action>
 
-<f:link.action action="upload">
+<f:link.action action="upload" title="{f:translate(key:'be.menu.style.upload')}">
 	<core:icon identifier="actions-edit-upload" />
 </f:link.action>

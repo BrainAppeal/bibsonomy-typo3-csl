@@ -126,8 +126,8 @@ class PublicationController extends DefaultActionController
         if (empty($this->settings["bib_ownstylesheet"])) {
 
             $this->citationStylesheetRepository = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
-            $stylesheetId                       = $this->settings['bib_stylesheet'];
-            $citationStylesheet                 = $this->citationStylesheetRepository->findById($stylesheetId);
+            $stylesheetId = $this->settings['bib_stylesheet'];
+            $citationStylesheet = $this->citationStylesheetRepository->findById($stylesheetId);
 
         } else {
 
@@ -159,8 +159,6 @@ class PublicationController extends DefaultActionController
         $this->view->assign('linkMisc', !empty($this->settings['bib_link_misc']));
 
         $this->view->assign('showNotes', $this->settings['bib_show_notes']);
-        $this->view->assign('authorLinks', !empty($this->settings['bib_link_personal']));
-        $this->view->assign('authorLinksMode', $this->settings['bib_link_personal_mode']);
 
         $this->view->assign('escapeBibtex', $this->settings['bibtex_escape_special']);
         $this->view->assign('enableDetailsPage', $this->settings['enable_details_page']);
@@ -184,29 +182,46 @@ class PublicationController extends DefaultActionController
 
         $this->view->assign('displayJumpLabels',
             ($this->settings['bib_display_anchors'] && $this->settings['bib_grouping']));
-
         $this->view->assign('posts', $posts);
         $this->view->assign('rawPostsMap', $rawPostsMap);
         $this->view->assign('listHash', $listHash);
         $this->view->assign('citationStylesheet', $citationStylesheet);
-        $authorLinkList = explode("\n", $this->settings['bib_link_personal']);
-        $authorLinkMap = [];
-        foreach($authorLinkList as $entry) {
-            if ($this->validateAuthorLinkEntry($entry)) {
-                $entryArr = explode(';', $entry);
-                $lastName = substr($entryArr[0], 0, strpos($entryArr[0], ','));
-                $firstNameInitial = substr($entryArr[0], strpos($entryArr[0], ',') + 2, 1);
-                $url = (trim($entryArr[1]) == 'none') ? 'none' : trim($entryArr[1]);
-                $mail = (trim($entryArr[2]) == 'none') ? 'none' : trim($entryArr[2]);
-                $authorLinkMap[$lastName] = ["initial" => $firstNameInitial, "url" => $url, "mail" => $mail];
-            }
-        }
-        $this->view->assign('authorLinkMap', $authorLinkMap);
         $this->view->assign('host', $this->settings['bib_server']);
         $this->view->assign('extpath',
             ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()));
         $this->view->assign('renderLanguage', $this->settings['bib_language'] ? $this->settings['bib_language'] : 'en');
         $this->view->assign('url', $this->uriBuilder->getRequest()->getRequestUri());
+
+        /**
+         * Generating Map with Author as key and their additional urls/emails as value
+         */
+        $authorLinkMap = [];
+        if (!empty($this->settings['bib_link_personal'])) {
+            $linkPersonalSettings = explode("\n", $this->settings['bib_link_personal']);
+            if (filter_var($linkPersonalSettings[0], FILTER_VALIDATE_URL) == false) {
+                // User entered additional urls and emails of authors directly in the settings
+                $authorLinkList = $linkPersonalSettings;
+            } else {
+                // User listed a url as the first element
+                // TODO Check, if text file
+                $txt_file = file_get_contents($linkPersonalSettings[0]);
+                $authorLinkList = explode("\n", $txt_file);
+            }
+
+            foreach ($authorLinkList as $entry) {
+                if ($this->validateAuthorLinkEntry($entry)) {
+                    $entryArr = explode(';', $entry);
+                    $lastName = substr($entryArr[0], 0, strpos($entryArr[0], ','));
+                    $firstNameInitial = substr($entryArr[0], strpos($entryArr[0], ',') + 2, 1);
+                    $url = (trim($entryArr[1]) == 'none') ? 'none' : trim($entryArr[1]);
+                    $mail = (trim($entryArr[2]) == 'none') ? 'none' : trim($entryArr[2]);
+                    $authorLinkMap[$lastName] = ["initial" => $firstNameInitial, "url" => $url, "mail" => $mail];
+                }
+            }
+        }
+        $this->view->assign('authorLinks', !empty($this->settings['bib_link_personal']));
+        $this->view->assign('authorLinksMode', $this->settings['bib_link_personal_mode']);
+        $this->view->assign('authorLinkMap', $authorLinkMap);
     }
 
     private function addAdditionalHeaderData()
@@ -225,6 +240,8 @@ class PublicationController extends DefaultActionController
 
     /**
      * Assigns fetched publications to view.
+     *
+     * @throws
      *
      * @return void
      */
@@ -275,7 +292,7 @@ class PublicationController extends DefaultActionController
 
             // sort within sublists of groups
             $groupKeys = array_keys($posts->toArray()); //get groups
-            foreach($groupKeys as $groupKey) {
+            foreach ($groupKeys as $groupKey) {
 
                 if ($posts[$groupKey] instanceof Posts) {
                     $sublist = new Posts($posts[$groupKey]->toArray());
@@ -302,13 +319,16 @@ class PublicationController extends DefaultActionController
         $this->viewAssignments($posts, $rawPostsMap, $citationStylesheet, $listHash);
 
         $this->addAdditionalHeaderData();
-    }
 
+        //$this->checkForFiles();
+    }
 
 
     /**
      * @param string $userName
      * @param string $intraHash
+     *
+     * @throws
      */
     public function detailsAction($userName, $intraHash)
     {
@@ -319,9 +339,9 @@ class PublicationController extends DefaultActionController
 
         $this->view->assign('post', $post);
         $this->view->assign('host', $this->host);
-        
+
         //$this->view->assign('host', str_replace('api', '', $accessor->getClient()->getBaseUrl()));
-        
+
         $this->addAdditionalHeaderData();
     }
 
@@ -334,7 +354,7 @@ class PublicationController extends DefaultActionController
     public function bibtexAction($userName, $intraHash)
     {
         try {
-            $url    = $this->buildExportUrl($userName, $intraHash, 'bibtex');
+            $url = $this->buildExportUrl($userName, $intraHash, 'bibtex');
             $bibtex = $this->publicationRepository->getBibsonomyResponseBody($url);
 
         } catch (AbstractException $e) {
@@ -355,7 +375,7 @@ class PublicationController extends DefaultActionController
     public function endnoteAction($userName, $intraHash)
     {
         try {
-            $url     = $this->buildExportUrl($userName, $intraHash, 'endnote');
+            $url = $this->buildExportUrl($userName, $intraHash, 'endnote');
             $endnote = $this->publicationRepository->getBibsonomyResponseBody($url);
 
         } catch (AbstractException $e) {
@@ -527,19 +547,37 @@ class PublicationController extends DefaultActionController
     /**
      * Validate the single entry the author list with
      * links and e-mail of individual authors
-     * @param $entry string String with Lastname, Firstname; URL; E-Mail
+     *
+     * @param   $entry    string String with Lastname, Firstname; URL; E-Mail
+     *
+     * @throws
+     *
      * @return bool
      */
     public function validateAuthorLinkEntry($entry)
     {
         $entryArr = explode(';', $entry);
         if (sizeof($entryArr) != 3) return false;
-        $regExNames = '/([A-Z])\w+, ([A-Z])\w+/';
-        if(preg_match($regExNames, $entryArr[0]) == false) return false;
-        if(Helper::isUrl(trim($entryArr[1])) == false && trim($entryArr[1]) != 'none') return false;
+        $regExNames = '/[A-zÀ-ÿ]+, [A-zÀ-ÿ]+/';
+        if (preg_match($regExNames, $entryArr[0]) == false) return false;
+        if (Helper::isUrl(trim($entryArr[1])) == false && trim($entryArr[1]) != 'none') return false;
         // Not complex regular expression for email-validation, since we allow users to enter e-mails with any given escape at-character
         $regExMail = '/([\w\(\)\[\].-]+|none)/';
-        if(preg_match($regExMail, trim($entryArr[2])) == false) return false;
+        if (preg_match($regExMail, trim($entryArr[2])) == false) return false;
         return true;
+    }
+
+    private function checkForFiles()
+    {
+        $resourceFactory = \TYPO3\CMS\Core\Resource\ResourceFactory::getInstance();
+        $storage = $resourceFactory->getDefaultStorage();
+        $separator = PHP_OS == "Windows" || PHP_OS == "WINNT" ? "\\" : "/";
+        $newfile = str_replace(array('/', '\\'), $separator, PATH_site . "/fileadmin/ext_bibsonomy_csl/anass.txt");
+        fopen($newfile, "w") or die('could not create file' . $newfile);
+/*        $newFile = $storage->addFile(
+            'D:\Downloads\allied.txt',
+            $storage->getRootLevelFolder(),
+            'final_file_name.foo'
+        );*/
     }
 }

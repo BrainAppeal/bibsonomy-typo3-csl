@@ -218,6 +218,9 @@
             <trans-unit id="flexform.ordering.grouping.by.type">
                 <target>Publikationstyp (Definieren Sie einen Filter und die Reihenfolge unten)</target>
             </trans-unit>
+            <trans-unit id="flexform.ordering.grouping.by.dblp">
+                <target>DBLP</target>
+            </trans-unit>
             <trans-unit id="flexform.ordering.anchors">
                 <target>Zeige Sprungmarken am Anfang der Liste (Nur wenn eine Gruppierung ausgewählt wurde)</target>
             </trans-unit>
@@ -236,8 +239,8 @@
             <trans-unit id="flexform.ordering.sorting.by.type">
                 <target>Publikationstyp</target>
             </trans-unit>
-            <trans-unit id="flexform.ordering.sorting.by.dblp">
-                <target>DBLP</target>
+            <trans-unit id="flexform.ordering.sorting.by.month">
+                <target>Monat</target>
             </trans-unit>
             <trans-unit id="flexform.ordering.sorting.order">
                 <target>Sortierungsreihenfolge</target>
@@ -259,7 +262,7 @@
                 <target>Nicht numerische Jahresangaben erlauben.</target>
             </trans-unit>
             <trans-unit id="flexform.ordering.filter.duplicates">
-                <target>Duplikate entfernen (Für mehr Informationen siehe: http://www.bibsonomy.org/help_de/InterIntraHash)</target>
+                <target>Duplikate entfernen (Für mehr Informationen siehe: https://www.bibsonomy.org/help_de/InterIntraHash)</target>
             </trans-unit>
             <trans-unit id="flexform.ordering.filter.duplicates.0">
                 <target>Weicher Filter (nach intrahash)</target>
@@ -305,7 +308,7 @@
                 <target>Link des Posts im Publikation-Host anzeigen</target>
             </trans-unit>
             <trans-unit id="flexform.layout.link.personal">
-                <target>Definieren Sie persönliche Webseiten and E-Mail-Adressen von Autoren, maskierte E-Mails werden einfach, wie eingetragen, übernommen \n e.g. Nachname, Vorname; http://www.example.com; example(at)example.com (separiert über Zeilen, 'none' für nicht verfügbar)
+                <target>Definieren Sie persönliche Webseiten and E-Mail-Adressen von Autoren (AT-Zeichen kann beliebig eingetragen werden)- \n E.g. Nachname, Vorname; http://www.example.com; example(at)example.com (separiert über Zeilen, 'none' für nicht verfügbar). \n Ebenso ist es möglich eine URL zu einer Text-Datei in dem beschriebenen Format anzugeben.
                 </target>
             </trans-unit>
             <trans-unit id="flexform.layout.link.personal.mode">
@@ -319,6 +322,9 @@
             </trans-unit>
             <trans-unit id="flexform.layout.link.personal.publication">
                 <target>Publikation</target>
+            </trans-unit>
+            <trans-unit id="flexform.layout.link.personal.both">
+                <target>Beide</target>
             </trans-unit>
             <trans-unit id="flexform.layout.show.notes">
                 <target>Notizen anzeigen</target>
@@ -514,6 +520,12 @@
             </trans-unit>
             <trans-unit id="be.basic_auth.remove">
                 <target>Diesen API-Zugang entfernen</target>
+            </trans-unit>
+            <trans-unit id="be.basic_auth.edit">
+                <target>Diesen API-Zugang ändern</target>
+            </trans-unit>
+            <trans-unit id="be.basic_auth.edit.discard">
+                <target>Änderungen verwerfen und zurückkehren</target>
             </trans-unit>
             <trans-unit id="be.oauth.list.consumers">
                 <target>Ihr OAuth Consumer</target>
