@@ -180,7 +180,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                                     map="{userName: post.user.name, intraHash: post.resource.IntraHash, fileName: post.documents.0.fileName}">
                                             <span class="tx-extbibsonomycsl-bib-link url">
                                                 [<a target="_blank"
-                                                    href="{f:uri.action(action:'download', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Document', noCacheHash: 1)}"
+                                                    href="{f:uri.action(action:'download', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'URIController')}"
                                                     title="Download - {post.resource.title}">
                                                 <f:translate key="fe.list.link.download"/>
                                             </a>]</span>
@@ -191,7 +191,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                         <f:alias map="{userName: post.user.name, intraHash: post.resource.IntraHash}">
                                             <span class="tx-extbibsonomycsl-bib-link url">
                                                 [<a target="_blank"
-                                                    href="{f:uri.action(action:'details', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Publication', noCacheHash: 1)}"
+                                                    href="{f:uri.action(action:'details', arguments:{userName: userName, intraHash: intraHash}, controller: 'URI')}"
                                                     title="Details - {post.resource.title}">
                                                     <f:translate key="fe.list.link.details"/>
                                                 </a>]</span>

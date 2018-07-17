@@ -10,11 +10,17 @@ plugin.tx_extbibsonomycsl {
     }
 
     features {
-        # uncomment the following line to enable the new Property Mapper.
-        # rewrittenPropertyMapper = 1
-        requireCHashArgumentForActionArguments = 0
         skipDefaultArguments = 1
         ignoreAllEnableFieldsInBe = 1
+        requireCHashArgumentForActionArguments = 0
+    }
+}
+
+plugin.tx_extbibsonomycsl_publicationlist {
+    features {
+        skipDefaultArguments = 1
+        ignoreAllEnableFieldsInBe = 1
+        requireCHashArgumentForActionArguments = 0
     }
 }
 
