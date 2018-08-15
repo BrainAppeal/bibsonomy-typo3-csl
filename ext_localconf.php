@@ -5,9 +5,7 @@ if (!defined('TYPO3_MODE')) {
 
 \TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin('AcademicPuma.' . $_EXTKEY, 'Publicationlist', array(
     'Publication' => 'list, details',
-    'Document' => 'download, preview, view',
-    'URI' => 'details, download, preview, view'
-
+    'Document' => 'download, preview, view'
 ));
 
 \TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin('AcademicPuma.' . $_EXTKEY, 'Tagcloud', array(

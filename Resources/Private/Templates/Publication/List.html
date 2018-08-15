@@ -1,3 +1,4 @@
+
 <f:layout name="Default"/>
 
 This Template is responsible for creating a table of domain objects.
@@ -107,7 +108,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                         <span>
                                         	<f:format.html parseFuncTSPath="">
                                             <bib:CslThumbnailRendererDummy type="{post.resource.entrytype}"/>
-                                            </f:format.html>             
+                                            </f:format.html>
                                         </span>
                                             </div>
                                         </f:else>
@@ -191,7 +192,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                         <f:alias map="{userName: post.user.name, intraHash: post.resource.IntraHash}">
                                             <span class="tx-extbibsonomycsl-bib-link url">
                                                 [<a target="_blank"
-                                                    href="{f:uri.action(action:'details', arguments:{userName: userName, intraHash: intraHash}, controller: 'Publication')}"
+                                                    href="{f:uri.action(action:'details', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Publication')}"
                                                     title="Details - {post.resource.title}">
                                                     <f:translate key="fe.list.link.details"/>
                                                 </a>]</span>
