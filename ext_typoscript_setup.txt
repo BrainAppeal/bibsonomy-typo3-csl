@@ -1,0 +1,29 @@
+plugin.tx_extbibsonomycsl {
+    view {
+        templateRootPath = {$plugin.tx_extbibsonomycsl.view.templateRootPath}
+        partialRootPath = {$plugin.tx_extbibsonomycsl.view.partialRootPath}
+        layoutRootPath = {$plugin.tx_extbibsonomycsl.view.layoutRootPath}
+    }
+
+    persistence {
+        storagePid = {$plugin.tx_extbibsonomycsl.persistence.storagePid}
+    }
+
+    features {
+        skipDefaultArguments = 1
+        ignoreAllEnableFieldsInBe = 1
+        requireCHashArgumentForActionArguments = 0
+    }
+}
+
+plugin.tx_extbibsonomycsl.settings.asset {
+    script {
+        name = script
+        path = EXT:myext/Resources/Public/Scripts/tx_extbibsonomycsl.js
+    }
+
+    styles {
+        name = styles
+        path = EXT:myext/Resources/Public/Styles/tx_extbibsonomycsl.css
+    }
+}

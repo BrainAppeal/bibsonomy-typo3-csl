@@ -68,7 +68,10 @@ class RendererViewHelper extends AbstractViewHelper
             case 'bibtex':
                 $renderer = new BibtexModelRenderer();
                 $intraHash = $post->getResource()->getIntraHash();
-                return $renderer->render($rawPostsMap[$intraHash]);
+                $resource = $rawPostsMap[$intraHash]->getResource();
+                // TODO change place where tags are added to bibtex
+                $resource->setKeywords($post->getTag());
+                return $renderer->render($resource);
                 break;
             default:
                 $renderer = new BibtexModelRenderer();

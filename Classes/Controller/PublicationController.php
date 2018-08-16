@@ -340,8 +340,6 @@ class PublicationController extends DefaultActionController
         $this->view->assign('post', $post);
         $this->view->assign('host', $this->host);
 
-        //$this->view->assign('host', str_replace('api', '', $accessor->getClient()->getBaseUrl()));
-
         $this->addAdditionalHeaderData();
     }
 

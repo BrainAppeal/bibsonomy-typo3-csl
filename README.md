@@ -23,11 +23,67 @@ Before starting development of ext_bibsonomy_csl it is recommended to study the 
 
 Change log
 ----------
+
+### Version 2.1.20 ###
+
+* Enabling cHash in links again, until solution for working removal is found
+* Showing keywords/tags in BibTeX section of publiction
+* Minor bug fixes
+
+### Version 2.1.19 ###
+
+* Support for Typo3 v8.7
+* Cleaner alt text in publication thumbnail frame
+* Search engine optimization for the documents
+* Added option to display both author links directly in publication and as modal
+* Added sort-by-month for publication subgroups.
+
+### Version 2.1.18 ###
+
+* Fixed Author-Links for umlauts
+* Author-Links data can now be provided via link to text-file instead of list
+* LNCS-Support for author links
+* DBLP-like-sort now honors CoRR and related things
+
+### Version 2.1.17 ###
+
+* Removed depricated methods for image paths
+* Improved author links
+* Remove leading backslashes in class paths (Thanks Maximilian Völker)
+* Fixed wrong namespace in AuthenticationRepository (Thanks Maximilian Völker)
+
+### Version 2.1.16 ###
+
+* Fixed DBLP-Sort for other parenthesis type
+* Fixed Tag-Cloud-Links
+* Fixed pdf-files with comma in chrome
+* Added Host-Button for resource added
+* Now pure BibTex is provided after clicking on BibTeX button
+
+### Version 2.1.15 ###
+
+* Fixed various problems with math operators in math environments
+* Added new name-link feature.
+* All links are now opened in new tabs
+* Fixed DBLP-like sorting
+
+### Version 2.1.13 ###
+
+* Fixed capitalization issues
+* Improved 'notes' placement
+* PDF in new Tab
+* Added DBLP-like sorting of publication
+
+### Version 2.1.12 ###
+
+* Now handling publications with the entrytype 'Unpublished"
+* Possible to sort after publication type within year grouping (DBLP-like)
+* Option to escape reserved special characters in the BibTeX of th
+
 ### Version 2.1.9 ###
 
 * Empty tag-clouds fix
 * Problems with excluding tags in tag-cloud fixed
-
 
 ### Version 2.1.6 ###
 

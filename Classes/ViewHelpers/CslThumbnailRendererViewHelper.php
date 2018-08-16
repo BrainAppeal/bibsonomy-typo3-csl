@@ -128,7 +128,7 @@ class CslThumbnailRendererViewHelper extends AbstractViewHelper
 
         if ($linkDocument) {
             unset($arguments['preview']);
-            $uriBuilder->setUseCacheHash(false);
+            // $uriBuilder->setUseCacheHash(false);
             $href = $uriBuilder->uriFor("view", $arguments, 'Document', 'extbibsonomycsl', 'publicationlist');
             $a = new TagBuilder('a');
             $a->addAttribute("href", $href);
