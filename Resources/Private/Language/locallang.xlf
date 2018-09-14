@@ -261,6 +261,9 @@
             <trans-unit id="flexform.ordering.filter.numericyear">
                 <source>Allow non-numeric year specifications</source>
             </trans-unit>
+            <trans-unit id="flexform.ordering.filter.inline">
+                <source>Enable inline filtering</source>
+            </trans-unit>
             <trans-unit id="flexform.ordering.filter.duplicates">
                 <source>Filter Duplicates (See https://www.bibsonomy.org/help_en/InterIntraHash for more information.)</source>
             </trans-unit>

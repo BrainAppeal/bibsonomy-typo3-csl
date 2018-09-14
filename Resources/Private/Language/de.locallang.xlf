@@ -261,6 +261,9 @@
             <trans-unit id="flexform.ordering.filter.numericyear">
                 <target>Nicht numerische Jahresangaben erlauben.</target>
             </trans-unit>
+            <trans-unit id="flexform.ordering.filter.inline">
+                <target>PubliKation-Filter für Liste</target>
+            </trans-unit>
             <trans-unit id="flexform.ordering.filter.duplicates">
                 <target>Duplikate entfernen (Für mehr Informationen siehe: https://www.bibsonomy.org/help_de/InterIntraHash)</target>
             </trans-unit>

@@ -312,6 +312,17 @@
                         </TCEforms>
                     </settings.non_numeric_year>
 
+                    <!-- Inline publication filter -->
+                    <settings.bib_inline_filter>
+                        <TCEforms>
+                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.filter.inline</label>
+                            <config>
+                                <type>check</type>
+                                <default>0</default>
+                            </config>
+                        </TCEforms>
+                    </settings.bib_inline_filter>
+
                     <!-- FILTER DUPLICATES -->
                     <settings.bib_filter_duplicates>
                         <TCEforms>
@@ -336,7 +347,6 @@
                             </config>
                         </TCEforms>
                     </settings.bib_filter_duplicates>
-
 
                 </el>
             </ROOT>
