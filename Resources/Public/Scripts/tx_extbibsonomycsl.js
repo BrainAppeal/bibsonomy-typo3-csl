@@ -121,7 +121,7 @@ function initPublicationFilter() {
 }
 
 function filterPublictations() {
-    let value = document.getElementsByName("searchInput")[0].value.toLowerCase();
+    let value = document.getElementsByName("filterInput")[0].value.toLowerCase();
     let items = document.getElementsByClassName("tx-extbibsonomycsl-publication");
     for (let i = 0; i < items.length; i++) {
         let text = items[i].innerText.toLowerCase();
@@ -135,10 +135,12 @@ function filterPublictations() {
     for (let i = 0; i < headers.length; i++) {
         headers[i].style.display = "None";
     }
+    let anchors = document.getElementsByClassName("tx-extbibsonomycsl-jump-list");
+    anchors[0].style.display = "None";
 }
 
 function clearPublicationFilter() {
-    document.getElementsByName("searchInput")[0].value = "";
+    document.getElementsByName("filterInput")[0].value = "";
     let items = document.getElementsByClassName("tx-extbibsonomycsl-publication");
     for (let i = 0; i < items.length; i++) {
         items[i].style.display = "";
@@ -147,6 +149,8 @@ function clearPublicationFilter() {
     for (let i = 0; i < headers.length; i++) {
         headers[i].style.display = "";
     }
+    let anchors = document.getElementsByClassName("tx-extbibsonomycsl-jump-list");
+    anchors[0].style.display = "";
 }
 
 function escapeBibtex() {
