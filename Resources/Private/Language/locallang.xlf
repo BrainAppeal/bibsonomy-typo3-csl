@@ -398,6 +398,9 @@
             <trans-unit id="flexform.details.page.select">
                 <source>Choose a target page on which to display the details view</source>
             </trans-unit>
+            <trans-unit id="flexform.details.urls">
+                <source>Enable clean URLs for downloads of publications and details page. (This option requires certain options on your apache server and TYPO3 installation and will not work, unless the requirements are all met.)</source>
+            </trans-unit>
             <!-- PLUGINS ALL Login -->
             <trans-unit id="flexform.login.tab">
                 <source>Login</source>

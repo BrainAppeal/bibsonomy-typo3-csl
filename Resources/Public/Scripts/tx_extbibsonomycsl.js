@@ -103,7 +103,7 @@ function initModalLinkListener() {
         let id = link.id.substring(link.id.lastIndexOf('-') + 1);
         link.addEventListener('click', function (e) {
             e.preventDefault();
-            document.getElementById('modal-' + this.id.substring(link.id.lastIndexOf('-') + 1)).style.display = 'inline-block';
+            document.getElementById(this.id.replace('link-', '')).style.display = 'inline-block';
         })
     }
 }
@@ -158,10 +158,12 @@ function escapeBibtex() {
     for (let i = 0; i < items.length; i++) {
         let item = items[i];
         item.value = item.value.replace(/%/g, '\\%');
-        item.value = item.value.replace(/~/g, '\\~');
         item.value = item.value.replace(/&/g, '\\&');
         item.value = item.value.replace(/#/g, '\\#');
         item.value = item.value.replace(/_/g, '\\_');
+        item.value = item.value.replace(/~/g, '&nbsp;');
+        item.value = item.value.replace(/---/g, '&emdash;');
+        item.value = item.value.replace(/--/g, '&endash;');
         // Remove backslashes of double escaped characters, till a better regex is found
         item.value = item.value.replace(/\\\\/g, '\\');
     }

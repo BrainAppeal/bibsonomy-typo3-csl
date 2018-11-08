@@ -398,6 +398,9 @@
             <trans-unit id="flexform.details.page.select">
                 <target>Wählen Sie die Zielseite, auf der die Publikationsdetails dargestellt werden sollen</target>
             </trans-unit>
+            <trans-unit id="flexform.details.urls">
+                <target>Erstelle lesbare URLs für den Download von Publikationen und Detail-Seiten. (Diese Option benötigt spezielle Einstellungen des Apache Servers und der TYPO3 Installation.)</target>
+            </trans-unit>
             <!-- PLUGINS ALL Login -->
             <trans-unit id="flexform.login.tab">
                 <target>API-Zugang</target>
