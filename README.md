@@ -29,6 +29,7 @@ Change log
 * Detail Pages for publication are now in modals within the page
 * HTML Encode for certain characters in BibTeX area
 * Added inline publication search
+* Bug fixes for tag-cloud output format
 
 ### Version 2.1.20 ###
 
