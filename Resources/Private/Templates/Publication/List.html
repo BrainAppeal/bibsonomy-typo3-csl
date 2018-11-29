@@ -180,7 +180,9 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                         </f:format.html>
                                     </f:if>
                                     <f:if condition="{linkMisc}">
-                                        <bib:GenerateLinksFromMiscFields post="{post}" settings="{settings}"/>
+                                    	<f:format.html parseFuncTSPath="">
+                                        	<bib:GenerateLinksFromMiscFields post="{post}" settings="{settings}"/>
+                                        </f:format.html>
                                     </f:if>
                                     <f:if condition="{linkDocument}">
                                         <f:if condition="{post.documents}">
