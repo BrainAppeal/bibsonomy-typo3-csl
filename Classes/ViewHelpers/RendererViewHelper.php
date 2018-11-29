@@ -73,6 +73,18 @@ class RendererViewHelper extends AbstractViewHelper
                 $resource->setKeywords($post->getTag());
                 return $renderer->render($resource);
                 break;
+            case 'bibtex-encoded':
+                $renderer = new BibtexModelRenderer();
+                $intraHash = $post->getResource()->getIntraHash();
+                $resource = $rawPostsMap[$intraHash]->getResource();
+                // TODO change place where tags are added to bibtex
+                $resource->setKeywords($post->getTag());
+                $out = $renderer->render($resource);
+                $old = array('~', '---', '--');
+                $new = array('&nbsp;', '&mdash;', '&ndash;');
+                $out = str_replace($old, $new, $out);
+                return $out;
+                break;
             default:
                 $renderer = new BibtexModelRenderer();
                 break;

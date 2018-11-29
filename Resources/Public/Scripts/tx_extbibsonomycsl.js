@@ -38,9 +38,9 @@ function triggered(objnev) {
 
 function readAuthorLinksContainer() {
     if (document.getElementById('tx-extbibsonomy-csl-author-links-data')) {
-        var textContent = document.getElementById('tx-extbibsonomy-csl-author-links-data').textContent.trim();
-        var authorsJson = JSON.parse(textContent);
-        var csl = '';
+        let textContent = document.getElementById('tx-extbibsonomy-csl-author-links-data').textContent.trim();
+        let authorsJson = JSON.parse(textContent);
+        let csl = '';
         if (document.getElementById('tx-extbibsonomy-csl-author-links-csl')) {
                 csl = document.getElementById('tx-extbibsonomy-csl-author-links-csl').textContent.trim()
         }
@@ -50,16 +50,16 @@ function readAuthorLinksContainer() {
 
 function generateAuthorLinks(csl, authorsJson) {
 
-    var publications = document.getElementsByClassName('csl-entry');
-    for (var i = 0; i < publications.length; i++) {
-        var authorsWithLinks = '';
+    let publications = document.getElementsByClassName('csl-entry');
+    for (let i = 0; i < publications.length; i++) {
+        let authorsWithLinks = '';
         // Check, if CSL used a author span
         if (publications[i].getElementsByClassName('citeproc-author').length > 0) {
-            var authors = publications[i].getElementsByClassName('citeproc-author')[0].innerHTML.split(';');
+            let authors = publications[i].getElementsByClassName('citeproc-author')[0].innerHTML.split(';');
             // Iterate through authors in publication
-            for (var j = 0; j < authors.length; j++) {
-                var lastname = authors[j].substring(0, authors[j].indexOf(',')).trim();
-                var obj = getByLastname(authorsJson.authors, lastname);
+            for (let j = 0; j < authors.length; j++) {
+                let lastname = authors[j].substring(0, authors[j].indexOf(',')).trim();
+                let obj = getByLastname(authorsJson.authors, lastname);
                 if (obj !== undefined && obj.url != 'none') {
                     authorsWithLinks += '<a target="_blank" href="' + obj.url +
                         '">' + authors[j] + '</a>';
@@ -71,15 +71,15 @@ function generateAuthorLinks(csl, authorsJson) {
             publications[i].getElementsByClassName('citeproc-author')[0].innerHTML =
                 authorsWithLinks.substring(0, authorsWithLinks.length - 2);
         } else if (csl === 'Springer LNCS') {
-            var authors = publications[i].innerHTML.substring(0, publications[i].innerHTML.indexOf(':')).split('., ');
-            var tmp = publications[i].innerHTML.substring(publications[i].innerHTML.indexOf(':'));
+            let authors = publications[i].innerHTML.substring(0, publications[i].innerHTML.indexOf(':')).split('., ');
+            let tmp = publications[i].innerHTML.substring(publications[i].innerHTML.indexOf(':'));
 
-            for (var j = 0; j < authors.length; j++) {
+            for (let j = 0; j < authors.length; j++) {
                 if (authors.length > 1 && j < authors.length - 1) {
                     authors[j] = authors[j] + '.';
                 }
-                var lastname = authors[j].substring(0, authors[j].indexOf(',')).trim();
-                var obj = getByLastname(authorsJson.authors, lastname);
+                let lastname = authors[j].substring(0, authors[j].indexOf(',')).trim();
+                let obj = getByLastname(authorsJson.authors, lastname);
                 if (obj !== undefined && obj.url != 'none') {
                     authorsWithLinks += '<a target="_blank" href="' + obj.url +
                         '">' + authors[j] + '</a>';
@@ -97,30 +97,67 @@ function generateAuthorLinks(csl, authorsJson) {
 }
 
 function initModalLinkListener() {
-    var links = document.getElementsByClassName('modal-link');
-    for (var i = 0; i < links.length; i++) {
-        var link = links[i];
-        var id = link.id.substring(link.id.lastIndexOf('-') + 1);
+    let links = document.getElementsByClassName('modal-link');
+    for (let i = 0; i < links.length; i++) {
+        let link = links[i];
+        let id = link.id.substring(link.id.lastIndexOf('-') + 1);
         link.addEventListener('click', function (e) {
             e.preventDefault();
-            document.getElementById('modal-' + this.id.substring(link.id.lastIndexOf('-') + 1)).style.display = 'inline-block';
+            document.getElementById(this.id.replace('link-', '')).style.display = 'inline-block';
         })
     }
 }
 
 function getByLastname(arr, lastname) {
 
-    for (var i = 0; i < arr.length; i++) {
+    for (let i = 0; i < arr.length; i++) {
         if (arr[i].lastname === lastname) return arr[i];
     }
 }
 
+function initPublicationFilter() {
+    document.getElementsByName("filterButton")[0].onclick = filterPublictations;
+    document.getElementsByName("filterClear")[0].onclick = clearPublicationFilter;
+}
+
+function filterPublictations() {
+    let value = document.getElementsByName("filterInput")[0].value.toLowerCase();
+    let items = document.getElementsByClassName("tx-extbibsonomycsl-publication");
+    for (let i = 0; i < items.length; i++) {
+        let text = items[i].innerText.toLowerCase();
+        if (text.includes(value)) {
+            items[i].style.display = "";
+        } else {
+            items[i].style.display = "None";
+        }
+    }
+    let headers = document.getElementsByClassName("tx-extbibsonomy-csl-group");
+    for (let i = 0; i < headers.length; i++) {
+        headers[i].style.display = "None";
+    }
+    let anchors = document.getElementsByClassName("tx-extbibsonomycsl-jump-list");
+    anchors[0].style.display = "None";
+}
+
+function clearPublicationFilter() {
+    document.getElementsByName("filterInput")[0].value = "";
+    let items = document.getElementsByClassName("tx-extbibsonomycsl-publication");
+    for (let i = 0; i < items.length; i++) {
+        items[i].style.display = "";
+    }
+    let headers = document.getElementsByClassName("tx-extbibsonomy-csl-group");
+    for (let i = 0; i < headers.length; i++) {
+        headers[i].style.display = "";
+    }
+    let anchors = document.getElementsByClassName("tx-extbibsonomycsl-jump-list");
+    anchors[0].style.display = "";
+}
+
 function escapeBibtex() {
-    var items = document.getElementsByClassName('tx-extbibsonomycsl-pub-bibtex-content');
-    for (var i = 0; i < items.length; i++) {
-        var item = items[i];
+    let items = document.getElementsByClassName('tx-extbibsonomycsl-pub-bibtex-content');
+    for (let i = 0; i < items.length; i++) {
+        let item = items[i];
         item.value = item.value.replace(/%/g, '\\%');
-        item.value = item.value.replace(/~/g, '\\~');
         item.value = item.value.replace(/&/g, '\\&');
         item.value = item.value.replace(/#/g, '\\#');
         item.value = item.value.replace(/_/g, '\\_');
@@ -129,12 +166,26 @@ function escapeBibtex() {
     }
 }
 
+function htmlencodeBibtex() {
+    let items = document.getElementsByClassName('tx-extbibsonomycsl-bibtex-htmlencode');
+    for (let i = 0; i < items.length; i++) {
+        let item = items[i];
+        item.value = decodeHtml(item.value);
+    }
+}
+
+function decodeHtml(html) {
+    var txt = document.createElement("textarea");
+    txt.innerHTML = html;
+    return txt.value;
+}
+
 function linkDisplay() {
-    var items = document.getElementsByClassName('tx-extbibsonomycsl-bib-link');
+    let items = document.getElementsByClassName('tx-extbibsonomycsl-bib-link');
 
-    for (var i = 0; i < items.length; i++) {
+    for (let i = 0; i < items.length; i++) {
 
-        var item = items[i];
+        let item = items[i];
 
         item.addEventListener('click', function (event) {
 
@@ -148,18 +199,18 @@ function linkDisplay() {
             }
 
             // get href
-            var href = this.childNodes[1].getAttribute("href");
+            let href = this.childNodes[1].getAttribute("href");
 
             //get area (abs|bib)
-            var area = this.childNodes[1].getAttribute("rel").substr(0, 3);
+            let area = this.childNodes[1].getAttribute("rel").substr(0, 3);
 
             //get id
-            var id = this.childNodes[1].getAttribute("rel").substr(4);
+            let id = this.childNodes[1].getAttribute("rel").substr(4);
 
             // toggle
-            var show = area + '-' + id; // element id to show
+            let show = area + '-' + id; // element id to show
 
-            var hide = new Array();
+            let hide = new Array();
 
             //hide bibtex or abstract?
             if (area === 'bib') {
@@ -174,7 +225,7 @@ function linkDisplay() {
             }
 
             //element to show
-            var showVar = document.getElementById(show);
+            let showVar = document.getElementById(show);
 
             if (showVar) {
 
@@ -208,5 +259,8 @@ window.addEventListener("load", function () {
     readAuthorLinksContainer();
     linkDisplay();
     initModalLinkListener();
+    htmlencodeBibtex();
     escapeBibtex();
+    initPublicationFilter();
+
 });

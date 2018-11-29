@@ -89,6 +89,35 @@
                 </ul>
             </td>
         </tr>
+        <tr>
+            <td>
+
+            </td>
+            <td style="width: 65%;">
+                <h4>
+                    <f:translate key="be.menu.realurl"/>
+                </h4>
+                <ul style="list-style: none; padding:0; margin:0">
+                    <li>
+                        <f:link.action action="list" controller="RealURL"
+                                       title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xml:be.menu.realurl.enable')}">
+                            <core:icon identifier="status-user-admin"/>
+                        </f:link.action>
+
+                        <a href="{f:uri.action(controller:'RealURL',action:'list')}">
+                            <f:translate key="be.menu.realurl.enable"/>
+                        </a><br/>
+
+                        <div style="padding-left: 21px;">
+                            <small>
+                                <f:translate key="be.menu.realurl.enable.desc"/>
+                            </small>
+                        </div>
+                        <br/>
+                    </li>
+                </ul>
+            </td>
+        </tr>
     </table>
 
 </f:section>

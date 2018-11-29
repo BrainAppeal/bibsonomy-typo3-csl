@@ -99,12 +99,12 @@ class PrintAuthorLinkWithModalViewHelper extends AbstractViewHelper
     private function createModal($mode, $content, $modalid)
     {
         // Link entry for opening the modal
-        $button = '<span class="tx-extbibsonomycsl-bib-link">[<a class="modal-link" id="modal-link-' . $modalid . '" href="#"> '
+        $button = '<span class="tx-extbibsonomycsl-bib-link">[<a class="modal-link" id="modal-link-authors-' . $modalid . '" href="#"> '
             . LocalizationUtility::translate("fe.list.link.personal" . $mode, "ext_bibsonomy_csl") . ' </a>]</span>';
 
         // Modal
-        $modal =    '<div id="modal-' . $modalid . '" class="modal">
-                        <div class="modal-content">
+        $modal =    '<div id="modal-authors-' . $modalid . '" class="modal">
+                        <div class="modal-content style="width: 33%;">
                             <button class="close" onClick="document.getElementById(\'modal-' . $modalid . '\').style.display=\'none\'" href="#">&times;</button>
                             <h4 class="modal-title">' . LocalizationUtility::translate("fe.list.link.personal.title" . $mode, "ext_bibsonomy_csl") . '</h4>
                             <div class="modal-body">' . $content . '</div>

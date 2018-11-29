@@ -178,15 +178,15 @@
                 <target>Filtern Sie die Einträge nach Tags (mehrere Tags mit Leerzeichen trennen)</target>
             </trans-unit>
             <trans-unit id="flexform.content.concepts">
-                <source>Filtern Sie die Einträge nach Concepts (mehrere Concepts mit Leerzeichen trennen)</source>
+                <target>Filtern Sie die Einträge nach Concepts (mehrere Concepts mit Leerzeichen trennen)</source>
             </trans-unit>
             <trans-unit id="flexform.content.tags.unselect">
                 <target>Entfernen Sie Inhalte die mit bestimmten Tags annotiert sind (mehrere Tags mit Leerzeichen trennen). Filtert alle Einträge die mindestens eines dieser Tags verwenden.
                 </target>
             </trans-unit>
             <trans-unit id="flexform.content.concepts.unselect">
-                <source>Entfernen Sie Inhalte die mit bestimmten Subtags von Concepts annotiert sind (mehrere Concepts mit Leerzeichen trennen). Filtert alle Einträge die mindestens eines der Subtags verwenden.
-                </source>
+                <target>Entfernen Sie Inhalte die mit bestimmten Subtags von Concepts annotiert sind (mehrere Concepts mit Leerzeichen trennen). Filtert alle Einträge die mindestens eines der Subtags verwenden.
+                </target>
             </trans-unit>
             <trans-unit id="flexform.content.search">
                 <target>Filtern Sie Einträge nach bestimmten Suchkriterien</target>
@@ -260,6 +260,9 @@
             </trans-unit>
             <trans-unit id="flexform.ordering.filter.numericyear">
                 <target>Nicht numerische Jahresangaben erlauben.</target>
+            </trans-unit>
+            <trans-unit id="flexform.ordering.filter.inline">
+                <target>PubliKation-Filter für Liste</target>
             </trans-unit>
             <trans-unit id="flexform.ordering.filter.duplicates">
                 <target>Duplikate entfernen (Für mehr Informationen siehe: https://www.bibsonomy.org/help_de/InterIntraHash)</target>
@@ -376,10 +379,13 @@
                 <target>Behalte Backslashes in TeXs Mathe Modus</target>
             </trans-unit>
             <trans-unit id="flexform.layout.bibtexcleaning.label">
-                <source>BibTex Bereinigung (z.B. Umwandlung von {\"a} zu ä, Texs Mathe Modus wird in keinem Fall umgewandelt)</source>
+                <target>BibTex Bereinigung (z.B. Umwandlung von {\"a} zu ä, Texs Mathe Modus wird in keinem Fall umgewandelt)</target>
             </trans-unit>
             <trans-unit id="flexform.layout.bibtex.escape.special">
-                <source>Maskierungszeichen für Sonderzeichen im BibTeX Code (z.B. %, &amp;, ~, #, _)</source>
+                <target>Maskierungszeichen für Sonderzeichen im BibTeX Code (z.B. %, &amp;, ~, #, _)</target>
+            </trans-unit>
+            <trans-unit id="flexform.layout.bibtex.htmlencode.special">
+                <target>HTML-Encodierung für Sonderzeichen im BibTeX Code (z.B. ~, --, ---)</target>
             </trans-unit>
             <!-- Details Tab -->
             <trans-unit id="flexform.details.tab">
@@ -394,6 +400,9 @@
             </trans-unit>
             <trans-unit id="flexform.details.page.select">
                 <target>Wählen Sie die Zielseite, auf der die Publikationsdetails dargestellt werden sollen</target>
+            </trans-unit>
+            <trans-unit id="flexform.details.urls">
+                <target>Erstelle lesbare URLs für den Download von Publikationen und Detail-Seiten. (Diese Option benötigt spezielle Einstellungen des Apache Servers und der TYPO3 Installation.)</target>
             </trans-unit>
             <!-- PLUGINS ALL Login -->
             <trans-unit id="flexform.login.tab">

@@ -43,7 +43,7 @@ use TYPO3\CMS\Fluid\ViewHelpers\TranslateViewHelper;
 /**
  * AuthenticationController
  */
-class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
+class AuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
 {
 
     /**

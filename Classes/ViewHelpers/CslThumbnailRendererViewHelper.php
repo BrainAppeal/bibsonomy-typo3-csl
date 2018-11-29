@@ -68,14 +68,14 @@ class CslThumbnailRendererViewHelper extends AbstractViewHelper
 
         $uriBuilder = $this->controllerContext->getUriBuilder();
         $uriBuilder->reset();
-        // Thumpnail image link chash
+        // Thumbnail image link chash
         // $uriBuilder->setUseCacheHash(false);
 
         // caching disabled due to errors in typo3 8
         // $uriBuilder->setNoCache(true);
         $src = $uriBuilder->uriFor($action, $arguments, $controller, $extensionName, $pluginName);
 
-        // no way to gurantee line wrap for img alt-text
+        // no way to guarantee line wrap for img alt-text
         // https://stackoverflow.com/questions/2731484/can-i-wrap-img-alt-text
         $alt = strlen($post->getResource()->getTitle()) > 25 ?
             substr($post->getResource()->getTitle(), 0, 25) . "..." : $post->getResource()->getTitle();
