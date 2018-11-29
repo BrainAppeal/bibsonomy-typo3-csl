@@ -24,12 +24,16 @@ Before starting development of ext_bibsonomy_csl it is recommended to study the 
 Change log
 ----------
 
-### Version 2.1.21 ###
+### Version 2.1.22 ###
 
 * Detail Pages for publication are now in modals within the page
 * HTML Encode for certain characters in BibTeX area
 * Added inline publication search
 * Bug fixes for tag-cloud output format
+
+### Version 2.1.21 ###
+
+* Fixed an error with misc URLs
 
 ### Version 2.1.20 ###
 
