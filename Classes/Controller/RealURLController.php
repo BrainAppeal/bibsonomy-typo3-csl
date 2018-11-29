@@ -39,11 +39,36 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
  * @author Kevin Choong <kch@cs.uni-kassel.de>
  *
  */
-class DownloadController
+class RealURLController
 {
 
-    public function __construct()
+    public function initializeAction()
     {
-        echo 'test';
+
+        if ($this->authenticationRepository == null) {
+
+            $this->authenticationRepository = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\AuthenticationRepository');
+        }
+    }
+    public function listAction()
+    {
+
+        $cruserId = $GLOBALS["BE_USER"]->user["uid"];
+        $results  = $this->authenticationRepository->findAllOAuthOfUser($cruserId);
+        $arr      = [];
+        $now      = new \DateTime('now');
+
+        foreach ($results as $result) {
+            $date = $result->getCreateDate();
+            $date->setTimezone(new \DateTimeZone(date_default_timezone_get()));
+
+            $arr[] = 365 - intval($now->diff($result->getCreateDate())->days);
+        }
+
+        $confArray = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl']);
+        $this->view->assign('dateDiffs', $arr);
+        $this->view->assign('auths', $results);
+        $this->view->assign('hostSystem', $confArray['defaultHostSystemUrl']);
+        $this->view->assign('iconsAvailable', $GLOBALS['TBE_STYLES']['spriteIconApi']['iconsAvailable']);
     }
 }

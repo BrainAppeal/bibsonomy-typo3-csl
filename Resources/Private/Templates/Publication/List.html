@@ -227,15 +227,41 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                          style="display:none;" id="bib-{post.resource.intraHash}">
                                         <f:if condition="{escapeBibtex}">
                                             <f:then>
-                                                <textarea readonly class="tx-extbibsonomycsl-pub-bibtex-content"
-                                                          style="width: 100%" cols="40" rows="6"><bib:renderer
-                                                        post="{post}" rawPostsMap="{rawPostsMap}"
-                                                        type="bibtex"/></textarea>
+                                                <f:if condition="{htmlencodeBibtex}">
+                                                    <f:then>
+                                                        <textarea readonly
+                                                                  class="tx-extbibsonomycsl-pub-bibtex-content tx-extbibsonomycsl-bibtex-htmlencode"
+                                                                  style="width: 100%" cols="40" rows="6"><bib:renderer
+                                                                post="{post}" rawPostsMap="{rawPostsMap}"
+                                                                type="bibtex-encoded"/></textarea>
+                                                    </f:then>
+                                                    <f:else>
+                                                        <textarea readonly class="tx-extbibsonomycsl-pub-bibtex-content"
+                                                                  style="width: 100%" cols="40" rows="6"><bib:renderer
+                                                                post="{post}" rawPostsMap="{rawPostsMap}"
+                                                                type="bibtex"/></textarea>
+                                                    </f:else>
+                                                </f:if>
                                             </f:then>
                                             <f:else>
-                                                <textarea readonly style="width: 100%" cols="40" rows="6"><bib:renderer
-                                                        post="{post}" rawPostsMap="{rawPostsMap}"
-                                                        type="bibtex"/></textarea>
+
+                                                <f:if condition="{htmlencodeBibtex}">
+                                                    <f:then>
+                                                            <textarea readonly style="width: 100%" cols="40" rows="6">
+                                                                <bib:renderer
+                                                                        post="{post}" rawPostsMap="{rawPostsMap}"
+                                                                        type="bibtex-encoded"/>
+                                                            </textarea>
+                                                    </f:then>
+                                                    <f:else>
+                                                            <textarea readonly
+                                                                      class="tx-extbibsonomycsl-bibtex-htmlencode"
+                                                                      style="width: 100%" cols="40" rows="6">
+                                                                <bib:renderer post="{post}" rawPostsMap="{rawPostsMap}"
+                                                                              type="bibtex"/></textarea>
+                                                    </f:else>
+                                                </f:if>
+
                                             </f:else>
                                         </f:if>
                                     </div>

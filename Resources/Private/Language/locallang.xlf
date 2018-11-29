@@ -384,6 +384,9 @@
             <trans-unit id="flexform.layout.bibtex.escape.special">
                 <source>Escape special characters in the BibTeX code of the publications (e.g. %, &amp;, ~, #, _)</source>
             </trans-unit>
+            <trans-unit id="flexform.layout.bibtex.htmlencode.special">
+                <source>HTML-Encode special characters in the BibTeX code of the publications (e.g. ~, --, ---)</source>
+            </trans-unit>
             <!-- Details Tab -->
             <trans-unit id="flexform.details.tab">
                 <source>Details</source>
@@ -508,6 +511,16 @@
             </trans-unit>
             <trans-unit id="be.menu.oauth.add">
                 <source>Add new OAuth access</source>
+            </trans-unit>
+            <trans-unit id="be.menu.realurl">
+                <source>RealURL</source>
+            </truth.list">
+                <source>Your API Accessans-unit>
+            <trans-unit id="be.menu.realurl.enable">
+                <source>Enable/Disable cleaner URLs</source>
+            </trans-unit>
+            <trans-unit id="be.menu.realurl.enable.desc">
+                <source>Enable clean URLs for downloads of publications and details page. (This option requires certain options on your apache server and TYPO3 installation and will not work, unless the requirements are all met.)</source>
             </trans-unit>
             <trans-unit id="be.authentication.overview.desc">
                 <source>Use this Backend Module to save your API Credentials and to manage your custom CSL Stylesheets.

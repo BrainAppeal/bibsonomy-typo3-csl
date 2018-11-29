@@ -161,12 +161,23 @@ function escapeBibtex() {
         item.value = item.value.replace(/&/g, '\\&');
         item.value = item.value.replace(/#/g, '\\#');
         item.value = item.value.replace(/_/g, '\\_');
-        item.value = item.value.replace(/~/g, '&nbsp;');
-        item.value = item.value.replace(/---/g, '&emdash;');
-        item.value = item.value.replace(/--/g, '&endash;');
         // Remove backslashes of double escaped characters, till a better regex is found
         item.value = item.value.replace(/\\\\/g, '\\');
     }
+}
+
+function htmlencodeBibtex() {
+    let items = document.getElementsByClassName('tx-extbibsonomycsl-bibtex-htmlencode');
+    for (let i = 0; i < items.length; i++) {
+        let item = items[i];
+        item.value = decodeHtml(item.value);
+    }
+}
+
+function decodeHtml(html) {
+    var txt = document.createElement("textarea");
+    txt.innerHTML = html;
+    return txt.value;
 }
 
 function linkDisplay() {
@@ -248,6 +259,7 @@ window.addEventListener("load", function () {
     readAuthorLinksContainer();
     linkDisplay();
     initModalLinkListener();
+    htmlencodeBibtex();
     escapeBibtex();
     initPublicationFilter();
 

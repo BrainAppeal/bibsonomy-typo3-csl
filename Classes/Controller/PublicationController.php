@@ -161,6 +161,7 @@ class PublicationController extends DefaultActionController
         $this->view->assign('showNotes', $this->settings['bib_show_notes']);
 
         $this->view->assign('escapeBibtex', $this->settings['bibtex_escape_special']);
+        $this->view->assign('htmlencodeBibtex', $this->settings['bibtex_htmlencode_special']);
         $this->view->assign('enableDetailsPage', $this->settings['enable_details_page']);
         $this->view->assign('detailsPageUid', $this->settings['details_page']);
         $this->view->assign('enableCleanUrls', $this->settings['enable_clean_urls']);
