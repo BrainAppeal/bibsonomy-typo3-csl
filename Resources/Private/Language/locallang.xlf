@@ -514,8 +514,7 @@
             </trans-unit>
             <trans-unit id="be.menu.realurl">
                 <source>RealURL</source>
-            </truth.list">
-                <source>Your API Accessans-unit>
+            </trans-unit>
             <trans-unit id="be.menu.realurl.enable">
                 <source>Enable/Disable cleaner URLs</source>
             </trans-unit>
