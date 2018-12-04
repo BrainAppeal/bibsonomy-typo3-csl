@@ -24,8 +24,7 @@ if (TYPO3_MODE === 'BE') {
         array(
             'Backend'   => 'index, list, create, import, delete, upload, json',
             'BasicAuth' => 'list, edit, update, new, create, delete',
-            'OAuth'     => 'list, delete, oauth, callback',
-            'RealURL'   => 'list'
+            'OAuth'     => 'list, delete, oauth, callback'
         ), array(
             'access' => 'user,group',
             'icon'   => 'EXT:' . $_EXTKEY . '/ext_icon.gif',

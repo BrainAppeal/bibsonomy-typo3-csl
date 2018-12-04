@@ -186,27 +186,18 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                     </f:if>
                                     <f:if condition="{linkDocument}">
                                         <f:if condition="{post.documents}">
-                                            <f:if condition="{enableCleanUrls}">
-                                                <f:then>
-                                                    <f:format.html parseFuncTSPath="">
-                                                        <bib:CleanUrl mode="download" post="{post}"/>
-                                                    </f:format.html>
-                                                </f:then>
-                                                <f:else>
-                                                    <f:alias
-                                                            map="{userName: post.user.name, intraHash: post.resource.IntraHash, fileName: post.documents.0.fileName}">
-                                                        <span class="tx-extbibsonomycsl-bib-link url">
-                                                            [
-                                                            <a target="_blank"
-                                                               href="{f:uri.action(action:'download', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Document')}"
-                                                               title="Download - {post.resource.title}">
-                                                                <f:translate key="fe.list.link.download"/>
-                                                            </a>
-                                                            ]
-                                                        </span>
-                                                    </f:alias>
-                                                </f:else>
-                                            </f:if>
+                                            <f:alias
+                                                    map="{userName: post.user.name, intraHash: post.resource.IntraHash, fileName: post.documents.0.fileName}">
+                                                <span class="tx-extbibsonomycsl-bib-link url">
+                                                    [
+                                                    <a target="_blank"
+                                                       href="{f:uri.action(action:'download', arguments:{userName: userName, intraHash: intraHash, fileName: fileName}, controller: 'Document')}"
+                                                       title="Download - {post.resource.title}">
+                                                        <f:translate key="fe.list.link.download"/>
+                                                    </a>
+                                                    ]
+                                                </span>
+                                            </f:alias>
                                         </f:if>
                                     </f:if>
                                     <f:if condition="{enableDetailsPage}">

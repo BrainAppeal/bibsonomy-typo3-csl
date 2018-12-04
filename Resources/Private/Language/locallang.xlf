@@ -401,9 +401,6 @@
             <trans-unit id="flexform.details.page.select">
                 <source>Choose a target page on which to display the details view</source>
             </trans-unit>
-            <trans-unit id="flexform.details.urls">
-                <source>Enable clean URLs for downloads of publications and details page. (This option requires certain options on your apache server and TYPO3 installation and will not work, unless the requirements are all met.)</source>
-            </trans-unit>
             <!-- PLUGINS ALL Login -->
             <trans-unit id="flexform.login.tab">
                 <source>Login</source>
@@ -519,7 +516,7 @@
                 <source>Enable/Disable cleaner URLs</source>
             </trans-unit>
             <trans-unit id="be.menu.realurl.enable.desc">
-                <source>Enable clean URLs for downloads of publications and details page. (This option requires certain options on your apache server and TYPO3 installation and will not work, unless the requirements are all met.)</source>
+                <source>Enable clean URLs for downloads of publications. (This option requires RealURL-Plugin to be installed and activated in your TYPO3 installation and will not work otherwise. For more information on RealURL see: https://extensions.typo3.org/extension/realurl/)</source>
             </trans-unit>
             <trans-unit id="be.authentication.overview.desc">
                 <source>Use this Backend Module to save your API Credentials and to manage your custom CSL Stylesheets.
