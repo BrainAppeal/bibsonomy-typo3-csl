@@ -168,7 +168,7 @@ class PublicationController extends DefaultActionController
         $this->view->assign('linkDocument', strpos($this->settings['bib_link_doc'], 'link') !== false);
         $this->view->assign('thumbDocument', strpos($this->settings['bib_link_doc'], 'thumb') !== false);
 
-        $this->view->assign('inlineFilter', $this->settings['inline_filter']);
+        $this->view->assign('inlineFilter', $this->settings['bib_inline_filter']);
 
         $sr = $this->settings['bib_sorting'];
         $gr = $this->settings['bib_grouping'];
