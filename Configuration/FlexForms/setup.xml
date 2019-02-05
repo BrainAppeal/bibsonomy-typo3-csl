@@ -702,15 +702,6 @@
                             </config>
                         </TCEforms>
                     </settings.enable_details_page>
-
-                    <settings.enable_clean_urls>
-                        <TCEforms>
-                            <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.details.urls</label>
-                            <config>
-                                <type>check</type>
-                            </config>
-                        </TCEforms>
-                    </settings.enable_clean_urls>
                 </el>
             </ROOT>
         </bib_details>

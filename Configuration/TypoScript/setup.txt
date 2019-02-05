@@ -1,3 +1,22 @@
+# Page configuration
+page = PAGE
+page {
+    includeCSS {
+        customStyle = EXT:myext/Resources/Public/Styles/tx_extbibsonomycsl.css
+    }
+    includeJS {
+        customScript = EXT:myext/Resources/Public/Scripts/tx_extbibsonomycsl.js
+    }
+}
+
+# RealURL
+
+config.tx_realurl_enable = 1
+config.absRefPrefix = /
+config.linkVars = L(0-7)
+
+# BibSonomy CSL
+
 plugin.tx_extbibsonomycsl {
     view {
         templateRootPath = {$plugin.tx_extbibsonomycsl.view.templateRootPath}
@@ -59,6 +78,7 @@ plugin.tx_extbibsonomycsl._CSS_DEFAULT_STYLE (
 )
 
 # Module configuration
+
 module.tx_extbibsonomycsl {
     persistence {
         storagePid = {$module.tx_extbibsonomycsl.persistence.storagePid}
@@ -74,22 +94,13 @@ module.tx_extbibsonomycsl {
 plugin.tx_extbibsonomycsl.settings.asset {
     script {
         name = script
-        path = EXT:myext/Resources/Public/Scripts/tx_extbibsonomycsl.js
+        path = EXT:tx_extbibsonomycsl/Resources/Public/Scripts/tx_extbibsonomycsl.js
     }
 
     styles {
         name = styles
-        path = EXT:myext/Resources/Public/Styles/tx_extbibsonomycsl.css
+        path = EXT:tx_extbibsonomycsl/Resources/Public/Styles/tx_extbibsonomycsl.css
     }
 }
 
-# Page configuration
-page = PAGE
-page {
-    includeCSS {
-        customStyle = EXT:myext/Resources/Public/Styles/tx_extbibsonomycsl.css
-    }
-    includeJS {
-        customScript = EXT:myext/Resources/Public/Scripts/tx_extbibsonomycsl.js
-    }
-}
+

@@ -24,6 +24,10 @@ Before starting development of ext_bibsonomy_csl it is recommended to study the 
 Change log
 ----------
 
+### Version 2.1.23 ###
+
+* RealURL support for clean publication URLs
+
 ### Version 2.1.22 ###
 
 * Detail Pages for publication are now in modals within the page
