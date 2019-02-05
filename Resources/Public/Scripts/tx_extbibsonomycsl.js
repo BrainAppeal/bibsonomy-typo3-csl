@@ -116,8 +116,10 @@ function getByLastname(arr, lastname) {
 }
 
 function initPublicationFilter() {
-    document.getElementsByName("filterButton")[0].onclick = filterPublictations;
-    document.getElementsByName("filterClear")[0].onclick = clearPublicationFilter;
+    if (document.getElementsByName("filterButton").length > 0 && document.getElementsByName("filterClear").length > 0) {
+        document.getElementsByName("filterButton")[0].onclick = filterPublictations;
+        document.getElementsByName("filterClear")[0].onclick = clearPublicationFilter;
+    }
 }
 
 function filterPublictations() {

@@ -401,9 +401,6 @@
             <trans-unit id="flexform.details.page.select">
                 <target>Wählen Sie die Zielseite, auf der die Publikationsdetails dargestellt werden sollen</target>
             </trans-unit>
-            <trans-unit id="flexform.details.urls">
-                <target>Erstelle lesbare URLs für den Download von Publikationen und Detail-Seiten. (Diese Option benötigt spezielle Einstellungen des Apache Servers und der TYPO3 Installation.)</target>
-            </trans-unit>
             <!-- PLUGINS ALL Login -->
             <trans-unit id="flexform.login.tab">
                 <target>API-Zugang</target>
@@ -513,6 +510,15 @@
             </trans-unit>
             <trans-unit id="be.menu.oauth.add">
                 <target>Add new OAuth access</target>
+            </trans-unit>
+            <trans-unit id="be.menu.realurl">
+                <target>RealURL</target>
+            </trans-unit>
+            <trans-unit id="be.menu.realurl.enable">
+                <target>Aktiviere/Deaktiviere lesbare URLs</target>
+            </trans-unit>
+            <trans-unit id="be.menu.realurl.enable.desc">
+                <target>Erstelle lesbare URLs für den Download von Publikationen. (Diese Option benötigt, dass das RealURL-Plugin in der TYPO3 Installation installiert und aktiviert ist. Für mehr Informationen über RealURL siehe: https://extensions.typo3.org/extension/realurl/)</target>
             </trans-unit>
             <trans-unit id="be.authentication.overview.desc">
                 <target>Mit diesem Backend-Modul, haben Sie die Möglichkeit Ihre API-Zugänge zu speichern. Darüber hinaus können Sie eine persönliche Sammlung von CSL Stylesheets (Zitierstilen) anlegen und verwalten.
