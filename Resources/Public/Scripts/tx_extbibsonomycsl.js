@@ -256,7 +256,7 @@ function linkDisplay() {
     }
 }
 
-window.addEventListener("load", function () {
+window.addEventListener("DOMContentLoaded", function () {
 
     readAuthorLinksContainer();
     linkDisplay();

@@ -32,8 +32,6 @@ if (TYPO3_MODE === 'BE') {
         ));
 }
 
-\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addStaticFile($_EXTKEY, 'Configuration/TypoScript', 'Setup');
-
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addLLrefForTCAdescr('tx_extbibsonomycsl_domain_model_citationstylesheet',
     'EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_csh_tx_extbibsonomycsl_domain_model_citationstylesheet.xml');
 
@@ -65,8 +63,6 @@ $TCA['tt_content']['types']['list']['subtypes_addlist'][$pluginSignature]     = 
 $TCA['tt_content']['types']['list']['subtypes_excludelist'][$pluginSignature] = 'layout,select_key';
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPiFlexFormValue($pluginSignature,
     'FILE:EXT:' . $_EXTKEY . '/Configuration/FlexForms/setup_tagcloud.xml');
-
-//::addPageTSConfig('<INCLUDE_TYPOSCRIPT: source="FILE:EXT:ext_bibsonomy_csl/Configuration/TypoScript/pageTsConfig.ts">');
 
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPageTSConfig('
     mod.wizards.newContentElement.wizardItems.plugins.elements.' . $pluginSignature . ' {

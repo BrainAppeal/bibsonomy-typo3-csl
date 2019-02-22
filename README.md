@@ -27,6 +27,7 @@ Change log
 ### Version 2.1.23 ###
 
 * RealURL support for clean publication URLs
+* Fixed misleading links while loading publications (thanks to Maximilian Völker)
 
 ### Version 2.1.22 ###
 

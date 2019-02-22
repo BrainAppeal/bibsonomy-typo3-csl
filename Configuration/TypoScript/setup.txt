@@ -1,22 +1,15 @@
-# Page configuration
+// Page configuration
 page = PAGE
 page {
     includeCSS {
-        customStyle = EXT:myext/Resources/Public/Styles/tx_extbibsonomycsl.css
+        customStyle = EXT:ext_bibsonomy_csl/Resources/Public/Styles/tx_extbibsonomycsl.css
     }
     includeJS {
-        customScript = EXT:myext/Resources/Public/Scripts/tx_extbibsonomycsl.js
+        customScript = EXT:ext_bibsonomy_csl/Resources/Public/Scripts/tx_extbibsonomycsl.js
     }
 }
 
-# RealURL
-
-config.tx_realurl_enable = 1
-config.absRefPrefix = /
-config.linkVars = L(0-7)
-
-# BibSonomy CSL
-
+// BibSonomy CSL
 plugin.tx_extbibsonomycsl {
     view {
         templateRootPath = {$plugin.tx_extbibsonomycsl.view.templateRootPath}
@@ -77,8 +70,7 @@ plugin.tx_extbibsonomycsl._CSS_DEFAULT_STYLE (
 
 )
 
-# Module configuration
-
+// Module configuration
 module.tx_extbibsonomycsl {
     persistence {
         storagePid = {$module.tx_extbibsonomycsl.persistence.storagePid}
@@ -94,13 +86,47 @@ module.tx_extbibsonomycsl {
 plugin.tx_extbibsonomycsl.settings.asset {
     script {
         name = script
-        path = EXT:tx_extbibsonomycsl/Resources/Public/Scripts/tx_extbibsonomycsl.js
+        path = EXT:ext_bibsonomy_csl/Resources/Public/Scripts/tx_extbibsonomycsl.js
     }
 
     styles {
         name = styles
-        path = EXT:tx_extbibsonomycsl/Resources/Public/Styles/tx_extbibsonomycsl.css
+        path = EXT:ext_bibsonomy_csl/Resources/Public/Styles/tx_extbibsonomycsl.css
     }
 }
 
+// global site configuration
+config {
+    absRefPrefix = /
+    cache_period = 86400
+    debug = 0
+    disablePrefixComment = 1
+    doctype = html5
+    extTarget =
+    index_enable = 1
+    index_externals = 1
+    index_metatags = 1
+    inlineStyle2TempFile = 1
+    intTarget =
+    linkVars = L(0-10)
+    metaCharset = utf-8
+    no_cache = 0
+    pageTitleFirst = 1
+    prefixLocalAnchors = all
+    removeDefaultJS = 0
+    renderCharset = utf-8
+    sendCacheHeaders = 1
+    uniqueLinkVars = 1
 
+    // Disable image upscaling
+    noScaleUp = 1
+
+    // Compression and concatenation of CSS and JS Files
+    compressCss = 0
+    compressJs = 0
+    concatenateCss = 0
+    concatenateJs = 0
+
+    // RealURL
+    tx_realurl_enable = 1
+}
