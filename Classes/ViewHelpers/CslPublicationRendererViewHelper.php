@@ -32,6 +32,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 use AcademicPuma\CiteProc\CiteProc;
 use AcademicPuma\RestClient\Model\Post;
 use AcademicPuma\RestClient\Renderer\CSLModelRenderer;
+use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/autoload.php';
@@ -46,6 +47,13 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
 class CslPublicationRendererViewHelper extends AbstractViewHelper
 {
 
+    public function initializeArguments()
+    {
+        $this->registerArgument('post', 'string', 'The post that should be rendered', true);
+        $this->registerArgument('xmlSource', 'string', 'The XML source of the post', true);
+        $this->registerArgument('lang', 'string', 'The language', true);
+    }
+    
     /**
      *
      * @param Post $post JSON CSL source
@@ -54,17 +62,24 @@ class CslPublicationRendererViewHelper extends AbstractViewHelper
      *
      * @return string
      */
-    public function render(Post $post, $xmlSource, $lang)
+    static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
     {
 
         $renderer   = new CSLModelRenderer();
-        $csl        = $renderer->render($post->getResource());
-        $lang_short = substr($lang, 0, 2);
-        $citeproc   = new CiteProc($xmlSource, $lang_short);
+        $csl        = $renderer->render($arguments["post"]->getResource());
+        $lang_short = substr($arguments["lang"], 0, 2);
+        $citeproc   = new CiteProc($arguments["xmlSource"], $lang_short);
 
         $out = $citeproc->render($csl);
         
         return $out;
 
     }
+    
+    
+        
+    
+    
+    
+    
 }
