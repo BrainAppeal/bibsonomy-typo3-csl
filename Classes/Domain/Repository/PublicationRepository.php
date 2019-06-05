@@ -386,7 +386,8 @@ class PublicationRepository extends Repository
 
         if ($confArray['enableDebugLog']) {
             $logger->debug('Fetching posts from. ' . $this->restClient->getQuery()->getUrl() . ' with settings ', $settings);
-            $logger->debug('Accessor: ', ['baseUrl' => $accessor->getClient()->getBaseUrl()]);
+            // disabled, as the URL is not accessible any more
+            //$logger->debug('Accessor: ', ['baseUrl' => $accessor->getClient()->get('base_uri')]);
         }
     }
 
