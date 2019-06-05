@@ -231,8 +231,8 @@ class AuthenticationRepository extends Repository
             'serialized_access_token' => $authentication->getSerializedAccessToken(),
             'enable_o_auth'           => intval($authentication->getEnableOAuth()),
             'create_date'             => $authentication->getCreateDate()->getTimestamp(),
-            'tstamp'                  => mktime(),
-            'crdate'                  => mktime(),
+            'tstamp'                  => time(),
+            'crdate'                  => time(),
             'cruser_id'               => $GLOBALS["BE_USER"]->user["uid"]
         );
 

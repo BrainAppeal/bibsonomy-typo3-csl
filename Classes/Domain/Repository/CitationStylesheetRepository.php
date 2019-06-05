@@ -108,8 +108,8 @@ class CitationStylesheetRepository extends Repository
             'id'         => $style->getId(),
             'title'      => $style->getTitle(),
             'xml_source' => $style->getXmlSource(),
-            'tstamp'     => mktime(),
-            'crdate'     => mktime(),
+            'tstamp'     => time(),
+            'crdate'     => time(),
             'cruser_id'  => $userId,
         );
 
