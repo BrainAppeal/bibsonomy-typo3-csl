@@ -50,18 +50,10 @@ class CslPublicationRendererViewHelper extends AbstractViewHelper
     public function initializeArguments()
     {
         $this->registerArgument('post', 'string', 'The post that should be rendered', true);
-        $this->registerArgument('xmlSource', 'string', 'The XML source of the post', true);
+        $this->registerArgument('xmlSource', 'string', 'CSL stylesheet', true);
         $this->registerArgument('lang', 'string', 'The language', true);
     }
     
-    /**
-     *
-     * @param Post $post JSON CSL source
-     * @param string $xmlSource Stylesheet
-     * @param string $lang Language
-     *
-     * @return string
-     */
     static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
     {
 

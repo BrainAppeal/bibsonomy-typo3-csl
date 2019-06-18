@@ -32,6 +32,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 use AcademicPuma\RestClient\Model\Post;
 use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/autoload.php';
 
@@ -45,27 +46,25 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
 class LinkDoiViewHelper extends AbstractViewHelper
 {
 
-    /**
-     *
-     * @param Post $post
-     * @param boolean $details
-     *
-     * @return string
-     *
-     */
-    public function render(Post $post, $details = false)
+    public function initializeArguments()
     {
-
-        if ($post->getResource()->hasMiscField('doi')) {
-            $doi_url = 'http://dx.doi.org/' . $post->getResource()->getMiscField('doi');
-
-            if ($details) {
+        $this->registerArgument('post', 'mixed', 'Post object', true);
+        $this->registerArgument('details', 'boolean', 'Show details', false, false);
+    }
+    
+    static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
+    {
+        if ($arguments['post']->getResource()->hasMiscField('doi')) {
+            $doi_url = 'http://dx.doi.org/' . $arguments['post']->getResource()->getMiscField('doi');
+            
+            if ($arguments['details']) {
                 return '<tr><td>DOI</td><td><a target="_blank" href="' . $doi_url . '">' . $doi_url . '</a></td></tr>';
             } else {
                 return '<span class="tx-extbibsonomycsl-bib-link doi">[ <a target="_blank" href="' . $doi_url . '">DOI</a> ]</span>';
             }
         }
-
+        
         return '';
     }
+  
 }

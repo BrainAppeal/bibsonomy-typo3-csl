@@ -32,6 +32,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 use AcademicPuma\RestClient\Model\Post;
 use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/autoload.php';
 
@@ -45,18 +46,16 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
 class PrintNoteViewHelper extends AbstractViewHelper
 {
 
-    /**
-     *
-     * @param Post $post
-     *
-     * @return string
-     *
-     */
-    public function render(Post $post)
+    public function initializeArguments()
     {
-
-        if (!empty($post->getResource()->getNote())) {
-            $note = $post->getResource()->getNote();
+        $this->registerArgument('post', 'mixed', 'The post object that contains the note', true);
+    }
+    
+    //$arguments['
+    static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
+    {
+        if (!empty($arguments['post']->getResource()->getNote())) {
+            $note = $arguments['post']->getResource()->getNote();
             if (ctype_space($note)) {
                 // Note is empty or whitespace, not generating note field
                 return '';
@@ -64,7 +63,8 @@ class PrintNoteViewHelper extends AbstractViewHelper
                 return '<div class="tx-extbibsonomycsl-notes">' . $note . '</div>';
             }
         }
-
+        
         return '';
     }
+
 }

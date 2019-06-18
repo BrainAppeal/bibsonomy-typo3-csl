@@ -32,6 +32,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 use AcademicPuma\RestClient\Model\Post;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/autoload.php';
 
@@ -44,50 +45,48 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
  */
 class PrintAuthorLinkWithModalViewHelper extends AbstractViewHelper
 {
-
-    /**
-     * @param Post $post
-     * @param string $mode
-     * @param array $authorLinkMap
-     *
-     * @return string
-     * @throws \Exception
-     */
-    public function render(Post $post, $mode, array $authorLinkMap)
+    
+    public function initializeArguments()
     {
-        if ($mode == 'modal' || $mode == 'both') {
-            $authors = explode(' and ', $post->getResource()->getAuthor());
+        $this->registerArgument('post', 'mixed', 'Post object', true);
+        $this->registerArgument('mode', 'string', 'Defines the rendering mode', true);
+        $this->registerArgument('authorLinkMap', 'array', 'Array that contains author links', true);
+    }
+    
+    static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
+    {
+        if ($arguments['mode'] == 'modal' || $arguments['mode'] == 'both') {
+            $authors = explode(' and ', $arguments['post']->getResource()->getAuthor());
             $content = '';
             $amountOfAuthorsWithLinks = 0;
             // Generate the content in the modal
             foreach($authors as $author) {
                 $lastName = substr($author, 0, strpos($author, ','));
                 $firstName = substr($author, strpos($author, ',') + 2);
-                $authorLinkEntry = $authorLinkMap[$lastName];
+                $authorLinkEntry = $arguments['authorLinkMap'][$lastName];
                 if ($authorLinkEntry != null && strpos($firstName, $authorLinkEntry["initial"]) == 0) {
                     // Check, if the entry starts with the same lastname and first letter of the firstname as the author
                     $url = ($authorLinkEntry["url"] == 'none') ? '' :
-                        '<br/> Website: <a target="_blank" href="' . $authorLinkEntry["url"] . '">' . $authorLinkEntry["url"] . '</a>' ;
+                    '<br/> Website: <a target="_blank" href="' . $authorLinkEntry["url"] . '">' . $authorLinkEntry["url"] . '</a>' ;
                     $email = ($authorLinkEntry["mail"] == 'none') ? '' :
-                        '<br/> E-Mail: ' . $authorLinkEntry["mail"];
+                    '<br/> E-Mail: ' . $authorLinkEntry["mail"];
                     $content .= '<p><label>' . $author . '</label>' . $url . $email . '</p>';
                     $amountOfAuthorsWithLinks++;
                 }
             }
-
+            
             if (!empty($content)) {
-                $mode = ".single";
+                $arguments['mode'] = ".single";
                 if ($amountOfAuthorsWithLinks > 1) {
-                    $mode = ".multiple";
+                    $arguments['mode'] = ".multiple";
                 }
-                return $this->createModal($mode, $content, $post->getResource()->getInterHash());
+                return $this->createModal($arguments['mode'], $content, $arguments['post']->getResource()->getInterHash());
             }
         }
-
+        
         return '';
     }
-
-
+    
     /**
      * Generates a HTML modal
      * @param $mode     string  Amount of authors with link for label
