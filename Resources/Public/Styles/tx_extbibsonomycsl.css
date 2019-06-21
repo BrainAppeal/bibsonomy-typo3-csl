@@ -74,6 +74,7 @@
     font-size: 1.1em;
     text-align: left;
     margin-top: 2.5em;
+    clear:both;
 }
 
 p.tx-extbibsonomy-csl-group small {
