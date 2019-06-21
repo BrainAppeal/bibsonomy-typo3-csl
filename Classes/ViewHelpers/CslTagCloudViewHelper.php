@@ -72,7 +72,7 @@ class CslTagCloudViewHelper extends AbstractViewHelper
             }
             $count = $tag->getUsercount();
             $size  = ($count / intval($arguments['maxcount'])) * ($max - $min) + $min;
-            $ret .= '<span class="tx-extbibsonomycsl-tagcloud-span" style="display: inline-block !important; font-size:' . sprintf("%01.2f",
+            $ret .= '<span class="tx-extbibsonomycsl-tagcloud-span" style="display: inline-block !important; padding: 0 1px; font-size:' . sprintf("%01.2f",
                 $size) . 'em;"><a href="' . $href . '" target="_blank">' . $tag->getName() . '</a></span>' . "\n";
         }
         
