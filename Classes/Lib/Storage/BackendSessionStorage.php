@@ -92,7 +92,7 @@ class BackendSessionStorage extends AbstractSessionStorage
                 $db->update(
                     $this->getBeUser()->session_table,
                     array('ses_data' => $this->getBeUser()->user['ses_data']),
-                    ['ses_id' => $queryBuilder->createNamedParameter($this->getBeUser()->user['ses_id'], $this->getBeUser()->session_table)],
+                    ['ses_id' => $queryBuilder->createNamedParameter($this->getBeUser()->user['ses_id'], $this->getBeUser()->session_table)]
                     );
             } catch (\Doctrine\DBAL\Connection $e) {
                 throw new RepositoryException('Could not update.');
