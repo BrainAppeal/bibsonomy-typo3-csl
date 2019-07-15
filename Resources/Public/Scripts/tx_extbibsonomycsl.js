@@ -203,7 +203,7 @@ function linkDisplay() {
             // get href
             let href = this.childNodes[1].getAttribute("href");
 
-            //get area (abs|bib)
+            //get area (abs|bib|det)
             let area = this.childNodes[1].getAttribute("rel").substr(0, 3);
 
             //get id
@@ -214,16 +214,23 @@ function linkDisplay() {
 
             let hide = new Array();
 
-            //hide bibtex or abstract?
+            //hide bibtex, abstract, or details?
             if (area === 'bib') {
                 hide[0] = 'abs' + '-' + id;
                 hide[1] = 'end' + '-' + id;
+                hide[2] = 'det' + '-' + id;
             } else if (area === 'abs') {
                 hide[0] = 'bib' + '-' + id;
                 hide[1] = 'end' + '-' + id;
+                hide[2] = 'det' + '-' + id;
             } else if (area === 'end') {
                 hide[0] = 'abs' + '-' + id;
                 hide[1] = 'bib' + '-' + id;
+                hide[2] = 'det' + '-' + id;
+            } else if (area === 'det') {
+                hide[0] = 'abs' + '-' + id;
+                hide[1] = 'bib' + '-' + id;    
+                hide[2] = 'end' + '-' + id;
             }
 
             //element to show
@@ -237,6 +244,9 @@ function linkDisplay() {
                 }
                 if (document.getElementById(hide[1])) {
                     document.getElementById(hide[1]).style.display = "none";
+                }
+                if (document.getElementById(hide[2])) {
+                    document.getElementById(hide[2]).style.display = "none";
                 }
 
                 if (showVar.style.display === 'none') {
