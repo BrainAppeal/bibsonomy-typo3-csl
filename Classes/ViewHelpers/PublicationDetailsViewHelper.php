@@ -99,12 +99,12 @@ class PublicationDetailsViewHelper extends AbstractViewHelper
             $leftData->addAttribute('class', 'tx-extbibsonomycsl-detailstable-label');
             $rightData = new TagBuilder('span');
             $rightData->addAttribute('class', 'tx-extbibsonomycsl-detailstable-data');
-            if (strpos($href, 'bibsonomy.org') >= 0) {
+            if (strpos($href, 'bibsonomy.org') !== false) {
                 /*
                  * If clause for BibSonomy, because of API-links in each individual link for posts
                  * and a seperate label for the post link
                  */
-                if (strpos($href, 'bibsonomy.org/api/') >= 0 ) {
+                if (strpos($href, 'bibsonomy.org/api/') !== false ) {
                     // API-Link, example: https://www.bibsonomy.org/api/users/username/posts/intrahash
                     $hrefArr = explode('/', $href);
                     $bibHref = 'https://www.bibsonomy.org/bibtex/' . $hrefArr[7] . '/' . $hrefArr[5];
