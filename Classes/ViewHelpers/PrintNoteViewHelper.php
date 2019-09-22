@@ -50,21 +50,16 @@ class PrintNoteViewHelper extends AbstractViewHelper
     {
         $this->registerArgument('post', 'mixed', 'The post object that contains the note', true);
     }
-    
-    //$arguments['
+
     static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
     {
-        if (!empty($arguments['post']->getResource()->getNote())) {
-            $note = $arguments['post']->getResource()->getNote();
-            if (ctype_space($note)) {
-                // Note is empty or whitespace, not generating note field
-                return '';
-            } else {
-                return '<div class="tx-extbibsonomycsl-notes">' . $note . '</div>';
-            }
+        $note = $arguments['post']->getResource()->getNote();
+        if (ctype_space($note)) {
+            // Note is empty or whitespace, not generating note field
+            return '';
+        } else {
+            return '<div class="tx-extbibsonomycsl-notes">' . $note . '</div>';
         }
-        
-        return '';
     }
 
 }

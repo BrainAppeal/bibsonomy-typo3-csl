@@ -168,8 +168,6 @@ class PublicationController extends DefaultActionController
         $this->view->assign('linkDocument', strpos($this->settings['bib_link_doc'], 'link') !== false);
         $this->view->assign('thumbDocument', strpos($this->settings['bib_link_doc'], 'thumb') !== false);
 
-        $this->view->assign('inlineFilter', $this->settings['bib_inline_filter']);
-
         $sr = $this->settings['bib_sorting'];
         $gr = $this->settings['bib_grouping'];
 
@@ -225,12 +223,16 @@ class PublicationController extends DefaultActionController
         $this->view->assign('authorLinks', !empty($this->settings['bib_link_personal']));
         $this->view->assign('authorLinksMode', $this->settings['bib_link_personal_mode']);
         $this->view->assign('authorLinkMap', $authorLinkMap);
+
+        $this->view->assign('inlineFilter', $this->settings['bib_inline_filter']);
     }
 
     private function addAdditionalHeaderData()
     {
+        // append js scripts
         $this->response->addAdditionalHeaderData('<script type="text/javascript">loadingImg = "' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Icons/loading.gif";</script>');
-
+        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/jquery-3.4.1.min.js" /></script>');
+        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/typeahead.bundle.js" /></script>');
         $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tx_extbibsonomycsl.js" /></script>');
         $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tooltip.js" /></script>');
 

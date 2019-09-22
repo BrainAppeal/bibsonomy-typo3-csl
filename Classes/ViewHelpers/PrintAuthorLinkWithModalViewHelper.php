@@ -80,7 +80,7 @@ class PrintAuthorLinkWithModalViewHelper extends AbstractViewHelper
                 if ($amountOfAuthorsWithLinks > 1) {
                     $arguments['mode'] = ".multiple";
                 }
-                return $this->createModal($arguments['mode'], $content, $arguments['post']->getResource()->getInterHash());
+                return self::createModal($arguments['mode'], $content, $arguments['post']->getResource()->getInterHash());
             }
         }
         
@@ -95,7 +95,7 @@ class PrintAuthorLinkWithModalViewHelper extends AbstractViewHelper
      *
      * @return          string  HTML modal
      */
-    private function createModal($mode, $content, $modalid)
+    private static function createModal($mode, $content, $modalid)
     {
         // Link entry for opening the modal
         $button = '<span class="tx-extbibsonomycsl-bib-link">[<a class="modal-link" id="modal-link-authors-' . $modalid . '" href="#"> '
