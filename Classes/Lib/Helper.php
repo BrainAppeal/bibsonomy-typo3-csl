@@ -30,11 +30,12 @@
 namespace AcademicPuma\ExtBibsonomyCsl\Lib;
 
 
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
 use AcademicPuma\RestClient\Model\Posts;
-use \TYPO3\CMS\Core\Utility\GeneralUtility;
-use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
  * Helper Class
@@ -124,7 +125,7 @@ class Helper
     public function user_getLocales($config)
     {
 
-        $path   = \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/academicpuma/locales';
+        $path   = \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/citation-style-language/locales';
         $handle = opendir($path);
         if ($handle) {
             $i = 0;
@@ -161,14 +162,12 @@ class Helper
 
         $serverList = json_decode($responseBody);
 
-        $i                   = 0;
+        $i = 0;
         $config['items'][$i] = array('BibSonomy', 'https://www.bibsonomy.org/');
 
         foreach ($serverList->server as $server) {
             $config['items'][++$i] = array($server->instanceName, $server->instanceUrl);
         }
-
-        $config['items'][++$i] = array('https://www.biblicious.org/', 'https://www.biblicious.org/');
 
         return $config;
     }
@@ -239,7 +238,7 @@ class Helper
      * @param string $xmlSource
      * @param integer $pid
      *
-     * @return \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet
+     * @return CitationStylesheet
      * @throws InvalidStylesheetException
      */
     public static function createStylesheetObject($xmlSource, $pid = 0)
