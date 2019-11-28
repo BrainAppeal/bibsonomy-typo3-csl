@@ -29,6 +29,8 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
+use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository;
 use AcademicPuma\ExtBibsonomyCsl\Lib\PostYearComparatorAndFilter;
 use AcademicPuma\ExtBibsonomyCsl\Lib\PublicationFilter;
@@ -71,13 +73,13 @@ class PublicationController extends DefaultActionController
     /**
      * citationStylesheetRepository
      *
-     * @var \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository
+     * @var CitationStylesheetRepository
      */
     protected $citationStylesheetRepository;
 
     /**
      *
-     * @var \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository
+     * @var AuthenticationRepository
      */
     protected $authenticationRepository;
 
@@ -262,7 +264,7 @@ class PublicationController extends DefaultActionController
          * Raw posts don't need to be sorted, after they are fetched.
          * Since they will only be used for the raw BibTeX in the publication.
          */
-        $rawPosts = $this->publicationRepository->fetchRawPosts($this->settings, $accessor);
+        $rawPosts = $this->publicationRepository->fetchPosts($this->settings, $accessor, true);
         // creating a map for better performance, when looking up the raw posts with the intrahash as key
         $rawPostsMap = [];
         foreach ($rawPosts as $raw) {

@@ -169,6 +169,8 @@ class Helper
             $config['items'][++$i] = array($server->instanceName, $server->instanceUrl);
         }
 
+        $config['items'][++$i] = array('Local BibSonomy', 'http://bibsonomy.azg');
+
         return $config;
     }
 
