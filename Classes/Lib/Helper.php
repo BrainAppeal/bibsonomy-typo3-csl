@@ -125,7 +125,7 @@ class Helper
     public function user_getLocales($config)
     {
 
-        $path   = \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/citation-style-language/locales';
+        $path   = \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/academicpuma/locales';
         $handle = opendir($path);
         if ($handle) {
             $i = 0;
@@ -168,8 +168,6 @@ class Helper
         foreach ($serverList->server as $server) {
             $config['items'][++$i] = array($server->instanceName, $server->instanceUrl);
         }
-
-        $config['items'][++$i] = array('Local BibSonomy', 'http://bibsonomy.azg');
 
         return $config;
     }

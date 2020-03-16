@@ -12,6 +12,3 @@ if (!defined('TYPO3_MODE')) {
     'Tag' => 'list',
 
 ));
-
-$GLOBALS['TYPO3_CONF_VARS']['SYS']['routing']['enhancers']['CustomEnhancer'] = \RouteEnhancer\RouteEnhancer::class;
-
