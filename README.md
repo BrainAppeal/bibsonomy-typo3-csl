@@ -24,6 +24,10 @@ Before starting development of ext_bibsonomy_csl it is recommended to study the 
 Change log
 ----------
 
+### Version 3.0.0 ###
+
+* Support for TYPO3 v9+
+
 ### Version 2.1.23 ###
 
 * RealURL support for clean publication URLs
