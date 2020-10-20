@@ -27,6 +27,8 @@ Change log
 ### Version 3.0.0 ###
 
 * Support for TYPO3 v9+
+* Support for route enhancers in version 9
+* Added instructions on how to use route enhancers for this plugin and removing cHash in URLs
 
 ### Version 2.1.23 ###
 

@@ -48,7 +48,7 @@ class CslThumbnailRendererViewHelper extends AbstractViewHelper
     public function initializeArguments()
     {
         $this->registerArgument('post', 'mixed', 'The post the thumbnail is rendered for', true);
-        $this->registerArgument('preview', 'string', 'Size of the preview', false, "SMALL");
+        $this->registerArgument('preview', 'string', 'Size of the preview', false, "small");
         $this->registerArgument('width', 'string', 'The width of the preview image', false, "57");
         $this->registerArgument('linkDocument', 'boolean', '', false, true);
     }
@@ -71,9 +71,7 @@ class CslThumbnailRendererViewHelper extends AbstractViewHelper
         );
         
         $uriBuilder = $renderingContext->getControllerContext()->getUriBuilder();
-        // Thumpnail image link chash
-        // $uriBuilder->setUseCacheHash(false);
-        $arguments['preview'] = "LARGE";
+        $arguments['preview'] = "large";
         $large = $uriBuilder->uriFor("preview", $imageArguments, "Document", 'extbibsonomycsl',
             'publicationlist');
         
@@ -82,8 +80,13 @@ class CslThumbnailRendererViewHelper extends AbstractViewHelper
         
         if ($arguments['linkDocument']) {
             unset($arguments['preview']);
-            // $uriBuilder->setUseCacheHash(false);
-            $href = $uriBuilder->uriFor("view", $imageArguments, 'Document', 'extbibsonomycsl', 'publicationlist');
+            $downloadArguments = array(
+                "intraHash" => $arguments['post']->getResource()->getIntraHash(),
+                "fileName" => $fileName,
+                "userName" => $userName
+            );
+            $uriBuilder->reset();
+            $href = $uriBuilder->uriFor('download', $downloadArguments, 'Document', 'extbibsonomycsl', 'publicationlist');
             $a = new TagBuilder('a');
             $a->addAttribute("href", $href);
             $a->addAttribute("title", $arguments['post']->getResource()->getTitle());

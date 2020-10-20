@@ -18,11 +18,9 @@ Otherwise your changes will be overwritten the next time you save the extension 
              f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd">
             <div class="bibsonomy_publications">
                 <f:if condition="{inlineFilter}">
-                    <div class="tx-extbibsonomy-csl-publication-filter">
-                        <input type="text" name="filterInput"/>
-                        <input type="button" name="filterButton" value="Filter"/>
-                        <input type="button" name="filterClear" value="Clear"/>
-                    </div>
+                    <f:format.html parseFuncTSPath="">
+                        <bib:PublicationFilter rawPostsMap="{rawPostsMap}"/>
+                    </f:format.html>
                 </f:if>
                 <!-- Citation Style: {citationStylesheet.title}, {citationStylesheet.id} -->
                 <f:if condition="{grouping} != 'none'">
@@ -93,7 +91,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                         <f:then>
                                             <div class="tx-extbibsonomycsl-preview-thumb">
                                                 <f:format.html parseFuncTSPath="">
-                                                    <bib:CslThumbnailRenderer post="{post}" preview="SMALL" width="57"
+                                                    <bib:CslThumbnailRenderer post="{post}" preview="small" width="57"
                                                                               linkDocument="{linkDocument}"/>
                                                 </f:format.html>
                                             </div>

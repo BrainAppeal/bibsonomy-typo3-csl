@@ -55,8 +55,7 @@ class LinkDoiViewHelper extends AbstractViewHelper
     static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
     {
         if ($arguments['post']->getResource()->hasMiscField('doi')) {
-            $doi_url = 'http://dx.doi.org/' . $arguments['post']->getResource()->getMiscField('doi');
-            
+            $doi_url = LinkDoiViewHelper::getDoiUrl($arguments['post']->getResource()->getMiscField('doi'));
             if ($arguments['details']) {
                 return '<tr><td>DOI</td><td><a target="_blank" href="' . $doi_url . '">' . $doi_url . '</a></td></tr>';
             } else {
@@ -65,6 +64,14 @@ class LinkDoiViewHelper extends AbstractViewHelper
         }
         
         return '';
+    }
+
+    static private function getDoiUrl($doi) {
+        if (strpos($doi, 'doi.org') !== false) {
+            return $doi;
+        } else {
+            return 'https://dx.doi.org/' . $doi;
+        }
     }
   
 }

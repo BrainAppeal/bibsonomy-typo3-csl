@@ -248,3 +248,45 @@ div.tx-extbibsonomycsl-preview-thumb img {
         height: 100%;
     }
 }
+
+/* Typeahead and publication filter */
+.tx-extbibsonomy-csl-typeahead-data {
+    display: none !important;
+}
+
+.tx-extbibsonomy-csl-publication-filter {
+    clear: both;
+    height: 32px;
+}
+
+.tx-extbibsonomy-csl-publication-filter-input {
+    width: 90%;
+    height: 100%;
+    font-size: 16px;
+}
+
+.tx-extbibsonomy-csl-publication-filter-button {
+    height: 100%;
+    width: 5%;
+    font-size: 16px;
+}
+
+.tx-extbibsonomy-csl-publication-filter-clear {
+    height: 100%;
+    width: 5%;
+    font-size: 16px;
+}
+
+.twitter-typeahead {
+    width: 60%;
+    height: 32px;
+    clear: both;
+}
+
+.tt-menu {
+    background: white;
+}
+
+.tt-cursor {
+    background: lightgrey;
+}

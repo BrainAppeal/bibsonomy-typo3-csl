@@ -1,18 +1,52 @@
 {
-	"name" : "acamdemicpuma/ext-bibsonomy-csl",
-	"description" : "TYPO3 extension for PUMA and BibSonomy using CSL",
-	"license" : "GPL-3.0-only",
-	"authors" : [{
-			"name" : "Kevin Choong",
-			"email" : "kch@cs.uni-kassel.de"
-		}, {
-			"name" : "Sebastian Böttger",
-			"email" : "boettger@cs.uni-kassel.de"
-		}
-	],
-	"require" : {
-		"php" : ">=5.4",
-		"academicpuma/restclient-php" : "1.0.34",
-		"academicpuma/bibsonomy-oauth-adapter" : "1.0.7"
-	}
+    "name": "acamdemicpuma/ext-bibsonomy-csl",
+    "description": "TYPO3 extension for PUMA and BibSonomy using CSL",
+    "license": "GPL-3.0-only",
+    "authors": [
+        {
+            "name": "Kevin Choong",
+            "email": "kch@cs.uni-kassel.de"
+        },
+        {
+            "name": "Sebastian Böttger",
+            "email": "boettger@cs.uni-kassel.de"
+        }
+    ],
+    "require": {
+        "php": ">=7.2",
+        "guzzlehttp/guzzle": "6.3.3",
+        "academicpuma/restclient-php": "1.0.35",
+        "ext-dom": "*",
+        "ext-json": "*",
+        "ext-iconv": "*"
+    },
+    "require-dev": {
+
+    },
+    "repositories": [
+        {
+            "type": "package",
+            "package": {
+                "name": "citation-style-language/locales",
+                "version": "1.0.0",
+                "source": {
+                    "type": "git",
+                    "url": "https://github.com/citation-style-language/locales.git",
+                    "reference": "master"
+                }
+            }
+        },
+        {
+            "type": "package",
+            "package": {
+                "name": "citation-style-language/styles-distribution",
+                "version": "1.0.0",
+                "source": {
+                    "type": "git",
+                    "url": "https://github.com/citation-style-language/styles-distribution.git",
+                    "reference": "master"
+                }
+            }
+        }
+    ]
 }
