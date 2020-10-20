@@ -31,8 +31,11 @@ namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
 
 use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthExistException;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
+use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Persistence\Generic\Exception\RepositoryException;
 use \TYPO3\CMS\Extbase\Persistence\Repository;
+use TYPO3\CMS\Core\Database\Connection;
 
 /**
  * Short description
@@ -76,10 +79,34 @@ class AuthenticationRepository extends Repository
         }
 
         $record = $this->getTableRecord($authentication);
-
-        if (!$GLOBALS['TYPO3_DB']->exec_INSERTquery('tx_extbibsonomycsl_domain_model_authentication', $record)) {
+        
+        $db = GeneralUtility::makeInstance(ConnectionPool::class)->getConnectionForTable("tx_extbibsonomycsl_domain_model_authentication");
+        
+        try {
+            $db->insert(
+                'tx_extbibsonomycsl_domain_model_authentication', 
+                $record,
+                [
+                    Connection::PARAM_INT,
+                    Connection::PARAM_STR,
+                    Connection::PARAM_STR,
+                    Connection::PARAM_STR,
+                    Connection::PARAM_STR,
+                    Connection::PARAM_INT,
+                    Connection::PARAM_INT,
+                    Connection::PARAM_INT,
+                    Connection::PARAM_INT,
+                    Connection::PARAM_INT,
+                ]
+            );
+        } catch (\Doctrine\DBAL\Connection $e) {
             throw new RepositoryException('Could not create.');
         }
+
+        // TODO REMOVE
+//         if (!$GLOBALS['TYPO3_DB']->exec_INSERTquery('tx_extbibsonomycsl_domain_model_authentication', $record)) {
+//             throw new RepositoryException('Could not create.');
+//         }
 
     }
 
@@ -92,11 +119,37 @@ class AuthenticationRepository extends Repository
 
         $record = $this->getTableRecord($authentication);
 
-        if (!$GLOBALS['TYPO3_DB']->exec_UPDATEquery('tx_extbibsonomycsl_domain_model_authentication',
-            'uid=' . $authentication->getUid(), $record)
-        ) {
+        $db = GeneralUtility::makeInstance(ConnectionPool::class)->getConnectionForTable("tx_extbibsonomycsl_domain_model_authentication");
+        
+        try {
+            $db->update(
+                'tx_extbibsonomycsl_domain_model_authentication',
+                $record,
+                ['uid' => $authentication->getUid()],
+                [
+                    Connection::PARAM_INT,
+                    Connection::PARAM_STR,
+                    Connection::PARAM_STR,
+                    Connection::PARAM_STR,
+                    Connection::PARAM_STR,
+                    Connection::PARAM_INT,
+                    Connection::PARAM_INT,
+                    Connection::PARAM_INT,
+                    Connection::PARAM_INT,
+                    Connection::PARAM_INT,
+                ]
+            );
+        } catch (\Doctrine\DBAL\Connection $e) {
             throw new RepositoryException('Could not update.');
         }
+        
+        
+        // TODO REMOVE    
+//         if (!$GLOBALS['TYPO3_DB']->exec_UPDATEquery('tx_extbibsonomycsl_domain_model_authentication',
+//             'uid=' . $authentication->getUid(), $record)
+//         ) {
+//             throw new RepositoryException('Could not update.');
+//         }
 
     }
 
@@ -178,8 +231,8 @@ class AuthenticationRepository extends Repository
             'serialized_access_token' => $authentication->getSerializedAccessToken(),
             'enable_o_auth'           => intval($authentication->getEnableOAuth()),
             'create_date'             => $authentication->getCreateDate()->getTimestamp(),
-            'tstamp'                  => mktime(),
-            'crdate'                  => mktime(),
+            'tstamp'                  => time(),
+            'crdate'                  => time(),
             'cruser_id'               => $GLOBALS["BE_USER"]->user["uid"]
         );
 

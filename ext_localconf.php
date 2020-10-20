@@ -12,4 +12,3 @@ if (!defined('TYPO3_MODE')) {
     'Tag' => 'list',
 
 ));
-

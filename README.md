@@ -24,6 +24,12 @@ Before starting development of ext_bibsonomy_csl it is recommended to study the 
 Change log
 ----------
 
+### Version 3.0.0 ###
+
+* Support for TYPO3 v9+
+* Support for route enhancers in version 9
+* Added instructions on how to use route enhancers for this plugin and removing cHash in URLs
+
 ### Version 2.1.23 ###
 
 * RealURL support for clean publication URLs

@@ -35,6 +35,7 @@ use AcademicPuma\RestClient\Renderer\BibtexModelRenderer;
 use AcademicPuma\RestClient\Renderer\CSLModelRenderer;
 use AcademicPuma\RestClient\Renderer\EndnoteModelRenderer;
 use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/autoload.php';
 
@@ -48,17 +49,17 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
 class RendererViewHelper extends AbstractViewHelper
 {
 
-    /**
-     *
-     * @param Post $post
-     * @param array $rawPostsMap
-     * @param string $type
-     *
-     * @return string
-     */
-    public function render(Post $post, array $rawPostsMap, $type)
+    public function initializeArguments()
     {
-        switch ($type) {
+        $this->registerArgument('post', 'mixed', 'Post object', true);
+        $this->registerArgument('rawPostsMap', 'mixed', 'Raw post map object', true);
+        $this->registerArgument('type', 'string', 'Rendering type', true);
+    }
+    
+    
+    static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
+    {
+        switch ($arguments['type']) {
             case 'csl':
                 $renderer = new CSLModelRenderer();
                 break;
@@ -67,18 +68,18 @@ class RendererViewHelper extends AbstractViewHelper
                 break;
             case 'bibtex':
                 $renderer = new BibtexModelRenderer();
-                $intraHash = $post->getResource()->getIntraHash();
-                $resource = $rawPostsMap[$intraHash]->getResource();
+                $intraHash = $arguments['post']->getResource()->getIntraHash();
+                $resource = $arguments['rawPostsMap'][$intraHash]->getResource();
                 // TODO change place where tags are added to bibtex
-                $resource->setKeywords($post->getTag());
+                $resource->setKeywords($arguments['post']->getTag());
                 return $renderer->render($resource);
                 break;
             case 'bibtex-encoded':
                 $renderer = new BibtexModelRenderer();
-                $intraHash = $post->getResource()->getIntraHash();
-                $resource = $rawPostsMap[$intraHash]->getResource();
+                $intraHash = $arguments['post']->getResource()->getIntraHash();
+                $resource = $arguments['rawPostsMap'][$intraHash]->getResource();
                 // TODO change place where tags are added to bibtex
-                $resource->setKeywords($post->getTag());
+                $resource->setKeywords($arguments['post']->getTag());
                 $out = $renderer->render($resource);
                 $old = array('~', '---', '--');
                 $new = array('&nbsp;', '&mdash;', '&ndash;');
@@ -89,7 +90,7 @@ class RendererViewHelper extends AbstractViewHelper
                 $renderer = new BibtexModelRenderer();
                 break;
         }
-        return $renderer->render($post);
-
+        return $renderer->render($arguments['post']);
     }
+
 }

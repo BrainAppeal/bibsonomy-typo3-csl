@@ -3,3 +3,6 @@ vendor
 .idea/
 _composer.json
 composer.lock
+
+syntax: regexp
+^\.project$

@@ -33,7 +33,10 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
 
 use AcademicPuma\ExtBibsonomyCsl\Lib\FilterCslFilesDirectoryIterator;
 use AcademicPuma\ExtBibSonomyCsl\Log\Logger;
+use TYPO3\CMS\Core\Database\Connection;
+use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Persistence\Generic\Exception\RepositoryException;
 use TYPO3\CMS\Extbase\Persistence\QueryInterface;
 use \TYPO3\CMS\Extbase\Persistence\Repository;
@@ -105,13 +108,36 @@ class CitationStylesheetRepository extends Repository
             'id'         => $style->getId(),
             'title'      => $style->getTitle(),
             'xml_source' => $style->getXmlSource(),
-            'tstamp'     => mktime(),
-            'crdate'     => mktime(),
+            'tstamp'     => time(),
+            'crdate'     => time(),
             'cruser_id'  => $userId,
         );
 
-        $res = $GLOBALS['TYPO3_DB']->exec_INSERTquery('tx_extbibsonomycsl_domain_model_citationstylesheet', $record);
+        // TODO REMOVE
+        //$res = $GLOBALS['TYPO3_DB']->exec_INSERTquery('tx_extbibsonomycsl_domain_model_citationstylesheet', $record);
 
+        
+        $db = GeneralUtility::makeInstance(ConnectionPool::class)->getConnectionForTable("tx_extbibsonomycsl_domain_model_citationstylesheet");
+        
+        try {
+            $db->insert(
+                'tx_extbibsonomycsl_domain_model_authentication',
+                $record,
+                [
+                    Connection::PARAM_INT,
+                    Connection::PARAM_INT,
+                    Connection::PARAM_STR,
+                    Connection::PARAM_STR,
+                    Connection::PARAM_INT,
+                    Connection::PARAM_INT,
+                    Connection::PARAM_INT,
+                ]
+                );
+        } catch (\Doctrine\DBAL\Connection $e) {
+            throw new RepositoryException('Could not create.');
+        }
+        
+        
     }
 
     public function findAllOfBEUser()

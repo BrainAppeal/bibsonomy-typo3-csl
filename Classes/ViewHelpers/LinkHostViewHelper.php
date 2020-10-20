@@ -31,6 +31,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 use AcademicPuma\RestClient\Model\Post;
 use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/autoload.php';
 
@@ -44,14 +45,14 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
 class LinkHostViewHelper extends AbstractViewHelper
 {
 
-    /**
-     * @param Post $post
-     * @return string
-     */
-    public function render(Post $post)
+    public function initializeArguments()
     {
-
-        $href = $post->getResource()->getHref();
+        $this->registerArgument('post', 'mixed', 'Post object', true);
+    }
+    
+    static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
+    {
+        $href = $arguments['post']->getResource()->getHref();
         if (strpos($href, 'bibsonomy.org') >= 0) {
             /*
              * If clause for BibSonomy, because of API-links in each individual link for posts
@@ -68,6 +69,6 @@ class LinkHostViewHelper extends AbstractViewHelper
         } else {
             return '<span class="tx-extbibsonomycsl-bib-link host">' . '[ <a href="' . $href . '" target="_blank">PUMA-Post</a> ]</span>';
         }
-
     }
+
 }

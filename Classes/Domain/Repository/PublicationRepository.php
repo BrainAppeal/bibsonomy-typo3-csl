@@ -35,8 +35,10 @@ use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\BadResponseException;
 use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use AcademicPuma\ExtBibsonomyCsl\Log\Logger;
 use AcademicPuma\RestClient\Accessor\Accessor;
+use AcademicPuma\RestClient\Config\Grouping;
 use AcademicPuma\RestClient\Config\Resourcetype;
 use AcademicPuma\RestClient\Config\RESTConfig;
+use AcademicPuma\RestClient\Model\Post;
 use AcademicPuma\RestClient\Model\Posts;
 use TYPO3\CMS\Extbase\Persistence\Repository;
 use AcademicPuma\RestClient\RESTClient;
@@ -68,16 +70,25 @@ class PublicationRepository extends Repository
      * Fetches publications from Bibsonomy API, depending on the settings of the
      * front-end plugin.
      *
-     * @param array    $settings an object containing all information from Configuration/FlexForms/setup.xml
+     * @param array $settings an object containing all information from Configuration/FlexForms/setup.xml
      * @param Accessor $accessor an object holding authentication information, e.g. basic auth credentials
      *
+     * @param bool $raw
      * @return Posts
      * @throws BadResponseException
-     * @throws \Exception
      */
-    public function fetchPosts($settings, $accessor)
+    public function fetchPosts($settings, $accessor, $raw = false)
     {
-        $this->restClient = $this->createRESTClient($settings, $accessor);
+        if ($this->restClient === null) {
+            $this->restClient = $this->createRESTClient($settings, $accessor);
+        }
+        
+        $treatCurlyBraces = $settings['curly_braces'];
+        $treatBackslashes = $settings['treat_backslashes'];
+        if ($raw) {
+            $treatCurlyBraces = RESTConfig::CB_KEEP;
+            $treatBackslashes = RESTConfig::BS_KEEP;
+        }
 
         $tags = $this->getFilterTags($settings);
         $limit = $this->getLimit($settings);
@@ -92,6 +103,11 @@ class PublicationRepository extends Repository
             $search = $settings["bib_search"];
         }
 
+        $resourceType = Resourcetype::BIBTEX;
+        if ($grouping === Grouping::PERSON) {
+            $resourceType = Resourcetype::GOLD_STANDARD_PUBLICATION;
+        }
+        
         try {
             $resArr = [];
 
@@ -107,14 +123,14 @@ class PublicationRepository extends Repository
                         $end = $limit;
                     }
 
-                    $this->restClient->getPosts(Resourcetype::BIBTEX, $grouping, $groupingName, $tags, "", $search, "xml",
+                    $this->restClient->getPosts($resourceType, $grouping, $groupingName, $tags, "", $search, "xml",
                         $start, $end);
-                    $resArr = array_merge($resArr, $this->restClient->model($settings['curly_braces'], $settings['backslashes'], $bibtexCleaning)->toArray());
+                    $resArr = array_merge($resArr, $this->restClient->model($treatCurlyBraces, $treatBackslashes, $bibtexCleaning)->toArray());
                 }
             } else {
-                $this->restClient->getPosts(Resourcetype::BIBTEX, $grouping, $groupingName, $tags, "", $search, "xml", 0,
+                $this->restClient->getPosts($resourceType, $grouping, $groupingName, $tags, "", $search, "xml", 0,
                     $limit);
-                $resArr = $this->restClient->model($settings['curly_braces'], $settings['treat_backslashes'], $bibtexCleaning)->toArray();
+                $resArr = $this->restClient->model($treatCurlyBraces, $treatBackslashes, $bibtexCleaning)->toArray();
             }
 
             $this->DebugLog($settings, $accessor);
@@ -123,76 +139,10 @@ class PublicationRepository extends Repository
 
         } catch (\GuzzleHttp\Exception\BadResponseException $e) {
             $this->handleBadResponse($e);
+            return new Posts();
         } catch (\Exception $e) {
             $this->handleException($e);
-        }
-    }
-
-    /**
-     * Fetches publications from Bibsonomy API, depending on the settings of the
-     * front-end plugin.
-     *
-     * @param array    $settings an object containing all information from Configuration/FlexForms/setup.xml
-     * @param Accessor $accessor an object holding authentication information, e.g. basic auth credentials
-     *
-     * @return Posts
-     * @throws BadResponseException
-     * @throws \Exception
-     */
-    public function fetchRawPosts($settings, $accessor)
-    {
-        /*
-         * Only used after the first posts are fetched,
-         * where the RestClient is already created.
-         */
-        //$this->restClient = $this->createRESTClient($settings, $accessor);
-
-        $tags = $this->getFilterTags($settings);
-        $limit = $this->getLimit($settings);
-
-        $grouping = $groupingName = $search = "";
-        if (!empty($settings["bib_content_value"])) {
-            $grouping = $settings["bib_content_key"];
-            $groupingName = $settings["bib_content_value"];
-        }
-
-        if (!empty($settings["bib_search"])) {
-            $search = $settings["bib_search"];
-        }
-
-        try {
-            $resArr = [];
-
-            // Convert string to bool.
-            $bibtexCleaning = ($settings['bibtex_cleaning'] === 'true');
-
-            if ($limit > self::POST_COUNT_LIMIT) {
-                for ($i = 1; ($i * self::POST_COUNT_LIMIT) <= $limit + self::POST_COUNT_LIMIT; ++$i) {
-
-                    $start = ($i - 1) * self::POST_COUNT_LIMIT;
-                    $end = $start + self::POST_COUNT_LIMIT;
-                    if ($end > $limit) {
-                        $end = $limit;
-                    }
-
-                    $this->restClient->getPosts(Resourcetype::BIBTEX, $grouping, $groupingName, $tags, "", $search, "xml",
-                        $start, $end);
-                    $resArr = array_merge($resArr, $this->restClient->model(RESTConfig::CB_KEEP, RESTConfig::BS_KEEP, $bibtexCleaning)->toArray());
-                }
-            } else {
-                $this->restClient->getPosts(Resourcetype::BIBTEX, $grouping, $groupingName, $tags, "", $search, "xml", 0,
-                    $limit);
-                $resArr = $this->restClient->model(RESTConfig::CB_KEEP, RESTConfig::BS_KEEP, $bibtexCleaning)->toArray();
-            }
-
-            $this->DebugLog($settings, $accessor);
-
-            return new Posts($resArr);
-
-        } catch (\GuzzleHttp\Exception\BadResponseException $e) {
-            $this->handleBadResponse($e);
-        } catch (\Exception $e) {
-            $this->handleException($e);
+            return new Posts();
         }
     }
 
@@ -223,6 +173,7 @@ class PublicationRepository extends Repository
      * @param array $settings an object containing all information from Configuration/FlexForms/setup.xml
      *
      * @return array list of tags
+     * @throws BadResponseException
      */
     private function getFilterTags($settings)
     {
@@ -386,7 +337,8 @@ class PublicationRepository extends Repository
 
         if ($confArray['enableDebugLog']) {
             $logger->debug('Fetching posts from. ' . $this->restClient->getQuery()->getUrl() . ' with settings ', $settings);
-            $logger->debug('Accessor: ', ['baseUrl' => $accessor->getClient()->getBaseUrl()]);
+            // disabled, as the URL is not accessible any more
+            //$logger->debug('Accessor: ', ['baseUrl' => $accessor->getClient()->get('base_uri')]);
         }
     }
 
