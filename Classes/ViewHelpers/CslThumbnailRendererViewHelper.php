@@ -33,6 +33,7 @@ use AcademicPuma\RestClient\Model\Post;
 use TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder;
 use AcademicPuma\RestClient\Model\Document;
 use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 
 /**
  *
@@ -44,6 +45,62 @@ use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 class CslThumbnailRendererViewHelper extends AbstractViewHelper
 {
 
+    public function initializeArguments()
+    {
+        $this->registerArgument('post', 'mixed', 'The post the thumbnail is rendered for', true);
+        $this->registerArgument('preview', 'string', 'Size of the preview', false, "small");
+        $this->registerArgument('width', 'string', 'The width of the preview image', false, "57");
+        $this->registerArgument('linkDocument', 'boolean', '', false, true);
+    }
+    
+    static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
+    {
+        $documents = $arguments['post']->getDocuments();
+        $fileName = $documents[0]->getFilename();
+        $userName = $arguments['post']->getUser()->getName();
+        
+        /** @var TagBuilder $img */
+        $img = self::getImageTagBuilder($arguments['post'], $documents[0], 
+            $arguments['post']->getResource()->getIntraHash(), $userName, $arguments['preview'], $arguments['width'], $renderingContext);
+        
+        $imageArguments = array(
+            "intraHash" => $arguments['post']->getResource()->getIntraHash(),
+            "fileName" => $fileName,
+            "userName" => $userName,
+            "preview" => $arguments['preview']
+        );
+        
+        $uriBuilder = $renderingContext->getControllerContext()->getUriBuilder();
+        $arguments['preview'] = "large";
+        $large = $uriBuilder->uriFor("preview", $imageArguments, "Document", 'extbibsonomycsl',
+            'publicationlist');
+        
+        $img->addAttribute("onmouseover", "showtrail('" . $large . "');");
+        $img->addAttribute("onmouseout", "hidetrail();");
+        
+        if ($arguments['linkDocument']) {
+            unset($arguments['preview']);
+            $downloadArguments = array(
+                "intraHash" => $arguments['post']->getResource()->getIntraHash(),
+                "fileName" => $fileName,
+                "userName" => $userName
+            );
+            $uriBuilder->reset();
+            $href = $uriBuilder->uriFor('download', $downloadArguments, 'Document', 'extbibsonomycsl', 'publicationlist');
+            $a = new TagBuilder('a');
+            $a->addAttribute("href", $href);
+            $a->addAttribute("title", $arguments['post']->getResource()->getTitle());
+            $a->addAttribute("alt", "Download - " . $arguments['post']->getResource()->getTitle());
+            $a->addAttribute("target", "_blank");
+            $a->setContent($img->render());
+            
+            return $a->render();
+        } else {
+            return '<span>' . $img->render() . '</span>';
+        }
+    }
+    
+    
     /**
      * @param Post $post
      * @param Document $document
@@ -54,19 +111,19 @@ class CslThumbnailRendererViewHelper extends AbstractViewHelper
      *
      * @return TagBuilder
      */
-    protected function getImageTagBuilder(Post $post, Document $document, $intraHash, $userName, $size, $width)
+    protected static function getImageTagBuilder(Post $post, Document $document, $intraHash, $userName, $size, $width, $renderingContext)
     {
 
         $fileName = $document->getFileName();
 
         $action = "preview";
         $controller = "Document";
-        $extensionName = str_replace('_', '', $this->controllerContext->getRequest()->getControllerExtensionKey());
-        $pluginName = $this->controllerContext->getRequest()->getPluginName();
+        $extensionName = str_replace('_', '', $renderingContext->getControllerContext()->getRequest()->getControllerExtensionKey());
+        $pluginName = $renderingContext->getControllerContext()->getRequest()->getPluginName();
 
         $arguments = ["intraHash" => $intraHash, "fileName" => $fileName, "userName" => $userName, "preview" => $size];
 
-        $uriBuilder = $this->controllerContext->getUriBuilder();
+        $uriBuilder = $renderingContext->getControllerContext()->getUriBuilder();
         $uriBuilder->reset();
         // Thumbnail image link chash
         // $uriBuilder->setUseCacheHash(false);
@@ -90,56 +147,4 @@ class CslThumbnailRendererViewHelper extends AbstractViewHelper
         return $img;
     }
 
-    /**
-     * @param Post $post
-     * @param string $preview
-     * @param string $width
-     * @param bool $linkDocument
-     *
-     * @return string
-     */
-    public function render(Post $post, $preview = "SMALL", $width = "57", $linkDocument = true)
-    {
-
-        $documents = $post->getDocuments();
-        $fileName = $documents[0]->getFilename();
-        $userName = $post->getUser()->getName();
-
-        /** @var TagBuilder $img */
-        $img = $this->getImageTagBuilder($post, $documents[0], $post->getResource()->getIntraHash(), $userName, $preview,
-            $width);
-
-        $arguments = array(
-            "intraHash" => $post->getResource()->getIntraHash(),
-            "fileName" => $fileName,
-            "userName" => $userName,
-            "preview" => $preview
-        );
-
-        $uriBuilder = $this->controllerContext->getUriBuilder();
-        // Thumpnail image link chash
-        // $uriBuilder->setUseCacheHash(false);
-        $arguments['preview'] = "LARGE";
-        $large = $uriBuilder->uriFor("preview", $arguments, "Document", 'extbibsonomycsl',
-            'publicationlist');
-
-        $img->addAttribute("onmouseover", "showtrail('" . $large . "');");
-        $img->addAttribute("onmouseout", "hidetrail();");
-
-        if ($linkDocument) {
-            unset($arguments['preview']);
-            // $uriBuilder->setUseCacheHash(false);
-            $href = $uriBuilder->uriFor("view", $arguments, 'Document', 'extbibsonomycsl', 'publicationlist');
-            $a = new TagBuilder('a');
-            $a->addAttribute("href", $href);
-            $a->addAttribute("title", $post->getResource()->getTitle());
-            $a->addAttribute("alt", "Download - " . $post->getResource()->getTitle());
-            $a->addAttribute("target", "_blank");
-            $a->setContent($img->render());
-
-            return $a->render();
-        } else {
-            return '<span>' . $img->render() . '</span>';
-        }
-    }
 }

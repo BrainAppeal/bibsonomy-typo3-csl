@@ -29,6 +29,8 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
+use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository;
 use AcademicPuma\ExtBibsonomyCsl\Lib\PostYearComparatorAndFilter;
 use AcademicPuma\ExtBibsonomyCsl\Lib\PublicationFilter;
@@ -71,13 +73,13 @@ class PublicationController extends DefaultActionController
     /**
      * citationStylesheetRepository
      *
-     * @var \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository
+     * @var CitationStylesheetRepository
      */
     protected $citationStylesheetRepository;
 
     /**
      *
-     * @var \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository
+     * @var AuthenticationRepository
      */
     protected $authenticationRepository;
 
@@ -168,8 +170,6 @@ class PublicationController extends DefaultActionController
         $this->view->assign('linkDocument', strpos($this->settings['bib_link_doc'], 'link') !== false);
         $this->view->assign('thumbDocument', strpos($this->settings['bib_link_doc'], 'thumb') !== false);
 
-        $this->view->assign('inlineFilter', $this->settings['bib_inline_filter']);
-
         $sr = $this->settings['bib_sorting'];
         $gr = $this->settings['bib_grouping'];
 
@@ -225,12 +225,16 @@ class PublicationController extends DefaultActionController
         $this->view->assign('authorLinks', !empty($this->settings['bib_link_personal']));
         $this->view->assign('authorLinksMode', $this->settings['bib_link_personal_mode']);
         $this->view->assign('authorLinkMap', $authorLinkMap);
+
+        $this->view->assign('inlineFilter', $this->settings['bib_inline_filter']);
     }
 
     private function addAdditionalHeaderData()
     {
+        // append js scripts
         $this->response->addAdditionalHeaderData('<script type="text/javascript">loadingImg = "' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Icons/loading.gif";</script>');
-
+        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/jquery-3.4.1.min.js" /></script>');
+        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/typeahead.bundle.js" /></script>');
         $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tx_extbibsonomycsl.js" /></script>');
         $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tooltip.js" /></script>');
 
@@ -260,7 +264,7 @@ class PublicationController extends DefaultActionController
          * Raw posts don't need to be sorted, after they are fetched.
          * Since they will only be used for the raw BibTeX in the publication.
          */
-        $rawPosts = $this->publicationRepository->fetchRawPosts($this->settings, $accessor);
+        $rawPosts = $this->publicationRepository->fetchPosts($this->settings, $accessor, true);
         // creating a map for better performance, when looking up the raw posts with the intrahash as key
         $rawPostsMap = [];
         foreach ($rawPosts as $raw) {

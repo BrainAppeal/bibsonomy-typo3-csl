@@ -18,11 +18,9 @@ Otherwise your changes will be overwritten the next time you save the extension 
              f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd">
             <div class="bibsonomy_publications">
                 <f:if condition="{inlineFilter}">
-                    <div class="tx-extbibsonomy-csl-publication-filter">
-                        <input type="text" name="filterInput"/>
-                        <input type="button" name="filterButton" value="Filter"/>
-                        <input type="button" name="filterClear" value="Clear"/>
-                    </div>
+                    <f:format.html parseFuncTSPath="">
+                        <bib:PublicationFilter rawPostsMap="{rawPostsMap}"/>
+                    </f:format.html>
                 </f:if>
                 <!-- Citation Style: {citationStylesheet.title}, {citationStylesheet.id} -->
                 <f:if condition="{grouping} != 'none'">
@@ -93,7 +91,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                         <f:then>
                                             <div class="tx-extbibsonomycsl-preview-thumb">
                                                 <f:format.html parseFuncTSPath="">
-                                                    <bib:CslThumbnailRenderer post="{post}" preview="SMALL" width="57"
+                                                    <bib:CslThumbnailRenderer post="{post}" preview="small" width="57"
                                                                               linkDocument="{linkDocument}"/>
                                                 </f:format.html>
                                             </div>
@@ -201,9 +199,18 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                         </f:if>
                                     </f:if>
                                     <f:if condition="{enableDetailsPage}">
+										<span class="tx-extbibsonomycsl-bib-link tx-extbibsonomycsl-details-link">
+                                            [
+                                            <a rel="det-{post.resource.intraHash}" href="javascript:void(0)">
+                                                <f:translate key="fe.list.link.details"/>
+                                            </a>
+                                            ]
+                                        </span>
+                                    	<!-- 
                                         <f:format.html parseFuncTSPath="">
                                             <bib:PrintDetailsModal post="{post}"/>
                                         </f:format.html>
+                                         -->
                                     </f:if>
                                 </div>
                                 <div class="clearfix">&nbsp;</div>
@@ -267,6 +274,19 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                                                                                        type="endnote"/></textarea>
                                     </div>
                                 </f:if>
+                                
+                                
+                                <f:if condition="{enableDetailsPage}">
+                                	<div class="tx-extbibsonomycsl-bib-collapse tx-extbibsonomycsl-pub-details"
+                                         style="display:none;" id="det-{post.resource.intraHash}">
+										<f:format.html parseFuncTSPath="">
+											<bib:PublicationDetails post="{post}"/>
+										</f:format.html>
+									</div>
+								</f:if>
+                                
+                                
+                                
                             </li>
                         </f:for>
                     </ul>

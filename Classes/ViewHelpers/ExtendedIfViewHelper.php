@@ -30,6 +30,7 @@
 namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractConditionViewHelper;
+use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 
 /**
  * Short description
@@ -52,20 +53,20 @@ class ExtendedIfViewHelper extends AbstractConditionViewHelper
      *
      * @return string the rendered string
      */
-    public function render()
+    static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
     {
-        if ($this->arguments['or'] !== null) {
-            if ($this->arguments['condition'] || $this->arguments['or']) {
-                return $this->renderThenChild();
+        if ($arguments['or'] !== null) {
+            if ($arguments['condition'] || $arguments['or']) {
+                return self::renderThenChild();
             } else {
-                return $this->renderElseChild();
+                return self::renderElseChild();
             }
         }
-        if ($this->arguments['and'] !== null) {
-            if ($this->arguments['condition'] && $this->arguments['and']) {
-                return $this->renderThenChild();
+        if ($arguments['and'] !== null) {
+            if ($arguments['condition'] && $arguments['and']) {
+                return self::renderThenChild();
             } else {
-                return $this->renderElseChild();
+                return self::renderElseChild();
             }
         }
     }

@@ -116,14 +116,14 @@ function getByLastname(arr, lastname) {
 }
 
 function initPublicationFilter() {
-    if (document.getElementsByName("filterButton").length > 0 && document.getElementsByName("filterClear").length > 0) {
-        document.getElementsByName("filterButton")[0].onclick = filterPublictations;
-        document.getElementsByName("filterClear")[0].onclick = clearPublicationFilter;
+    if (document.getElementsByClassName("tx-extbibsonomy-csl-publication-filter-button").length > 0 && document.getElementsByClassName("tx-extbibsonomy-csl-publication-filter-clear").length > 0) {
+        document.getElementsByClassName("tx-extbibsonomy-csl-publication-filter-button")[0].onclick = filterPublictations;
+        document.getElementsByClassName("tx-extbibsonomy-csl-publication-filter-clear")[0].onclick = clearPublicationFilter;
     }
 }
 
 function filterPublictations() {
-    let value = document.getElementsByName("filterInput")[0].value.toLowerCase();
+    let value = document.getElementsByClassName("tx-extbibsonomy-csl-publication-filter-input")[0].value.toLowerCase();
     let items = document.getElementsByClassName("tx-extbibsonomycsl-publication");
     for (let i = 0; i < items.length; i++) {
         let text = items[i].innerText.toLowerCase();
@@ -138,11 +138,11 @@ function filterPublictations() {
         headers[i].style.display = "None";
     }
     let anchors = document.getElementsByClassName("tx-extbibsonomycsl-jump-list");
-    anchors[0].style.display = "None";
+    if (anchors.length > 0) anchors[0].style.display = "None";
 }
 
 function clearPublicationFilter() {
-    document.getElementsByName("filterInput")[0].value = "";
+    document.getElementsByClassName("tx-extbibsonomy-csl-publication-filter-input")[0].value = "";
     let items = document.getElementsByClassName("tx-extbibsonomycsl-publication");
     for (let i = 0; i < items.length; i++) {
         items[i].style.display = "";
@@ -152,7 +152,7 @@ function clearPublicationFilter() {
         headers[i].style.display = "";
     }
     let anchors = document.getElementsByClassName("tx-extbibsonomycsl-jump-list");
-    anchors[0].style.display = "";
+    if (anchors.length > 0) anchors[0].style.display = "";
 }
 
 function escapeBibtex() {
@@ -177,7 +177,7 @@ function htmlencodeBibtex() {
 }
 
 function decodeHtml(html) {
-    var txt = document.createElement("textarea");
+    let txt = document.createElement("textarea");
     txt.innerHTML = html;
     return txt.value;
 }
@@ -203,7 +203,7 @@ function linkDisplay() {
             // get href
             let href = this.childNodes[1].getAttribute("href");
 
-            //get area (abs|bib)
+            //get area (abs|bib|det)
             let area = this.childNodes[1].getAttribute("rel").substr(0, 3);
 
             //get id
@@ -214,16 +214,23 @@ function linkDisplay() {
 
             let hide = new Array();
 
-            //hide bibtex or abstract?
+            //hide bibtex, abstract, or details?
             if (area === 'bib') {
                 hide[0] = 'abs' + '-' + id;
                 hide[1] = 'end' + '-' + id;
+                hide[2] = 'det' + '-' + id;
             } else if (area === 'abs') {
                 hide[0] = 'bib' + '-' + id;
                 hide[1] = 'end' + '-' + id;
+                hide[2] = 'det' + '-' + id;
             } else if (area === 'end') {
                 hide[0] = 'abs' + '-' + id;
                 hide[1] = 'bib' + '-' + id;
+                hide[2] = 'det' + '-' + id;
+            } else if (area === 'det') {
+                hide[0] = 'abs' + '-' + id;
+                hide[1] = 'bib' + '-' + id;    
+                hide[2] = 'end' + '-' + id;
             }
 
             //element to show
@@ -237,6 +244,9 @@ function linkDisplay() {
                 }
                 if (document.getElementById(hide[1])) {
                     document.getElementById(hide[1]).style.display = "none";
+                }
+                if (document.getElementById(hide[2])) {
+                    document.getElementById(hide[2]).style.display = "none";
                 }
 
                 if (showVar.style.display === 'none') {
@@ -265,4 +275,29 @@ window.addEventListener("DOMContentLoaded", function () {
     escapeBibtex();
     initPublicationFilter();
 
+});
+
+$(document).ready(function() {
+    let data = [];
+    if (document.getElementsByClassName('tx-extbibsonomy-csl-typeahead-data')) {
+        let textContent = document.getElementsByClassName('tx-extbibsonomy-csl-typeahead-data')[0].textContent.trim();
+        data = JSON.parse(textContent);
+    }
+    // constructs the suggestion engine
+    let titles = new Bloodhound({
+        datumTokenizer: Bloodhound.tokenizers.whitespace,
+        queryTokenizer: Bloodhound.tokenizers.whitespace,
+        // `states` is an array of state names defined in "The Basics"
+        local: data
+    });
+
+    $('.tx-extbibsonomy-csl-publication-filter .tx-extbibsonomy-csl-publication-filter-input').typeahead({
+            hint: true,
+            highlight: true,
+            minLength: 1
+        },
+        {
+            name: 'titles',
+            source: titles
+        });
 });

@@ -30,10 +30,12 @@
 namespace AcademicPuma\ExtBibsonomyCsl\Lib;
 
 
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
 use AcademicPuma\RestClient\Model\Posts;
-use \TYPO3\CMS\Core\Utility\GeneralUtility;
-use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
+use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
  * Helper Class
@@ -61,28 +63,55 @@ class Helper
         global $GLOBALS;
         $userId = $GLOBALS["BE_USER"]->user["uid"];
 
-        //$select_fields, $from_table, $where_clause, $groupBy = '', $orderBy = '', $limit = ''
-        $defaultResult = $GLOBALS['TYPO3_DB']->exec_SELECTquery('id,title',
-            'tx_extbibsonomycsl_domain_model_citationstylesheet', '`cruser_id` = 0 AND `deleted` = 0', '',
-            'cruser_id ASC', '');
-        $i             = 0;
+// TODO REMOVE 
+// $select_fields, $from_table, $where_clause, $groupBy = '', $orderBy = '', $limit = ''
+//         $defaultResult = $GLOBALS['TYPO3_DB']->exec_SELECTquery('id,title',
+//             'tx_extbibsonomycsl_domain_model_citationstylesheet', '`cruser_id` = 0 AND `deleted` = 0', '',
+//             'cruser_id ASC', '');
+        
+        $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)->getQueryBuilderForTable("tx_extbibsonomycsl_domain_model_citationstylesheet");
+        $queryBuilder->select('id', 'title')
+            ->from('tx_extbibsonomycsl_domain_model_citationstylesheet')
+            ->where(
+                $queryBuilder->expr()->eq('cruser_id', 0),
+                $queryBuilder->expr()->eq('deleted', 0)
+            )
+            ->orderBy('cruser_id', 'ASC');
+        
+        
+        $i = 0;
 
-        while ($row = $defaultResult->fetch_row()) {
-            $config['items'][$i++] = array($row[1], $row[0]);
+        // TODO REMOVE 
+        //while ($row = $defaultResult->fetch_row()) {
+        $statement = $queryBuilder->execute();
+        while ($row = $statement->fetch()) {
+            $config['items'][$i++] = array($row["title"], $row["id"]);
         }
 
-        $result = $GLOBALS['TYPO3_DB']->exec_SELECTquery('id,title',
-            'tx_extbibsonomycsl_domain_model_citationstylesheet', '`cruser_id` = ' . $userId . ' AND `deleted` = 0', '',
-            'cruser_id ASC', '');
-
-        if ($result->num_rows > 0) {
+// TODO REMOVE 
+//         $result = $GLOBALS['TYPO3_DB']->exec_SELECTquery('id,title',
+//             'tx_extbibsonomycsl_domain_model_citationstylesheet', '`cruser_id` = ' . $userId . ' AND `deleted` = 0', '',
+//             'cruser_id ASC', '');
+        
+        $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)->getQueryBuilderForTable("tx_extbibsonomycsl_domain_model_citationstylesheet");
+        $queryBuilder->select('id', 'title')
+        ->from('tx_extbibsonomycsl_domain_model_citationstylesheet')
+        ->where(
+            $queryBuilder->expr()->eq('cruser_id', $userId),
+            $queryBuilder->expr()->eq('deleted', 0)
+            )
+            ->orderBy('cruser_id', 'ASC');
+        
+        $result = $statement = $queryBuilder->execute()->fetchAll();
+        if (count($result) > 0) {
             $config['items'][$i++] = array('---------------------', '');
-            while ($row = $result->fetch_row()) {
-                $config['items'][$i++] = array($row[1], $row[0]);
+            foreach ($result as $row) {
+                $config['items'][$i++] = array($row["title"], $row["id"]);
             }
         }
 
-        $result->close();
+        // TODO REMOVE 
+        //$result->close();
 
         return $config;
     }
@@ -133,14 +162,12 @@ class Helper
 
         $serverList = json_decode($responseBody);
 
-        $i                   = 0;
+        $i = 0;
         $config['items'][$i] = array('BibSonomy', 'https://www.bibsonomy.org/');
 
         foreach ($serverList->server as $server) {
             $config['items'][++$i] = array($server->instanceName, $server->instanceUrl);
         }
-
-        $config['items'][++$i] = array('https://www.biblicious.org/', 'https://www.biblicious.org/');
 
         return $config;
     }
@@ -171,19 +198,34 @@ class Helper
         global $GLOBALS;
         $userId = $GLOBALS["BE_USER"]->user["uid"];
 
+        // TODO REMOVE
         //$select_fields, $from_table, $where_clause, $groupBy = '', $orderBy = '', $limit = ''
-        $result = $GLOBALS['TYPO3_DB']->exec_SELECTquery('host_address, host_user_name,host_api_key,enable_o_auth,uid',
-            'tx_extbibsonomycsl_domain_model_authentication', "`cruser_id` = '" . $userId . "'", '', 'cruser_id', '');
-        $i      = 0;
-        while ($row = $result->fetch_row()) {
-            if ($row[3] == 0) {
-                $config['items'][$i++] = array($row[0] . ": " . $row[1] . " (API KEY)", $row[4]);
+//         $result = $GLOBALS['TYPO3_DB']->exec_SELECTquery('host_address, host_user_name,host_api_key,enable_o_auth,uid',
+//             'tx_extbibsonomycsl_domain_model_authentication', "`cruser_id` = '" . $userId . "'", '', 'cruser_id', '');
+        
+        
+        $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)->getQueryBuilderForTable("tx_extbibsonomycsl_domain_model_citationstylesheet");
+        $queryBuilder->select('host_address', 'host_user_name', 'host_api_key', 'enable_o_auth', 'uid')
+        ->from('tx_extbibsonomycsl_domain_model_authentication')
+        ->where(
+            $queryBuilder->expr()->eq('cruser_id', $userId),
+            $queryBuilder->expr()->eq('deleted', 0)
+            )
+            ->orderBy('cruser_id', 'ASC');
+            
+        $result = $queryBuilder->execute();
+        
+        $i = 0;
+        while ($row = $result->fetch()) {
+            if ($row["enable_o_auth"] == 0) {
+                $config['items'][$i++] = array($row["host_address"] . ": " . $row["host_user_name"] . " (API KEY)", $row["uid"]);
             } else {
-                $config['items'][$i++] = array($row[0] . ": " . $row[1] . " (OAuth)", $row[4]);
+                $config['items'][$i++] = array($row["host_address"] . ": " . $row["host_user_name"] . " (OAuth)", $row["uid"]);
             }
         }
 
-        $result->close();
+        // TODO REMOVE
+        //$result->close();
 
         return $config;
     }
@@ -196,7 +238,7 @@ class Helper
      * @param string $xmlSource
      * @param integer $pid
      *
-     * @return \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet
+     * @return CitationStylesheet
      * @throws InvalidStylesheetException
      */
     public static function createStylesheetObject($xmlSource, $pid = 0)
@@ -323,6 +365,7 @@ class Helper
      *
      * @return void
      */
+    // TODO REMOVE
     public static function debugQuery(
         \TYPO3\CMS\Extbase\Persistence\Generic\QueryResult $queryResult,
         $explainOutput = false

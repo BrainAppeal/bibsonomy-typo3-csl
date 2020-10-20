@@ -31,6 +31,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 
 /**
  * Short description
@@ -41,14 +42,14 @@ use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 class CleanOutViewHelper extends AbstractViewHelper
 {
 
-    /**
-     * @param string $value
-     *
-     * @return string
-     */
-    public function render($value)
+    public function initializeArguments()
     {
-
-        return Helper::cleanBibtex($value);
+        $this->registerArgument('value', 'string', 'BibTeX string', true);
     }
+    
+    static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
+    {
+        return Helper::cleanBibtex($arguments['value']);
+    }
+    
 }

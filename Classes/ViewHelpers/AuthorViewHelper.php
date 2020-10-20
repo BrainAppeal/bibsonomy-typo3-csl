@@ -31,6 +31,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 use AcademicPuma\RestClient\Util\Person;
 use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 
 /**
  *
@@ -41,18 +42,15 @@ use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
  */
 class AuthorViewHelper extends AbstractViewHelper
 {
-
-    /**
-     *
-     * @param string $author
-     *
-     * @return string
-     */
-    public function render($author)
+    public function initializeArguments()
     {
-
-        $persons = Person::createPersonsListFromString($author);
-
+        $this->registerArgument('author', 'string', 'String of author names', true);
+    }
+    
+    static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
+    {
+        $persons = Person::createPersonsListFromString($arguments['author']);
         return implode('; ', $persons->toArray());
     }
+
 }

@@ -30,6 +30,7 @@
 namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/autoload.php';
 
@@ -41,35 +42,32 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
  * @author Kevin Choong <kch@cs.uni-kassel.de>
  */
 class PrintAuthorLinksViewHelper extends AbstractViewHelper
-{
-
-    /**
-     * @param string $mode
-     * @param array $authorLinkMap
-     * @param string $cslname
-     *
-     * @return string
-     * @throws \Exception
-     */
-    public function render($mode, array $authorLinkMap, $cslname)
+{    
+    
+    public function initializeArguments()
     {
-
-        if ($mode == 'publication' || $mode == 'both') {
-
+        $this->registerArgument('mode', 'string', '', true);
+        $this->registerArgument('authorLinkMap', 'mixed', 'The XML source of the post', true);
+        $this->registerArgument('cslname', 'string', 'The language', true);
+    }
+    
+    
+    static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
+    {
+        if ($arguments['mode'] == 'publication' || $arguments['mode'] == 'both') {
+            
             $content = '{ "authors" : [';
-            foreach ($authorLinkMap as $lastname => $value) {
+            foreach ($arguments['authorLinkMap'] as $lastname => $value) {
                 $content .= '{ "lastname":"' . $lastname . '" , "initial":"' . $value['initial'] . '" , "url":"' . $value['url'] . '" , "mail":"' . $value['mail'] . '" }, ';
             }
             $content = rtrim($content, ", ");
             $content .= ']}';
-
+            
             return '<div class="tx-extbibsonomy-csl-author-links">' .
-                '<div id="tx-extbibsonomy-csl-author-links-csl">' . $cslname . '</div>' .
+                '<div id="tx-extbibsonomy-csl-author-links-csl">' . $arguments['cslname'] . '</div>' .
                 '<div id="tx-extbibsonomy-csl-author-links-data">' . $content . '</div>' .
                 '</div>';
-        }
-
-        return '';
-
+        } 
     }
+    
 }

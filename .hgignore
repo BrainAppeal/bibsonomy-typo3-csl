@@ -1,5 +1,0 @@
-syntax: glob
-vendor
-.idea/
-_composer.json
-composer.lock

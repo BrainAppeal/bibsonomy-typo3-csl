@@ -33,6 +33,7 @@ use AcademicPuma\RestClient\Model\Post;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 use TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder;
+use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/autoload.php';
 
@@ -46,16 +47,16 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
 class PrintDetailsModalViewHelper extends AbstractViewHelper
 {
 
-    /**
-     * @param Post $post
-     *
-     * @return string
-     * @throws \Exception
-     */
-    public function render(Post $post)
+    public function initializeArguments()
     {
-        $modalid = $post->getResource()->getInterHash();
-
+        $this->registerArgument('post', 'mixed', 'Post object', true);
+    }
+    
+    
+    static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
+    {
+        $modalid = $arguments['post']->getResource()->getInterHash();
+        
         // Button for opening the modal
         $button = new TagBuilder('span');
         $button->addAttribute('class', 'tx-extbibsonomycsl-bib-link');
@@ -65,7 +66,7 @@ class PrintDetailsModalViewHelper extends AbstractViewHelper
         $buttonLink->addAttribute('href', '#');
         $buttonLink->setContent('Details');
         $button->setContent('[ ' . $buttonLink->render() . ' ]');
-
+        
         // Modal
         $modal = new TagBuilder('div');
         $modal->addAttribute('id', 'modal-details-' . $modalid);
@@ -80,13 +81,13 @@ class PrintDetailsModalViewHelper extends AbstractViewHelper
         $closeButton->setContent('&times;');
         $title = new TagBuilder('h2');
         $title->addAttribute('class', 'modal-title');
-        $title->setContent($post->getResource()->getTitle());
+        $title->setContent($arguments['post']->getResource()->getTitle());
         $body = new TagBuilder('div');
         $body->addAttribute('class', 'modal-body');
-        $body->setContent($this->renderDesc($post) . $this->renderAbstract($post) . $this->renderTable($post));
+        $body->setContent(self::renderDesc($arguments['post']) . self::renderAbstract($arguments['post']) . self::renderTable($arguments['post']));
         $modalContent->setContent($closeButton->render() . $title->render() . $body->render());
         $modal->setContent($modalContent->render());
-
+        
         return $button->render() . $modal->render();
     }
 
@@ -96,7 +97,7 @@ class PrintDetailsModalViewHelper extends AbstractViewHelper
      * @param   Post    $post
      * @return  string
      */
-    private function renderDesc($post) {
+    private static function renderDesc($post) {
         return '';
     }
 
@@ -106,7 +107,7 @@ class PrintDetailsModalViewHelper extends AbstractViewHelper
      * @param   Post    $post
      * @return  string
      */
-    private function renderAbstract($post) {
+    private static function renderAbstract($post) {
         $abstract = new TagBuilder('div');
         $abstract->addAttribute('class', 'tx-extbibsonomycsl-abstract');
         $abstract->setContent($post->getResource()->getBibtexAbstract());
@@ -120,7 +121,7 @@ class PrintDetailsModalViewHelper extends AbstractViewHelper
      * @param   Post    $post
      * @return  string
      */
-    private function renderTable($post) {
+    private static function renderTable($post) {
         // Table
         $table = new TagBuilder('table');
         $table->addAttribute('id', 'tx-extbibsonomycsl-detailstable');

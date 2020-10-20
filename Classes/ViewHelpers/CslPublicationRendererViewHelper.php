@@ -30,9 +30,9 @@
 namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 use AcademicPuma\CiteProc\CiteProc;
-use AcademicPuma\RestClient\Model\Post;
 use AcademicPuma\RestClient\Renderer\CSLModelRenderer;
-use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/autoload.php';
 
@@ -46,25 +46,32 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
 class CslPublicationRendererViewHelper extends AbstractViewHelper
 {
 
-    /**
-     *
-     * @param Post $post JSON CSL source
-     * @param string $xmlSource Stylesheet
-     * @param string $lang Language
-     *
-     * @return string
-     */
-    public function render(Post $post, $xmlSource, $lang)
+    public function initializeArguments()
     {
-
-        $renderer   = new CSLModelRenderer();
-        $csl        = $renderer->render($post->getResource());
-        $lang_short = substr($lang, 0, 2);
-        $citeproc   = new CiteProc($xmlSource, $lang_short);
-
-        $out = $citeproc->render($csl);
-        
-        return $out;
-
+        $this->registerArgument('post', 'string', 'The post that should be rendered', true);
+        $this->registerArgument('xmlSource', 'string', 'CSL stylesheet', true);
+        $this->registerArgument('lang', 'string', 'The language', true);
     }
+    
+    static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
+    {
+        $lang_short = substr($arguments["lang"], 0, 2);
+        $renderer   = new CSLModelRenderer();
+        try {
+            //$csl = $renderer->render($arguments["post"]);
+            $csl = $renderer->render($arguments["post"]->getResource());
+            $citeproc = new CiteProc($arguments["xmlSource"], $lang_short);
+            $out = $citeproc->render($csl);
+        } catch (\Exception $e) {
+            return '';
+        }
+        return $out;
+    }
+    
+    
+        
+    
+    
+    
+    
 }

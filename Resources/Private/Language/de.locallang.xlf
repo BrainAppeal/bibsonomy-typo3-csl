@@ -172,13 +172,13 @@
                 <target>Quelle für Inhalte</target>
             </trans-unit>
             <trans-unit id="flexform.content.source.value">
-                <target>Fügen Sie die ID des ausgewählten Quellen-Typs (Nutzer, Gruppe oder Viewable) ein</target>
+                <target>Fügen Sie die ID des ausgewählten Quellen-Typs (Nutzer, Gruppe, Viewable oder Person) ein</target>
             </trans-unit>
             <trans-unit id="flexform.content.tags">
                 <target>Filtern Sie die Einträge nach Tags (mehrere Tags mit Leerzeichen trennen)</target>
             </trans-unit>
             <trans-unit id="flexform.content.concepts">
-                <target>Filtern Sie die Einträge nach Concepts (mehrere Concepts mit Leerzeichen trennen)</source>
+                <target>Filtern Sie die Einträge nach Concepts (mehrere Concepts mit Leerzeichen trennen)</target>
             </trans-unit>
             <trans-unit id="flexform.content.tags.unselect">
                 <target>Entfernen Sie Inhalte die mit bestimmten Tags annotiert sind (mehrere Tags mit Leerzeichen trennen). Filtert alle Einträge die mindestens eines dieser Tags verwenden.
