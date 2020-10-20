@@ -1,8 +1,13 @@
-syntax: glob
-vendor
+# PHPStorm
 .idea/
-_composer.json
-composer.lock
 
-syntax: regexp
-^\.project$
+# Composer
+composer.lock
+vendor/
+
+# PHP Unit
+.phpunit.cache
+.phpunit.result.cache
+
+# Test bootstraping
+Tests/bootstrap.php
