@@ -84,8 +84,8 @@ class BackendSessionStorage extends AbstractSessionStorage
             $sesDat = $this->read($key, $type);
             //unset($sesDat[$this->getKey($key)]);
             $this->getBeUser()->user['ses_data'] = (!empty($sesDat) ? serialize($sesDat) : '');
-            
-            
+
+
             $db = GeneralUtility::makeInstance(ConnectionPool::class)->getConnectionForTable($this->getBeUser()->session_table);
             $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)->getQueryBuilderForTable($this->getBeUser()->session_table);
             try {
@@ -93,13 +93,12 @@ class BackendSessionStorage extends AbstractSessionStorage
                     $this->getBeUser()->session_table,
                     array('ses_data' => $this->getBeUser()->user['ses_data']),
                     ['ses_id' => $queryBuilder->createNamedParameter($this->getBeUser()->user['ses_id'], $this->getBeUser()->session_table)]
-                    );
+                );
             } catch (\Doctrine\DBAL\Connection $e) {
                 throw new RepositoryException('Could not update.');
             }
-            
-            
-            
+
+
             // TODO REMOVE
 //             $GLOBALS['TYPO3_DB']->exec_UPDATEquery($this->getBeUser()->session_table,
 //                 'ses_id=' . $GLOBALS['TYPO3_DB']->fullQuoteStr($this->getBeUser()->user['ses_id'], $this->getBeUser()->session_table),   

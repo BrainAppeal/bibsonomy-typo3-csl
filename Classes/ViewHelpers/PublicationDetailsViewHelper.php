@@ -52,22 +52,23 @@ class PublicationDetailsViewHelper extends AbstractViewHelper
     {
         $this->registerArgument('post', 'mixed', 'Post object', true);
     }
-    
-    
+
+
     static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
     {
         return self::renderTable($arguments['post']);
-        
+
     }
 
     /**
      * Generate the details table with editors, links and tags
      *
-     * @param   Post    $post
+     * @param Post $post
      * @return  string
      */
-    private static function renderTable($post) {
-    
+    private static function renderTable($post)
+    {
+
         $table = new TagBuilder('div');
         $table->addAttribute('class', 'tx-extbibsonomycsl-detailstable');
         $tableContent = '';
@@ -104,7 +105,7 @@ class PublicationDetailsViewHelper extends AbstractViewHelper
                  * If clause for BibSonomy, because of API-links in each individual link for posts
                  * and a seperate label for the post link
                  */
-                if (strpos($href, 'bibsonomy.org/api/') !== false ) {
+                if (strpos($href, 'bibsonomy.org/api/') !== false) {
                     // API-Link, example: https://www.bibsonomy.org/api/users/username/posts/intrahash
                     $hrefArr = explode('/', $href);
                     $bibHref = 'https://www.bibsonomy.org/bibtex/' . $hrefArr[7] . '/' . $hrefArr[5];
@@ -181,10 +182,10 @@ class PublicationDetailsViewHelper extends AbstractViewHelper
             $tr->setContent($leftData->render() . $rightData->render());
             $clear = new TagBuilder('div');
             $clear->addAttribute('class', 'tx-extbibsonomycsl-detailstable-clear');
-            $tableContent .= $tr->render().$clear->render();
+            $tableContent .= $tr->render() . $clear->render();
         }
 
-        
+
         $table->setContent($tableContent);
 
         return $table->render();

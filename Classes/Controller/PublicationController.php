@@ -548,9 +548,9 @@ class PublicationController extends DefaultActionController
      *
      * @param   $entry    string String with Lastname, Firstname; URL; E-Mail
      *
+     * @return bool
      * @throws
      *
-     * @return bool
      */
     public function validateAuthorLinkEntry($entry)
     {
@@ -572,10 +572,10 @@ class PublicationController extends DefaultActionController
         $separator = PHP_OS == "Windows" || PHP_OS == "WINNT" ? "\\" : "/";
         $newfile = str_replace(array('/', '\\'), $separator, PATH_site . "/fileadmin/ext_bibsonomy_csl/anass.txt");
         fopen($newfile, "w") or die('could not create file' . $newfile);
-/*        $newFile = $storage->addFile(
-            'D:\Downloads\allied.txt',
-            $storage->getRootLevelFolder(),
-            'final_file_name.foo'
-        );*/
+        /*        $newFile = $storage->addFile(
+                    'D:\Downloads\allied.txt',
+                    $storage->getRootLevelFolder(),
+                    'final_file_name.foo'
+                );*/
     }
 }

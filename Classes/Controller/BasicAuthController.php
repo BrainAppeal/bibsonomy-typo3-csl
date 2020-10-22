@@ -41,7 +41,8 @@ use TYPO3\CMS\Fluid\ViewHelpers\TranslateViewHelper;
 /**
  * AuthenticationController
  */
-class BasicAuthController extends DefaultActionController {
+class BasicAuthController extends DefaultActionController
+{
 
     /**
      * authenticationRepository
@@ -67,7 +68,8 @@ class BasicAuthController extends DefaultActionController {
     /**
      *
      */
-    public function initializeAction() {
+    public function initializeAction()
+    {
 
         if ($this->authenticationRepository == null) {
 
@@ -75,7 +77,8 @@ class BasicAuthController extends DefaultActionController {
         }
     }
 
-    public function listAction() {
+    public function listAction()
+    {
 
         $cruserId = $GLOBALS["BE_USER"]->user["uid"];
         $result = $this->authenticationRepository->findAllBasicAuthOfUser($cruserId);
@@ -91,7 +94,8 @@ class BasicAuthController extends DefaultActionController {
      *
      * @return void
      */
-    public function newAction(Authentication $newAuthentication = null) {
+    public function newAction(Authentication $newAuthentication = null)
+    {
 
         $helper = new Helper();
 
@@ -106,7 +110,8 @@ class BasicAuthController extends DefaultActionController {
      *
      * @return void
      */
-    public function createAction(Authentication $newAuthentication) {
+    public function createAction(Authentication $newAuthentication)
+    {
 
         $newAuthentication->setCreateDate(new \DateTime('now'));
 
@@ -133,7 +138,8 @@ class BasicAuthController extends DefaultActionController {
         $this->redirect('list');
     }
 
-    public function editAction(Authentication $authentication) {
+    public function editAction(Authentication $authentication)
+    {
 
         $helper = new Helper();
         $hosts = $helper->getHosts();
@@ -141,7 +147,8 @@ class BasicAuthController extends DefaultActionController {
         $this->view->assign('hosts', $hosts);
     }
 
-    public function updateAction(Authentication $authentication) {
+    public function updateAction(Authentication $authentication)
+    {
 
         $this->authenticationRepository->update($authentication);
         $this->redirect('list');
@@ -154,7 +161,8 @@ class BasicAuthController extends DefaultActionController {
      *
      * @return void
      */
-    public function deleteAction(Authentication $authentication) {
+    public function deleteAction(Authentication $authentication)
+    {
 
         $this->authenticationRepository->remove($authentication);
         $this->redirect('list');

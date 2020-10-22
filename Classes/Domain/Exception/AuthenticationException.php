@@ -48,7 +48,8 @@ class AuthenticationException extends AbstractException
         $message = "User name, API key is not valid.",
         $code = 12,
         $previous = null
-    ) {
+    )
+    {
 
         parent::__construct($message, $code, $previous);
         $this->debug();

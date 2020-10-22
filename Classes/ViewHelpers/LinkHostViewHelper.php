@@ -29,7 +29,6 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
-use AcademicPuma\RestClient\Model\Post;
 use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 
@@ -49,7 +48,7 @@ class LinkHostViewHelper extends AbstractViewHelper
     {
         $this->registerArgument('post', 'mixed', 'Post object', true);
     }
-    
+
     static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
     {
         $href = $arguments['post']->getResource()->getHref();
@@ -58,7 +57,7 @@ class LinkHostViewHelper extends AbstractViewHelper
              * If clause for BibSonomy, because of API-links in each individual link for posts
              * and a seperate label for the post link
              */
-            if (strpos($href, 'bibsonomy.org/api/') >= 0 ) {
+            if (strpos($href, 'bibsonomy.org/api/') >= 0) {
                 // API-Link, example: https://www.bibsonomy.org/api/users/username/posts/intrahash
                 $hrefArr = explode('/', $href);
                 $bibHref = 'https://www.bibsonomy.org/bibtex/' . $hrefArr[7] . '/' . $hrefArr[5];

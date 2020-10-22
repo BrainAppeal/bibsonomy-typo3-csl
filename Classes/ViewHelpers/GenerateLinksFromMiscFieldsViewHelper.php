@@ -31,7 +31,6 @@ namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use AcademicPuma\RestClient\Model\Bibtex;
-use AcademicPuma\RestClient\Model\Post;
 use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 
@@ -51,27 +50,27 @@ class GenerateLinksFromMiscFieldsViewHelper extends AbstractViewHelper
         $this->registerArgument('post', 'mixed', 'Post object', true);
         $this->registerArgument('settings', 'array', 'Settings...', true);
     }
-    
+
     static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
     {
-        $list        = explode(',', $arguments['settings']['bib_link_misc']);
+        $list = explode(',', $arguments['settings']['bib_link_misc']);
         $resultArray = array();
-        
+
         /** @var Bibtex $bibtex */
         $bibtex = $arguments['post']->getResource();
-        
+
         foreach ($list as $miscKey) {
-            
-            $miscKey   = trim($miscKey);
+
+            $miscKey = trim($miscKey);
             $miscValue = trim($bibtex->getMiscField($miscKey));
-            
+
             if (!empty($miscValue)) {
                 if (Helper::isUrl($miscValue)) {
                     $resultArray[] = '<span class="' . self::CSS_CLASS . '">[<a target="_blank" href="' . $miscValue . '" title="' . $miscKey . '">' . $miscKey . '</a>]</span>';
                 }
             }
         }
-        
+
         return implode(" ", $resultArray);
     }
 

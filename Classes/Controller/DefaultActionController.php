@@ -35,8 +35,7 @@ use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
 use AcademicPuma\RestClient\Accessor\BasicAuthAccessor;
 use AcademicPuma\RestClient\Accessor\OAuthAccessor;
 use TYPO3\CMS\Core\Messaging\FlashMessage;
-use \TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
-
+use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 
@@ -51,7 +50,7 @@ use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 class DefaultActionController extends ActionController
 {
     protected $host;
-    
+
     /**
      * Custom error view
      *
@@ -91,7 +90,8 @@ class DefaultActionController extends ActionController
         $messageContent,
         $messageHeader = 'Oops! Something gone wrong...',
         $messageType = FlashMessage::WARNING
-    ) {
+    )
+    {
 
         $flashMessage = GeneralUtility::makeInstance('TYPO3\\CMS\\Core\\Messaging\\FlashMessage', $messageContent,
             $messageHeader, // the header is optional
@@ -108,8 +108,8 @@ class DefaultActionController extends ActionController
      */
     public function makeAccessor()
     {
-        $host      = '';
-        $apiUser   = $apiKey = '';
+        $host = '';
+        $apiUser = $apiKey = '';
         $basicAuth = true;
 
         $accessor = null;
@@ -131,20 +131,20 @@ class DefaultActionController extends ActionController
                 $host = $auth->getHostAddress();
                 if (!$auth->isEnableOAuth()) {
                     $apiUser = $auth->getHostUserName();
-                    $apiKey  = $auth->getHostApiKey();
+                    $apiKey = $auth->getHostApiKey();
 
                 } else {
                     $confArray = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl']);
                     $basicAuth = false;
-                    $accessor  = new OAuthAccessor($host, unserialize($auth->getSerializedAccessToken()),
+                    $accessor = new OAuthAccessor($host, unserialize($auth->getSerializedAccessToken()),
                         $confArray['oauthConsumerToken'], $confArray['oauthConsumerSecret']);
                 }
 
                 break;
             case 'custom':
                 $apiUser = $this->settings["bib_login_name"];
-                $apiKey  = $this->settings["bib_api_key"];
-                $host    = $this->settings['bib_server'];
+                $apiKey = $this->settings["bib_api_key"];
+                $host = $this->settings['bib_server'];
         }
 
         if ($basicAuth) {
@@ -152,10 +152,10 @@ class DefaultActionController extends ActionController
         }
 
         $this->host = $host;
-        
+
         return $accessor;
     }
-    
+
     protected function getHost()
     {
         return $this->getHost();

@@ -29,7 +29,6 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
-use AcademicPuma\RestClient\Model\Post;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
@@ -45,14 +44,14 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
  */
 class PrintAuthorLinkWithModalViewHelper extends AbstractViewHelper
 {
-    
+
     public function initializeArguments()
     {
         $this->registerArgument('post', 'mixed', 'Post object', true);
         $this->registerArgument('mode', 'string', 'Defines the rendering mode', true);
         $this->registerArgument('authorLinkMap', 'array', 'Array that contains author links', true);
     }
-    
+
     static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
     {
         if ($arguments['mode'] == 'modal' || $arguments['mode'] == 'both') {
@@ -60,21 +59,21 @@ class PrintAuthorLinkWithModalViewHelper extends AbstractViewHelper
             $content = '';
             $amountOfAuthorsWithLinks = 0;
             // Generate the content in the modal
-            foreach($authors as $author) {
+            foreach ($authors as $author) {
                 $lastName = substr($author, 0, strpos($author, ','));
                 $firstName = substr($author, strpos($author, ',') + 2);
                 $authorLinkEntry = $arguments['authorLinkMap'][$lastName];
                 if ($authorLinkEntry != null && strpos($firstName, $authorLinkEntry["initial"]) == 0) {
                     // Check, if the entry starts with the same lastname and first letter of the firstname as the author
                     $url = ($authorLinkEntry["url"] == 'none') ? '' :
-                    '<br/> Website: <a target="_blank" href="' . $authorLinkEntry["url"] . '">' . $authorLinkEntry["url"] . '</a>' ;
+                        '<br/> Website: <a target="_blank" href="' . $authorLinkEntry["url"] . '">' . $authorLinkEntry["url"] . '</a>';
                     $email = ($authorLinkEntry["mail"] == 'none') ? '' :
-                    '<br/> E-Mail: ' . $authorLinkEntry["mail"];
+                        '<br/> E-Mail: ' . $authorLinkEntry["mail"];
                     $content .= '<p><label>' . $author . '</label>' . $url . $email . '</p>';
                     $amountOfAuthorsWithLinks++;
                 }
             }
-            
+
             if (!empty($content)) {
                 $arguments['mode'] = ".single";
                 if ($amountOfAuthorsWithLinks > 1) {
@@ -83,10 +82,10 @@ class PrintAuthorLinkWithModalViewHelper extends AbstractViewHelper
                 return self::createModal($arguments['mode'], $content, $arguments['post']->getResource()->getInterHash());
             }
         }
-        
+
         return '';
     }
-    
+
     /**
      * Generates a HTML modal
      * @param $mode     string  Amount of authors with link for label
@@ -102,7 +101,7 @@ class PrintAuthorLinkWithModalViewHelper extends AbstractViewHelper
             . LocalizationUtility::translate("fe.list.link.personal" . $mode, "ext_bibsonomy_csl") . ' </a>]</span>';
 
         // Modal
-        $modal =    '<div id="modal-authors-' . $modalid . '" class="modal">
+        $modal = '<div id="modal-authors-' . $modalid . '" class="modal">
                         <div class="modal-content style="width: 33%;">
                             <button class="close" onClick="document.getElementById(\'modal-' . $modalid . '\').style.display=\'none\'" href="#">&times;</button>
                             <h4 class="modal-title">' . LocalizationUtility::translate("fe.list.link.personal.title" . $mode, "ext_bibsonomy_csl") . '</h4>

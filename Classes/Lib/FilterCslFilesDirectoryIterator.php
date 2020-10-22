@@ -55,7 +55,7 @@ class FilterCslFilesDirectoryIterator extends \FilterIterator
      *
      * @throws FileNotFoundException
      */
-    public function  __construct($path, $flags = 0)
+    public function __construct($path, $flags = 0)
     {
 
         $file = '';

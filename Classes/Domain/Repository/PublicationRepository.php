@@ -51,7 +51,8 @@ use TYPO3\CMS\Extbase\Persistence\Repository;
  * @author Sebastian Böttger
  *
  */
-class PublicationRepository extends Repository {
+class PublicationRepository extends Repository
+{
     const POST_COUNT_LIMIT = 250;
 
     /**
@@ -76,7 +77,8 @@ class PublicationRepository extends Repository {
      * @return Posts
      * @throws BadResponseException
      */
-    public function fetchPosts($settings, $accessor, $raw = false) {
+    public function fetchPosts($settings, $accessor, $raw = false)
+    {
         if ($this->restClient === null) {
             $this->restClient = $this->createRESTClient($settings, $accessor);
         }
@@ -153,7 +155,8 @@ class PublicationRepository extends Repository {
      *
      * @return RESTClient client used for making http requests
      */
-    private function createRESTClient($settings, $accessor) {
+    private function createRESTClient($settings, $accessor)
+    {
         // Convert string to bool.
         $sslVerify = ($settings['ssl_verify'] === 'true');
 
@@ -172,7 +175,8 @@ class PublicationRepository extends Repository {
      * @return array list of tags
      * @throws BadResponseException
      */
-    private function getFilterTags($settings) {
+    private function getFilterTags($settings)
+    {
         $tags = [];
 
         // Add subtags from concept.
@@ -239,7 +243,8 @@ class PublicationRepository extends Repository {
      * @param array $settings an object containing all information from Configuration/FlexForms/setup.xml
      * @return int|mixed maximum number of pubs/bookmarks to fetch
      */
-    private function getLimit($settings) {
+    private function getLimit($settings)
+    {
         if (!empty($settings["bib_maxcount"])) {
             return filter_var($settings["bib_maxcount"], FILTER_SANITIZE_NUMBER_INT);
         }
@@ -255,7 +260,8 @@ class PublicationRepository extends Repository {
      * @return Post
      * @throws \TYPO3\CMS\Extbase\Exception
      */
-    public function findByUserAndHash($userName, $intraHash, Accessor $accessor) {
+    public function findByUserAndHash($userName, $intraHash, Accessor $accessor)
+    {
         // Initialize RESTClient
         //$this->restClient = new RESTClient($accessor);
         $this->restClient = $this->createRESTClient([], $accessor);
@@ -276,7 +282,8 @@ class PublicationRepository extends Repository {
      * @param \GuzzleHttp\Exception\BadResponseException $e
      * @throws BadResponseException
      */
-    private function handleBadResponse(\GuzzleHttp\Exception\BadResponseException $e) {
+    private function handleBadResponse(\GuzzleHttp\Exception\BadResponseException $e)
+    {
         /** @var \TYPO3\CMS\Core\Log\Logger $logger */
         $logger = Logger::getLogger(__CLASS__);
 
@@ -302,7 +309,8 @@ class PublicationRepository extends Repository {
      * @param \Exception $e the exception to handle
      * @throws \Exception
      */
-    private function handleException(\Exception $e) {
+    private function handleException(\Exception $e)
+    {
         /** @var \TYPO3\CMS\Core\Log\Logger $logger */
         $logger = Logger::getLogger(__CLASS__);
 
@@ -320,7 +328,8 @@ class PublicationRepository extends Repository {
      * @param array $settings an object containing all information from Configuration/FlexForms/setup.xml
      * @param Accessor $accessor an object holding authentication information, e.g. basic auth credentials
      */
-    private function DebugLog($settings, $accessor) {
+    private function DebugLog($settings, $accessor)
+    {
         /** @var \TYPO3\CMS\Core\Log\Logger $logger */
         $logger = Logger::getLogger(__CLASS__);
 
@@ -333,7 +342,8 @@ class PublicationRepository extends Repository {
         }
     }
 
-    public function getListHash() {
+    public function getListHash()
+    {
         if (empty($this->listHash)) {
             $this->listHash = Helper::generateListHash($this->restClient->model());
         }

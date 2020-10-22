@@ -30,8 +30,7 @@
 namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 
-use AcademicPuma\RestClient\Model\Post;
-use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/autoload.php';
@@ -51,7 +50,7 @@ class LinkDoiViewHelper extends AbstractViewHelper
         $this->registerArgument('post', 'mixed', 'Post object', true);
         $this->registerArgument('details', 'boolean', 'Show details', false, false);
     }
-    
+
     static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
     {
         if ($arguments['post']->getResource()->hasMiscField('doi')) {
@@ -62,16 +61,17 @@ class LinkDoiViewHelper extends AbstractViewHelper
                 return '<span class="tx-extbibsonomycsl-bib-link doi">[ <a target="_blank" href="' . $doi_url . '">DOI</a> ]</span>';
             }
         }
-        
+
         return '';
     }
 
-    static private function getDoiUrl($doi) {
+    static private function getDoiUrl($doi)
+    {
         if (strpos($doi, 'doi.org') !== false) {
             return $doi;
         } else {
             return 'https://dx.doi.org/' . $doi;
         }
     }
-  
+
 }

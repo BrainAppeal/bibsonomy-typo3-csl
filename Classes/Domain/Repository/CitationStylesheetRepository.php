@@ -31,6 +31,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
 
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/autoload.php';
 
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
 use AcademicPuma\ExtBibsonomyCsl\Lib\FilterCslFilesDirectoryIterator;
 use AcademicPuma\ExtBibSonomyCsl\Log\Logger;
 use TYPO3\CMS\Core\Database\Connection;
@@ -39,9 +40,7 @@ use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Persistence\Generic\Exception\RepositoryException;
 use TYPO3\CMS\Extbase\Persistence\QueryInterface;
-use \TYPO3\CMS\Extbase\Persistence\Repository;
-
-use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
+use TYPO3\CMS\Extbase\Persistence\Repository;
 
 /**
  *
@@ -67,11 +66,11 @@ class CitationStylesheetRepository extends Repository
 
         $query = $this->createQuery();
         $query->getQuerySettings()
-              ->setIgnoreEnableFields(true)
-              ->setRespectStoragePage(false)
-              ->setIncludeDeleted(false)
-              ->setRespectSysLanguage(false)
-              ->setEnableFieldsToBeIgnored(['disabled', 'starttime', 'endtime']);
+            ->setIgnoreEnableFields(true)
+            ->setRespectStoragePage(false)
+            ->setIncludeDeleted(false)
+            ->setRespectSysLanguage(false)
+            ->setEnableFieldsToBeIgnored(['disabled', 'starttime', 'endtime']);
 
         $style = $query->matching($query->equals("id", $citationStylesheetId))->execute()->getFirst();
 
@@ -104,21 +103,21 @@ class CitationStylesheetRepository extends Repository
         }
 
         $record = array(
-            'pid'        => $style->getPid(),
-            'id'         => $style->getId(),
-            'title'      => $style->getTitle(),
+            'pid' => $style->getPid(),
+            'id' => $style->getId(),
+            'title' => $style->getTitle(),
             'xml_source' => $style->getXmlSource(),
-            'tstamp'     => time(),
-            'crdate'     => time(),
-            'cruser_id'  => $userId,
+            'tstamp' => time(),
+            'crdate' => time(),
+            'cruser_id' => $userId,
         );
 
         // TODO REMOVE
         //$res = $GLOBALS['TYPO3_DB']->exec_INSERTquery('tx_extbibsonomycsl_domain_model_citationstylesheet', $record);
 
-        
+
         $db = GeneralUtility::makeInstance(ConnectionPool::class)->getConnectionForTable("tx_extbibsonomycsl_domain_model_citationstylesheet");
-        
+
         try {
             $db->insert(
                 'tx_extbibsonomycsl_domain_model_authentication',
@@ -132,19 +131,19 @@ class CitationStylesheetRepository extends Repository
                     Connection::PARAM_INT,
                     Connection::PARAM_INT,
                 ]
-                );
+            );
         } catch (\Doctrine\DBAL\Connection $e) {
             throw new RepositoryException('Could not create.');
         }
-        
-        
+
+
     }
 
     public function findAllOfBEUser()
     {
 
         $userId = $GLOBALS["BE_USER"]->user["uid"];
-        $query  = $this->createQuery();
+        $query = $this->createQuery();
         $query->getQuerySettings()->setRespectStoragePage(false);
 
         return $query->matching($query->equals('cruser_id', $userId))->setOrderings([
@@ -173,11 +172,11 @@ class CitationStylesheetRepository extends Repository
             foreach (new FilterCslFilesDirectoryIterator($filePattern) as $style) {
                 $doc = new \DOMDocument();
                 $doc->loadXML(file_get_contents($style->getPathname()));
-                $item        = new \stdClass();
-                $item->id    = $doc->getElementsByTagName('id')->item(0)->nodeValue;
+                $item = new \stdClass();
+                $item->id = $doc->getElementsByTagName('id')->item(0)->nodeValue;
                 $item->title = $doc->getElementsByTagName('title')->item(0)->nodeValue;
-                $item->path  = $style->getPathname();
-                $list[]      = $item;
+                $item->path = $style->getPathname();
+                $list[] = $item;
             }
         } catch (\Exception $e) {
             $logger = Logger::getLogger(__CLASS__);

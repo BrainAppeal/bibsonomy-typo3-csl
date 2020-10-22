@@ -54,20 +54,20 @@ class PublicationTypeUtils
     }
 
     private static $typeMap = [
-        Entrytype::BOOK          => 'Book (Book or Conference Proceedings)',
-        Entrytype::ARTICLE       => 'Article (in journal, newspaper, or magazine)',
+        Entrytype::BOOK => 'Book (Book or Conference Proceedings)',
+        Entrytype::ARTICLE => 'Article (in journal, newspaper, or magazine)',
         Entrytype::INPROCEEDINGS => 'Article in Conference Proceedings',
-        Entrytype::PHDTHESIS     => 'Thesis (PhD Thesis and Master Thesis)',
-        Entrytype::INCOLLECTION  => 'Chapter (part of a book)',
-        Entrytype::TECHREPORT    => 'Report',
-        Entrytype::PATENT        => 'Patent',
-        Entrytype::STANDARD      => 'Legislation',
-        Entrytype::BOOKLET       => 'Pamphlet',
-        Entrytype::PRESENTATION  => 'Presentation',
-        Entrytype::ELECTRONIC    => 'Web page',
-        Entrytype::PREPRINT      => 'Manuscript',
-        Entrytype::UNPUBLISHED   => 'Unpublished',
-        Entrytype::MISC          => 'Misc'
+        Entrytype::PHDTHESIS => 'Thesis (PhD Thesis and Master Thesis)',
+        Entrytype::INCOLLECTION => 'Chapter (part of a book)',
+        Entrytype::TECHREPORT => 'Report',
+        Entrytype::PATENT => 'Patent',
+        Entrytype::STANDARD => 'Legislation',
+        Entrytype::BOOKLET => 'Pamphlet',
+        Entrytype::PRESENTATION => 'Presentation',
+        Entrytype::ELECTRONIC => 'Web page',
+        Entrytype::PREPRINT => 'Manuscript',
+        Entrytype::UNPUBLISHED => 'Unpublished',
+        Entrytype::MISC => 'Misc'
     ];
 
     public static $defaultTypeOrder = [
@@ -88,42 +88,42 @@ class PublicationTypeUtils
     ];
 
     public static $typeMapExtend = [
-        Entrytype::BOOK          => [Entrytype::BOOK, Entrytype::PROCEEDINGS, Entrytype::PERIODICAL],
-        Entrytype::ARTICLE       => [Entrytype::ARTICLE],
+        Entrytype::BOOK => [Entrytype::BOOK, Entrytype::PROCEEDINGS, Entrytype::PERIODICAL],
+        Entrytype::ARTICLE => [Entrytype::ARTICLE],
         Entrytype::INPROCEEDINGS => [Entrytype::INPROCEEDINGS, Entrytype::CONFERENCE],
-        Entrytype::PHDTHESIS     => [Entrytype::PHDTHESIS, Entrytype::MASTERTHESIS],
-        Entrytype::INCOLLECTION  => [Entrytype::INCOLLECTION, Entrytype::INBOOK],
-        Entrytype::TECHREPORT    => [Entrytype::TECHREPORT],
-        Entrytype::PATENT        => [Entrytype::PATENT],
-        Entrytype::STANDARD      => [Entrytype::STANDARD],
-        Entrytype::BOOKLET       => [Entrytype::BOOKLET],
-        Entrytype::PRESENTATION  => [Entrytype::PRESENTATION],
-        Entrytype::ELECTRONIC    => [Entrytype::ELECTRONIC],
-        Entrytype::PREPRINT      => [Entrytype::PREPRINT],
-        Entrytype::UNPUBLISHED   => [Entrytype::UNPUBLISHED],
-        Entrytype::MISC          => [Entrytype::MISC]
+        Entrytype::PHDTHESIS => [Entrytype::PHDTHESIS, Entrytype::MASTERTHESIS],
+        Entrytype::INCOLLECTION => [Entrytype::INCOLLECTION, Entrytype::INBOOK],
+        Entrytype::TECHREPORT => [Entrytype::TECHREPORT],
+        Entrytype::PATENT => [Entrytype::PATENT],
+        Entrytype::STANDARD => [Entrytype::STANDARD],
+        Entrytype::BOOKLET => [Entrytype::BOOKLET],
+        Entrytype::PRESENTATION => [Entrytype::PRESENTATION],
+        Entrytype::ELECTRONIC => [Entrytype::ELECTRONIC],
+        Entrytype::PREPRINT => [Entrytype::PREPRINT],
+        Entrytype::UNPUBLISHED => [Entrytype::UNPUBLISHED],
+        Entrytype::MISC => [Entrytype::MISC]
     ];
 
     private static $typeMapLikeCSL = [
-        Entrytype::BOOK          => Entrytype::BOOK,
-        Entrytype::PROCEEDINGS   => Entrytype::BOOK,
-        Entrytype::PERIODICAL    => Entrytype::BOOK,
-        Entrytype::ARTICLE       => Entrytype::ARTICLE,
+        Entrytype::BOOK => Entrytype::BOOK,
+        Entrytype::PROCEEDINGS => Entrytype::BOOK,
+        Entrytype::PERIODICAL => Entrytype::BOOK,
+        Entrytype::ARTICLE => Entrytype::ARTICLE,
         Entrytype::INPROCEEDINGS => Entrytype::INPROCEEDINGS,
-        Entrytype::CONFERENCE    => Entrytype::INPROCEEDINGS,
-        Entrytype::PHDTHESIS     => Entrytype::PHDTHESIS,
-        Entrytype::MASTERTHESIS  => Entrytype::PHDTHESIS,
-        Entrytype::INCOLLECTION  => Entrytype::INCOLLECTION,
-        Entrytype::INBOOK        => Entrytype::INCOLLECTION,
-        Entrytype::TECHREPORT    => Entrytype::TECHREPORT,
-        Entrytype::PATENT        => Entrytype::PATENT,
-        Entrytype::STANDARD      => Entrytype::STANDARD,
-        Entrytype::BOOKLET       => Entrytype::BOOKLET,
-        Entrytype::PRESENTATION  => Entrytype::PRESENTATION,
-        Entrytype::ELECTRONIC    => Entrytype::ELECTRONIC,
-        Entrytype::PREPRINT      => Entrytype::PREPRINT,
-        Entrytype::UNPUBLISHED   => Entrytype::UNPUBLISHED,
-        Entrytype::MISC          => Entrytype::MISC
+        Entrytype::CONFERENCE => Entrytype::INPROCEEDINGS,
+        Entrytype::PHDTHESIS => Entrytype::PHDTHESIS,
+        Entrytype::MASTERTHESIS => Entrytype::PHDTHESIS,
+        Entrytype::INCOLLECTION => Entrytype::INCOLLECTION,
+        Entrytype::INBOOK => Entrytype::INCOLLECTION,
+        Entrytype::TECHREPORT => Entrytype::TECHREPORT,
+        Entrytype::PATENT => Entrytype::PATENT,
+        Entrytype::STANDARD => Entrytype::STANDARD,
+        Entrytype::BOOKLET => Entrytype::BOOKLET,
+        Entrytype::PRESENTATION => Entrytype::PRESENTATION,
+        Entrytype::ELECTRONIC => Entrytype::ELECTRONIC,
+        Entrytype::PREPRINT => Entrytype::PREPRINT,
+        Entrytype::UNPUBLISHED => Entrytype::UNPUBLISHED,
+        Entrytype::MISC => Entrytype::MISC
     ];
 
     public static function getTypeOfType($type)

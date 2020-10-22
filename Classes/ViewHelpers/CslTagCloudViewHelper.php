@@ -30,8 +30,7 @@
 namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 use AcademicPuma\RestClient\Model\Tag;
-use AcademicPuma\RestClient\Model\Tags;
-use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 
 /**
@@ -47,35 +46,35 @@ class CslTagCloudViewHelper extends AbstractViewHelper
     const TAG_MAX_SIZE = 2;
     const TAG_MIN_SIZE = 0.7;
 
-    
+
     public function initializeArguments()
     {
         $this->registerArgument('maxcount', 'mixed', 'Maximum number of tags rendered', true);
         $this->registerArgument('tags', 'mixed', 'List of tags', true);
     }
-    
-    
+
+
     static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
     {
         $max = self::TAG_MAX_SIZE;
         $min = self::TAG_MIN_SIZE;
-        
+
         $ret = '';
         /** @var Tag $tag $tag */
         foreach ($arguments['tags'] as $tag) {
             $href = $tag->getHref();
-            
+
             // Temporary fix for REST-API returning wrong tag-links currently
             if (strpos($href, "/api/tags/") > 0) {
                 $href = substr($href, strpos($href, "/api/tags/") + 10);
                 $href = "https://www.bibsonomy.org/tag/" . $href;
             }
             $count = $tag->getUsercount();
-            $size  = ($count / intval($arguments['maxcount'])) * ($max - $min) + $min;
+            $size = ($count / intval($arguments['maxcount'])) * ($max - $min) + $min;
             $ret .= '<span class="tx-extbibsonomycsl-tagcloud-span" style="display: inline-block !important; padding: 0 1px; font-size:' . sprintf("%01.2f",
-                $size) . 'em;"><a href="' . $href . '" target="_blank">' . $tag->getName() . '</a></span>' . "\n";
+                    $size) . 'em;"><a href="' . $href . '" target="_blank">' . $tag->getName() . '</a></span>' . "\n";
         }
-        
+
         return $ret;
     }
 

@@ -29,7 +29,7 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
-use \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\DocumentRepository;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\DocumentRepository;
 
 /**
  * Action Controller for frontend plugin 'Bibsonomy Publication List'.

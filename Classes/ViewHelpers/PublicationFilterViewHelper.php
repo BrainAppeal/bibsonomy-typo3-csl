@@ -30,8 +30,6 @@
 namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 
-use AcademicPuma\RestClient\Model\Post;
-use AcademicPuma\RestClient\Model\Posts;
 use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 

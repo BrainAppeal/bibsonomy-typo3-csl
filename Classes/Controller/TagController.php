@@ -84,21 +84,21 @@ class TagController extends DefaultActionController
     {
 
         $accessor = $this->makeAccessor();
-        $tags     = $this->tagRepository->fetchTags($this->settings, $accessor);
+        $tags = $this->tagRepository->fetchTags($this->settings, $accessor);
 
         $maxcount = 0;
 
         if (!empty($tags) && $tags->count() > 0) {
-        	foreach ($tags as $currTag) {
-        		$count = $currTag->getUsercount();
-        		$maxcount = ($count > $maxcount) ? $count : $maxcount;
-        	}
+            foreach ($tags as $currTag) {
+                $count = $currTag->getUsercount();
+                $maxcount = ($count > $maxcount) ? $count : $maxcount;
+            }
             $tags->sort('name', Sorting::ORDER_ASC);
         } else {
-        	// in case the list is empty, return "no tags" tag
-        	$newTag = new Tag();
-        	$newTag->setName("no_tags_found");
-        	$tags[] = $newTag;
+            // in case the list is empty, return "no tags" tag
+            $newTag = new Tag();
+            $newTag->setName("no_tags_found");
+            $tags[] = $newTag;
         }
 
         $this->view->assign('tags', $tags);

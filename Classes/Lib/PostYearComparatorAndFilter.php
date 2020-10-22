@@ -58,7 +58,8 @@ class PostYearComparatorAndFilter extends PostComparator implements FilterCompar
         $sortingOrder = Sorting::ORDER_ASC,
         $userDefinedTypeOrder = [],
         $yearFilter
-    ) {
+    )
+    {
 
         parent::__construct('year', $sortingOrder, $userDefinedTypeOrder);
         $this->yearFilter = $yearFilter;

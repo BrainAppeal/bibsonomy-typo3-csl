@@ -44,24 +44,24 @@ class MimeTypeMapper
     //put your code here
 
     public static $contentTypeMap = array(
-        'pdf'  => 'application/pdf',
-        'png'  => 'image/png',
-        'jpg'  => 'image/jpg',
-        'ps'   => 'application/postscript',
-        'eps'  => 'application/postscript',
-        'svg'  => 'image/svg+xml',
-        'doc'  => 'application/msword',
+        'pdf' => 'application/pdf',
+        'png' => 'image/png',
+        'jpg' => 'image/jpg',
+        'ps' => 'application/postscript',
+        'eps' => 'application/postscript',
+        'svg' => 'image/svg+xml',
+        'doc' => 'application/msword',
         'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-        'ppt'  => 'application/mspowerpoint',
+        'ppt' => 'application/mspowerpoint',
         'pptx' => 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-        'xls'  => 'application/msexcel',
+        'xls' => 'application/msexcel',
         'xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        'djv'  => 'image/x.djvu',
+        'djv' => 'image/x.djvu',
         'djvu' => 'image/x.djvu',
-        'txt'  => 'text/plain',
-        'ods'  => 'application/vnd.oasis.opendocument.spreadsheet',
-        'odt'  => 'application/vnd.oasis.opendocument.text ',
-        'odp'  => 'application/vnd.oasis.opendocument.presentation'
+        'txt' => 'text/plain',
+        'ods' => 'application/vnd.oasis.opendocument.spreadsheet',
+        'odt' => 'application/vnd.oasis.opendocument.text ',
+        'odp' => 'application/vnd.oasis.opendocument.presentation'
     );
 
     /**

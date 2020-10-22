@@ -42,32 +42,32 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
  * @author Kevin Choong <kch@cs.uni-kassel.de>
  */
 class PrintAuthorLinksViewHelper extends AbstractViewHelper
-{    
-    
+{
+
     public function initializeArguments()
     {
         $this->registerArgument('mode', 'string', '', true);
         $this->registerArgument('authorLinkMap', 'mixed', 'The XML source of the post', true);
         $this->registerArgument('cslname', 'string', 'The language', true);
     }
-    
-    
+
+
     static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
     {
         if ($arguments['mode'] == 'publication' || $arguments['mode'] == 'both') {
-            
+
             $content = '{ "authors" : [';
             foreach ($arguments['authorLinkMap'] as $lastname => $value) {
                 $content .= '{ "lastname":"' . $lastname . '" , "initial":"' . $value['initial'] . '" , "url":"' . $value['url'] . '" , "mail":"' . $value['mail'] . '" }, ';
             }
             $content = rtrim($content, ", ");
             $content .= ']}';
-            
+
             return '<div class="tx-extbibsonomy-csl-author-links">' .
                 '<div id="tx-extbibsonomy-csl-author-links-csl">' . $arguments['cslname'] . '</div>' .
                 '<div id="tx-extbibsonomy-csl-author-links-data">' . $content . '</div>' .
                 '</div>';
-        } 
+        }
     }
-    
+
 }

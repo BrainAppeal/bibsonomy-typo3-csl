@@ -40,8 +40,9 @@ use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
  */
 class ExtendedIfViewHelper extends AbstractConditionViewHelper
 {
-    
-    public function initializeArguments() {
+
+    public function initializeArguments()
+    {
         $this->registerArgument('condition', 'boolean', 'condition', true);
         $this->registerArgument('or', 'boolean', 'or', false, false);
         $this->registerArgument('and', 'boolean', 'and', false, false);

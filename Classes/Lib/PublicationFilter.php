@@ -69,7 +69,7 @@ class PublicationFilter
             $userDefinedTypeOrder = self::transFormUserDefinedTypeOrderToBibtex($userDefinedTypeOrder); // necessary for backward compatibility 1.5.x
         }
 
-        $tvalidTypes          = $userDefinedTypeOrder;
+        $tvalidTypes = $userDefinedTypeOrder;
         $filteredPublications = [];
         for ($i = 0; $i < count($posts); ++$i) {
 
@@ -106,7 +106,7 @@ class PublicationFilter
     {
 
         $newUserDefinedTypeOrder = [];
-        $map                     = new EntrytypeCSLTypeMap();
+        $map = new EntrytypeCSLTypeMap();
         foreach ($userDefinedTypeOrder as $cslType) {
             $newUserDefinedTypeOrder[] = $map->getEntrytype($cslType);
         }

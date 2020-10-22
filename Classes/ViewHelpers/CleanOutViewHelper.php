@@ -46,10 +46,10 @@ class CleanOutViewHelper extends AbstractViewHelper
     {
         $this->registerArgument('value', 'string', 'BibTeX string', true);
     }
-    
+
     static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
     {
         return Helper::cleanBibtex($arguments['value']);
     }
-    
+
 }

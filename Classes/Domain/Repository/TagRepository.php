@@ -31,6 +31,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
 
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/autoload.php';
 
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\BadResponseException;
 use AcademicPuma\RestClient\Accessor\Accessor;
 use AcademicPuma\RestClient\Config\TagOrder;
@@ -38,9 +39,7 @@ use AcademicPuma\RestClient\Config\TagRelation;
 use AcademicPuma\RestClient\Model\Tag;
 use AcademicPuma\RestClient\Model\Tags;
 use AcademicPuma\RestClient\RESTClient;
-use \TYPO3\CMS\Extbase\Persistence\Repository;
-
-use \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
+use TYPO3\CMS\Extbase\Persistence\Repository;
 
 /**
  *
@@ -104,9 +103,9 @@ class TagRepository extends Repository
     private function initializeParameters(array $settings)
     {
 
-        $grouping     = $settings["bib_tag_content_key"];
+        $grouping = $settings["bib_tag_content_key"];
         $groupingName = $settings["bib_tag_content_value"];
-        $relatedTags  = [];
+        $relatedTags = [];
 
         //related?
         if (!empty($settings['bib_tags'])) {
@@ -126,8 +125,8 @@ class TagRepository extends Repository
     private function filterTags(Tags $tagList, array $blacklist)
     {
 
-    	$count =  $tagList->count();
-    	
+        $count = $tagList->count();
+
         for ($i = 0; $i < $count; ++$i) {
 
             /** @var Tag $tagItem */

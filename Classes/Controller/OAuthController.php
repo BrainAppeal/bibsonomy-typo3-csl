@@ -83,9 +83,9 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
     {
 
         $cruserId = $GLOBALS["BE_USER"]->user["uid"];
-        $results  = $this->authenticationRepository->findAllOAuthOfUser($cruserId);
-        $arr      = [];
-        $now      = new \DateTime('now');
+        $results = $this->authenticationRepository->findAllOAuthOfUser($cruserId);
+        $arr = [];
+        $now = new \DateTime('now');
 
         foreach ($results as $result) {
             $date = $result->getCreateDate();
@@ -122,11 +122,11 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
 
         $cruserId = $GLOBALS["BE_USER"]->user["uid"];
         if ($this->authenticationRepository->findAllOAuthOfThisUser($cruserId, 'seboettg')->count() > 0) {
-            $tokenMode       = new \stdClass();
+            $tokenMode = new \stdClass();
             $tokenMode->mode = 'update';
             $sessionStorage->storeObject($tokenMode, 'TOKEN_MODE');
         } else {
-            $tokenMode       = new \stdClass();
+            $tokenMode = new \stdClass();
             $tokenMode->mode = 'new';
             $sessionStorage->storeObject($tokenMode, 'TOKEN_MODE');
         }
@@ -139,14 +139,14 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
     {
 
         $defaultHostSystemUrl = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl'])['defaultHostSystemUrl'];
-        $cruserId             = $GLOBALS["BE_USER"]->user["uid"];
+        $cruserId = $GLOBALS["BE_USER"]->user["uid"];
 
         /** @var BackendSessionStorage $sessionStorage */
         $sessionStorage = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Lib\\Storage\\BackendSessionStorage');
-        $requestToken   = $sessionStorage->getObject('REQUEST_TOKEN');
-        $tokenMode      = $sessionStorage->getObject('TOKEN_MODE');
+        $requestToken = $sessionStorage->getObject('REQUEST_TOKEN');
+        $tokenMode = $sessionStorage->getObject('TOKEN_MODE');
 
-        $adapter     = $this->prepareOAuthAdapter();
+        $adapter = $this->prepareOAuthAdapter();
         $accessToken = $adapter->getAccessToken($requestToken); //fetch Access Token
 
         if ($tokenMode->mode === 'new') {
@@ -171,8 +171,8 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
         } else {
             /** @var Authentication $authentication */
             $authentication = $this->authenticationRepository->findAllOAuthOfThisUser($cruserId, 'seboettg')
-                                                             ->getFirst();
-            $now            = new \DateTime('now');
+                ->getFirst();
+            $now = new \DateTime('now');
             $now->setTimezone(new \DateTimeZone(date_default_timezone_get()));
             $authentication->setCreateDate($now);
             $authentication->setSerializedAccessToken(serialize($accessToken));
@@ -223,8 +223,8 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
             $translation->setRenderingContext($renderingContext);
             $translation->setArguments([
                 'key' => 'be.authentication.exist',
-                0     => $e->getHostUserName(),
-                1     => $e->getHostAddress()
+                0 => $e->getHostUserName(),
+                1 => $e->getHostAddress()
             ]);
             $this->addFlashMessage($translation->render(), \TYPO3\CMS\Core\Messaging\AbstractMessage::ERROR);
             $this->redirect('list');
@@ -280,21 +280,21 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
     private function prepareOAuthAdapter()
     {
 
-        $confArray      = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl']);
-        $consumerKey    = $confArray['oauthConsumerToken'];
+        $confArray = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl']);
+        $consumerKey = $confArray['oauthConsumerToken'];
         $consumerSecret = $confArray['oauthConsumerSecret'];
-        $baseUrl        = $confArray['defaultHostSystemUrl'];
-        $uriBuilder     = $this->controllerContext->getUriBuilder();
-        $callbackUrl    = $uriBuilder->setNoCache(true)
-                                     ->setCreateAbsoluteUri(true)
-                                     ->setUseCacheHash(false)
-                                     ->uriFor('callback', [], $this->request->getControllerName(),
-                                         $this->request->getControllerExtensionName(), $this->request->getPluginName());
-        $adapter        = new OAuthAdapter([
-            'consumerKey'    => $consumerKey,
+        $baseUrl = $confArray['defaultHostSystemUrl'];
+        $uriBuilder = $this->controllerContext->getUriBuilder();
+        $callbackUrl = $uriBuilder->setNoCache(true)
+            ->setCreateAbsoluteUri(true)
+            ->setUseCacheHash(false)
+            ->uriFor('callback', [], $this->request->getControllerName(),
+                $this->request->getControllerExtensionName(), $this->request->getPluginName());
+        $adapter = new OAuthAdapter([
+            'consumerKey' => $consumerKey,
             'consumerSecret' => $consumerSecret,
-            'callbackUrl'    => $callbackUrl,
-            'baseUrl'        => $baseUrl . "/"
+            'callbackUrl' => $callbackUrl,
+            'baseUrl' => $baseUrl . "/"
         ]);
 
         return $adapter;

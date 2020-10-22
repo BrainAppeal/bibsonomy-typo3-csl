@@ -47,7 +47,8 @@ use TYPO3\CMS\Extbase\Persistence\Generic\QueryResult;
  * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
  * @author Sebastian Böttger
  */
-class Helper {
+class Helper
+{
 
     const URL_PATTERN = '#((https?|ftp):\/\/(\S*?\.\S*?))([\s)\[\]{},;"\':<]|\.\s|$)#i';
 
@@ -59,7 +60,8 @@ class Helper {
      *
      * @return array
      */
-    public function user_getLayouts($config) {
+    public function user_getLayouts($config)
+    {
 
         global $GLOBALS;
         $userId = $GLOBALS["BE_USER"]->user["uid"];
@@ -107,7 +109,8 @@ class Helper {
      *
      * @return array
      */
-    public function user_getLocales($config) {
+    public function user_getLocales($config)
+    {
 
         $path = ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/citation-style-language/locales';
         $handle = opendir($path);
@@ -126,7 +129,8 @@ class Helper {
         return $config;
     }
 
-    public function user_getHosts($config) {
+    public function user_getHosts($config)
+    {
 
         $confArray = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl']);
 
@@ -158,7 +162,8 @@ class Helper {
         return $config;
     }
 
-    public function getHosts() {
+    public function getHosts()
+    {
 
         $res = [];
         $arr = $this->user_getHosts([]);
@@ -177,7 +182,8 @@ class Helper {
      *
      * @return array
      */
-    public function user_getAuth($config) {
+    public function user_getAuth($config)
+    {
 
         global $GLOBALS;
         $userId = $GLOBALS["BE_USER"]->user["uid"];
@@ -225,7 +231,8 @@ class Helper {
      * @return CitationStylesheet
      * @throws InvalidStylesheetException
      */
-    public static function createStylesheetObject($xmlSource, $pid = 0) {
+    public static function createStylesheetObject($xmlSource, $pid = 0)
+    {
 
         $xml = new \DOMDocument();
         if (!$xml->loadXML($xmlSource)) {
@@ -247,7 +254,8 @@ class Helper {
         return $stylesheet;
     }
 
-    public static function createAuthenticationObject($hostUserName, $hostApiKey) {
+    public static function createAuthenticationObject($hostUserName, $hostApiKey)
+    {
 
         /** @var Authentication $authentication */
         $authentication = GeneralUtility::makeInstance('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Model\\Authentication');
@@ -270,7 +278,8 @@ class Helper {
      *
      * @return string
      */
-    public static function getDataFromCSLFile($filename, $charset = 'UTF-8') {
+    public static function getDataFromCSLFile($filename, $charset = 'UTF-8')
+    {
 
         //debug($filename);
         if (floatval(phpversion()) >= 4.3) {
@@ -312,7 +321,8 @@ class Helper {
      *
      * @return string
      */
-    public static function replaceSpecialCharacters($string) {
+    public static function replaceSpecialCharacters($string)
+    {
 
         return preg_replace(array("![,./\ ]!", "![^a-zA-Z0-9]!"), "_", $string);
     }
@@ -325,7 +335,8 @@ class Helper {
      *
      * @return string
      */
-    public static function concatAuthors(array $authors) {
+    public static function concatAuthors(array $authors)
+    {
 
         $str = "";
 
@@ -348,7 +359,8 @@ class Helper {
     public static function debugQuery(
         QueryResult $queryResult,
         $explainOutput = false
-    ) {
+    )
+    {
 
         $GLOBALS['TYPO3_DB']->debugOuput = 2;
         if ($explainOutput) {
@@ -372,7 +384,8 @@ class Helper {
      *
      * @return string
      */
-    public static function cleanBibTex($bibtex) {
+    public static function cleanBibTex($bibtex)
+    {
 
         if (empty($bibtex)) {
             return "";
@@ -386,7 +399,8 @@ class Helper {
         return trim($bibtex);
     }
 
-    public static function generateListHash(Posts $posts) {
+    public static function generateListHash(Posts $posts)
+    {
 
         $titles = '';
         foreach ($posts as $post) {
@@ -402,7 +416,8 @@ class Helper {
      * @return bool
      * @throws Exception
      */
-    public static function isUrl($string) {
+    public static function isUrl($string)
+    {
 
         $match = preg_match(self::URL_PATTERN, $string);
 

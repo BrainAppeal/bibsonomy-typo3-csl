@@ -56,8 +56,8 @@ class AuthExistException extends AbstractException
 
         parent::__construct($message, $code, $previous);
         $this->hostUserName = $hostUserName;
-        $this->hostAddress  = $hostAddress;
-        $this->enableOAuth  = $enableOAuth;
+        $this->hostAddress = $hostAddress;
+        $this->enableOAuth = $enableOAuth;
         $this->debug();
     }
 

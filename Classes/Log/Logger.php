@@ -57,8 +57,8 @@ class Logger
 
         if (!isset(self::$logger[$className]) || empty(self::$logger[$className])) {
             self::$logger[$className] = GeneralUtility::makeInstance('TYPO3\CMS\Core\Log\LogManager')
-                                                      ->getLogger($className);
-            $writer                   = new ExtBibSonomyCslFileWriter();
+                ->getLogger($className);
+            $writer = new ExtBibSonomyCslFileWriter();
             self::$logger[$className]->addWriter(LogLevel::DEBUG, $writer);
         }
 

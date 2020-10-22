@@ -51,12 +51,12 @@ class PrintDetailsModalViewHelper extends AbstractViewHelper
     {
         $this->registerArgument('post', 'mixed', 'Post object', true);
     }
-    
-    
+
+
     static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
     {
         $modalid = $arguments['post']->getResource()->getInterHash();
-        
+
         // Button for opening the modal
         $button = new TagBuilder('span');
         $button->addAttribute('class', 'tx-extbibsonomycsl-bib-link');
@@ -66,7 +66,7 @@ class PrintDetailsModalViewHelper extends AbstractViewHelper
         $buttonLink->addAttribute('href', '#');
         $buttonLink->setContent('Details');
         $button->setContent('[ ' . $buttonLink->render() . ' ]');
-        
+
         // Modal
         $modal = new TagBuilder('div');
         $modal->addAttribute('id', 'modal-details-' . $modalid);
@@ -87,27 +87,29 @@ class PrintDetailsModalViewHelper extends AbstractViewHelper
         $body->setContent(self::renderDesc($arguments['post']) . self::renderAbstract($arguments['post']) . self::renderTable($arguments['post']));
         $modalContent->setContent($closeButton->render() . $title->render() . $body->render());
         $modal->setContent($modalContent->render());
-        
+
         return $button->render() . $modal->render();
     }
 
     /**
      * Generate the details table with editors, links and tags
      *
-     * @param   Post    $post
+     * @param Post $post
      * @return  string
      */
-    private static function renderDesc($post) {
+    private static function renderDesc($post)
+    {
         return '';
     }
 
     /**
      * Generate the details table with editors, links and tags
      *
-     * @param   Post    $post
+     * @param Post $post
      * @return  string
      */
-    private static function renderAbstract($post) {
+    private static function renderAbstract($post)
+    {
         $abstract = new TagBuilder('div');
         $abstract->addAttribute('class', 'tx-extbibsonomycsl-abstract');
         $abstract->setContent($post->getResource()->getBibtexAbstract());
@@ -118,10 +120,11 @@ class PrintDetailsModalViewHelper extends AbstractViewHelper
     /**
      * Generate the details table with editors, links and tags
      *
-     * @param   Post    $post
+     * @param Post $post
      * @return  string
      */
-    private static function renderTable($post) {
+    private static function renderTable($post)
+    {
         // Table
         $table = new TagBuilder('table');
         $table->addAttribute('id', 'tx-extbibsonomycsl-detailstable');
@@ -154,7 +157,7 @@ class PrintDetailsModalViewHelper extends AbstractViewHelper
                  * If clause for BibSonomy, because of API-links in each individual link for posts
                  * and a seperate label for the post link
                  */
-                if (strpos($href, 'bibsonomy.org/api/') >= 0 ) {
+                if (strpos($href, 'bibsonomy.org/api/') >= 0) {
                     // API-Link, example: https://www.bibsonomy.org/api/users/username/posts/intrahash
                     $hrefArr = explode('/', $href);
                     $bibHref = 'https://www.bibsonomy.org/bibtex/' . $hrefArr[7] . '/' . $hrefArr[5];

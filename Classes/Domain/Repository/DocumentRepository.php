@@ -36,7 +36,7 @@ use AcademicPuma\ExtBibsonomyCsl\Lib\MimeTypeMapper;
 use AcademicPuma\RestClient\Accessor\Accessor;
 use AcademicPuma\RestClient\Config\DocumentType;
 use AcademicPuma\RestClient\RESTClient;
-use \TYPO3\CMS\Extbase\Persistence\Repository;
+use TYPO3\CMS\Extbase\Persistence\Repository;
 
 /**
  *

@@ -29,16 +29,15 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
+use AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
+use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use AcademicPuma\ExtBibsonomyCsl\Log\Logger;
 use AcademicPuma\RestClient\Exceptions\FileNotFoundException;
 use AcademicPuma\RestClient\Renderer\XMLModelUnserializer;
 use TYPO3\CMS\Core\Messaging\FlashMessage;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
-use \TYPO3\CMS\Extbase;
-use \TYPO3\CMS\Core\Utility\GeneralUtility;
-use \AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
-use \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
-use \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Persistence\Generic\Exception\RepositoryException;
 
 /**
@@ -56,7 +55,7 @@ class BackendController extends DefaultActionController
     /**
      * Repository for Citation Stylesheets
      *
-     * @var \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository $citationStylesheetRepository ;
+     * @var CitationStylesheetRepository $citationStylesheetRepository ;
      */
     protected $citationStylesheetRepository;
 
@@ -66,7 +65,7 @@ class BackendController extends DefaultActionController
     protected function initializeAction()
     {
 
-        $this->citationStylesheetRepository =& $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
+        $this->citationStylesheetRepository = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
 
         $this->pageId = intval(GeneralUtility::_GP('id'));
     }
@@ -74,7 +73,7 @@ class BackendController extends DefaultActionController
     /**
      * injectCitationStylesheetRepository
      *
-     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository $citationStylesheetRepository
+     * @param CitationStylesheetRepository $citationStylesheetRepository
      *
      * @return void
      */
@@ -107,9 +106,9 @@ class BackendController extends DefaultActionController
             $logger = Logger::getLogger(__CLASS__);
             $logger->error('File does not exist ' . $path);
         }
-        $post              = file_get_contents($path);
+        $post = file_get_contents($path);
         $modelUnserializer = new XMLModelUnserializer($post);
-        $post              = $modelUnserializer->convertToModel();
+        $post = $modelUnserializer->convertToModel();
         $this->view->assign('post', $post);
     }
 
@@ -165,7 +164,7 @@ class BackendController extends DefaultActionController
                 throw new FileNotFoundException($path);
             }
 
-            $xmlSource  = file_get_contents($path);
+            $xmlSource = file_get_contents($path);
             $stylesheet = Helper::createStylesheetObject($xmlSource, $this->pageId);
             try {
                 $this->citationStylesheetRepository->add($stylesheet);
@@ -186,11 +185,11 @@ class BackendController extends DefaultActionController
     }
 
     /**
-     * @todo implement when needed
-     *
      * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet
      *
      * @return void
+     * @todo implement when needed
+     *
      */
     public function editAction(CitationStylesheet $stylesheet)
     {
@@ -198,11 +197,11 @@ class BackendController extends DefaultActionController
     }
 
     /**
-     * @todo implement when needed
-     *
      * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet
      *
      * @return void
+     * @todo implement when needed
+     *
      */
     public function updateAction(CitationStylesheet $stylesheet)
     {
@@ -237,7 +236,7 @@ class BackendController extends DefaultActionController
 
                 /** @var \TYPO3\CMS\Core\Utility\File\BasicFileUtility $fileUtility */
                 $fileUtility = $this->objectManager->get('TYPO3\\CMS\\Core\\Utility\\File\\BasicFileUtility');
-                $fileName    = $fileUtility->getUniqueName($file['name'],
+                $fileName = $fileUtility->getUniqueName($file['name'],
                     GeneralUtility::getFileAbsFileName('uploads/'), 1);
 
                 GeneralUtility::upload_copy_move($file['tmp_name'], $fileName);
@@ -267,7 +266,7 @@ class BackendController extends DefaultActionController
     public function jsonAction()
     {
 
-        $qry    = filter_input(INPUT_GET, 'query', FILTER_SANITIZE_STRING);
+        $qry = filter_input(INPUT_GET, 'query', FILTER_SANITIZE_STRING);
         $styles = $this->citationStylesheetRepository->findAllStylesJsonByQuery($qry);
         header('Content-Type: application/json');
         print json_encode($styles);

@@ -29,12 +29,10 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
-use AcademicPuma\RestClient\Model\Post;
-use AcademicPuma\RestClient\Model\Posts;
 use AcademicPuma\RestClient\Renderer\BibtexModelRenderer;
 use AcademicPuma\RestClient\Renderer\CSLModelRenderer;
 use AcademicPuma\RestClient\Renderer\EndnoteModelRenderer;
-use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/autoload.php';
@@ -55,8 +53,8 @@ class RendererViewHelper extends AbstractViewHelper
         $this->registerArgument('rawPostsMap', 'mixed', 'Raw post map object', true);
         $this->registerArgument('type', 'string', 'Rendering type', true);
     }
-    
-    
+
+
     static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
     {
         switch ($arguments['type']) {

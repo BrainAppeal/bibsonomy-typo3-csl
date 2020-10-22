@@ -29,10 +29,10 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
-use AcademicPuma\RestClient\Model\Post;
-use TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder;
 use AcademicPuma\RestClient\Model\Document;
-use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use AcademicPuma\RestClient\Model\Post;
+use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 
 /**
@@ -52,32 +52,32 @@ class CslThumbnailRendererViewHelper extends AbstractViewHelper
         $this->registerArgument('width', 'string', 'The width of the preview image', false, "57");
         $this->registerArgument('linkDocument', 'boolean', '', false, true);
     }
-    
+
     static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
     {
         $documents = $arguments['post']->getDocuments();
         $fileName = $documents[0]->getFilename();
         $userName = $arguments['post']->getUser()->getName();
-        
+
         /** @var TagBuilder $img */
-        $img = self::getImageTagBuilder($arguments['post'], $documents[0], 
+        $img = self::getImageTagBuilder($arguments['post'], $documents[0],
             $arguments['post']->getResource()->getIntraHash(), $userName, $arguments['preview'], $arguments['width'], $renderingContext);
-        
+
         $imageArguments = array(
             "intraHash" => $arguments['post']->getResource()->getIntraHash(),
             "fileName" => $fileName,
             "userName" => $userName,
             "preview" => $arguments['preview']
         );
-        
+
         $uriBuilder = $renderingContext->getControllerContext()->getUriBuilder();
         $arguments['preview'] = "large";
         $large = $uriBuilder->uriFor("preview", $imageArguments, "Document", 'extbibsonomycsl',
             'publicationlist');
-        
+
         $img->addAttribute("onmouseover", "showtrail('" . $large . "');");
         $img->addAttribute("onmouseout", "hidetrail();");
-        
+
         if ($arguments['linkDocument']) {
             unset($arguments['preview']);
             $downloadArguments = array(
@@ -93,14 +93,14 @@ class CslThumbnailRendererViewHelper extends AbstractViewHelper
             $a->addAttribute("alt", "Download - " . $arguments['post']->getResource()->getTitle());
             $a->addAttribute("target", "_blank");
             $a->setContent($img->render());
-            
+
             return $a->render();
         } else {
             return '<span>' . $img->render() . '</span>';
         }
     }
-    
-    
+
+
     /**
      * @param Post $post
      * @param Document $document

@@ -30,8 +30,7 @@
 namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 
-use AcademicPuma\RestClient\Model\Post;
-use \TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 
 require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/autoload.php';
@@ -45,26 +44,26 @@ require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bi
  */
 class LinkUrnViewHelper extends AbstractViewHelper
 {
-    
+
     public function initializeArguments()
     {
         $this->registerArgument('post', 'string', 'The post that should be rendered', true);
         $this->registerArgument('details', 'boolean', 'show details', false, false);
     }
-    
+
     static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
     {
         if ($arguments['post']->getResource()->hasMiscField('urn')) {
             $urn_url = 'http://nbn-resolving.org/' . urlencode($arguments['post']->getResource()->getMiscField('urn'));
-            
+
             if ($arguments['details']) {
                 return '<tr><td>URN</td><td><a target="_blank" href="' . $urn_url . '">' . $urn_url . '</a></td></tr>';
             } else {
                 return '<span class="tx-extbibsonomycsl-bib-link urn">[ <a target="_blank" href="' . $urn_url . '">URN</a> ]</span>';
             }
         }
-        
+
         return '';
     }
-    
+
 }

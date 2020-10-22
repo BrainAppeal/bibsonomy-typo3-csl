@@ -29,8 +29,8 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
-use \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
-use \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
 use TYPO3\CMS\Core\Messaging\FlashMessage;
 
 /**

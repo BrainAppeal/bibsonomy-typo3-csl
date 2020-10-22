@@ -52,10 +52,10 @@ class CslPublicationRendererViewHelper extends AbstractViewHelper
         $this->registerArgument('xmlSource', 'string', 'CSL stylesheet', true);
         $this->registerArgument('lang', 'string', 'The language', true);
     }
-    
+
     static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
     {
-        $renderer   = new CSLModelRenderer();
+        $renderer = new CSLModelRenderer();
         try {
             //$csl = $renderer->render($arguments["post"]);
             $csl = $renderer->render($arguments["post"]->getResource());
@@ -66,11 +66,6 @@ class CslPublicationRendererViewHelper extends AbstractViewHelper
         }
         return $out;
     }
-    
-    
-        
-    
-    
-    
-    
+
+
 }

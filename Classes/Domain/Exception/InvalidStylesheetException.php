@@ -47,7 +47,8 @@ class InvalidStylesheetException extends AbstractException
         $message = "The given CSL Style is not valid.",
         $code = 13,
         $previous = null
-    ) {
+    )
+    {
 
         parent::__construct($message, $code, $previous);
         $this->debug();

@@ -51,20 +51,20 @@ class EntrytypeCSLTypeMap extends EntrytypeMapper
     protected $typeMap = [
 
         //Articles
-        CSLType::ARTICLE           => Entrytype::ARTICLE,
-        CSLType::ARTICLE_JOURNAL   => Entrytype::ARTICLE,
-        CSLType::ARTICLE_MAGAZINE  => Entrytype::ARTICLE,
+        CSLType::ARTICLE => Entrytype::ARTICLE,
+        CSLType::ARTICLE_JOURNAL => Entrytype::ARTICLE,
+        CSLType::ARTICLE_MAGAZINE => Entrytype::ARTICLE,
         CSLType::ARTICLE_NEWSPAPER => Entrytype::ARTICLE,
         //Books
-        CSLType::BOOK              => Entrytype::BOOK,
-        CSLType::PAMPHLET          => Entrytype::BOOKLET,
-        CSLType::CHAPTER           => Entrytype::INBOOK,
-        CSLType::PAPER_CONFERENCE  => Entrytype::CONFERENCE,
-        CSLType::THESIS            => Entrytype::PHDTHESIS,
-        CSLType::REPORT            => Entrytype::TECHREPORT,
-        CSLType::PATENT            => Entrytype::PATENT,
-        CSLType::WEBPAGE           => Entrytype::ELECTRONIC,
-        CSLType::LEGISLATION       => Entrytype::STANDARD,
-        CSLType::MANUSCRIPT        => Entrytype::PREPRINT
+        CSLType::BOOK => Entrytype::BOOK,
+        CSLType::PAMPHLET => Entrytype::BOOKLET,
+        CSLType::CHAPTER => Entrytype::INBOOK,
+        CSLType::PAPER_CONFERENCE => Entrytype::CONFERENCE,
+        CSLType::THESIS => Entrytype::PHDTHESIS,
+        CSLType::REPORT => Entrytype::TECHREPORT,
+        CSLType::PATENT => Entrytype::PATENT,
+        CSLType::WEBPAGE => Entrytype::ELECTRONIC,
+        CSLType::LEGISLATION => Entrytype::STANDARD,
+        CSLType::MANUSCRIPT => Entrytype::PREPRINT
     ];
 }

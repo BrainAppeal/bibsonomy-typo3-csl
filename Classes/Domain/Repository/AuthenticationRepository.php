@@ -43,9 +43,11 @@ use TYPO3\CMS\Extbase\Persistence\Repository;
  * @since 07.08.15
  * @author Sebastian Böttger / boettger@cs.uni-kassel.de
  */
-class AuthenticationRepository extends Repository {
+class AuthenticationRepository extends Repository
+{
 
-    public function findByHostUserName($hostUserName) {
+    public function findByHostUserName($hostUserName)
+    {
 
         $query = $this->createQuery();
         $query->getQuerySettings()->setRespectStoragePage(false);
@@ -53,7 +55,8 @@ class AuthenticationRepository extends Repository {
         return $query->matching($query->equals("id", $hostUserName))->execute()->getFirst();
     }
 
-    public function findByCruserId($cruserId) {
+    public function findByCruserId($cruserId)
+    {
 
         $query = $this->createQuery();
         $query->getQuerySettings()->setRespectStoragePage(false);
@@ -66,7 +69,8 @@ class AuthenticationRepository extends Repository {
      *
      * @throws AuthExistException
      */
-    public function add($authentication) {
+    public function add($authentication)
+    {
 
         if ($this->uniqueExist($authentication)) {
             throw new AuthExistException('Operation not allowed! An AccessToken for "' . $authentication->getHostUserName() . '" on "' . $authentication->getHostAddress() . '" has already been saved.',
@@ -110,7 +114,8 @@ class AuthenticationRepository extends Repository {
      *
      * @param Authentication $authentication
      */
-    public function update($authentication) {
+    public function update($authentication)
+    {
 
         $record = $this->getTableRecord($authentication);
 
@@ -148,7 +153,8 @@ class AuthenticationRepository extends Repository {
 
     }
 
-    public function findAllBasicAuthOfUser($cruserId) {
+    public function findAllBasicAuthOfUser($cruserId)
+    {
 
         $query = $this->createQuery();
         $query->getQuerySettings()->setRespectStoragePage(false);
@@ -164,7 +170,8 @@ class AuthenticationRepository extends Repository {
      *
      * @return bool
      */
-    private function uniqueExist(Authentication $authentication) {
+    private function uniqueExist(Authentication $authentication)
+    {
 
         $query = $this->createQuery();
         $conditions = [
@@ -177,7 +184,8 @@ class AuthenticationRepository extends Repository {
         return ($query->matching($query->logicalAnd($conditions))->execute()->count() > 0);
     }
 
-    public function findAllOAuthOfUser($cruserId) {
+    public function findAllOAuthOfUser($cruserId)
+    {
 
         $query = $this->createQuery();
         $query->getQuerySettings()->setRespectStoragePage(false);
@@ -193,7 +201,8 @@ class AuthenticationRepository extends Repository {
      *
      * @return \TYPO3\CMS\Extbase\Persistence\QueryResultInterface
      */
-    public function findAllOAuthOfThisUser($cruserId, $hostUserName) {
+    public function findAllOAuthOfThisUser($cruserId, $hostUserName)
+    {
 
         $query = $this->createQuery();
         $query->getQuerySettings()->setRespectStoragePage(false);
@@ -211,7 +220,8 @@ class AuthenticationRepository extends Repository {
      *
      * @return array
      */
-    private function getTableRecord($authentication) {
+    private function getTableRecord($authentication)
+    {
 
         $record = array(
             'pid' => 0,

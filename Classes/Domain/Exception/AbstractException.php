@@ -30,15 +30,12 @@
 namespace AcademicPuma\ExtBibsonomyCsl\Domain\Exception;
 
 
-use TYPO3\CMS\Extbase\Exception;
-
 /**
  *
  * Abstract exception class for all domain errors that might occur in this extension.
  *
  *
  */
-
 abstract class AbstractException extends \TYPO3\CMS\Core\Exception
 {
 
