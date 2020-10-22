@@ -4,6 +4,7 @@
 # Composer
 composer.lock
 vendor/
+public/
 
 # PHP Unit
 .phpunit.cache

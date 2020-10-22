@@ -29,21 +29,22 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AbstractException;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\BadResponseException;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository;
+use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use AcademicPuma\ExtBibsonomyCsl\Lib\PostYearComparatorAndFilter;
 use AcademicPuma\ExtBibsonomyCsl\Lib\PublicationFilter;
+use AcademicPuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils;
 use AcademicPuma\RestClient\Config\Sorting;
 use AcademicPuma\RestClient\Model\Post;
 use AcademicPuma\RestClient\Model\Posts;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
-
-use AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
-use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AbstractException;
-
-use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
-use AcademicPuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils;
 
 /**
  * Action Controller for frontend plugin 'Bibsonomy Publication List'.
@@ -101,11 +102,7 @@ class PublicationController extends DefaultActionController
     public function initializeAction()
     {
         if ($this->publicationRepository == null) {
-            /**
-             * @var PublicationRepository
-             */
             $this->publicationRepository = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\PublicationRepository');
-
         }
     }
 
@@ -118,8 +115,6 @@ class PublicationController extends DefaultActionController
             } else {
                 $this->userDefinedTypeOrder = PublicationTypeUtils::$defaultTypeOrder;
             }
-
-            //$this->userDefinedTypeOrder = array_merge($this->userDefinedTypeOrder, PublicationTypeUtils::$defaultTypeOrder);
         }
     }
 
@@ -132,17 +127,19 @@ class PublicationController extends DefaultActionController
             $citationStylesheet = $this->citationStylesheetRepository->findById($stylesheetId);
 
         } else {
-
-            $citationStylesheet = Helper::createStylesheetObject($this->settings['bib_ownstylesheet']);
+            try {
+                $citationStylesheet = Helper::createStylesheetObject($this->settings['bib_ownstylesheet']);
+            } catch (InvalidStylesheetException $e) {
+                $citationStylesheet = '';
+            }
         }
-
         return $citationStylesheet;
     }
 
     /**
      *
-     * @param \AcademicPuma\RestClient\Model\Posts $posts
-     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet|CitationStylesheet $citationStylesheet
+     * @param Posts $posts
+     * @param CitationStylesheet $citationStylesheet
      * @param string $listHash
      * @param array $rawPostsMap
      *
@@ -183,16 +180,14 @@ class PublicationController extends DefaultActionController
             }
         }
 
-        $this->view->assign('displayJumpLabels',
-            ($this->settings['bib_display_anchors'] && $this->settings['bib_grouping']));
+        $this->view->assign('displayJumpLabels', ($this->settings['bib_display_anchors'] && $this->settings['bib_grouping']));
         $this->view->assign('posts', $posts);
         $this->view->assign('rawPostsMap', $rawPostsMap);
         $this->view->assign('listHash', $listHash);
         $this->view->assign('citationStylesheet', $citationStylesheet);
         $this->view->assign('host', $this->settings['bib_server']);
-        $this->view->assign('extpath',
-            ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()));
-        $this->view->assign('renderLanguage', $this->settings['bib_language'] ? $this->settings['bib_language'] : 'en');
+        $this->view->assign('extpath', ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()));
+        $this->view->assign('renderLanguage', $this->settings['bib_language'] ? $this->settings['bib_language'] : 'en-US');
         $this->view->assign('url', $this->uriBuilder->getRequest()->getRequestUri());
 
         /**
@@ -248,9 +243,8 @@ class PublicationController extends DefaultActionController
     /**
      * Assigns fetched publications to view.
      *
-     * @throws
-     *
-     * @return void
+     * @throws AuthenticationException
+     * @throws BadResponseException
      */
     public function listAction()
     {
@@ -258,7 +252,6 @@ class PublicationController extends DefaultActionController
 
         $accessor = $this->makeAccessor();
 
-        /** @var Posts $posts */
         $posts = $this->publicationRepository->fetchPosts($this->settings, $accessor);
         /*
          * Raw posts don't need to be sorted, after they are fetched.

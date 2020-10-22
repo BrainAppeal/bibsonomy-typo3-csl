@@ -39,7 +39,7 @@ use TYPO3\CMS\Extbase\Exception;
  *
  */
 
-abstract class AbstractException extends Exception
+abstract class AbstractException extends \TYPO3\CMS\Core\Exception
 {
 
     public function debug()

@@ -33,8 +33,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                             <f:then>
                                                 [
                                                 <a href="{url}#jmp_{group}">
-                                                    <f:translate
-                                                            key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.{group}.short"/>
+                                                    <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.{group}.short"/>
                                                 </a>
                                                 ]
                                             </f:then>
@@ -72,8 +71,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                         <small style="font-weight:normal;">
                                             [
                                             <a href="{url}#tx-extbibsonomycsl-list-{listHash}">
-                                                <f:translate
-                                                        key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:fe.list.link.toTop"/>
+                                                <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:fe.list.link.toTop"/>
                                             </a>
                                             ]
                                         </small>
@@ -91,8 +89,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                         <f:then>
                                             <div class="tx-extbibsonomycsl-preview-thumb">
                                                 <f:format.html parseFuncTSPath="">
-                                                    <bib:CslThumbnailRenderer post="{post}" preview="small" width="57"
-                                                                              linkDocument="{linkDocument}"/>
+                                                    <bib:CslThumbnailRenderer post="{post}" preview="small" width="57" linkDocument="{linkDocument}"/>
                                                 </f:format.html>
                                             </div>
                                         </f:then>
@@ -100,8 +97,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                             <div class="tx-extbibsonomycsl-preview-thumb">
                                                 <span>
                                                     <f:format.html parseFuncTSPath="">
-                                                        <bib:CslThumbnailRendererDummy
-                                                                type="{post.resource.entrytype}"/>
+                                                        <bib:CslThumbnailRendererDummy type="{post.resource.entrytype}"/>
                                                     </f:format.html>
                                                 </span>
                                             </div>

@@ -40,8 +40,8 @@ use AcademicPuma\RestClient\Config\Resourcetype;
 use AcademicPuma\RestClient\Config\RESTConfig;
 use AcademicPuma\RestClient\Model\Post;
 use AcademicPuma\RestClient\Model\Posts;
-use TYPO3\CMS\Extbase\Persistence\Repository;
 use AcademicPuma\RestClient\RESTClient;
+use TYPO3\CMS\Extbase\Persistence\Repository;
 
 /**
  *
@@ -51,12 +51,11 @@ use AcademicPuma\RestClient\RESTClient;
  * @author Sebastian Böttger
  *
  */
-class PublicationRepository extends Repository
-{
+class PublicationRepository extends Repository {
     const POST_COUNT_LIMIT = 250;
 
     /**
-     * @var \AcademicPuma\RestClient\RESTClient
+     * @var RESTClient
      */
     protected $restClient;
 
@@ -77,12 +76,11 @@ class PublicationRepository extends Repository
      * @return Posts
      * @throws BadResponseException
      */
-    public function fetchPosts($settings, $accessor, $raw = false)
-    {
+    public function fetchPosts($settings, $accessor, $raw = false) {
         if ($this->restClient === null) {
             $this->restClient = $this->createRESTClient($settings, $accessor);
         }
-        
+
         $treatCurlyBraces = $settings['curly_braces'];
         $treatBackslashes = $settings['treat_backslashes'];
         if ($raw) {
@@ -107,7 +105,7 @@ class PublicationRepository extends Repository
         if ($grouping === Grouping::PERSON) {
             $resourceType = Resourcetype::GOLD_STANDARD_PUBLICATION;
         }
-        
+
         try {
             $resArr = [];
 
@@ -150,13 +148,12 @@ class PublicationRepository extends Repository
      * Creates a RESTClient object in order to make http requests.
      * Sets the verify ssl curl option.
      *
-     * @param array    $settings an object containing all information from Configuration/FlexForms/setup.xml
+     * @param array $settings an object containing all information from Configuration/FlexForms/setup.xml
      * @param Accessor $accessor an object holding authentication information, e.g. basic auth credentials
      *
      * @return RESTClient client used for making http requests
      */
-    private function createRESTClient($settings, $accessor)
-    {
+    private function createRESTClient($settings, $accessor) {
         // Convert string to bool.
         $sslVerify = ($settings['ssl_verify'] === 'true');
 
@@ -175,8 +172,7 @@ class PublicationRepository extends Repository
      * @return array list of tags
      * @throws BadResponseException
      */
-    private function getFilterTags($settings)
-    {
+    private function getFilterTags($settings) {
         $tags = [];
 
         // Add subtags from concept.
@@ -243,8 +239,7 @@ class PublicationRepository extends Repository
      * @param array $settings an object containing all information from Configuration/FlexForms/setup.xml
      * @return int|mixed maximum number of pubs/bookmarks to fetch
      */
-    private function getLimit($settings)
-    {
+    private function getLimit($settings) {
         if (!empty($settings["bib_maxcount"])) {
             return filter_var($settings["bib_maxcount"], FILTER_SANITIZE_NUMBER_INT);
         }
@@ -253,15 +248,14 @@ class PublicationRepository extends Repository
     }
 
     /**
-     * @param string   $userName
-     * @param string   $intraHash
+     * @param string $userName
+     * @param string $intraHash
      * @param Accessor $accessor
      *
-     * @return \AcademicPuma\RestClient\Model\Post
+     * @return Post
      * @throws \TYPO3\CMS\Extbase\Exception
      */
-    public function findByUserAndHash($userName, $intraHash, Accessor $accessor)
-    {
+    public function findByUserAndHash($userName, $intraHash, Accessor $accessor) {
         // Initialize RESTClient
         //$this->restClient = new RESTClient($accessor);
         $this->restClient = $this->createRESTClient([], $accessor);
@@ -282,8 +276,7 @@ class PublicationRepository extends Repository
      * @param \GuzzleHttp\Exception\BadResponseException $e
      * @throws BadResponseException
      */
-    private function handleBadResponse(\GuzzleHttp\Exception\BadResponseException $e)
-    {
+    private function handleBadResponse(\GuzzleHttp\Exception\BadResponseException $e) {
         /** @var \TYPO3\CMS\Core\Log\Logger $logger */
         $logger = Logger::getLogger(__CLASS__);
 
@@ -309,8 +302,7 @@ class PublicationRepository extends Repository
      * @param \Exception $e the exception to handle
      * @throws \Exception
      */
-    private function handleException(\Exception $e)
-    {
+    private function handleException(\Exception $e) {
         /** @var \TYPO3\CMS\Core\Log\Logger $logger */
         $logger = Logger::getLogger(__CLASS__);
 
@@ -325,11 +317,10 @@ class PublicationRepository extends Repository
      * Log what's happened when debug log is enabled.
      * Legend says debug log can be turned on, somewhere.
      *
-     * @param array    $settings an object containing all information from Configuration/FlexForms/setup.xml
+     * @param array $settings an object containing all information from Configuration/FlexForms/setup.xml
      * @param Accessor $accessor an object holding authentication information, e.g. basic auth credentials
      */
-    private function DebugLog($settings, $accessor)
-    {
+    private function DebugLog($settings, $accessor) {
         /** @var \TYPO3\CMS\Core\Log\Logger $logger */
         $logger = Logger::getLogger(__CLASS__);
 
@@ -342,8 +333,7 @@ class PublicationRepository extends Repository
         }
     }
 
-    public function getListHash()
-    {
+    public function getListHash() {
         if (empty($this->listHash)) {
             $this->listHash = Helper::generateListHash($this->restClient->model());
         }
