@@ -29,8 +29,8 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
+use AcademicPuma\RestClient\Renderer\CitationRenderer;
 use AcademicPuma\RestClient\Renderer\CSLModelRenderer;
-use Seboettg\CiteProc\CiteProc;
 use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 
@@ -55,17 +55,16 @@ class CslPublicationRendererViewHelper extends AbstractViewHelper
 
     static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
     {
-        $renderer = new CSLModelRenderer();
+        $out = '';
+        $cslModelRenderer = new CSLModelRenderer();
         try {
-            //$csl = $renderer->render($arguments["post"]);
-            $csl = $renderer->render($arguments["post"]->getResource());
-            $citeproc = new CiteProc($arguments["xmlSource"], $arguments['lang']);
-            $out = $citeproc->render($csl);
+            $citationRenderer = new CitationRenderer($arguments["xmlSource"], $arguments['lang']);
+            $csl = $cslModelRenderer->render($arguments["post"]);
+            $out .= $citationRenderer->render($csl, 'bibliography');
         } catch (\Exception $e) {
             return '';
         }
         return $out;
     }
-
 
 }

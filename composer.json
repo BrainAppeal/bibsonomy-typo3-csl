@@ -15,16 +15,14 @@
     "require": {
         "php": ">=7.2",
         "guzzlehttp/guzzle": "6.3.3",
-        "academicpuma/restclient-php": "1.0.36-beta",
+        "academicpuma/restclient-php": "1.0.36-beta2",
         "ext-dom": "*",
         "ext-json": "*",
         "ext-iconv": "*",
         "ext-curl": "*"
     },
     "require-dev": {
-        "typo3/cms-core": "9.4.*",
-        "typo3/cms-extbase": "9.4.*",
-        "typo3/cms-fluid": "9.4.*"
+
     },
     "repositories": [
         {

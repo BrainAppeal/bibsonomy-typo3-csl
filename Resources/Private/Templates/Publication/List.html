@@ -12,8 +12,6 @@ Otherwise your changes will be overwritten the next time you save the extension 
      f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd">
     <f:section name="main">
         <f:flashMessages/>
-        <!-- <div id="trailimageid"><f:image src="EXT:ext_bibsonomy_csl/Resources/Public/Icons/loading.gif" id="ttimg" alt="loading" /></div> -->
-        <!-- css attribute for list -->
         <div xmlns:f="http://typo3.org/ns/TYPO3/Fluid/ViewHelpers"
              f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd">
             <div class="bibsonomy_publications">
@@ -22,7 +20,14 @@ Otherwise your changes will be overwritten the next time you save the extension 
                         <bib:PublicationFilter rawPostsMap="{rawPostsMap}"/>
                     </f:format.html>
                 </f:if>
-                <!-- Citation Style: {citationStylesheet.title}, {citationStylesheet.id} -->
+                <div class="tx-extbibsonomy-csl-stylesheet" style="display:none;">
+                    <a href="{citationStylesheet.id}">{citationStylesheet.title}</a>
+                </div>
+                <!-- don't think this is needed, since we render posts one by one with the citeproc
+                <f:format.html parseFuncTSPath="">
+                    <bib:CslStylesRenderer xmlSource="{citationStylesheet.xmlSource}" lang="{renderLanguage}"/>
+                </f:format.html>
+                -->
                 <f:if condition="{grouping} != 'none'">
                     <f:if condition="{displayJumpLabels}">
                         <f:then>
@@ -49,8 +54,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                 </f:if>
                 <f:if condition="{authorLinks}">
                     <f:format.html parseFuncTSPath="">
-                        <bib:PrintAuthorLinks mode="{authorLinksMode}" authorLinkMap="{authorLinkMap}"
-                                              cslname="{citationStylesheet.title}"/>
+                        <bib:PrintAuthorLinks mode="{authorLinksMode}" authorLinkMap="{authorLinkMap}" cslname="{citationStylesheet.title}"/>
                     </f:format.html>
                 </f:if>
                 <f:for each="{posts}" as="groups" key="group">
@@ -59,8 +63,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                             <p class="tx-extbibsonomy-csl-group" id="jmp_{group}">
                                 <f:if condition="{grouping} == 'type'">
                                     <f:then>
-                                        <f:translate
-                                                key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.{group}"/>
+                                        <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:entrytype.{group}"/>
                                     </f:then>
                                     <f:else>
                                         <span>{group}</span>
@@ -82,7 +85,6 @@ Otherwise your changes will be overwritten the next time you save the extension 
                     </f:if>
                     <ul>
                         <f:for each="{groups}" as="post">
-                            <!-- css attribute for list item -->
                             <li class="tx-extbibsonomycsl-publication">
                                 <f:if condition="{thumbDocument}">
                                     <f:if condition="{post.documents -> f:count()} > 0">
