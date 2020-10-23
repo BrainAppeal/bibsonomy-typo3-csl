@@ -42,8 +42,12 @@ use AcademicPuma\ExtBibsonomyCsl\Lib\PostYearComparatorAndFilter;
 use AcademicPuma\ExtBibsonomyCsl\Lib\PublicationFilter;
 use AcademicPuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils;
 use AcademicPuma\RestClient\Config\Sorting;
+use AcademicPuma\RestClient\Exceptions\FileNotFoundException;
 use AcademicPuma\RestClient\Model\Post;
 use AcademicPuma\RestClient\Model\Posts;
+use AcademicPuma\RestClient\Renderer\CitationRenderer;
+use Exception;
+use Seboettg\CiteProc\Exception\CiteProcException;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 
 /**
@@ -139,37 +143,34 @@ class PublicationController extends DefaultActionController
     /**
      *
      * @param Posts $posts
-     * @param CitationStylesheet $citationStylesheet
-     * @param string $listHash
      * @param array $rawPostsMap
      *
+     * @param CitationStylesheet $citationStylesheet
+     * @param string $listHash
      * @internal param array $publications
      */
-    private function viewAssignments(Posts $posts, array $rawPostsMap, CitationStylesheet $citationStylesheet, $listHash)
+    private function viewAssignments(Posts $posts, array $rawPostsMap, CitationStylesheet $citationStylesheet, string $listHash)
     {
+        // settings
         $this->view->assign('settings', $this->settings);
 
-        $this->view->assign('linkAbstract', $this->settings['bib_link_abstract']);
-        $this->view->assign('linkBibtex', $this->settings['bib_link_bibtex']);
-        $this->view->assign('linkEndnote', $this->settings['bib_link_endnote']);
-        $this->view->assign('linkUrl', $this->settings['bib_link_url']);
-        $this->view->assign('linkDoi', $this->settings['bib_link_doi']);
-        $this->view->assign('linkHost', $this->settings['bib_link_host']);
-        $this->view->assign('linkMisc', !empty($this->settings['bib_link_misc']));
+        // posts
+        $this->view->assign('listHash', $listHash);
+        $this->view->assign('posts', $posts);
+        $this->view->assign('rawPostsMap', $rawPostsMap);
 
-        $this->view->assign('showNotes', $this->settings['bib_show_notes']);
+        $this->view->assign('citationStylesheet', $citationStylesheet);
+        $this->view->assign('host', $this->settings['bib_server']);
 
-        $this->view->assign('escapeBibtex', $this->settings['bibtex_escape_special']);
-        $this->view->assign('htmlencodeBibtex', $this->settings['bibtex_htmlencode_special']);
-        $this->view->assign('enableDetailsPage', $this->settings['enable_details_page']);
-        $this->view->assign('detailsPageUid', $this->settings['details_page']);
-
+        // documents
         $this->view->assign('linkDocument', strpos($this->settings['bib_link_doc'], 'link') !== false);
         $this->view->assign('thumbDocument', strpos($this->settings['bib_link_doc'], 'thumb') !== false);
 
+        // sorting
         $sr = $this->settings['bib_sorting'];
         $gr = $this->settings['bib_grouping'];
 
+        // grouping
         if (!is_numeric($gr)) {
             $this->view->assign('grouping', $this->settings['bib_grouping']);
         } else if ($gr == 1 || $sr === 'type') {
@@ -179,20 +180,21 @@ class PublicationController extends DefaultActionController
                 $this->view->assign('oldGroupingType', $sr);
             }
         }
-
         $this->view->assign('displayJumpLabels', ($this->settings['bib_display_anchors'] && $this->settings['bib_grouping']));
-        $this->view->assign('posts', $posts);
-        $this->view->assign('rawPostsMap', $rawPostsMap);
-        $this->view->assign('listHash', $listHash);
-        $this->view->assign('citationStylesheet', $citationStylesheet);
-        $this->view->assign('host', $this->settings['bib_server']);
-        $this->view->assign('extpath', ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()));
-        $this->view->assign('renderLanguage', $this->settings['bib_language'] ? $this->settings['bib_language'] : 'en-US');
-        $this->view->assign('url', $this->uriBuilder->getRequest()->getRequestUri());
 
-        /**
-         * Generating Map with Author as key and their additional urls/emails as value
-         */
+        // filter
+        $this->view->assign('inlineFilter', $this->settings['bib_inline_filter']);
+
+        // links
+        $this->view->assign('linkAbstract', $this->settings['bib_link_abstract']);
+        $this->view->assign('linkBibtex', $this->settings['bib_link_bibtex']);
+        $this->view->assign('linkEndnote', $this->settings['bib_link_endnote']);
+        $this->view->assign('linkUrl', $this->settings['bib_link_url']);
+        $this->view->assign('linkDoi', $this->settings['bib_link_doi']);
+        $this->view->assign('linkHost', $this->settings['bib_link_host']);
+        $this->view->assign('linkMisc', !empty($this->settings['bib_link_misc']));
+
+        // author links, generating map with author as key and their additional urls/emails as value
         $authorLinkMap = [];
         if (!empty($this->settings['bib_link_personal'])) {
             $linkPersonalSettings = explode("\n", $this->settings['bib_link_personal']);
@@ -221,10 +223,21 @@ class PublicationController extends DefaultActionController
         $this->view->assign('authorLinksMode', $this->settings['bib_link_personal_mode']);
         $this->view->assign('authorLinkMap', $authorLinkMap);
 
-        $this->view->assign('inlineFilter', $this->settings['bib_inline_filter']);
+        // misc
+        $this->view->assign('showNotes', $this->settings['bib_show_notes']);
+        $this->view->assign('escapeBibtex', $this->settings['bibtex_escape_special']);
+        $this->view->assign('htmlencodeBibtex', $this->settings['bibtex_htmlencode_special']);
+        $this->view->assign('enableDetailsPage', $this->settings['enable_details_page']);
+        $this->view->assign('detailsPageUid', $this->settings['details_page']);
+
+        // extention
+        $this->view->assign('extpath', ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()));
+        $this->view->assign('renderLanguage', $this->settings['bib_language']);
+        $this->view->assign('url', $this->uriBuilder->getRequest()->getRequestUri());
+
     }
 
-    private function addAdditionalHeaderData()
+    private function addAdditionalHeaderData($customStyle = '', $customScript = '')
     {
         // append js scripts
         $this->response->addAdditionalHeaderData('<script type="text/javascript">loadingImg = "' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Icons/loading.gif";</script>');
@@ -237,7 +250,7 @@ class PublicationController extends DefaultActionController
         $this->response->addAdditionalHeaderData('<link type="text/css" rel="stylesheet" href="' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Styles/tx_extbibsonomycsl.css" />');
 
         //appending custom style in html head
-        $this->response->addAdditionalHeaderData('<style type="text/css">' . "\n" . $this->settings['bib_css_attribute_for_list_item'] . "\n" . '</style>');
+        $this->response->addAdditionalHeaderData('<style type="text/css">' . $customStyle . '</style>');
     }
 
     /**
@@ -252,6 +265,10 @@ class PublicationController extends DefaultActionController
 
         $accessor = $this->makeAccessor();
 
+        // LANGUAGE
+        $this->settings['bib_language'] = $this->settings['bib_language'] ? $this->settings['bib_language'] : 'en-US';
+
+        // POSTS
         $posts = $this->publicationRepository->fetchPosts($this->settings, $accessor);
         /*
          * Raw posts don't need to be sorted, after they are fetched.
@@ -264,7 +281,6 @@ class PublicationController extends DefaultActionController
             $intraHash = $raw->getResource()->getIntraHash();
             $rawPostsMap[$intraHash] = $raw;
         }
-
         $listHash = $this->publicationRepository->getListHash();
 
         // First filter duplicates and non numeric years to avoid further grouping or filtering those posts.
@@ -307,18 +323,55 @@ class PublicationController extends DefaultActionController
             }
 
         } else {
-            $posts->sort($this->settings['bib_sorting'],
-                $this->settings['bib_sorting_order'] === 'asc' ? Sorting::ORDER_ASC : Sorting::ORDER_DESC);
+            $posts->sort($this->settings['bib_sorting'],  $this->settings['bib_sorting_order'] === 'asc' ? Sorting::ORDER_ASC : Sorting::ORDER_DESC);
             $p = clone $posts;
             $posts->clear();
             $posts->add('', $p);
         }
 
+        // CUSTOM STYLE
+        $customStyle = $this->settings['bib_css_attribute_for_list_item'];
+
+        // CITATION
         $citationStylesheet = $this->getCitationStylesheet();
+        $citationRenderer = null;
+        try {
+            $citationRenderer = new CitationRenderer($citationStylesheet->getXmlSource(), $this->settings['bib_language']);
+            $customStyle .= $citationRenderer->renderCssStyles();
+        } catch (CiteProcException $e) {
+        } catch (FileNotFoundException $e) {
+        } catch (Exception $e) {
+            // TODO exception handling
+        }
+
+        foreach ($posts as $group) {
+            $citations = '';
+            try {
+                $citationRenderer->reset();
+                $citations = $citationRenderer->render($group, 'bibliography');
+            } catch (CiteProcException $e) {
+                // TODO exception handling
+            }
+
+            // $citations empty, when there was an error rendering the citations
+            if ($citations) {
+                // remove outer div of the citations string (first and last element on \n split)
+                $citations = explode("\n", $citations);
+                $citations = implode(array_slice($citations, 1, -1));
+                // set citation renders to the posts
+                $delimiter = '<div class="csl-entry">';
+                $citations = explode($delimiter, $citations);
+                array_shift($citations); // first element is empty, cause it starts with the delimiter
+                for ($i = 0; $i < sizeof($group); $i++) {
+                    $post = $group[$i];
+                    $post->setCitation($delimiter . $citations[$i]);
+                }
+            }
+        }
 
         $this->viewAssignments($posts, $rawPostsMap, $citationStylesheet, $listHash);
 
-        $this->addAdditionalHeaderData();
+        $this->addAdditionalHeaderData($customStyle);
 
         //$this->checkForFiles();
     }

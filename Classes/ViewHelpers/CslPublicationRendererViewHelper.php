@@ -48,13 +48,18 @@ class CslPublicationRendererViewHelper extends AbstractViewHelper
 
     public function initializeArguments()
     {
-        $this->registerArgument('post', 'string', 'The post that should be rendered', true);
+        $this->registerArgument('post', 'stdClass', 'The post that should be rendered', true);
         $this->registerArgument('xmlSource', 'string', 'CSL stylesheet', true);
         $this->registerArgument('lang', 'string', 'The language', true);
     }
 
     static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
     {
+        if ($arguments['post']->getCitation()) {
+            return $arguments['post']->getCitation();
+        }
+
+        // keep in case of errors rendering the entire posts list at once
         $out = '';
         $cslModelRenderer = new CSLModelRenderer();
         try {

@@ -23,11 +23,6 @@ Otherwise your changes will be overwritten the next time you save the extension 
                 <div class="tx-extbibsonomy-csl-stylesheet" style="display:none;">
                     <a href="{citationStylesheet.id}">{citationStylesheet.title}</a>
                 </div>
-                <!-- don't think this is needed, since we render posts one by one with the citeproc
-                <f:format.html parseFuncTSPath="">
-                    <bib:CslStylesRenderer xmlSource="{citationStylesheet.xmlSource}" lang="{renderLanguage}"/>
-                </f:format.html>
-                -->
                 <f:if condition="{grouping} != 'none'">
                     <f:if condition="{displayJumpLabels}">
                         <f:then>
@@ -84,6 +79,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                         </f:then>
                     </f:if>
                     <ul>
+                        <div class="csl-bib-body">
                         <f:for each="{groups}" as="post">
                             <li class="tx-extbibsonomycsl-publication">
                                 <f:if condition="{thumbDocument}">
@@ -287,6 +283,7 @@ Otherwise your changes will be overwritten the next time you save the extension 
                                 
                             </li>
                         </f:for>
+                        </div>
                     </ul>
                 </f:for>
                 </ul>

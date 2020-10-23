@@ -29,6 +29,7 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\Domain\Exception;
 
+use TYPO3\CMS\Extbase\Exception;
 
 /**
  *
@@ -36,7 +37,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\Domain\Exception;
  *
  *
  */
-abstract class AbstractException extends \TYPO3\CMS\Core\Exception
+abstract class AbstractException extends Exception
 {
 
     public function debug()
