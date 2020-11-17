@@ -351,6 +351,7 @@ class PublicationController extends DefaultActionController
                 $citations = $citationRenderer->render($group, 'bibliography');
             } catch (CiteProcException $e) {
                 // TODO exception handling
+                $msg = $e->getMessage();
             }
 
             // $citations empty, when there was an error rendering the citations

@@ -172,7 +172,7 @@
                 <source>Select content source</source>
             </trans-unit>
             <trans-unit id="flexform.content.source.value">
-                <source>Insert the id of user, group, viewable or person source</source>
+                <source>Insert the id of user, group or viewable source</source>
             </trans-unit>
             <trans-unit id="flexform.content.tags">
                 <source>Select content via tags (whitespace separated)</source>

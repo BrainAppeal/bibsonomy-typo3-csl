@@ -30,10 +30,6 @@
                                         <numIndex index="0">viewable</numIndex>
                                         <numIndex index="1">viewable</numIndex>
                                     </numIndex>
-                                    <numIndex index="3" type="array">
-                                        <numIndex index="0">person</numIndex>
-                                        <numIndex index="1">person</numIndex>
-                                    </numIndex>
                                 </items>
                             </config>
                         </TCEforms>
@@ -654,32 +650,27 @@
                                 <cols>45</cols>
                                 <rows>15</rows>
                                 <default>
+.tx-extbibsonomycsl-notes {
+    font-style: italic;
+}
 
-                                    .tx-extbibsonomycsl-notes {
-                                        font-style: italic;
-                                    }
+.bibsonomy_publications {
+    font-size: 1.0em;
+}
 
-                                    .bibsonomy_publications {
-                                        font-size: 1.0em;
-                                    }
+.bibsonomy_publications span.citeproc-title {
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1em;
+}
 
-                                    .bibsonomy_publications span.citeproc-title {
-                                        text-decoration: none;
-                                        font-weight: bold;
-                                        font-size: 1.1em;
-                                    }
-
-                                    .bibsonomy_publications span.biblink {
-                                        display: block;
-                                        font-size: 1.0em;
-                                        line-height: 2em;
-                                        margin-right: 1.5em;
-                                        float: left;
-                                    }
-
-                                    .citeproc-collection-title {
-                                        font-style: italic;
-                                    }
+.bibsonomy_publications span.biblink {
+    display: block;
+    font-size: 1.0em;
+    line-height: 2em;
+    margin-right: 1.5em;
+    float: left;
+}
                                 </default>
                             </config>
                         </TCEforms>
