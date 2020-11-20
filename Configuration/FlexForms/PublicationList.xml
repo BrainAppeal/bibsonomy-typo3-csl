@@ -30,6 +30,10 @@
                                         <numIndex index="0">viewable</numIndex>
                                         <numIndex index="1">viewable</numIndex>
                                     </numIndex>
+                                    <numIndex index="3" type="array">
+                                        <numIndex index="0">person</numIndex>
+                                        <numIndex index="1">person</numIndex>
+                                    </numIndex>
                                 </items>
                             </config>
                         </TCEforms>

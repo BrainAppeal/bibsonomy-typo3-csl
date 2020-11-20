@@ -126,7 +126,4 @@ config {
     compressJs = 0
     concatenateCss = 0
     concatenateJs = 0
-
-    // RealURL
-    tx_realurl_enable = 1
 }
