@@ -19,6 +19,7 @@
                             </label>
                             <config>
                                 <type>select</type>
+                                <renderType>selectSingle</renderType>
                                 <items>
                                     <numIndex index="0" type="array">
                                         <numIndex index="0">user</numIndex>
@@ -31,6 +32,10 @@
                                     <numIndex index="2" type="array">
                                         <numIndex index="0">viewable</numIndex>
                                         <numIndex index="1">viewable</numIndex>
+                                    </numIndex>
+                                    <numIndex index="3" type="array">
+                                        <numIndex index="0">person</numIndex>
+                                        <numIndex index="1">person</numIndex>
                                     </numIndex>
                                 </items>
                             </config>
@@ -123,6 +128,7 @@
                             </label>
                             <config>
                                 <type>select</type>
+                                <renderType>selectSingle</renderType>
                                 <items>
                                     <numIndex index="0" type="array">
                                         <numIndex index="0">
@@ -147,6 +153,7 @@
                             </label>
                             <config>
                                 <type>select</type>
+                                <renderType>selectSingle</renderType>
                                 <itemsProcFunc>AcademicPuma\ExtBibsonomyCsl\Lib\Helper->user_getAuth</itemsProcFunc>
                                 <maxitems>1</maxitems>
                                 <size>1</size>
@@ -161,6 +168,7 @@
                             </label>
                             <config>
                                 <type>select</type>
+                                <renderType>selectSingle</renderType>
                                 <itemsProcFunc>AcademicPuma\ExtBibsonomyCsl\Lib\Helper->user_getHosts</itemsProcFunc>
                                 <maxitems>1</maxitems>
                                 <size>1</size>

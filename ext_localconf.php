@@ -5,7 +5,7 @@ if (!defined('TYPO3_MODE')) {
 
 \TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin(
     'AcademicPuma.ext_bibsonomy_csl',
-    'Publicationlist',
+    'PublicationList',
     [
         'Publication' => 'list, details',
         'Document' => 'download, preview, view'
@@ -14,7 +14,7 @@ if (!defined('TYPO3_MODE')) {
 
 \TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin(
     'AcademicPuma.ext_bibsonomy_csl',
-    'Tagcloud',
+    'TagCloud',
     [
         'Tag' => 'list'
     ]

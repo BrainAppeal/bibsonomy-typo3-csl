@@ -17,6 +17,7 @@
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.source</label>
                             <config>
                                 <type>select</type>
+                                <renderType>selectSingle</renderType>
                                 <items>
                                     <numIndex index="0" type="array">
                                         <numIndex index="0">user</numIndex>
@@ -139,6 +140,7 @@
                             <onChange>reload</onChange>
                             <config>
                                 <type>select</type>
+                                <renderType>selectSingle</renderType>
                                 <items>
                                     <numIndex index="0" type="array">
                                         <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.grouping.by.none</numIndex>
@@ -179,6 +181,7 @@
                             <displayCond>FIELD:settings.bib_grouping:!=:dblp</displayCond>
                             <config>
                                 <type>select</type>
+                                <renderType>selectSingle</renderType>
                                 <items>
                                     <numIndex index="0" type="array">
                                         <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.by.year</numIndex>
@@ -210,6 +213,7 @@
                             <displayCond>FIELD:settings.bib_grouping:!=:dblp</displayCond>
                             <config>
                                 <type>select</type>
+                                <renderType>selectSingle</renderType>
                                 <items>
                                     <numIndex index="0" type="array">
                                         <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.sorting.order.desc</numIndex>
@@ -232,6 +236,7 @@
                             <displayCond>FIELD:settings.bib_grouping:=:type</displayCond>
                             <config>
                                 <type>select</type>
+                                <renderType>selectMultipleSideBySide</renderType>
                                 <size>7</size>
                                 <maxitems>20</maxitems>
                                 <items>
@@ -332,6 +337,7 @@
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.filter.duplicates</label>
                             <config>
                                 <type>select</type>
+                                <renderType>selectSingle</renderType>
                                 <default>0</default>
                                 <items>
                                     <numIndex index="0" type="array">
@@ -371,6 +377,7 @@
                             <!--  Select citation style... -->
                             <config>
                                 <type>select</type>
+                                <renderType>selectSingle</renderType>
                                 <itemsProcFunc>AcademicPuma\ExtBibsonomyCsl\Lib\Helper->user_getLayouts</itemsProcFunc>
                                 <maxitems>1</maxitems>
                                 <size>1</size>
@@ -383,6 +390,7 @@
                             <!-- Select language... -->
                             <config>
                                 <type>select</type>
+                                <renderType>selectSingle</renderType>
                                 <itemsProcFunc>AcademicPuma\ExtBibsonomyCsl\Lib\Helper->user_getLocales</itemsProcFunc>
                                 <maxitems>1</maxitems>
                                 <size>1</size>
@@ -464,6 +472,7 @@
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.personal.mode</label>
                             <config>
                                 <type>select</type>
+                                <renderType>selectSingle</renderType>
                                 <items>
                                     <numIndex index="0" type="array">
                                         <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.personal.none</numIndex>
@@ -526,6 +535,7 @@
                             <!-- Show thumbnails and links of private documents of your publications, when documents available -->
                             <config>
                                 <type>select</type>
+                                <renderType>selectSingle</renderType>
                                 <items>
                                     <numIndex index="0" type="array">
                                         <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.link.doc.nothing</numIndex>
@@ -557,6 +567,7 @@
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.curlybraces.label</label>
                             <config>
                                 <type>select</type>
+                                <renderType>selectSingle</renderType>
                                 <items>
                                     <numIndex index="0" type="array">
                                         <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.curlybraces.remove</numIndex>
@@ -582,6 +593,7 @@
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.backslashes.label</label>
                             <config>
                                 <type>select</type>
+                                <renderType>selectSingle</renderType>
                                 <items>
                                     <numIndex index="0" type="array">
                                         <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.backslashes.keepmath</numIndex>
@@ -607,6 +619,7 @@
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.bibtexcleaning.label</label>
                             <config>
                                 <type>select</type>
+                                <renderType>selectSingle</renderType>
                                 <items>
                                     <numIndex index="0" type="array">
                                         <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.true</numIndex>
@@ -719,6 +732,7 @@
                             <onChange>reload</onChange>
                             <config>
                                 <type>select</type>
+                                <renderType>selectSingle</renderType>
                                 <items>
                                     <numIndex index="0" type="array">
                                         <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.enable.beauth.select.custom</numIndex>
@@ -739,6 +753,7 @@
                             <displayCond>FIELD:settings.authconfig:=:beauth</displayCond>
                             <config>
                                 <type>select</type>
+                                <renderType>selectSingle</renderType>
                                 <itemsProcFunc>AcademicPuma\ExtBibsonomyCsl\Lib\Helper->user_getAuth</itemsProcFunc>
                                 <maxitems>1</maxitems>
                                 <size>1</size>
@@ -752,6 +767,7 @@
                             <displayCond>FIELD:settings.authconfig:=:custom</displayCond>
                             <config>
                                 <type>select</type>
+                                <renderType>selectSingle</renderType>
                                 <itemsProcFunc>AcademicPuma\ExtBibsonomyCsl\Lib\Helper->user_getHosts</itemsProcFunc>
                                 <maxitems>1</maxitems>
                                 <size>1</size>
@@ -788,6 +804,7 @@
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.ssl.verify</label>
                             <config>
                                 <type>select</type>
+                                <renderType>selectSingle</renderType>
                                 <items>
                                     <numIndex index="0" type="array">
                                         <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.true</numIndex>

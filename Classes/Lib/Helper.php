@@ -134,7 +134,8 @@ class Helper
 
         $confArray = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl']);
 
-        $serverListUrl = $confArray['instanceListUrl'];
+        // $serverListUrl = $confArray['instanceListUrl'];
+        $serverListUrl = 'https://www.bibsonomy.org/resources_puma/addons/list.json';
         $content = '';
 
         $requestFactory = GeneralUtility::makeInstance(\TYPO3\CMS\Core\Http\RequestFactory::class);
