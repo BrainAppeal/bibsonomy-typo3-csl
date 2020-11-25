@@ -29,9 +29,9 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
-use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
-use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use AcademicPuma\ExtBibsonomyCsl\Lib\TYPO3Utils;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
+use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 /**
  *
@@ -51,7 +51,7 @@ class CslThumbnailRendererDummyViewHelper extends AbstractViewHelper
 
     static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
     {
-        $path = ExtensionManagementUtility::siteRelPath('ext_bibsonomy_csl');
+        $path = TYPO3Utils::getRelExtentionPath('ext_bibsonomy_csl');
         $img = $path . 'Resources/Public/Images/entrytypes/' . $arguments['type'] . '.jpg';
         return '<img style="z-index: 1;" src="' . $img . '" />';
     }

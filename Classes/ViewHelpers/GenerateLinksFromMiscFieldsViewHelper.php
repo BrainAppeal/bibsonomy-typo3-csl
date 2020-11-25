@@ -31,7 +31,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use AcademicPuma\RestClient\Model\Bibtex;
-use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
+use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 
 /**

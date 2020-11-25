@@ -41,6 +41,7 @@ use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use AcademicPuma\ExtBibsonomyCsl\Lib\PostYearComparatorAndFilter;
 use AcademicPuma\ExtBibsonomyCsl\Lib\PublicationFilter;
 use AcademicPuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils;
+use AcademicPuma\ExtBibsonomyCsl\Lib\TYPO3Utils;
 use AcademicPuma\RestClient\Config\Sorting;
 use AcademicPuma\RestClient\Exceptions\FileNotFoundException;
 use AcademicPuma\RestClient\Model\Post;
@@ -231,7 +232,7 @@ class PublicationController extends DefaultActionController
         $this->view->assign('detailsPageUid', $this->settings['details_page']);
 
         // extention
-        $this->view->assign('extpath', ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()));
+        $this->view->assign('extpath', TYPO3Utils::getRelExtentionPath($this->request->getControllerExtensionKey()));
         $this->view->assign('renderLanguage', $this->settings['bib_language']);
         $this->view->assign('url', $this->uriBuilder->getRequest()->getRequestUri());
 
@@ -240,14 +241,14 @@ class PublicationController extends DefaultActionController
     private function addAdditionalHeaderData($customStyle = '', $customScript = '')
     {
         // append js scripts
-        $this->response->addAdditionalHeaderData('<script type="text/javascript">loadingImg = "' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Icons/loading.gif";</script>');
-        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/jquery-3.4.1.min.js" /></script>');
-        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/typeahead.bundle.js" /></script>');
-        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tx_extbibsonomycsl.js" /></script>');
-        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tooltip.js" /></script>');
+        $this->response->addAdditionalHeaderData('<script type="text/javascript">loadingImg = "' . TYPO3Utils::getRelExtentionPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Icons/loading.gif";</script>');
+        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . TYPO3Utils::getRelExtentionPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/jquery-3.4.1.min.js" /></script>');
+        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . TYPO3Utils::getRelExtentionPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/typeahead.bundle.js" /></script>');
+        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . TYPO3Utils::getRelExtentionPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tx_extbibsonomycsl.js" /></script>');
+        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . TYPO3Utils::getRelExtentionPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tooltip.js" /></script>');
 
         //appending style in html head
-        $this->response->addAdditionalHeaderData('<link type="text/css" rel="stylesheet" href="' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Styles/tx_extbibsonomycsl.css" />');
+        $this->response->addAdditionalHeaderData('<link type="text/css" rel="stylesheet" href="' . TYPO3Utils::getRelExtentionPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Styles/tx_extbibsonomycsl.css" />');
 
         //appending custom style in html head
         $this->response->addAdditionalHeaderData('<style type="text/css">' . $customStyle . '</style>');

@@ -31,8 +31,8 @@ namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 use AcademicPuma\RestClient\Model\Document;
 use AcademicPuma\RestClient\Model\Post;
-use TYPO3\CMS\Fluid\Core\ViewHelper\AbstractViewHelper;
-use TYPO3\CMS\Fluid\Core\ViewHelper\TagBuilder;
+use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
+use TYPO3Fluid\Fluid\Core\ViewHelper\TagBuilder;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 
 /**

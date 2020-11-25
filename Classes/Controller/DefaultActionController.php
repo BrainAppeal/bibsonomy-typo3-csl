@@ -63,7 +63,7 @@ class DefaultActionController extends ActionController
         $controllerContext->getRequest()->setControllerActionName('error');
         $this->view->setControllerContext($controllerContext);
         $content = $this->view->assign('exception', $e)->render('error');
-        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . ExtensionManagementUtility::siteRelPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tx_extbibsonomycsl.js" /></script>');
+        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . ExtensionManagementUtility::extPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tx_extbibsonomycsl.js" /></script>');
         $this->response->appendContent($content);
     }
 

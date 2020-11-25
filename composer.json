@@ -1,5 +1,6 @@
 {
     "name": "acamdemicpuma/ext-bibsonomy-csl",
+    "type": "typo3-cms-extension",
     "description": "TYPO3 extension for PUMA and BibSonomy using CSL",
     "license": "GPL-3.0-only",
     "authors": [
@@ -15,14 +16,13 @@
     "require": {
         "php": ">=7.2",
         "guzzlehttp/guzzle": "6.3.3",
-        "academicpuma/restclient-php": "1.0.36-beta2",
+        "academicpuma/restclient-php": "1.0.36-beta3",
         "ext-dom": "*",
         "ext-json": "*",
         "ext-iconv": "*",
         "ext-curl": "*"
     },
     "require-dev": {
-
     },
     "repositories": [
         {
