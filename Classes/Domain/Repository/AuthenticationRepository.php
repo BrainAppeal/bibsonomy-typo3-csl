@@ -82,6 +82,8 @@ class AuthenticationRepository extends Repository
 
         $db = GeneralUtility::makeInstance(ConnectionPool::class)->getConnectionForTable("tx_extbibsonomycsl_domain_model_authentication");
 
+        // TODO use query builder instead
+
         try {
             $db->insert(
                 'tx_extbibsonomycsl_domain_model_authentication',
@@ -102,11 +104,6 @@ class AuthenticationRepository extends Repository
         } catch (\Doctrine\DBAL\Connection $e) {
             throw new RepositoryException('Could not create.');
         }
-
-        // TODO REMOVE
-//         if (!$GLOBALS['TYPO3_DB']->exec_INSERTquery('tx_extbibsonomycsl_domain_model_authentication', $record)) {
-//             throw new RepositoryException('Could not create.');
-//         }
 
     }
 

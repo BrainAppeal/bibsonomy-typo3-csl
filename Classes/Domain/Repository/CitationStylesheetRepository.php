@@ -112,15 +112,11 @@ class CitationStylesheetRepository extends Repository
             'cruser_id' => $userId,
         );
 
-        // TODO REMOVE
-        //$res = $GLOBALS['TYPO3_DB']->exec_INSERTquery('tx_extbibsonomycsl_domain_model_citationstylesheet', $record);
-
-
-        $db = GeneralUtility::makeInstance(ConnectionPool::class)->getConnectionForTable("tx_extbibsonomycsl_domain_model_citationstylesheet");
-
+        $db = GeneralUtility::makeInstance(ConnectionPool::class)->getConnectionForTable('tx_extbibsonomycsl_domain_model_citationstylesheet');
+        // TODO use query builder instead
         try {
             $db->insert(
-                'tx_extbibsonomycsl_domain_model_authentication',
+                'tx_extbibsonomycsl_domain_model_citationstylesheet',
                 $record,
                 [
                     Connection::PARAM_INT,

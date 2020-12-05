@@ -52,34 +52,22 @@ class BasicAuthController extends DefaultActionController
     protected $authenticationRepository;
 
     /**
-     * injectPublicationRepository
+     * Inject the citation authentication repository
      *
-     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository $authenticationRepository
-     *
-     * @return void
-     *
-     * public function
-     *     injectPublicationRepository(\AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository
-     *     $authenticationRepository) {
-     *
-     * $this->authenticationRepository = $authenticationRepository;
-     * }
+     * @param AuthenticationRepository $authenticationRepository
      */
-    /**
-     *
-     */
+    public function injectAuthenticationRepository(AuthenticationRepository $authenticationRepository)
+    {
+        $this->authenticationRepository = $authenticationRepository;
+    }
+
     public function initializeAction()
     {
 
-        if ($this->authenticationRepository == null) {
-
-            $this->authenticationRepository = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\AuthenticationRepository');
-        }
     }
 
     public function listAction()
     {
-
         $cruserId = $GLOBALS["BE_USER"]->user["uid"];
         $result = $this->authenticationRepository->findAllBasicAuthOfUser($cruserId);
 
@@ -89,9 +77,7 @@ class BasicAuthController extends DefaultActionController
     /**
      * action new
      *
-     * @param Authentication $newAuthentication
-     * @ignorevalidation $newAuthentication
-     *
+     * @param Authentication|null $newAuthentication
      * @return void
      */
     public function newAction(Authentication $newAuthentication = null)
@@ -109,6 +95,7 @@ class BasicAuthController extends DefaultActionController
      * @param Authentication $newAuthentication
      *
      * @return void
+     * @throws \TYPO3\CMS\Extbase\Mvc\Exception\StopActionException
      */
     public function createAction(Authentication $newAuthentication)
     {

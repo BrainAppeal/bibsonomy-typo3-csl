@@ -66,13 +66,9 @@ class CitationStylesheetController extends DefaultActionController
         $this->citationStylesheetRepository = $citationStylesheetRepository;
     }
 
-    /**
-     * @return void
-     */
     public function initializeAction()
     {
 
-        $this->citationStylesheetRepository = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
     }
 
     /**

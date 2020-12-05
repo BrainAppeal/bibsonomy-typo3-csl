@@ -34,8 +34,10 @@ use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
 use AcademicPuma\RestClient\Model\Posts;
+use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Exception;
+use TYPO3\CMS\Core\Http\RequestFactory as RequestFactoryAlias;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Persistence\Generic\QueryResult;
@@ -132,13 +134,11 @@ class Helper
     public function user_getHosts($config)
     {
 
-        $confArray = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl']);
-
-        // $serverListUrl = $confArray['instanceListUrl'];
-        $serverListUrl = 'https://www.bibsonomy.org/resources_puma/addons/list.json';
+        $extensionConfiguration = \TYPO3\CMS\Core\Utility\GeneralUtility::makeInstance(ExtensionConfiguration::class)->get('ext_bibsonomy_csl');
+        $serverListUrl = $extensionConfiguration['instanceListUrl'];
         $content = '';
 
-        $requestFactory = GeneralUtility::makeInstance(\TYPO3\CMS\Core\Http\RequestFactory::class);
+        $requestFactory = GeneralUtility::makeInstance(RequestFactoryAlias::class);
         $additionalOptions = [
             // Additional headers for this specific request
             'headers' => ['Cache-Control' => 'no-cache']

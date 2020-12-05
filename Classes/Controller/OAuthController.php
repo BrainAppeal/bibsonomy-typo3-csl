@@ -54,29 +54,18 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
     protected $authenticationRepository;
 
     /**
-     * injectPublicationRepository
+     * Inject the citation authentication repository
      *
-     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository $authenticationRepository
-     *
-     * @return void
-     *
-     * public function
-     *     injectPublicationRepository(\AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository
-     *     $authenticationRepository) {
-     *
-     * $this->authenticationRepository = $authenticationRepository;
-     * }
+     * @param AuthenticationRepository $authenticationRepository
      */
-    /**
-     *
-     */
+    public function injectAuthenticationRepository(AuthenticationRepository $authenticationRepository)
+    {
+        $this->authenticationRepository = $authenticationRepository;
+    }
+
     public function initializeAction()
     {
 
-        if ($this->authenticationRepository == null) {
-
-            $this->authenticationRepository = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\AuthenticationRepository');
-        }
     }
 
     public function listAction()
@@ -192,7 +181,6 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
      * action new
      *
      * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $newAuthentication
-     * @ignorevalidation $newAuthentication
      *
      * @return void
      */
@@ -239,7 +227,6 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
      * action edit
      *
      * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $authentication
-     * @ignorevalidation $authentication
      *
      * @return void
      */

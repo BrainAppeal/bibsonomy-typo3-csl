@@ -29,6 +29,7 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
+use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
 use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
@@ -37,6 +38,7 @@ use AcademicPuma\RestClient\Exceptions\FileNotFoundException;
 use AcademicPuma\RestClient\Renderer\XMLModelUnserializer;
 use TYPO3\CMS\Core\Messaging\FlashMessage;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
+use TYPO3\CMS\Core\Utility\File\ExtendedFileUtility;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Persistence\Generic\Exception\RepositoryException;
 
@@ -64,22 +66,16 @@ class BackendController extends DefaultActionController
      */
     protected function initializeAction()
     {
-
-        $this->citationStylesheetRepository = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
-
         $this->pageId = intval(GeneralUtility::_GP('id'));
     }
 
     /**
-     * injectCitationStylesheetRepository
+     * Inject the citation stylesheet repository
      *
      * @param CitationStylesheetRepository $citationStylesheetRepository
-     *
-     * @return void
      */
     public function injectCitationStylesheetRepository(CitationStylesheetRepository $citationStylesheetRepository)
     {
-
         $this->citationStylesheetRepository = $citationStylesheetRepository;
     }
 
@@ -95,6 +91,8 @@ class BackendController extends DefaultActionController
      * assigns all stylesheets in view
      *
      * @return void
+     * @throws \DOMException
+     * @throws \ReflectionException
      */
     public function listAction()
     {
@@ -151,7 +149,9 @@ class BackendController extends DefaultActionController
      * @param string $stylePath
      *
      * @throws FileNotFoundException
-     * @throws \AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException
+     * @throws InvalidStylesheetException
+     * @throws \TYPO3\CMS\Extbase\Mvc\Exception\NoSuchArgumentException
+     * @throws \TYPO3\CMS\Extbase\Mvc\Exception\StopActionException
      */
     public function importAction($stylePath = "")
     {
@@ -185,7 +185,7 @@ class BackendController extends DefaultActionController
     }
 
     /**
-     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet
+     * @param CitationStylesheet $stylesheet
      *
      * @return void
      * @todo implement when needed
@@ -197,7 +197,7 @@ class BackendController extends DefaultActionController
     }
 
     /**
-     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet
+     * @param CitationStylesheet $stylesheet
      *
      * @return void
      * @todo implement when needed
@@ -211,7 +211,7 @@ class BackendController extends DefaultActionController
     /**
      * deletes the given stylesheet
      *
-     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $stylesheet
+     * @param CitationStylesheet $stylesheet
      *
      * @throws \TYPO3\CMS\Extbase\Mvc\Exception\UnsupportedRequestTypeException
      * @throws \TYPO3\CMS\Extbase\Persistence\Exception\IllegalObjectTypeException
@@ -233,9 +233,7 @@ class BackendController extends DefaultActionController
             $file = $this->request->getArgument('file');
 
             if ($file) {
-
-                /** @var \TYPO3\CMS\Core\Utility\File\BasicFileUtility $fileUtility */
-                $fileUtility = $this->objectManager->get('TYPO3\\CMS\\Core\\Utility\\File\\BasicFileUtility');
+                $fileUtility = GeneralUtility::makeInstance(ExtendedFileUtility::class);
                 $fileName = $fileUtility->getUniqueName($file['name'],
                     GeneralUtility::getFileAbsFileName('uploads/'), 1);
 

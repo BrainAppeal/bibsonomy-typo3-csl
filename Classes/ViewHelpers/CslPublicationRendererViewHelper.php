@@ -48,7 +48,7 @@ class CslPublicationRendererViewHelper extends AbstractViewHelper
 
     public function initializeArguments()
     {
-        $this->registerArgument('post', 'stdClass', 'The post that should be rendered', true);
+        $this->registerArgument('post', '\AcademicPuma\RestClient\Model\Post', 'The post that should be rendered', true);
         $this->registerArgument('xmlSource', 'string', 'CSL stylesheet', true);
         $this->registerArgument('lang', 'string', 'The language', true);
     }
