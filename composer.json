@@ -16,7 +16,7 @@
     "require": {
         "php": ">=7.2",
         "guzzlehttp/guzzle": "6.3.3",
-        "academicpuma/restclient-php": "1.0.36-beta3",
+        "academicpuma/restclient-php": "1.0.36",
         "ext-dom": "*",
         "ext-json": "*",
         "ext-iconv": "*",
