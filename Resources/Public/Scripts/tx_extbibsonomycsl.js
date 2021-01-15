@@ -36,13 +36,30 @@ function triggered(objnev) {
     }
 }
 
+function removeCitationNumber() {
+    // TODO quick fix only so far
+    let citationNumberFlag = document.getElementById('tx-extbibsonomy-csl-citation-number');
+    if (citationNumberFlag == null) {
+        // Remove left entries for the citation numbers
+        let cslLeftEntries = document.getElementsByClassName('csl-left-margin');
+        while(cslLeftEntries[0]) {
+            cslLeftEntries[0].parentNode.removeChild(cslLeftEntries[0]);
+        }
+        // Fix margin of the actual citations on the right
+        let cslRightEntries = document.getElementsByClassName('csl-right-inline');
+        for (let i = 0; i < cslRightEntries.length; i++) {
+            cslRightEntries[i].style.marginLeft = '0px';
+        }
+    }
+}
+
 function readAuthorLinksContainer() {
     if (document.getElementById('tx-extbibsonomy-csl-author-links-data')) {
         let textContent = document.getElementById('tx-extbibsonomy-csl-author-links-data').textContent.trim();
         let authorsJson = JSON.parse(textContent);
         let csl = '';
         if (document.getElementById('tx-extbibsonomy-csl-author-links-csl')) {
-                csl = document.getElementById('tx-extbibsonomy-csl-author-links-csl').textContent.trim()
+            csl = document.getElementById('tx-extbibsonomy-csl-author-links-csl').textContent.trim()
         }
         generateAuthorLinks(csl, authorsJson);
     }
@@ -274,6 +291,7 @@ window.addEventListener("DOMContentLoaded", function () {
     htmlencodeBibtex();
     escapeBibtex();
     initPublicationFilter();
+    removeCitationNumber();
 
 });
 

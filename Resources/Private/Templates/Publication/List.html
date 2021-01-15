@@ -23,6 +23,9 @@ Otherwise your changes will be overwritten the next time you save the extension 
                 <div class="tx-extbibsonomy-csl-stylesheet" style="display:none;">
                     <a href="{citationStylesheet.id}">{citationStylesheet.title}</a>
                 </div>
+                <f:if condition="{citationNumber}">
+                    <span id="tx-extbibsonomy-csl-citation-number" style="display:none;">{citationNumber}</span>
+                </f:if>
                 <f:if condition="{grouping} != 'none'">
                     <f:if condition="{displayJumpLabels}">
                         <f:then>

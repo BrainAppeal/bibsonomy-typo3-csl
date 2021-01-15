@@ -310,6 +310,9 @@
             <trans-unit id="flexform.layout.link.host">
                 <target>Link des Posts im Publikation-Host anzeigen</target>
             </trans-unit>
+            <trans-unit id="flexform.layout.citation.number">
+                <target>Nummerierung der Publikationsliste anzeigen</target>
+            </trans-unit>
             <trans-unit id="flexform.layout.link.personal">
                 <target>Definieren Sie persönliche Webseiten and E-Mail-Adressen von Autoren (AT-Zeichen kann beliebig eingetragen werden)- \n E.g. Nachname, Vorname; http://www.example.com; example(at)example.com (separiert über Zeilen, 'none' für nicht verfügbar). \n Ebenso ist es möglich eine URL zu einer Text-Datei in dem beschriebenen Format anzugeben.
                 </target>

@@ -225,6 +225,7 @@ class PublicationController extends DefaultActionController
         $this->view->assign('authorLinkMap', $authorLinkMap);
 
         // misc
+        $this->view->assign('citationNumber', $this->settings['bib_citation_number']);
         $this->view->assign('showNotes', $this->settings['bib_show_notes']);
         $this->view->assign('escapeBibtex', $this->settings['bibtex_escape_special']);
         $this->view->assign('htmlencodeBibtex', $this->settings['bibtex_htmlencode_special']);
@@ -337,7 +338,7 @@ class PublicationController extends DefaultActionController
         $citationStylesheet = $this->getCitationStylesheet();
         $citationRenderer = null;
         try {
-            $citationRenderer = new CitationRenderer($citationStylesheet->getXmlSource(), $this->settings['bib_language']);
+            $citationRenderer = new CitationRenderer($citationStylesheet->getXmlSource(), $this->settings['bib_language'], $additionalMarkup);
             $customStyle .= $citationRenderer->renderCssStyles();
         } catch (CiteProcException $e) {
         } catch (FileNotFoundException $e) {
@@ -346,28 +347,9 @@ class PublicationController extends DefaultActionController
         }
 
         foreach ($posts as $group) {
-            $citations = '';
-            try {
+            foreach ($group as $key => $item) {
                 $citationRenderer->reset();
-                $citations = $citationRenderer->render($group, 'bibliography');
-            } catch (CiteProcException $e) {
-                // TODO exception handling
-                $msg = $e->getMessage();
-            }
-
-            // $citations empty, when there was an error rendering the citations
-            if ($citations) {
-                // remove outer div of the citations string (first and last element on \n split)
-                $citations = explode("\n", $citations);
-                $citations = implode(array_slice($citations, 1, -1));
-                // set citation renders to the posts
-                $delimiter = '<div class="csl-entry">';
-                $citations = explode($delimiter, $citations);
-                array_shift($citations); // first element is empty, cause it starts with the delimiter
-                for ($i = 0; $i < sizeof($group); $i++) {
-                    $post = $group[$i];
-                    $post->setCitation($delimiter . $citations[$i]);
-                }
+                $item->setCitationNumber($key + 1);
             }
         }
 

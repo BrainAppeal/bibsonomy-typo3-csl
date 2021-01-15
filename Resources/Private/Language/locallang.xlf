@@ -310,6 +310,9 @@
             <trans-unit id="flexform.layout.link.host">
                 <source>Check this to show a link to the post in the publication host</source>
             </trans-unit>
+            <trans-unit id="flexform.layout.citation.number">
+                <source>Check this to show citation numbers for the publication list</source>
+            </trans-unit>
             <trans-unit id="flexform.layout.link.personal">
                 <source>Define personal websites and e-mails of authors (AT-sign be entered in any chosen form). \n E.g. Lastname, Firstname; http://www.example.com; example(at)example.com (separated by lines, use 'none' for not available). \n It is also possible to enter a URL to a text-file with a list in the described format.
                 </source>

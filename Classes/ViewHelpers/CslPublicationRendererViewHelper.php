@@ -55,16 +55,24 @@ class CslPublicationRendererViewHelper extends AbstractViewHelper
 
     static public function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)
     {
-        if ($arguments['post']->getCitation()) {
-            return $arguments['post']->getCitation();
-        }
+
+        $additionalMarkup = [
+            "bibliography" => [
+                "title" => function($cslItem, $renderedText) {
+                    return '<span class="citeproc-title">' . $renderedText . '</span>';
+                },
+                "citation-number" => function($cslItem, $renderedText) {
+                    return '<span class="citation-number">' . $cslItem->citationNumber . '</span>';
+                }
+            ]
+        ];
 
         // keep in case of errors rendering the entire posts list at once
         $out = '';
         $cslModelRenderer = new CSLModelRenderer();
         try {
-            $citationRenderer = new CitationRenderer($arguments["xmlSource"], $arguments['lang']);
-            $csl = $cslModelRenderer->render($arguments["post"]);
+            $citationRenderer = new CitationRenderer($arguments['xmlSource'], $arguments['lang'], $additionalMarkup);
+            $csl = $cslModelRenderer->render($arguments['post']);
             $out .= $citationRenderer->render($csl, 'bibliography');
         } catch (\Exception $e) {
             return '';
