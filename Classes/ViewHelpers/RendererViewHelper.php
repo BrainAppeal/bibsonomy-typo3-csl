@@ -67,6 +67,7 @@ class RendererViewHelper extends AbstractViewHelper
             case 'bibtex':
                 $renderer = new BibtexModelRenderer();
                 $intraHash = $arguments['post']->getResource()->getIntraHash();
+                // TODO why is it ever empty?
                 if (!$arguments['rawPostsMap'][$intraHash]) {
                     $resource = $arguments['post']->getResource();
                 } else {
@@ -79,7 +80,11 @@ class RendererViewHelper extends AbstractViewHelper
             case 'bibtex-encoded':
                 $renderer = new BibtexModelRenderer();
                 $intraHash = $arguments['post']->getResource()->getIntraHash();
-                $resource = $arguments['rawPostsMap'][$intraHash]->getResource();
+                if (!$arguments['rawPostsMap'][$intraHash]) {
+                    $resource = $arguments['post']->getResource();
+                } else {
+                    $resource = $arguments['rawPostsMap'][$intraHash]->getResource();
+                }
                 // TODO change place where tags are added to bibtex
                 $resource->setKeywords($arguments['post']->getTag());
                 $out = $renderer->render($resource);
