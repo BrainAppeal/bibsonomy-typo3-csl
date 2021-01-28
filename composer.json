@@ -24,6 +24,11 @@
     "require-dev": {
         "phpunit/phpunit": "8.4.*"
     },
+    "autoload": {
+        "psr-4": {
+            "AcademicPuma\\ExtBibsonomyCsl\\": "Classes"
+        }
+    },
     "repositories": [
         {
             "type": "package",
