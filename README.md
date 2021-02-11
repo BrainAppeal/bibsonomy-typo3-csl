@@ -24,6 +24,14 @@ Before starting development of ext_bibsonomy_csl it is recommended to study the 
 Change log
 ----------
 
+### Version 3.1.0 ###
+
+* Support for TYPO3 v10+
+* Implemented new PHP citeproc
+* Optional citations numbers
+* Display plugin version in TYPO3 backend
+* Various bug fixes
+
 ### Version 3.0.0 ###
 
 * Support for TYPO3 v9+

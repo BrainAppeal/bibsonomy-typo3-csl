@@ -7,15 +7,11 @@
         <bib_login>
             <ROOT>
                 <TCEforms>
-                    <sheetTitle>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.tab
-                    </sheetTitle>
-                    <sheetDescription>
-                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.tab.description
-                    </sheetDescription>
+                    <sheetTitle>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.tab</sheetTitle>
+                    <sheetDescription>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.tab.description</sheetDescription>
                 </TCEforms>
                 <type>array</type>
                 <el>
-
                     <settings.authconfig>
                         <TCEforms>
                             <label>

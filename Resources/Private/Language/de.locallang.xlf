@@ -4,6 +4,9 @@
         <header/>
 
         <body>
+            <trans-unit id="tx_extbibsonomycsl.plugin.version">
+                <target>PUMA/BibSonomy CSL Version 3.1.0</target>
+            </trans-unit>
             <trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet">
                 <target>Ziatation-/Bibliographie-Style</target>
             </trans-unit>

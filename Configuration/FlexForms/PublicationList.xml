@@ -4,11 +4,13 @@
         <!--  <langChildren>1</langChildren>!-->
     </meta>
     <sheets>
+        <!-- CONTENT -->
         <bib_general>
             <ROOT>
                 <TCEforms>
                     <sheetTitle>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.content.tab</sheetTitle>
                     <cshFile>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_csh_flexform.xml</cshFile>
+                    <sheetDescription>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:tx_extbibsonomycsl.plugin.version</sheetDescription>
                 </TCEforms>
                 <type>array</type>
                 <el>
@@ -124,13 +126,11 @@
                 </el>
             </ROOT>
         </bib_general>
+        <!-- GROUPING AND SORTING -->
         <bib_ordering>
             <ROOT>
                 <TCEforms>
-                    <sheetTitle>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.tab
-                    </sheetTitle>
-                    <!-- Grouping and Sorting -->
-
+                    <sheetTitle>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.ordering.tab</sheetTitle>
                 </TCEforms>
                 <type>array</type>
                 <el>
@@ -365,8 +365,7 @@
         <bib_layout>
             <ROOT>
                 <TCEforms>
-                    <sheetTitle>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.tab
-                    </sheetTitle>
+                    <sheetTitle>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.tab</sheetTitle>
                     <sheetDescription>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.description</sheetDescription>
                 </TCEforms>
                 <type>array</type>
@@ -707,11 +706,12 @@
                 </el>
             </ROOT>
         </bib_layout>
+
+        <!-- DETAILS -->
         <bib_details>
             <ROOT>
                 <TCEforms>
-                    <sheetTitle>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.details.tab
-                    </sheetTitle>
+                    <sheetTitle>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.details.tab</sheetTitle>
                     <sheetDescription>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.details.tab.description</sheetDescription>
                 </TCEforms>
                 <type>array</type>
@@ -727,11 +727,12 @@
                 </el>
             </ROOT>
         </bib_details>
+
+        <!-- LOGIN -->
         <bib_login>
             <ROOT>
                 <TCEforms>
-                    <sheetTitle>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.tab
-                    </sheetTitle>
+                    <sheetTitle>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.tab</sheetTitle>
                     <sheetDescription>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.login.tab.description</sheetDescription>
                 </TCEforms>
                 <type>array</type>
