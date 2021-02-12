@@ -1,14 +1,3 @@
-// Page configuration
-page = PAGE
-page {
-    includeCSS {
-        customStyle = EXT:ext_bibsonomy_csl/Resources/Public/Styles/tx_extbibsonomycsl.css
-    }
-    includeJS {
-        customScript = EXT:ext_bibsonomy_csl/Resources/Public/Scripts/tx_extbibsonomycsl.js
-    }
-}
-
 // BibSonomy CSL
 plugin.tx_extbibsonomycsl {
     view {
@@ -93,37 +82,4 @@ plugin.tx_extbibsonomycsl.settings.asset {
         name = styles
         path = EXT:ext_bibsonomy_csl/Resources/Public/Styles/tx_extbibsonomycsl.css
     }
-}
-
-// global site configuration
-config {
-    absRefPrefix = /
-    cache_period = 86400
-    debug = 0
-    disablePrefixComment = 1
-    doctype = html5
-    extTarget =
-    index_enable = 1
-    index_externals = 1
-    index_metatags = 1
-    inlineStyle2TempFile = 1
-    intTarget =
-    linkVars = L(0-10)
-    metaCharset = utf-8
-    no_cache = 0
-    pageTitleFirst = 1
-    prefixLocalAnchors = all
-    removeDefaultJS = 0
-    renderCharset = utf-8
-    sendCacheHeaders = 1
-    uniqueLinkVars = 1
-
-    // Disable image upscaling
-    noScaleUp = 1
-
-    // Compression and concatenation of CSS and JS Files
-    compressCss = 0
-    compressJs = 0
-    concatenateCss = 0
-    concatenateJs = 0
 }
