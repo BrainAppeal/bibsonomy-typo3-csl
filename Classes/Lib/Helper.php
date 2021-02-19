@@ -113,7 +113,6 @@ class Helper
      */
     public function user_getLocales($config)
     {
-        /*
         $path = ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/citation-style-language/locales';
         $handle = opendir($path);
         if ($handle) {
@@ -129,8 +128,6 @@ class Helper
 
         asort($config['items']);
         return $config;
-        */
-        return [];
     }
 
 

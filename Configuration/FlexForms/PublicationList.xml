@@ -628,6 +628,7 @@
                         <TCEforms>
                             <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang.xlf:flexform.layout.bibtexcleaning.label</label>
                             <config>
+                                <!-- TODO: change to checkbox probably -->
                                 <type>select</type>
                                 <renderType>selectSingle</renderType>
                                 <items>
