@@ -15,7 +15,7 @@
     ],
     "require": {
         "php": ">=7.2",
-        "academicpuma/restclient-php": "1.0.36",
+        "academicpuma/restclient-php": "1.0.37",
         "ext-dom": "*",
         "ext-json": "*",
         "ext-iconv": "*",
