@@ -59,7 +59,7 @@ class CslPublicationRendererViewHelper extends AbstractViewHelper
         $additionalMarkup = [
             "bibliography" => [
                 "title" => function($cslItem, $renderedText) {
-                    return '<span class="citeproc-title">' . $renderedText . '</span>';
+                    return '<span class="citeproc-title">' . html_entity_decode($renderedText) . '</span>';
                 },
                 "citation-number" => function($cslItem, $renderedText) {
                     return '<span class="citation-number">' . $cslItem->citationNumber . '</span>';
