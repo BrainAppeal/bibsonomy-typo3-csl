@@ -123,11 +123,11 @@ class PublicationRepository extends Repository
                         $end = $limit;
                     }
 
-                    $this->restClient->getPosts($resourceType, $grouping, $groupingName, $tags, "", $search, "xml", $start, $end);
+                    $this->restClient->getPosts($resourceType, $grouping, $groupingName, $tags, null, $search, [], [], $start, $end);
                     $resArr = array_merge($resArr, $this->restClient->model($treatCurlyBraces, $treatBackslashes, $bibtexCleaning)->toArray());
                 }
             } else {
-                $this->restClient->getPosts($resourceType, $grouping, $groupingName, $tags, "", $search, "xml", 0, $limit);
+                $this->restClient->getPosts($resourceType, $grouping, $groupingName, $tags, null, $search, [], [], 0, $limit);
                 $resArr = $this->restClient->model($treatCurlyBraces, $treatBackslashes, $bibtexCleaning)->toArray();
             }
 

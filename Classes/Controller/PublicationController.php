@@ -338,6 +338,16 @@ class PublicationController extends DefaultActionController
         $citationStylesheet = $this->getCitationStylesheet();
         $citationRenderer = null;
         try {
+            $additionalMarkup = [
+                "bibliography" => [
+                    "title" => function($cslItem, $renderedText) {
+                        return '<span class="citeproc-title">' . html_entity_decode($renderedText) . '</span>';
+                    },
+                    "citation-number" => function($cslItem, $renderedText) {
+                        return '<span class="citation-number">' . $cslItem->citationNumber . '</span>';
+                    }
+                ]
+            ];
             $citationRenderer = new CitationRenderer($citationStylesheet->getXmlSource(), $this->settings['bib_language'], $additionalMarkup);
             $customStyle .= $citationRenderer->renderCssStyles();
         } catch (CiteProcException $e) {
