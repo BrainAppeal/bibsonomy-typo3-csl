@@ -56,7 +56,7 @@ class CitationStylesheetRepository extends Repository
      * Fetches citation stylesheet from database by using given stylesheet ID, independent
      * from page ID (pid).
      *
-     * @param integer $citationStylesheetId
+     * @param string $citationStylesheetId
      *
      * @return \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet
      * @throws InvalidStylesheetException
@@ -72,7 +72,9 @@ class CitationStylesheetRepository extends Repository
             ->setRespectSysLanguage(false)
             ->setEnableFieldsToBeIgnored(['disabled', 'starttime', 'endtime']);
 
-        $style = $query->matching($query->equals("id", $citationStylesheetId))->execute()->getFirst();
+        // temporary fix until better id system for stylesheets
+        // takes last of result list, since user uploaded at the end
+        $style = end($query->matching($query->equals("id", $citationStylesheetId))->execute()->toArray());
 
         if (empty($style)) {
             throw new InvalidStylesheetException("CSL style '" . $citationStylesheetId . "' not found. Import the missing style, clear the cache, and reload this page");
@@ -99,7 +101,7 @@ class CitationStylesheetRepository extends Repository
         ];
 
         if ($query->matching($query->logicalAnd($constraints))->count() > 0) {
-            throw new RepositoryException('Cannot insert style. A style with title "' . $style->getTitle() . '" already exists.');
+            throw new RepositoryException('Cannot insert style. A style with the ID "' . $style->getId() . '" already exists for the current user.');
         }
 
         $record = array(
@@ -120,7 +122,7 @@ class CitationStylesheetRepository extends Repository
                 $record,
                 [
                     Connection::PARAM_INT,
-                    Connection::PARAM_INT,
+                    Connection::PARAM_STR,
                     Connection::PARAM_STR,
                     Connection::PARAM_STR,
                     Connection::PARAM_INT,
