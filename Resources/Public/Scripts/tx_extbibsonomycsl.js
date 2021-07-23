@@ -294,28 +294,3 @@ window.addEventListener("DOMContentLoaded", function () {
     removeCitationNumber();
 
 });
-
-$(document).ready(function() {
-    let data = [];
-    if (document.getElementsByClassName('tx-extbibsonomy-csl-typeahead-data')) {
-        let textContent = document.getElementsByClassName('tx-extbibsonomy-csl-typeahead-data')[0].textContent.trim();
-        data = JSON.parse(textContent);
-    }
-    // constructs the suggestion engine
-    let titles = new Bloodhound({
-        datumTokenizer: Bloodhound.tokenizers.whitespace,
-        queryTokenizer: Bloodhound.tokenizers.whitespace,
-        // `states` is an array of state names defined in "The Basics"
-        local: data
-    });
-
-    $('.tx-extbibsonomy-csl-publication-filter .tx-extbibsonomy-csl-publication-filter-input').typeahead({
-            hint: true,
-            highlight: true,
-            minLength: 1
-        },
-        {
-            name: 'titles',
-            source: titles
-        });
-});

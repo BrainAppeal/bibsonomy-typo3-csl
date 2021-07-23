@@ -244,7 +244,6 @@ class PublicationController extends DefaultActionController
         // append js scripts
         $this->response->addAdditionalHeaderData('<script type="text/javascript">loadingImg = "' . TYPO3Utils::getRelExtentionPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Icons/loading.gif";</script>');
         $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . TYPO3Utils::getRelExtentionPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/jquery-3.4.1.min.js" /></script>');
-        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . TYPO3Utils::getRelExtentionPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/typeahead.bundle.js" /></script>');
         $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . TYPO3Utils::getRelExtentionPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tx_extbibsonomycsl.js" /></script>');
         $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . TYPO3Utils::getRelExtentionPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tooltip.js" /></script>');
 
