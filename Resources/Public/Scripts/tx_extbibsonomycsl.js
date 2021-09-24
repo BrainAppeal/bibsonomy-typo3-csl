@@ -205,7 +205,7 @@ function getLinkTypeId(type, id) {
 
 function linkDisplay() {
     $('.tx-extbibsonomycsl-bib-link').each(function (index) {
-        $(this).unbind('click');
+        $(this).off('click');
         $(this).click(function () {
             let rel = $(this).children(":first").attr('rel');
             // get area (abs|bib|det|end)
