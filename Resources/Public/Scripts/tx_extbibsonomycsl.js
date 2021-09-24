@@ -186,11 +186,9 @@ function escapeBibtex() {
 }
 
 function htmlencodeBibtex() {
-    let items = document.getElementsByClassName('tx-extbibsonomycsl-bibtex-htmlencode');
-    for (let i = 0; i < items.length; i++) {
-        let item = items[i];
-        item.value = decodeHtml(item.value);
-    }
+    $('.tx-extbibsonomycsl-bibtex-htmlencode').each(function (index) {
+        $(this).val(decodeHtml($(this).val()));
+    })
 }
 
 function decodeHtml(html) {
@@ -199,88 +197,33 @@ function decodeHtml(html) {
     return txt.value;
 }
 
+const linkTypes = ['abs', 'bib', 'det', 'end'];
+
+function getLinkTypeId(type, id) {
+    return '#' + type + '-' + id;
+}
+
 function linkDisplay() {
-    let items = document.getElementsByClassName('tx-extbibsonomycsl-bib-link');
-
-    for (let i = 0; i < items.length; i++) {
-
-        let item = items[i];
-
-        item.addEventListener('click', function (event) {
-
-            event = event || window.event;
-
-            if (this.className.indexOf('bibtex') > -1 ||
-                this.className.indexOf('endnote') > -1 ||
-                this.className.indexOf('abstract') > -1) {
-
-                event.preventDefault();
-            }
-
-            // get href
-            let href = this.childNodes[1].getAttribute("href");
-
-            //get area (abs|bib|det)
-            let area = this.childNodes[1].getAttribute("rel").substr(0, 3);
-
-            //get id
-            let id = this.childNodes[1].getAttribute("rel").substr(4);
-
-            // toggle
-            let show = area + '-' + id; // element id to show
-
-            let hide = new Array();
-
-            //hide bibtex, abstract, or details?
-            if (area === 'bib') {
-                hide[0] = 'abs' + '-' + id;
-                hide[1] = 'end' + '-' + id;
-                hide[2] = 'det' + '-' + id;
-            } else if (area === 'abs') {
-                hide[0] = 'bib' + '-' + id;
-                hide[1] = 'end' + '-' + id;
-                hide[2] = 'det' + '-' + id;
-            } else if (area === 'end') {
-                hide[0] = 'abs' + '-' + id;
-                hide[1] = 'bib' + '-' + id;
-                hide[2] = 'det' + '-' + id;
-            } else if (area === 'det') {
-                hide[0] = 'abs' + '-' + id;
-                hide[1] = 'bib' + '-' + id;    
-                hide[2] = 'end' + '-' + id;
-            }
-
-            //element to show
-            let showVar = document.getElementById(show);
-
-            if (showVar) {
-
-                // hide the other one
-                if (document.getElementById(hide[0])) {
-                    document.getElementById(hide[0]).style.display = "none";
-                }
-                if (document.getElementById(hide[1])) {
-                    document.getElementById(hide[1]).style.display = "none";
-                }
-                if (document.getElementById(hide[2])) {
-                    document.getElementById(hide[2]).style.display = "none";
-                }
-
-                if (showVar.style.display === 'none') {
-                    showVar.style.display = 'block';
-                } else {
-                    showVar.style.display = 'none';
+    $('.tx-extbibsonomycsl-bib-link').each(function (index) {
+        $(this).unbind('click');
+        $(this).click(function () {
+            let rel = $(this).children(":first").attr('rel');
+            // get area (abs|bib|det|end)
+            let area = rel.substr(0, 3);
+            // get id
+            let id = rel.substr(4);
+            // hide abstract, bibtex, details, endnote
+            for (let j = 0; j < linkTypes.length; j++) {
+                let linkType = linkTypes[j];
+                if (linkType !== area) {
+                    $(getLinkTypeId(linkType, id)).hide();
                 }
             }
-            // if this container for link to bibtex
-//            if (this.className.indexOf('bibtex') > -1 || this.className.indexOf('endnote') > -1) {
-//
-//                loadurl(href, area + "-" + id);
-//            }
 
-            return false;
+            // element to show
+            $(getLinkTypeId(area, id)).toggle();
         });
-    }
+    });
 }
 
 window.addEventListener("DOMContentLoaded", function () {

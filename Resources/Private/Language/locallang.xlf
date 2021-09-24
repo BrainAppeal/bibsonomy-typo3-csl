@@ -5,7 +5,7 @@
 
         <body>
             <trans-unit id="tx_extbibsonomycsl.plugin.version">
-                <source>PUMA/BibSonomy CSL Version 3.1.0</source>
+                <source>PUMA/BibSonomy CSL Version 3.1.1</source>
             </trans-unit>
             <trans-unit id="tx_extbibsonomycsl_domain_model_citationstylesheet">
                 <source>Citation Stylesheet</source>
