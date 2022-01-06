@@ -24,6 +24,14 @@ Before starting development of ext_bibsonomy_csl it is recommended to study the 
 Change log
 ----------
 
+### Version 3.2.0 ###
+
+* Support for TYPO3 v11+
+
+### Version 3.1.1 ###
+
+* Fixing JavaScript issues with certain browsers
+
 ### Version 3.1.0 ###
 
 * Support for TYPO3 v10+
