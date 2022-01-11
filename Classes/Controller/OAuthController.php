@@ -29,13 +29,14 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
-require_once \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/autoload.php';
-
 use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthExistException;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
 use AcademicPuma\ExtBibsonomyCsl\Lib\Storage\BackendSessionStorage;
 use AcademicPuma\OAuth\OAuthAdapter;
+use DateTime;
+use DateTimeZone;
+use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 use TYPO3\CMS\Extbase\Persistence\Generic\Exception\RepositoryException;
 use TYPO3\CMS\Fluid\Core\Rendering\RenderingContext;
 use TYPO3\CMS\Fluid\ViewHelpers\TranslateViewHelper;
@@ -43,15 +44,27 @@ use TYPO3\CMS\Fluid\ViewHelpers\TranslateViewHelper;
 /**
  * AuthenticationController
  */
-class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
+class OAuthController extends ActionController
 {
+
+    /**
+     * @var BackendSessionStorage
+     * @TYPO3\CMS\Extbase\Annotation\Inject
+     */
+    public BackendSessionStorage $sessionStorage;
+
+    /**
+     * @var RenderingContext
+     * @TYPO3\CMS\Extbase\Annotation\Inject
+     */
+    public RenderingContext $renderingContext;
 
     /**
      * authenticationRepository
      *
      * @var AuthenticationRepository
      */
-    protected $authenticationRepository;
+    protected AuthenticationRepository $authenticationRepository;
 
     /**
      * Inject the citation authentication repository
@@ -63,22 +76,16 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
         $this->authenticationRepository = $authenticationRepository;
     }
 
-    public function initializeAction()
-    {
-
-    }
-
     public function listAction()
     {
-
         $cruserId = $GLOBALS["BE_USER"]->user["uid"];
         $results = $this->authenticationRepository->findAllOAuthOfUser($cruserId);
         $arr = [];
-        $now = new \DateTime('now');
+        $now = new DateTime('now');
 
         foreach ($results as $result) {
             $date = $result->getCreateDate();
-            $date->setTimezone(new \DateTimeZone(date_default_timezone_get()));
+            $date->setTimezone(new DateTimeZone(date_default_timezone_get()));
 
             $arr[] = 365 - intval($now->diff($result->getCreateDate())->days);
         }
@@ -92,15 +99,13 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
 
     public function oauthAction()
     {
-
         $adapter = $this->prepareOAuthAdapter();
 
         /** @var BackendSessionStorage $sessionStorage */
-        $sessionStorage = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Lib\\Storage\\BackendSessionStorage');
 
         try {
             $requestToken = $adapter->getRequestToken(); //get Request Token
-            $sessionStorage->storeObject($requestToken, 'REQUEST_TOKEN');
+            $this->sessionStorage->storeObject($requestToken, 'REQUEST_TOKEN');
 
         } catch (\Exception $e) {
             print_r($requestToken);
@@ -126,25 +131,23 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
 
     public function callbackAction()
     {
-
         $defaultHostSystemUrl = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl'])['defaultHostSystemUrl'];
         $cruserId = $GLOBALS["BE_USER"]->user["uid"];
 
         /** @var BackendSessionStorage $sessionStorage */
-        $sessionStorage = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Lib\\Storage\\BackendSessionStorage');
-        $requestToken = $sessionStorage->getObject('REQUEST_TOKEN');
+        $requestToken = $this->sessionStorage->getObject('REQUEST_TOKEN');
         $tokenMode = $sessionStorage->getObject('TOKEN_MODE');
 
         $adapter = $this->prepareOAuthAdapter();
         $accessToken = $adapter->getAccessToken($requestToken); //fetch Access Token
 
         if ($tokenMode->mode === 'new') {
-            $newAuthentication = new \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication();
+            $newAuthentication = new Authentication();
 
             $newAuthentication->setSerializedAccessToken(serialize($accessToken));
             $newAuthentication->setEnableOAuth(true);
-            $now = new \DateTime('now');
-            $now->setTimezone(new \DateTimeZone(date_default_timezone_get()));
+            $now = new DateTime('now');
+            $now->setTimezone(new DateTimeZone(date_default_timezone_get()));
             $newAuthentication->setCreateDate($now);
 
             $newAuthentication->setHostAddress($defaultHostSystemUrl);
@@ -161,8 +164,8 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
             /** @var Authentication $authentication */
             $authentication = $this->authenticationRepository->findAllOAuthOfThisUser($cruserId, 'seboettg')
                 ->getFirst();
-            $now = new \DateTime('now');
-            $now->setTimezone(new \DateTimeZone(date_default_timezone_get()));
+            $now = new DateTime('now');
+            $now->setTimezone(new DateTimeZone(date_default_timezone_get()));
             $authentication->setCreateDate($now);
             $authentication->setSerializedAccessToken(serialize($accessToken));
             try {
@@ -180,11 +183,11 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
     /**
      * action new
      *
-     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $newAuthentication
+     * @param Authentication|null $newAuthentication
      *
      * @return void
      */
-    public function newAction(\AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $newAuthentication = null)
+    public function newAction(Authentication $newAuthentication = null)
     {
 
         $this->view->assign('newAuthentication', $newAuthentication);
@@ -193,20 +196,18 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
     /**
      * action create
      *
-     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $newAuthentication
+     * @param Authentication $newAuthentication
      *
      * @return void
      */
-    public function createAction(\AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $newAuthentication)
+    public function createAction(Authentication $newAuthentication)
     {
-
         try {
             $this->authenticationRepository->add($newAuthentication);
         } catch (AuthExistException $e) {
             $translation = new TranslateViewHelper();
             /** @var RenderingContext $renderingContext */
-            $renderingContext = $this->objectManager->get('TYPO3\\CMS\\Fluid\\Core\\Rendering\\RenderingContext');
-            $renderingContext->setControllerContext($this->controllerContext);
+            $this->renderingContext->setControllerContext($this->controllerContext);
 
             $translation->setRenderingContext($renderingContext);
             $translation->setArguments([
@@ -226,11 +227,11 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
     /**
      * action edit
      *
-     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $authentication
+     * @param Authentication $authentication
      *
      * @return void
      */
-    public function editAction(\AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $authentication)
+    public function editAction(Authentication $authentication)
     {
 
         $this->view->assign('authentication', $authentication);
@@ -239,11 +240,11 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
     /**
      * action update
      *
-     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $authentication
+     * @param Authentication $authentication
      *
      * @return void
      */
-    public function updateAction(\AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $authentication)
+    public function updateAction(Authentication $authentication)
     {
 
         $this->authenticationRepository->update($authentication);
@@ -253,11 +254,11 @@ class OAuthController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
     /**
      * action delete
      *
-     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $authentication
+     * @param Authentication $authentication
      *
      * @return void
      */
-    public function deleteAction(\AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication $authentication)
+    public function deleteAction(Authentication $authentication)
     {
 
         $this->authenticationRepository->remove($authentication);

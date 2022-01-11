@@ -34,10 +34,10 @@ use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
 use AcademicPuma\RestClient\Accessor\BasicAuthAccessor;
 use AcademicPuma\RestClient\Accessor\OAuthAccessor;
-use TYPO3\CMS\Core\Messaging\FlashMessage;
-use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
+use Psr\Http\Message\ResponseInterface;
+use TYPO3\CMS\Core\Http\Response;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
+use TYPO3\CMS\Extbase\Mvc\RequestInterface;
 
 /**
  * Abstract Action Controller to handle errors/exceptions by using custom view
@@ -58,48 +58,30 @@ class DefaultActionController extends ActionController
      */
     protected function handleError(\Exception $e)
     {
+        $response = new Response();
         $controllerContext = $this->buildControllerContext();
         $controllerContext->getRequest()->setControllerName('Default');
         $controllerContext->getRequest()->setControllerActionName('error');
         $this->view->setControllerContext($controllerContext);
         $content = $this->view->assign('exception', $e)->render('error');
-        $this->response->addAdditionalHeaderData('<script type="text/javascript" src="' . ExtensionManagementUtility::extPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tx_extbibsonomycsl.js" /></script>');
-        $this->response->appendContent($content);
+        // $response->addAdditionalHeaderData('<script type="text/javascript" src="' . ExtensionManagementUtility::extPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tx_extbibsonomycsl.js" /></script>');
+
+        return $response->withBody($content);
     }
 
     /**
      * @override
      */
-    protected function callActionMethod()
+    protected function callActionMethod(RequestInterface $request): ResponseInterface
     {
+        $response = new Response();
         try {
-            parent::callActionMethod();
+            $response = parent::callActionMethod($request);
         } catch (\Exception $e) {
-            $this->handleError($e);
+            $response = $this->handleError($e);
         }
-    }
 
-    /**
-     * @param string $messageContent
-     * @param string $messageHeader
-     * @param int $messageType
-     *
-     * @return FlashMessage
-     */
-    protected function createFlashMessage(
-        $messageContent,
-        $messageHeader = 'Oops! Something gone wrong...',
-        $messageType = FlashMessage::WARNING
-    )
-    {
-
-        $flashMessage = GeneralUtility::makeInstance('TYPO3\\CMS\\Core\\Messaging\\FlashMessage', $messageContent,
-            $messageHeader, // the header is optional
-            $messageType, // the severity is optional as well and defaults to \TYPO3\CMS\Core\Messaging\FlashMessage::OK
-            true // optional, whether the message should be stored in the session or only in the \TYPO3\CMS\Core\Messaging\FlashMessageQueue object (default is FALSE)
-        );
-
-        $this->controllerContext->getFlashMessageQueue()->push($flashMessage);
+        return $response;
     }
 
     /**
@@ -142,8 +124,8 @@ class DefaultActionController extends ActionController
 
                 break;
             case 'custom':
-                $apiUser = $this->settings["bib_login_name"];
-                $apiKey = $this->settings["bib_api_key"];
+                $apiUser = $this->settings['bib_login_name'];
+                $apiKey = $this->settings['bib_api_key'];
                 $host = $this->settings['bib_server'];
         }
 

@@ -14,20 +14,24 @@ if ('TYPO3_MODE' === 'BE') {
 }
 
 \TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin(
-    'AcademicPuma.ext_bibsonomy_csl',
-    'PublicationList',
+    'ext_bibsonomy_csl', // extension name
+    'PublicationList', // plugin name
     [
-        'Publication' => 'list, details',
-        'Document' => 'download, preview, view'
-    ]
+        AcademicPuma\ExtBibsonomyCsl\Controller\PublicationController::class => 'list, details',
+        AcademicPuma\ExtBibsonomyCsl\Controller\DocumentController::class => 'download, preview, view'
+    ], // controller actions
+    [], // noncacheable controller
+    \TYPO3\CMS\Extbase\Utility\ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT // plugin type
 );
 
 \TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin(
-    'AcademicPuma.ext_bibsonomy_csl',
-    'TagCloud',
+    'ext_bibsonomy_csl', // extension name
+    'TagCloud', // plugin name
     [
-        'Tag' => 'list'
-    ]
+        AcademicPuma\ExtBibsonomyCsl\Controller\TagController::class => 'list'
+    ], // controller actions
+    [], // noncacheable controller
+    \TYPO3\CMS\Extbase\Utility\ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT // plugin type
 );
 
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPageTSConfig('

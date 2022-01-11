@@ -59,7 +59,7 @@ class BackendController extends DefaultActionController
      *
      * @var CitationStylesheetRepository $citationStylesheetRepository ;
      */
-    protected $citationStylesheetRepository;
+    protected CitationStylesheetRepository $citationStylesheetRepository;
 
     /**
      * @return void

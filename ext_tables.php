@@ -22,20 +22,19 @@ if (TYPO3_MODE === 'BE') {
      * Registers a Backend Module
      */
     \TYPO3\CMS\Extbase\Utility\ExtensionUtility::registerModule(
-        'AcademicPuma.ext_bibsonomy_csl',
-        'system',
-        // Make module a submodule of 'web'
-        'bibsonomybackend',    // Submodule key
-        'bottom',                        // Position
+        'ext_bibsonomy_csl',
+        'system', // Make module a submodule of 'web'
+        'bibsonomybackend', // Submodule key
+        'bottom', // Position
         [
-            'Backend' => 'index, list, create, import, delete, upload, json',
-            'BasicAuth' => 'list, edit, update, new, create, delete',
-            'OAuth' => 'list, delete, oauth, callback'
-        ],
+            AcademicPuma\ExtBibsonomyCsl\Controller\BackendController::class => 'index, list, create, import, delete, upload, json',
+            AcademicPuma\ExtBibsonomyCsl\Controller\BasicAuthController::class => 'list, edit, update, new, create, delete',
+            AcademicPuma\ExtBibsonomyCsl\Controller\OAuthController::class => 'list, delete, oauth, callback'
+        ], // controller action
         [
             'access' => 'user,group',
             'icon' => 'EXT:ext_bibsonomy_csl/Resources/Public/Icons/logo.svg',
             'labels' => 'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_bibsonomybackend.xlf',
-        ]
+        ] // module configuration
     );
 }
