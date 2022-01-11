@@ -31,7 +31,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
-use TYPO3\CMS\Core\Messaging\FlashMessage;
+use TYPO3\CMS\Extbase\Mvc\Exception\StopActionException;
 
 /**
  *
@@ -49,14 +49,14 @@ class CitationStylesheetController extends DefaultActionController
     /**
      * citationStylesheetRepository
      *
-     * @var \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository
+     * @var CitationStylesheetRepository
      */
-    protected $citationStylesheetRepository;
+    protected CitationStylesheetRepository $citationStylesheetRepository;
 
     /**
      * injectCitationStylesheetRepository
      *
-     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository $citationStylesheetRepository
+     * @param CitationStylesheetRepository $citationStylesheetRepository
      *
      * @return void
      */
@@ -85,7 +85,7 @@ class CitationStylesheetController extends DefaultActionController
 
     /**
      *
-     * @param CitationStylesheet $stylesheet
+     * @param CitationStylesheet|null $stylesheet
      */
     public function newAction(CitationStylesheet $stylesheet = null)
     {
@@ -97,28 +97,14 @@ class CitationStylesheetController extends DefaultActionController
      *
      * @param CitationStylesheet $stylesheet
      *
-     * @throws \TYPO3\CMS\Extbase\Mvc\Exception\UnsupportedRequestTypeException
+     * @throws StopActionException
      */
     public function createAction(CitationStylesheet $stylesheet)
     {
 
         $this->citationStylesheetRepository->add($stylesheet);
-        $this->createFlashMessage('Success', 'Stylesheet added.', FlashMessage::INFO);
+        $this->addFlashMessage('Stylesheet added.', 'Success');
         $this->redirect('list');
-    }
-
-    /**
-     * A template method for displaying custom error flash messages, or to
-     * display no flash message at all on errors. Override this to customize
-     * the flash message in your action controller.
-     *
-     * @return string|boolean The flash message or FALSE if no flash message should be set
-     * @api
-     */
-    protected function getErrorFlashMessage()
-    {
-
-        return 'An error occurred while trying to call ' . get_class($this) . '->' . $this->actionMethodName . '()';
     }
 
 }

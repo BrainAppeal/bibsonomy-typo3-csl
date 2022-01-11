@@ -33,6 +33,9 @@ use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthExistException;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
 use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
+use TYPO3\CMS\Core\Messaging\AbstractMessage;
+use TYPO3\CMS\Extbase\Mvc\Exception\StopActionException;
+use TYPO3\CMS\Extbase\Persistence\Exception\IllegalObjectTypeException;
 use TYPO3\CMS\Fluid\Core\Rendering\RenderingContext;
 use TYPO3\CMS\Fluid\ViewHelpers\TranslateViewHelper;
 
@@ -43,11 +46,17 @@ class BasicAuthController extends DefaultActionController
 {
 
     /**
+     * @var RenderingContext
+     * @TYPO3\CMS\Extbase\Annotation\Inject
+     */
+    public RenderingContext $renderingContext;
+
+    /**
      * authenticationRepository
      *
      * @var AuthenticationRepository
      */
-    protected $authenticationRepository;
+    protected AuthenticationRepository $authenticationRepository;
 
     /**
      * Inject the citation authentication repository
@@ -93,7 +102,7 @@ class BasicAuthController extends DefaultActionController
      * @param Authentication $newAuthentication
      *
      * @return void
-     * @throws \TYPO3\CMS\Extbase\Mvc\Exception\StopActionException
+     * @throws StopActionException
      */
     public function createAction(Authentication $newAuthentication)
     {
@@ -104,17 +113,15 @@ class BasicAuthController extends DefaultActionController
             $this->authenticationRepository->add($newAuthentication);
         } catch (AuthExistException $e) {
             $translation = new TranslateViewHelper();
-            /** @var RenderingContext $renderingContext */
-            $renderingContext = $this->objectManager->get('TYPO3\\CMS\\Fluid\\Core\\Rendering\\RenderingContext');
-            $renderingContext->setControllerContext($this->controllerContext);
+            $this->renderingContext->setControllerContext($this->controllerContext);
 
-            $translation->setRenderingContext($renderingContext);
+            $translation->setRenderingContext($this->renderingContext);
             $translation->setArguments([
                 'key' => 'be.authentication.exist',
                 0 => $e->getHostUserName(),
                 1 => $e->getHostAddress()
             ]);
-            $this->addFlashMessage($translation->render(), \TYPO3\CMS\Core\Messaging\AbstractMessage::ERROR);
+            $this->addFlashMessage($translation->render(), 'ERROR', AbstractMessage::ERROR);
             $this->redirect('list');
 
             return;
@@ -132,6 +139,9 @@ class BasicAuthController extends DefaultActionController
         $this->view->assign('hosts', $hosts);
     }
 
+    /**
+     * @throws StopActionException
+     */
     public function updateAction(Authentication $authentication)
     {
 
@@ -145,6 +155,8 @@ class BasicAuthController extends DefaultActionController
      * @param Authentication $authentication
      *
      * @return void
+     * @throws IllegalObjectTypeException
+     * @throws StopActionException
      */
     public function deleteAction(Authentication $authentication)
     {

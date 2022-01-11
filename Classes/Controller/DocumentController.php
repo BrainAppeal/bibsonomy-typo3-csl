@@ -47,14 +47,14 @@ class DocumentController extends DefaultActionController
     /**
      * publicationRepository
      *
-     * @var \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\DocumentRepository
+     * @var DocumentRepository
      */
     protected $documentRepository;
 
     /**
      * injectDocumentRepository
      *
-     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\DocumentRepository $documentRepository
+     * @param DocumentRepository $documentRepository
      *
      * @return void
      */

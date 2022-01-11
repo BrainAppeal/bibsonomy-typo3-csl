@@ -47,14 +47,14 @@ class TagController extends DefaultActionController
     /**
      * tagRepository
      *
-     * @var \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\TagRepository
+     * @var TagRepository
      */
     protected $tagRepository;
 
     /**
      * injectPublicationRepository
      *
-     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Repository\TagRepository $tagRepository
+     * @param TagRepository $tagRepository
      *
      * @return void
      */
@@ -62,17 +62,6 @@ class TagController extends DefaultActionController
     {
 
         $this->tagRepository = $tagRepository;
-    }
-
-    /**
-     * @return void
-     */
-    public function initializeAction()
-    {
-
-        if ($this->tagRepository == null) {
-            $this->tagRepository = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\TagRepository');
-        }
     }
 
     /**

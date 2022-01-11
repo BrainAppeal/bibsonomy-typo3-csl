@@ -36,10 +36,15 @@ use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use AcademicPuma\ExtBibsonomyCsl\Log\Logger;
 use AcademicPuma\RestClient\Exceptions\FileNotFoundException;
 use AcademicPuma\RestClient\Renderer\XMLModelUnserializer;
-use TYPO3\CMS\Core\Messaging\FlashMessage;
+use DOMException;
+use ReflectionException;
+use TYPO3\CMS\Core\Messaging\AbstractMessage;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use TYPO3\CMS\Core\Utility\File\ExtendedFileUtility;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Extbase\Mvc\Exception\NoSuchArgumentException;
+use TYPO3\CMS\Extbase\Mvc\Exception\StopActionException;
+use TYPO3\CMS\Extbase\Persistence\Exception\IllegalObjectTypeException;
 use TYPO3\CMS\Extbase\Persistence\Generic\Exception\RepositoryException;
 
 /**
@@ -91,8 +96,8 @@ class BackendController extends DefaultActionController
      * assigns all stylesheets in view
      *
      * @return void
-     * @throws \DOMException
-     * @throws \ReflectionException
+     * @throws DOMException
+     * @throws ReflectionException
      */
     public function listAction()
     {
@@ -117,7 +122,7 @@ class BackendController extends DefaultActionController
      *
      * @return void
      */
-    public function createAction($xmlSource = '')
+    public function createAction(string $xmlSource = '')
     {
 
         if ($this->request->hasArgument('xmlSource')) {
@@ -128,17 +133,14 @@ class BackendController extends DefaultActionController
                 try {
                     $this->citationStylesheetRepository->add($stylesheet);
                 } catch (RepositoryException $e) {
-                    $this->controllerContext->getFlashMessageQueue()->push($this->createFlashMessage($e->getMessage(),
-                        'ERROR', FlashMessage::ERROR));
+                    $this->addFlashMessage($e->getMessage(),'ERROR', AbstractMessage::ERROR);
 
                     return;
                 }
-                $this->createFlashMessage('New stylesheet "' . $stylesheet->getTitle() . '" has been saved.', 'Success',
-                    FlashMessage::OK);
+                $this->addFlashMessage('New stylesheet "' . $stylesheet->getTitle() . '" has been saved.', 'Success');
             } catch (\Exception $e) {
                 $exceptionDescription = 'Exception in ' . $e->getFile() . ' on line ' . $e->getLine();
-                $this->createFlashMessage($e->getMessage() . "<br />$exceptionDescription", 'Error',
-                    FlashMessage::ERROR);
+                $this->addFlashMessage($e->getMessage() . "<br />$exceptionDescription", 'Error',AbstractMessage::ERROR);
             }
         }
     }
@@ -150,10 +152,10 @@ class BackendController extends DefaultActionController
      *
      * @throws FileNotFoundException
      * @throws InvalidStylesheetException
-     * @throws \TYPO3\CMS\Extbase\Mvc\Exception\NoSuchArgumentException
-     * @throws \TYPO3\CMS\Extbase\Mvc\Exception\StopActionException
+     * @throws NoSuchArgumentException
+     * @throws StopActionException
      */
-    public function importAction($stylePath = "")
+    public function importAction(string $stylePath = "")
     {
 
         if ($this->request->hasArgument('stylePath')) {
@@ -173,11 +175,10 @@ class BackendController extends DefaultActionController
 
                 return;
             }
-            $this->addFlashMessage('New stylesheet "' . $stylesheet->getTitle() . '" has been imported.', 'Success',
-                FlashMessage::OK);
+            $this->addFlashMessage('New stylesheet "' . $stylesheet->getTitle() . '" has been imported.', 'Success');
 
         } else {
-            $this->addFlashMessage('Missing file name.', 'Error', FlashMessage::ERROR);
+            $this->addFlashMessage('Missing file name.', 'Error', AbstractMessage::ERROR);
         }
 
         $this->redirect('list');
@@ -213,18 +214,22 @@ class BackendController extends DefaultActionController
      *
      * @param CitationStylesheet $stylesheet
      *
-     * @throws \TYPO3\CMS\Extbase\Mvc\Exception\UnsupportedRequestTypeException
-     * @throws \TYPO3\CMS\Extbase\Persistence\Exception\IllegalObjectTypeException
+     * @throws IllegalObjectTypeException
+     * @throws StopActionException
      */
     public function deleteAction(CitationStylesheet $stylesheet)
     {
 
         $this->citationStylesheetRepository->remove($stylesheet);
-        $this->createFlashMessage('The stylesheet "' . $stylesheet->getTitle() . '" has been removed.',
-            'Stylesheet deleted', FlashMessage::OK);
+        $this->addFlashMessage('The stylesheet "' . $stylesheet->getTitle() . '" has been removed.',
+            'Stylesheet deleted', AbstractMessage::OK);
         $this->redirect('list');
     }
 
+    /**
+     * @throws InvalidStylesheetException
+     * @throws NoSuchArgumentException
+     */
     public function uploadAction()
     {
 
@@ -239,7 +244,7 @@ class BackendController extends DefaultActionController
 
                 GeneralUtility::upload_copy_move($file['tmp_name'], $fileName);
             } else {
-                $this->createFlashMessage('Upload has failed.', 'ERROR', FlashMessage::ERROR);
+                $this->addFlashMessage('Upload has failed.', 'ERROR', AbstractMessage::ERROR);
 
                 return;
             }
@@ -251,12 +256,11 @@ class BackendController extends DefaultActionController
                 $this->citationStylesheetRepository->add($stylesheet);
             } catch (RepositoryException $e) {
 
-                $this->createFlashMessage($e->getMessage(), 'ERROR', FlashMessage::ERROR);
+                $this->addFlashMessage($e->getMessage(), 'ERROR', AbstractMessage::ERROR);
 
                 return;
             }
-            $this->createFlashMessage('New stylesheet "' . $stylesheet->getTitle() . '" has been added.', 'Success',
-                FlashMessage::OK);
+            $this->addFlashMessage('New stylesheet "' . $stylesheet->getTitle() . '" has been added.', 'Success');
 
         }
     }
@@ -269,19 +273,6 @@ class BackendController extends DefaultActionController
         header('Content-Type: application/json');
         print json_encode($styles);
         die;
-    }
-
-    /**
-     * A template method for displaying custom error flash messages, or to
-     * display no flash message at all on errors. Override this to customize
-     * the flash message in your action controller.
-     *
-     * @return string|boolean The flash message or FALSE if no flash message should be set
-     */
-    protected function getErrorFlashMessage()
-    {
-
-        return 'An error occurred while trying to call ' . get_class($this) . '->' . $this->actionMethodName . '()';
     }
 
 }

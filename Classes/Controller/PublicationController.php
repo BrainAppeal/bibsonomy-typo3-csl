@@ -67,27 +67,14 @@ class PublicationController extends DefaultActionController
      *
      * @var array
      */
-    private $userDefinedTypeOrder;
+    private array $userDefinedTypeOrder;
 
     /**
      * publicationRepository
      *
      * @var PublicationRepository
      */
-    protected $publicationRepository;
-
-    /**
-     * citationStylesheetRepository
-     *
-     * @var CitationStylesheetRepository
-     */
-    protected $citationStylesheetRepository;
-
-    /**
-     *
-     * @var AuthenticationRepository
-     */
-    protected $authenticationRepository;
+    protected PublicationRepository $publicationRepository;
 
     /**
      * injectPublicationRepository
@@ -102,14 +89,42 @@ class PublicationController extends DefaultActionController
     }
 
     /**
+     * citationStylesheetRepository
      *
+     * @var CitationStylesheetRepository
      */
-    public function initializeAction()
+    protected CitationStylesheetRepository $citationStylesheetRepository;
+
+    /**
+     * injectCitationStylesheetRepository
+     *
+     * @param CitationStylesheetRepository $citationStylesheetRepository
+     *
+     * @return void
+     */
+    public function injectCitationStylesheetRepository(CitationStylesheetRepository $citationStylesheetRepository)
     {
-        if ($this->publicationRepository == null) {
-            $this->publicationRepository = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\PublicationRepository');
-        }
+        $this->citationStylesheetRepository = $citationStylesheetRepository;
     }
+
+    /**
+     *
+     * @var AuthenticationRepository
+     */
+    protected AuthenticationRepository $authenticationRepository;
+
+    /**
+     * injectAuthenticationRepository
+     *
+     * @param AuthenticationRepository $authenticationRepository
+     *
+     * @return void
+     */
+    public function injectAuthenticationRepository(AuthenticationRepository $authenticationRepository)
+    {
+        $this->authenticationRepository = $authenticationRepository;
+    }
+
 
     private function prepareTypeOrder()
     {
@@ -350,7 +365,6 @@ class PublicationController extends DefaultActionController
             $citationRenderer = new CitationRenderer($citationStylesheet->getXmlSource(), $this->settings['bib_language'], $additionalMarkup);
             $customStyle .= $citationRenderer->renderCssStyles();
         } catch (CiteProcException $e) {
-        } catch (FileNotFoundException $e) {
         } catch (Exception $e) {
             // TODO exception handling
         }
@@ -380,7 +394,6 @@ class PublicationController extends DefaultActionController
     {
         $accessor = $this->makeAccessor();
 
-        /** @var Post $post */
         $post = $this->publicationRepository->findByUserAndHash($userName, $intraHash, $accessor);
 
         $this->view->assign('post', $post);
@@ -453,7 +466,7 @@ class PublicationController extends DefaultActionController
      *
      * @return Posts
      */
-    private function prepareGrouping(Posts &$posts)
+    private function prepareGrouping(Posts &$posts): Posts
     {
         //backward compatibility
         if (!is_numeric($this->settings['bib_grouping'])) {
