@@ -26,7 +26,6 @@ if ('TYPO3_MODE' === 'BE') {
         AcademicPuma\ExtBibsonomyCsl\Controller\DocumentController::class => 'download, preview, view'
     ], // controller actions
     [], // noncacheable controller
-    \TYPO3\CMS\Extbase\Utility\ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT // plugin type
 );
 
 \TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin(
@@ -36,7 +35,6 @@ if ('TYPO3_MODE' === 'BE') {
         AcademicPuma\ExtBibsonomyCsl\Controller\TagController::class => 'list'
     ], // controller actions
     [], // noncacheable controller
-    \TYPO3\CMS\Extbase\Utility\ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT // plugin type
 );
 
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPageTSConfig('

@@ -48,8 +48,8 @@ $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist']['extbibso
 $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist']['extbibsonomycsl_publicationdetails'] = 'pi_flexform';
 $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist']['extbibsonomycsl_publicationdetails'] = 'layout,select_key';
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPiFlexFormValue(
-    'extbibsonomycsl_publicationdetails',
-    'FILE:EXT:ext_bibsonomy_csl/Configuration/FlexForms/PublicationDetails.xml'
+    'extbibsonomycsl_tagcloud',
+    'FILE:EXT:ext_bibsonomy_csl/Configuration/FlexForms/TagCloud.xml'
 );
 
 /**
@@ -66,6 +66,6 @@ $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist']['extbibso
 $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist']['extbibsonomycsl_tagcloud'] = 'pi_flexform';
 $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist']['extbibsonomycsl_tagcloud'] = 'layout,select_key';
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPiFlexFormValue(
-    'extbibsonomycsl_tagcloud',
-    'FILE:EXT:ext_bibsonomy_csl/Configuration/FlexForms/TagCloud.xml'
+    'extbibsonomycsl_publicationdetails',
+    'FILE:EXT:ext_bibsonomy_csl/Configuration/FlexForms/PublicationDetails.xml'
 );
