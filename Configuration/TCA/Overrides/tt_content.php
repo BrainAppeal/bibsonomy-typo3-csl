@@ -21,7 +21,7 @@
  */
 
 \TYPO3\CMS\Extbase\Utility\ExtensionUtility::registerPlugin(
-    'AcademicPuma.ext_bibsonomy_csl',
+    'ext_bibsonomy_csl',
     'PublicationList',
     'Publication List from PUMA/BibSonomy',
     'EXT:ext_bibsonomy_csl/Resources/Public/Icons/logo.svg'
@@ -39,25 +39,7 @@ $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist']['extbibso
  */
 
 \TYPO3\CMS\Extbase\Utility\ExtensionUtility::registerPlugin(
-    'AcademicPuma.ext_bibsonomy_csl',
-    'PublicationDetails',
-    'Publication Details from PUMA/BibSonomy',
-    'EXT:ext_bibsonomy_csl/Resources/Public/Icons/logo.svg'
-);
-
-$GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist']['extbibsonomycsl_tagcloud'] = 'pi_flexform';
-$GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist']['extbibsonomycsl_tagcloud'] = 'layout,select_key';
-\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPiFlexFormValue(
-    'extbibsonomycsl_tagcloud',
-    'FILE:EXT:ext_bibsonomy_csl/Configuration/FlexForms/TagCloud.xml'
-);
-
-/**
- * PLUGIN: Publication Details
- */
-
-\TYPO3\CMS\Extbase\Utility\ExtensionUtility::registerPlugin(
-    'AcademicPuma.ext_bibsonomy_csl',
+    'ext_bibsonomy_csl',
     'TagCloud',
     'Tag Cloud from PUMA/BibSonomy',
     'EXT:ext_bibsonomy_csl/Resources/Public/Icons/logo.svg'
@@ -68,4 +50,22 @@ $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist']['extbibso
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPiFlexFormValue(
     'extbibsonomycsl_publicationdetails',
     'FILE:EXT:ext_bibsonomy_csl/Configuration/FlexForms/PublicationDetails.xml'
+);
+
+/**
+ * PLUGIN: Publication Details
+ */
+
+\TYPO3\CMS\Extbase\Utility\ExtensionUtility::registerPlugin(
+    'ext_bibsonomy_csl',
+    'PublicationDetails',
+    'Publication Details from PUMA/BibSonomy',
+    'EXT:ext_bibsonomy_csl/Resources/Public/Icons/logo.svg'
+);
+
+$GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist']['extbibsonomycsl_tagcloud'] = 'pi_flexform';
+$GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist']['extbibsonomycsl_tagcloud'] = 'layout,select_key';
+\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPiFlexFormValue(
+    'extbibsonomycsl_tagcloud',
+    'FILE:EXT:ext_bibsonomy_csl/Configuration/FlexForms/TagCloud.xml'
 );

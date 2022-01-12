@@ -1,0 +1,23 @@
+plugin.tx_extbibsonomycsl {
+    view {
+        templateRootPath = EXT:ext_bibsonomy_csl/Resources/Private/Templates/
+        partialRootPath = EXT:ext_bibsonomy_csl/Resources/Private/Partials/
+        layoutRootPath = EXT:ext_bibsonomy_csl/Resources/Private/Layouts/
+    }
+
+    persistence {
+        storagePid =
+    }
+}
+
+module.tx_extbibsonomycsl {
+    view {
+        templateRootPath = EXT:ext_bibsonomy_csl/Resources/Private/Backend/Templates/
+        partialRootPath = EXT:ext_bibsonomy_csl/Resources/Private/Backend/Partials/
+        layoutRootPath = EXT:ext_bibsonomy_csl/Resources/Private/Backend/Layouts/
+    }
+
+    persistence {
+        storagePid =
+    }
+}

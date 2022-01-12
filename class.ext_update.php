@@ -122,7 +122,7 @@ class ext_update
      *
      * @return void
      */
-    protected function importStaticSqlFile($extensionSitePath)
+    protected function importStaticSqlFile(string $extensionSitePath)
     {
 
         $extTablesStaticSqlFile    = $extensionSitePath . 'ext_tables_static+adt.sql';
