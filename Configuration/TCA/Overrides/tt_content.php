@@ -24,7 +24,7 @@
     'ext_bibsonomy_csl',
     'PublicationList',
     'Publication List from PUMA/BibSonomy',
-    'EXT:ext_bibsonomy_csl/Resources/Public/Icons/logo.svg'
+    'ext-bibsonomy-csl-icon'
 );
 
 $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist']['extbibsonomycsl_publicationlist'] = 'pi_flexform';
@@ -42,7 +42,7 @@ $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist']['extbibso
     'ext_bibsonomy_csl',
     'TagCloud',
     'Tag Cloud from PUMA/BibSonomy',
-    'EXT:ext_bibsonomy_csl/Resources/Public/Icons/logo.svg'
+    'ext-bibsonomy-csl-icon'
 );
 
 $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist']['extbibsonomycsl_publicationdetails'] = 'pi_flexform';
@@ -60,7 +60,7 @@ $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist']['extbibso
     'ext_bibsonomy_csl',
     'PublicationDetails',
     'Publication Details from PUMA/BibSonomy',
-    'EXT:ext_bibsonomy_csl/Resources/Public/Icons/logo.svg'
+    'ext-bibsonomy-csl-icon'
 );
 
 $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist']['extbibsonomycsl_tagcloud'] = 'pi_flexform';

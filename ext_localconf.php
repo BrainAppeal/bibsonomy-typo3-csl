@@ -2,7 +2,7 @@
 
 defined('TYPO3_MODE') or die();
 
-if ('TYPO3_MODE' === 'BE') {
+if (TYPO3_MODE === 'BE') {
     $icons = [
         'ext-bibsonomy-csl-icon' => 'logo.svg',
     ];

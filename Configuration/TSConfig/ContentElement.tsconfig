@@ -3,6 +3,7 @@ mod.wizards.newContentElement.wizardItems.plugins {
         extbibsonomycsl_publicationlist {
             title = PUMA/BibSonomy Publication List
             description = Renders a publication list or a bibliography from PUMA or BibSonomy
+            iconIdentifier = ext-bibsonomy-csl-icon
             tt_content_defValues {
                 CType = list
                 list_type = extbibsonomycsl_publicationlist
@@ -11,6 +12,7 @@ mod.wizards.newContentElement.wizardItems.plugins {
         extbibsonomycsl_tagcloud {
             title = PUMA/BibSonomy Tag Cloud
             description = Renders a Tag Cloud from PUMA or BibSonomy
+            iconIdentifier = ext-bibsonomy-csl-icon
             tt_content_defValues {
                 CType = list
                 list_type = extbibsonomycsl_tagcloud
@@ -19,6 +21,7 @@ mod.wizards.newContentElement.wizardItems.plugins {
         extbibsonomycsl_publicationdetails {
             title = PUMA/BibSonomy Details View
             description = Use this plugin to display details of a single publication.
+            iconIdentifier = ext-bibsonomy-csl-icon
             tt_content_defValues {
                 CType = list
                 list_type = extbibsonomycsl_publicationdetails
