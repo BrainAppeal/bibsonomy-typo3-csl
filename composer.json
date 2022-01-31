@@ -1,5 +1,5 @@
 {
-    "name": "acamdemicpuma/ext-bibsonomy-csl",
+    "name": "academicpuma/ext-bibsonomy-csl",
     "type": "typo3-cms-extension",
     "description": "TYPO3 extension for PUMA and BibSonomy using CSL",
     "license": "GPL-3.0-only",
