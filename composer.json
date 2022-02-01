@@ -2,6 +2,7 @@
     "name": "academicpuma/ext-bibsonomy-csl",
     "type": "typo3-cms-extension",
     "description": "TYPO3 extension for PUMA and BibSonomy using CSL",
+    "homepage": "https://www.bibsonomy.org/",
     "license": "GPL-3.0-only",
     "authors": [
         {
@@ -13,6 +14,10 @@
             "email": "boettger@cs.uni-kassel.de"
         }
     ],
+    "support": {
+        "source": "https://bitbucket.org/bibsonomy/bibsonomy-typo3-csl/src/",
+        "issues": "https://bitbucket.org/bibsonomy/bibsonomy-typo3-csl/issues/"
+    },
     "require": {
         "php": "^7.4",
         "academicpuma/restclient-php": "^1.1.1-beta",
@@ -33,30 +38,7 @@
         }
     },
     "repositories": [
-        {
-            "type": "package",
-            "package": {
-                "name": "citation-style-language/locales",
-                "version": "1.0.0",
-                "source": {
-                    "type": "git",
-                    "url": "https://github.com/citation-style-language/locales.git",
-                    "reference": "master"
-                }
-            }
-        },
-        {
-            "type": "package",
-            "package": {
-                "name": "citation-style-language/styles-distribution",
-                "version": "1.0.0",
-                "source": {
-                    "type": "git",
-                    "url": "https://github.com/citation-style-language/styles-distribution.git",
-                    "reference": "master"
-                }
-            }
-        }
+
     ],
     "extra": {
         "typo3/cms": {
