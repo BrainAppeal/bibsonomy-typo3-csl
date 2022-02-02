@@ -116,7 +116,7 @@ class DefaultActionController extends ActionController
                     $apiKey = $auth->getHostApiKey();
 
                 } else {
-                    $confArray = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl']);
+                    $confArray = $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['ext_bibsonomy_csl'];
                     $basicAuth = false;
                     $accessor = new OAuthAccessor($host, unserialize($auth->getSerializedAccessToken()),
                         $confArray['oauthConsumerToken'], $confArray['oauthConsumerSecret']);

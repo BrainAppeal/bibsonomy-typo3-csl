@@ -90,7 +90,7 @@ class OAuthController extends ActionController
             $arr[] = 365 - intval($now->diff($result->getCreateDate())->days);
         }
 
-        $confArray = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl']);
+        $confArray = $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['ext_bibsonomy_csl'];
         $this->view->assign('dateDiffs', $arr);
         $this->view->assign('auths', $results);
         $this->view->assign('hostSystem', $confArray['defaultHostSystemUrl']);
@@ -131,7 +131,7 @@ class OAuthController extends ActionController
 
     public function callbackAction()
     {
-        $defaultHostSystemUrl = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl'])['defaultHostSystemUrl'];
+        $defaultHostSystemUrl = $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['ext_bibsonomy_csl']['defaultHostSystemUrl'];
         $cruserId = $GLOBALS["BE_USER"]->user["uid"];
 
         /** @var BackendSessionStorage $sessionStorage */
@@ -268,7 +268,7 @@ class OAuthController extends ActionController
     private function prepareOAuthAdapter()
     {
 
-        $confArray = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl']);
+        $confArray = $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['ext_bibsonomy_csl'];
         $consumerKey = $confArray['oauthConsumerToken'];
         $consumerSecret = $confArray['oauthConsumerSecret'];
         $baseUrl = $confArray['defaultHostSystemUrl'];

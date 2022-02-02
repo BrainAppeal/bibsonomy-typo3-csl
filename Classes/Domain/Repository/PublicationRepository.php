@@ -329,7 +329,7 @@ class PublicationRepository extends Repository
         /** @var \TYPO3\CMS\Core\Log\Logger $logger */
         $logger = Logger::getLogger(__CLASS__);
 
-        $confArray = unserialize($GLOBALS['TYPO3_CONF_VARS']['EXT']['extConf']['ext_bibsonomy_csl']);
+        $confArray = $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['ext_bibsonomy_csl'];
 
         if ($confArray['enableDebugLog']) {
             $logger->debug('Fetching posts from. ' . $this->restClient->getQuery()->getUrl() . ' with settings ', $settings);
