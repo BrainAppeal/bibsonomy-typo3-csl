@@ -5,7 +5,27 @@ defined('TYPO3_MODE') or die();
 // $ll = 'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:';
 
 return [
-    'ctrl' => $GLOBALS['TCA']['tx_extbibsonomycsl_domain_model_authentication']['ctrl'],
+    'ctrl' => [
+        'title' => 'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xml:tx_extbibsonomycsl_domain_model_authentication',
+        'label' => 'host_address',
+        'tstamp' => 'tstamp',
+        'crdate' => 'crdate',
+        'cruser_id' => 'cruser_id',
+        'dividers2tabs' => TRUE,
+        'versioningWS' => 2,
+        'versioning_followPages' => TRUE,
+        'languageField' => 'sys_language_uid',
+        'transOrigPointerField' => 'l10n_parent',
+        'transOrigDiffSourceField' => 'l10n_diffsource',
+        'delete' => 'deleted',
+        'enablecolumns' => array(
+            'disabled' => 'hidden',
+            'starttime' => 'starttime',
+            'endtime' => 'endtime',
+        ),
+        'searchFields' => 'host_address,title,xml_source,',
+        'iconfile' => 'EXT:ext_bibsonomy_csl/Resources/Public/Icons/tx_extbibsonomycsl_domain_model_authentication.gif'
+    ],
     'interface' => [
         'showRecordFieldList' => 'sys_language_uid, l10n_parent, l10n_diffsource, hidden, host_address, host_user_name, host_api_key, serialized_access_token, enable_o_auth, create_date',
     ],
