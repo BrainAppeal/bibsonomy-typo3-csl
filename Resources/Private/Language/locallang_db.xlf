@@ -19,6 +19,9 @@
             <trans-unit id="tx_extbibsonomycsl_domain_model_authentication">
                 <source>Authentication</source>
             </trans-unit>
+            <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.host_address">
+                <source>Host Address</source>
+            </trans-unit>
             <trans-unit id="tx_extbibsonomycsl_domain_model_authentication.host_user_name">
                 <source>Host User Name</source>
             </trans-unit>
