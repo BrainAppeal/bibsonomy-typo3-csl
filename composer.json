@@ -37,9 +37,6 @@
             "AcademicPuma\\ExtBibsonomyCsl\\": "Classes"
         }
     },
-    "repositories": [
-
-    ],
     "extra": {
         "typo3/cms": {
             "extension-key": "ext_bibsonomy_csl",

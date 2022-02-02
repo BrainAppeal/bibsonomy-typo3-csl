@@ -156,7 +156,7 @@ class CitationStylesheetRepository extends Repository
     public function findAllStylesJsonByQuery($qry)
     {
 
-        $stylesPath = ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/academicpuma/styles/';
+        $stylesPath = ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/academicpuma/citation-styles/';
 
         $filePattern = $stylesPath;
         if (!empty($qry)) {

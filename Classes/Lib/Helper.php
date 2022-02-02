@@ -113,7 +113,7 @@ class Helper
      */
     public function user_getLocales($config)
     {
-        $path = ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/citation-style-language/locales';
+        $path = ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/academicpuma/citation-locales';
         $handle = opendir($path);
         if ($handle) {
             $i = 0;
