@@ -55,18 +55,17 @@ class DefaultActionController extends ActionController
      * Custom error view
      *
      * @param \Exception $e
+     * @return ResponseInterface
      */
-    protected function handleError(\Exception $e)
+    protected function handleError(\Exception $e): ResponseInterface
     {
-        $response = new Response();
         $controllerContext = $this->buildControllerContext();
         $controllerContext->getRequest()->setControllerName('Default');
         $controllerContext->getRequest()->setControllerActionName('error');
         $this->view->setControllerContext($controllerContext);
         $content = $this->view->assign('exception', $e)->render('error');
-        // $response->addAdditionalHeaderData('<script type="text/javascript" src="' . ExtensionManagementUtility::extPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tx_extbibsonomycsl.js" /></script>');
 
-        return $response->withBody($content);
+        return $this->htmlResponse($content);
     }
 
     /**
