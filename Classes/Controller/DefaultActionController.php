@@ -32,6 +32,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
+use AcademicPuma\RestClient\Accessor\Accessor;
 use AcademicPuma\RestClient\Accessor\BasicAuthAccessor;
 use AcademicPuma\RestClient\Accessor\OAuthAccessor;
 use Psr\Http\Message\ResponseInterface;
@@ -84,10 +85,10 @@ class DefaultActionController extends ActionController
     }
 
     /**
-     * @return BasicAuthAccessor|OAuthAccessor
+     * @return Accessor
      * @throws AuthenticationException
      */
-    public function makeAccessor()
+    public function makeAccessor(): Accessor
     {
         $host = '';
         $apiUser = $apiKey = '';
