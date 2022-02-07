@@ -345,7 +345,7 @@ class PublicationController extends DefaultActionController
         }
 
         // CUSTOM STYLE
-        $customStyle = $this->settings['bib_css_attribute_for_list_item'];
+        $customStyle = $this->settings['bib_css_attribute_for_list_item'] ?? '';
 
         // CITATION
         $citationStylesheet = $this->getCitationStylesheet();
