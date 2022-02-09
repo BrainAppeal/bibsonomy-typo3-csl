@@ -66,8 +66,7 @@ class CslTagCloudViewHelper extends AbstractViewHelper
 
             // Temporary fix for REST-API returning wrong tag-links currently
             if (strpos($href, "/api/tags/") > 0) {
-                $href = substr($href, strpos($href, "/api/tags/") + 10);
-                $href = "https://www.bibsonomy.org/tag/" . $href;
+                $href = str_replace('/api/tags/', '/tag/', $href);
             }
             $count = $tag->getUsercount();
             $size = ($count / intval($arguments['maxcount'])) * ($max - $min) + $min;
