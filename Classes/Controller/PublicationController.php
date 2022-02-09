@@ -252,20 +252,13 @@ class PublicationController extends DefaultActionController
 
     }
 
-    private function addAdditionalHeaderData(string $customStyle = '', string $customScript = '')
+    private function addAdditionalHeaderData(string $customStyle = '')
     {
-        $pageRenderer = GeneralUtility::makeInstance(PageRenderer::class);
-        // append js scripts
-        $pageRenderer->addHeaderData('<script type="text/javascript">loadingImg = "' . TYPO3Utils::getRelExtentionPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Icons/loading.gif";</script>');
-        $pageRenderer->addJsFile(TYPO3Utils::getRelExtentionPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/jquery-3.4.1.min.js');
-        $pageRenderer->addJsFile(TYPO3Utils::getRelExtentionPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tx_extbibsonomycsl.js');
-        $pageRenderer->addJsFile(TYPO3Utils::getRelExtentionPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tooltip.js');
-
-        // appending css style
-        $pageRenderer->addCssFile(TYPO3Utils::getRelExtentionPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Styles/tx_extbibsonomycsl.css');
-
-        //appending custom style
-        $pageRenderer->addHeaderData('<style>' . $customStyle . '</style>');
+        if (!empty($customStyle)) {
+            $pageRenderer = GeneralUtility::makeInstance(PageRenderer::class);
+            //appending custom style
+            $pageRenderer->addHeaderData('<style>' . $customStyle . '</style>');
+        }
     }
 
     /**
@@ -345,7 +338,7 @@ class PublicationController extends DefaultActionController
         }
 
         // CUSTOM STYLE
-        $customStyle = $this->settings['bib_css_attribute_for_list_item'];
+        $customStyle = $this->settings['bib_css_attribute_for_list_item'] ?? '';
 
         // CITATION
         $citationStylesheet = $this->getCitationStylesheet();
@@ -397,8 +390,6 @@ class PublicationController extends DefaultActionController
 
         $this->view->assign('post', $post);
         $this->view->assign('host', $this->host);
-
-        $this->addAdditionalHeaderData();
     }
 
     /**

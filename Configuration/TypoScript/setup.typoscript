@@ -56,8 +56,23 @@ plugin.tx_extbibsonomycsl._CSS_DEFAULT_STYLE (
 	.typo3-messages .message-ok {
 		color:green;
 	}
-
 )
+
+[{$plugin.tx_extbibsonomycsl.settings.includeJQuery}]
+page.includeJSFooterlibs.bibsonomy-jquery = EXT:ext_bibsonomy_csl/Resources/Public/Scripts/jquery-3.4.1.min.js
+[global]
+
+[{$plugin.tx_extbibsonomycsl.settings.includeCSS}]
+page.includeCSS.bibsonomy = EXT:ext_bibsonomy_csl/Resources/Public/Styles/tx_extbibsonomycsl.css
+[global]
+
+[{$plugin.tx_extbibsonomycsl.settings.includeJavaScript}]
+page.jsInline.1251535 = TEXT
+page.jsInline.1251535.wrap = loadingImg = "/|";
+page.jsInline.1251535.data = path:EXT:ext_bibsonomy_csl/Resources/Public/Icons/loading.gif
+page.includeJSFooterlibs.bibsonomy-extension = EXT:ext_bibsonomy_csl/Resources/Public/Scripts/tx_extbibsonomycsl.js
+page.includeJSFooterlibs.bibsonomy-tooltip = EXT:ext_bibsonomy_csl/Resources/Public/Scripts/tooltip.js
+[global]
 
 // Module configuration
 module.tx_extbibsonomycsl {
@@ -69,17 +84,5 @@ module.tx_extbibsonomycsl {
         templateRootPath = {$module.tx_extbibsonomycsl.view.templateRootPath}
         partialRootPath = {$module.tx_extbibsonomycsl.view.partialRootPath}
         layoutRootPath = {$module.tx_extbibsonomycsl.view.layoutRootPath}
-    }
-}
-
-plugin.tx_extbibsonomycsl.settings.asset {
-    script {
-        name = script
-        path = EXT:ext_bibsonomy_csl/Resources/Public/Scripts/tx_extbibsonomycsl.js
-    }
-
-    styles {
-        name = styles
-        path = EXT:ext_bibsonomy_csl/Resources/Public/Styles/tx_extbibsonomycsl.css
     }
 }

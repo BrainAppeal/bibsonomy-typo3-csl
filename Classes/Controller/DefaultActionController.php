@@ -32,6 +32,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
+use AcademicPuma\RestClient\Accessor\Accessor;
 use AcademicPuma\RestClient\Accessor\BasicAuthAccessor;
 use AcademicPuma\RestClient\Accessor\OAuthAccessor;
 use Psr\Http\Message\ResponseInterface;
@@ -55,18 +56,17 @@ class DefaultActionController extends ActionController
      * Custom error view
      *
      * @param \Exception $e
+     * @return ResponseInterface
      */
-    protected function handleError(\Exception $e)
+    protected function handleError(\Exception $e): ResponseInterface
     {
-        $response = new Response();
         $controllerContext = $this->buildControllerContext();
         $controllerContext->getRequest()->setControllerName('Default');
         $controllerContext->getRequest()->setControllerActionName('error');
         $this->view->setControllerContext($controllerContext);
         $content = $this->view->assign('exception', $e)->render('error');
-        // $response->addAdditionalHeaderData('<script type="text/javascript" src="' . ExtensionManagementUtility::extPath($this->request->getControllerExtensionKey()) . 'Resources/Public/Scripts/tx_extbibsonomycsl.js" /></script>');
 
-        return $response->withBody($content);
+        return $this->htmlResponse($content);
     }
 
     /**
@@ -85,10 +85,10 @@ class DefaultActionController extends ActionController
     }
 
     /**
-     * @return BasicAuthAccessor|OAuthAccessor
+     * @return Accessor
      * @throws AuthenticationException
      */
-    public function makeAccessor()
+    public function makeAccessor(): Accessor
     {
         $host = '';
         $apiUser = $apiKey = '';

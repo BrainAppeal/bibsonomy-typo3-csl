@@ -5,6 +5,15 @@ plugin.tx_extbibsonomycsl {
         layoutRootPath = EXT:ext_bibsonomy_csl/Resources/Private/Layouts/
     }
 
+    settings {
+        # cat=ext_bibsonomy_csl/enable/10; type=boolean; label=Include jQuery?
+        includeJQuery = 0
+        # cat=ext_bibsonomy_csl/enable/20; type=boolean; label=Include CSS?
+        includeCSS = 1
+        # cat=ext_bibsonomy_csl/enable/30; type=boolean; label=Include JavaScript?
+        includeJavaScript = 1
+    }
+
     persistence {
         storagePid =
     }
