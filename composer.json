@@ -19,9 +19,11 @@
         "issues": "https://bitbucket.org/bibsonomy/bibsonomy-typo3-csl/issues/"
     },
     "require": {
-        "php": "^7.4",
+        "php": ">=7.4",
         "academicpuma/restclient-php": "^1.1.1-beta",
-        "academicpuma/bibsonomy-oauth-adapter": "^1.0.8-beta",
+        "academicpuma/citation-styles": "^1.0",
+        "academicpuma/citation-locales": "^1.0",
+        "seboettg/citeproc-php": "^2.4",
         "ext-dom": "*",
         "ext-json": "*",
         "ext-iconv": "*",

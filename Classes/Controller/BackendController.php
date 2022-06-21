@@ -34,7 +34,7 @@ use AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
 use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
 use AcademicPuma\ExtBibsonomyCsl\Log\Logger;
-use AcademicPuma\RestClient\Exceptions\FileNotFoundException;
+use AcademicPuma\RestClient\Model\Exceptions\FileNotFoundException;
 use AcademicPuma\RestClient\Renderer\XMLModelUnserializer;
 use DOMException;
 use ReflectionException;
