@@ -13,7 +13,6 @@ use AcademicPuma\RestClient\Model\Tags;
 use Exception;
 use GuzzleHttp\Exception\BadResponseException;
 use GuzzleHttp\Exception\GuzzleException;
-use Psr\Http\Message\ResponseInterface;
 
 /**
  *  PUMA/BibSonomy CSL (ext_bibsonomy_csl) is a TYPO3 extension which
@@ -52,9 +51,9 @@ class TagController extends ApiActionController
     /**
      * action list
      *
-     * @return ResponseInterface
+     * @return string
      */
-    public function listAction(): ResponseInterface
+    public function listAction(): string
     {
         // create API accessor
         $this->makeAccessor();
@@ -79,7 +78,7 @@ class TagController extends ApiActionController
         // assign tags
         $this->view->assign('tags', $tags);
 
-        return $this->htmlResponse();
+        return $this->view->render();
     }
 
     public function getTags(array $settings): Tags

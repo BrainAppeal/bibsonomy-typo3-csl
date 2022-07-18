@@ -4,16 +4,16 @@
           date="2022-04-20T13:40:17Z" product-name="ext_bibsonomy_csl">
         <header/>
         <body>
-            <trans-unit id="bibsonomycsl.publicationlist.name">
+            <trans-unit id="extbibsonomycsl.publicationlist.name">
                 <source>Publication List</source>
             </trans-unit>
-            <trans-unit id="bibsonomycsl.publicationlist.description">
+            <trans-unit id="extbibsonomycsl.publicationlist.description">
                 <source>Display a list of publications.</source>
             </trans-unit>
-            <trans-unit id="bibsonomycsl.tagcloud.name">
+            <trans-unit id="extbibsonomycsl.tagcloud.name">
                 <source>Tag Cloud</source>
             </trans-unit>
-            <trans-unit id="bibsonomycsl.tagcloud.description">
+            <trans-unit id="extbibsonomycsl.tagcloud.description">
                 <source>Display a tag cloud, that is generated from a publication list.</source>
             </trans-unit>
 

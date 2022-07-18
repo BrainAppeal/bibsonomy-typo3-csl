@@ -67,7 +67,7 @@
             <settings.tags.blacklist>
                 <TCEforms>
                     <label>
-                        LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.tags.blacklist
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.tags.blacklist
                     </label>
                     <config>
                         <type>input</type>
@@ -80,7 +80,7 @@
             <settings.tags.maxcount>
                 <TCEforms>
                     <label>
-                        LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.tags.maxcount
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.tags.maxcount
                     </label>
                     <config>
                         <type>input</type>

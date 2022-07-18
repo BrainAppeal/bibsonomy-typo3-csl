@@ -14,7 +14,7 @@ defined('TYPO3') || die();
         ],
         [
             'access' => 'user,group',
-            'icon'   => 'EXT:ext_bibsonomy_csl/Resources/Public/Icons/user_mod_backend.svg',
+            'icon'   => 'EXT:ext_bibsonomy_csl/Resources/Public/Icons/Extension.svg',
             'labels' => 'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf',
         ]
     );

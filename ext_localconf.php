@@ -30,20 +30,20 @@ defined('TYPO3') || die();
                 elements {
                     publicationlist {
                         iconIdentifier = ext_bibsonomy_csl-plugin-publicationlist
-                        title = LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:bibsonomycsl.publicationlist.name
-                        description = LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:bibsonomycsl.publicationlist.description
+                        title = LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:extbibsonomycsl.publicationlist.name
+                        description = LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:extbibsonomycsl.publicationlist.description
                         tt_content_defValues {
                             CType = list
-                            list_type = bibsonomycsl_publicationlist
+                            list_type = extbibsonomycsl_publicationlist
                         }
                     }
                     tagcloud {
                         iconIdentifier = ext_bibsonomy_csl-plugin-tagcloud
-                        title = LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:bibsonomycsl.tagcloud.name
-                        description = LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:bibsonomycsl.tagcloud.description
+                        title = LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:extbibsonomycsl.tagcloud.name
+                        description = LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:extbibsonomycsl.tagcloud.description
                         tt_content_defValues {
                             CType = list
-                            list_type = bibsonomycsl_tagcloud
+                            list_type = extbibsonomycsl_tagcloud
                         }
                     }
                 }

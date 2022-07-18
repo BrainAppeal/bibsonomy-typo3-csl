@@ -28,7 +28,7 @@
                             </numIndex>
                             <numIndex index="1" type="array">
                                 <numIndex index="0">
-                                    LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.enable.beauth.select.beauth
+                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.enable.beauth.select.beauth
                                 </numIndex>
                                 <numIndex index="1">true</numIndex>
                             </numIndex>
@@ -41,7 +41,7 @@
             <settings.auth.beauthUser>
                 <TCEforms>
                     <label>
-                        LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.beauth.label
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.beauth.label
                     </label>
                     <displayCond>FIELD:settings.auth.beauth:=:true</displayCond>
                     <config>
@@ -57,7 +57,7 @@
 
             <settings.auth.host>
                 <TCEforms>
-                    <label>LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.host
+                    <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.host
                     </label>
                     <displayCond>FIELD:settings.auth.beauth:=:false</displayCond>
                     <config>
@@ -73,7 +73,7 @@
 
             <settings.auth.userName>
                 <TCEforms>
-                    <label>LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.username
+                    <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.username
                     </label>
                     <displayCond>FIELD:settings.auth.beauth:=:false</displayCond>
                     <config>
@@ -86,7 +86,7 @@
 
             <settings.auth.apiKey>
                 <TCEforms>
-                    <label>LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.apikey
+                    <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.apikey
                     </label>
                     <displayCond>FIELD:settings.auth.beauth:=:false</displayCond>
                     <config>
@@ -100,7 +100,7 @@
             <settings.auth.ssl>
                 <TCEforms>
                     <label>
-                        LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.ssl.verify
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.ssl.verify
                     </label>
                     <config>
                         <type>select</type>
@@ -108,19 +108,19 @@
                         <items>
                             <numIndex index="0" type="array">
                                 <numIndex index="0">
-                                    LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.true
+                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.true
                                 </numIndex>
                                 <numIndex index="1">true</numIndex>
                             </numIndex>
                             <numIndex index="1" type="array">
                                 <numIndex index="0">
-                                    LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.false
+                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.false
                                 </numIndex>
                                 <numIndex index="1">false</numIndex>
                             </numIndex>
                             <numIndex index="2" type="array">
                                 <numIndex index="0">
-                                    LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.ssl.path
+                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.ssl.path
                                 </numIndex>
                                 <numIndex index="1">path</numIndex>
                             </numIndex>
@@ -134,7 +134,7 @@
 
             <settings.sslPath>
                 <TCEforms>
-                    <label>LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.ssl.path
+                    <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.ssl.path
                     </label>
                     <displayCond>FIELD:settings.auth.ssl:=:path</displayCond>
                     <config>
