@@ -16,7 +16,6 @@ use AcademicPuma\RestClient\RESTClient;
 use Exception;
 use GuzzleHttp\Exception\BadResponseException;
 use GuzzleHttp\Exception\GuzzleException;
-use Psr\Http\Message\ResponseInterface;
 use Seboettg\CiteProc\Exception\CiteProcException;
 use Seboettg\CiteProc\StyleSheet;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
@@ -78,10 +77,10 @@ class PublicationController extends ApiActionController
     /**
      * action list
      *
-     * @return ResponseInterface
+     * @return string
      * @throws CiteProcException
      */
-    public function listAction(): ResponseInterface
+    public function listAction(): string
     {
         // create API accessor
         $this->makeAccessor();
@@ -162,7 +161,7 @@ class PublicationController extends ApiActionController
             $this->view->assign('authorLinks', $authorLinks);
         }
 
-        return $this->htmlResponse();
+        return $this->view->render();
     }
 
     /**
@@ -170,9 +169,9 @@ class PublicationController extends ApiActionController
      *
      * @param string $intraHash
      * @param string $userName
-     * @return ResponseInterface
+     * @return string
      */
-    public function showAction(string $intraHash, string $userName): ResponseInterface
+    public function showAction(string $intraHash, string $userName): string
     {
         // create API accessor
         $this->makeAccessor();
@@ -189,7 +188,7 @@ class PublicationController extends ApiActionController
 
         $this->view->assign('post', $post);
 
-        return $this->htmlResponse();
+        return $this->view->render();
     }
 
     public function getPosts(array $settings): Posts

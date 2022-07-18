@@ -144,7 +144,7 @@
             <settings.layout.linkCsl>
                 <TCEforms>
                     <label>
-                        LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.link.csl
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.link.csl
                     </label>
                     <config>
                         <type>check</type>
@@ -155,7 +155,7 @@
             <settings.layout.linkEndnote>
                 <TCEforms>
                     <label>
-                        LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.link.endnote
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.link.endnote
                     </label>
                     <config>
                         <type>check</type>
@@ -166,7 +166,7 @@
             <settings.layout.linkUrl>
                 <TCEforms>
                     <label>
-                        LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.link.url
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.link.url
                     </label>
                     <config>
                         <type>check</type>
@@ -177,7 +177,7 @@
             <settings.layout.linkDoi>
                 <TCEforms>
                     <label>
-                        LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.link.doi
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.link.doi
                     </label>
                     <config>
                         <type>check</type>
@@ -188,7 +188,7 @@
             <settings.layout.linkHost>
                 <TCEforms>
                     <label>
-                        LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.link.host
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.link.host
                     </label>
                     <config>
                         <type>check</type>
@@ -199,7 +199,7 @@
             <settings.layout.linkMisc>
                 <TCEforms>
                     <label>
-                        LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.link.misc
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.link.misc
                     </label>
                     <config>
                         <type>input</type>
@@ -212,7 +212,7 @@
             <settings.layout.linkDetails>
                 <TCEforms>
                     <label>
-                        LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.link.details
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.link.details
                     </label>
                     <config>
                         <type>check</type>
@@ -223,7 +223,7 @@
             <settings.layout.notes>
                 <TCEforms>
                     <label>
-                        LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.notes
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.notes
                     </label>
                     <config>
                         <type>check</type>
@@ -234,7 +234,7 @@
             <settings.layout.inlineFilter>
                 <TCEforms>
                     <label>
-                        LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.inlineFilter
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.inlineFilter
                     </label>
                     <config>
                         <type>check</type>
@@ -245,7 +245,7 @@
             <settings.layout.curlyBraces>
                 <TCEforms>
                     <label>
-                        LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.curlybraces
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.curlybraces
                     </label>
                     <config>
                         <type>select</type>
@@ -253,19 +253,19 @@
                         <items>
                             <numIndex index="0" type="array">
                                 <numIndex index="0">
-                                    LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.curlybraces.keep
+                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.curlybraces.keep
                                 </numIndex>
                                 <numIndex index="1">0</numIndex>
                             </numIndex>
                             <numIndex index="1" type="array">
                                 <numIndex index="0">
-                                    LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.curlybraces.keepmath
+                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.curlybraces.keepmath
                                 </numIndex>
                                 <numIndex index="1">1</numIndex>
                             </numIndex>
                             <numIndex index="2" type="array">
                                 <numIndex index="0">
-                                    LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.curlybraces.remove
+                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.curlybraces.remove
                                 </numIndex>
                                 <numIndex index="1">2</numIndex>
                             </numIndex>
@@ -280,7 +280,7 @@
             <settings.layout.treatBackslashes>
                 <TCEforms>
                     <label>
-                        LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.backslashes
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.backslashes
                     </label>
                     <config>
                         <type>select</type>
@@ -288,19 +288,19 @@
                         <items>
                             <numIndex index="0" type="array">
                                 <numIndex index="0">
-                                    LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.backslashes.keep
+                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.backslashes.keep
                                 </numIndex>
                                 <numIndex index="1">0</numIndex>
                             </numIndex>
                             <numIndex index="1" type="array">
                                 <numIndex index="0">
-                                    LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.backslashes.keepmath
+                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.backslashes.keepmath
                                 </numIndex>
                                 <numIndex index="1">1</numIndex>
                             </numIndex>
                             <numIndex index="2" type="array">
                                 <numIndex index="0">
-                                    LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.backslashes.remove
+                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.backslashes.remove
                                 </numIndex>
                                 <numIndex index="1">2</numIndex>
                             </numIndex>
@@ -315,7 +315,7 @@
             <settings.layout.bibtexCleaning>
                 <TCEforms>
                     <label>
-                        LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.bibtex.cleaning
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.bibtex.cleaning
                     </label>
                     <config>
                         <type>check</type>

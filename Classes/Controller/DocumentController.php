@@ -9,7 +9,6 @@ use AcademicPuma\BibsonomyCsl\Utils\ApiUtils;
 use AcademicPuma\BibsonomyCsl\Utils\BackendUtils;
 use AcademicPuma\RestClient\Config\DocumentType;
 use GuzzleHttp\Exception\GuzzleException;
-use Psr\Http\Message\ResponseInterface;
 
 /**
  *  PUMA/BibSonomy CSL (ext_bibsonomy_csl) is a TYPO3 extension which
@@ -52,10 +51,10 @@ class DocumentController extends ApiActionController
      * @param string $intraHash
      * @param string $fileName
      * @param string $userName
-     * @return ResponseInterface
+     * @return string
      * @throws GuzzleException
      */
-    public function showAction(string $intraHash, string $fileName, string $userName): ResponseInterface
+    public function showAction(string $intraHash, string $fileName, string $userName): string
     {
         // create API accessor
         $this->makeAccessor();
@@ -75,10 +74,10 @@ class DocumentController extends ApiActionController
      * @param string $intraHash
      * @param string $fileName
      * @param string $userName
-     * @return ResponseInterface
+     * @return string
      * @throws GuzzleException
      */
-    public function downloadAction(string $intraHash, string $fileName, string $userName): ResponseInterface
+    public function downloadAction(string $intraHash, string $fileName, string $userName): string
     {
         // create API accessor
         $this->makeAccessor();

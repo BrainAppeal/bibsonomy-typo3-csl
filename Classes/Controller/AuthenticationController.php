@@ -8,8 +8,6 @@ namespace AcademicPuma\BibsonomyCsl\Controller;
 use AcademicPuma\BibsonomyCsl\Domain\Model\Authentication;
 use AcademicPuma\BibsonomyCsl\Domain\Repository\AuthenticationRepository;
 use AcademicPuma\BibsonomyCsl\Utils\BackendUtils;
-use Psr\Http\Message\ResponseInterface;
-use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 use TYPO3\CMS\Extbase\Mvc\Exception\StopActionException;
 use TYPO3\CMS\Extbase\Persistence\Exception\IllegalObjectTypeException;
@@ -49,14 +47,6 @@ use TYPO3\CMS\Extbase\Persistence\Exception\UnknownObjectException;
 class AuthenticationController extends ActionController
 {
 
-    protected $moduleTemplateFactory = null;
-    protected $moduleTemplate = null;
-
-    public function __construct(ModuleTemplateFactory $moduleTemplateFactory)
-    {
-        $this->moduleTemplateFactory = $moduleTemplateFactory;
-    }
-
     /**
      * authenticationRepository
      *
@@ -75,24 +65,22 @@ class AuthenticationController extends ActionController
     /**
      * action list
      *
-     * @return ResponseInterface
+     * @return string
      */
-    public function listAction(): ResponseInterface
+    public function listAction(): string
     {
         $authentications = $this->authenticationRepository->findAll();
         $this->view->assign('authentications', $authentications);
 
-        $this->moduleTemplate = $this->moduleTemplateFactory->create($this->request);
-        $this->moduleTemplate->setContent($this->view->render());
-        return $this->htmlResponse($this->moduleTemplate->renderContent());
+        return $this->view->render();
     }
 
     /**
      * action new
      *
-     * @return ResponseInterface
+     * @return string
      */
-    public function newAction(): ResponseInterface
+    public function newAction(): string
     {
         $hosts = [];
         $config = [];
@@ -104,9 +92,7 @@ class AuthenticationController extends ActionController
         }
         $this->view->assign('hosts', $hosts);
 
-        $this->moduleTemplate = $this->moduleTemplateFactory->create($this->request);
-        $this->moduleTemplate->setContent($this->view->render());
-        return $this->htmlResponse($this->moduleTemplate->renderContent());
+        return $this->view->render();
     }
 
     /**
@@ -128,15 +114,13 @@ class AuthenticationController extends ActionController
      *
      * @param Authentication $authentication
      * @TYPO3\CMS\Extbase\Annotation\IgnoreValidation("authentication")
-     * @return ResponseInterface
+     * @return string
      */
-    public function editAction(Authentication $authentication): ResponseInterface
+    public function editAction(Authentication $authentication): string
     {
         $this->view->assign('authentication', $authentication);
 
-        $this->moduleTemplate = $this->moduleTemplateFactory->create($this->request);
-        $this->moduleTemplate->setContent($this->view->render());
-        return $this->htmlResponse($this->moduleTemplate->renderContent());
+        return $this->view->render();
     }
 
     /**

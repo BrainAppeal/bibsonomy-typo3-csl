@@ -92,7 +92,7 @@ class ThumbnailViewHelper extends AbstractViewHelper
             // no documents, showing dummy thumbnail for entrytype
             $entrytype = $post->getResource()->getEntrytype();
             $entrytype = PostUtils::isDefaultEntrytype($entrytype) ? $entrytype : 'misc';
-            $extPath = PathUtility::getRelativePathTo(ExtensionManagementUtility::extPath('bibsonomy_csl'));
+            $extPath = PathUtility::getRelativePathTo(ExtensionManagementUtility::extPath('ext_bibsonomy_csl'));
             $imgPath = $extPath . "Resources/Public/Images/entrytypes/$entrytype.jpg";
 
             $img = new TagBuilder('img');

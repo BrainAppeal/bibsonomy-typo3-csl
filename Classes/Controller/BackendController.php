@@ -2,8 +2,6 @@
 
 namespace AcademicPuma\BibsonomyCsl\Controller;
 
-use Psr\Http\Message\ResponseInterface;
-use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 
 /**
@@ -40,19 +38,9 @@ use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 class BackendController extends ActionController
 {
 
-    protected $moduleTemplateFactory = null;
-    protected $moduleTemplate = null;
-
-    public function __construct(ModuleTemplateFactory $moduleTemplateFactory)
+    public function indexAction(): string
     {
-        $this->moduleTemplateFactory = $moduleTemplateFactory;
-    }
-
-    public function indexAction(): ResponseInterface
-    {
-        $this->moduleTemplate = $this->moduleTemplateFactory->create($this->request);
-        $this->moduleTemplate->setContent($this->view->render());
-        return $this->htmlResponse($this->moduleTemplate->renderContent());
+        return $this->view->render();
     }
 
 }

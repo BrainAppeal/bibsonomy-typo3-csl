@@ -16,7 +16,7 @@ defined('TYPO3') || die();
 );
 
 // plugin signature: <extension key without underscores> '_' <plugin name in lowercase>
-$publicationListPluginSignature = 'bibsonomycsl_publicationlist';
+$publicationListPluginSignature = 'extbibsonomycsl_publicationlist';
 $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist'][$publicationListPluginSignature] = 'pi_flexform';
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPiFlexFormValue(
     $publicationListPluginSignature,
@@ -24,7 +24,7 @@ $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist'][$publicationL
     'FILE:EXT:ext_bibsonomy_csl/Configuration/FlexForms/flexform_publicationlist.xml'
 );
 
-$tagCloudPluginSignature = 'bibsonomycsl_tagcloud';
+$tagCloudPluginSignature = 'extbibsonomycsl_tagcloud';
 $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist'][$tagCloudPluginSignature] = 'pi_flexform';
 \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPiFlexFormValue(
     $tagCloudPluginSignature,

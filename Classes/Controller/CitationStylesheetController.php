@@ -7,8 +7,6 @@ namespace AcademicPuma\BibsonomyCsl\Controller;
 
 use AcademicPuma\BibsonomyCsl\Domain\Model\CitationStylesheet;
 use AcademicPuma\BibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
-use Psr\Http\Message\ResponseInterface;
-use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
 use TYPO3\CMS\Core\Messaging\AbstractMessage;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 use TYPO3\CMS\Extbase\Mvc\Exception\StopActionException;
@@ -50,14 +48,6 @@ use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 class CitationStylesheetController extends ActionController
 {
 
-    protected $moduleTemplateFactory = null;
-    protected $moduleTemplate = null;
-
-    public function __construct(ModuleTemplateFactory $moduleTemplateFactory)
-    {
-        $this->moduleTemplateFactory = $moduleTemplateFactory;
-    }
-
     /**
      * citationStylesheetRepository
      *
@@ -76,28 +66,24 @@ class CitationStylesheetController extends ActionController
     /**
      * action list
      *
-     * @return ResponseInterface
+     * @return string
      */
-    public function listAction(): ResponseInterface
+    public function listAction(): string
     {
         $citationStylesheets = $this->citationStylesheetRepository->findAll();
         $this->view->assign('citationStylesheets', $citationStylesheets);
 
-        $this->moduleTemplate = $this->moduleTemplateFactory->create($this->request);
-        $this->moduleTemplate->setContent($this->view->render());
-        return $this->htmlResponse($this->moduleTemplate->renderContent());
+        return $this->view->render();
     }
 
     /**
      * action new
      *
-     * @return ResponseInterface
+     * @return string
      */
-    public function newAction(): ResponseInterface
+    public function newAction(): string
     {
-        $this->moduleTemplate = $this->moduleTemplateFactory->create($this->request);
-        $this->moduleTemplate->setContent($this->view->render());
-        return $this->htmlResponse($this->moduleTemplate->renderContent());
+        return $this->view->render();
     }
 
     /**
@@ -121,15 +107,13 @@ class CitationStylesheetController extends ActionController
      *
      * @param CitationStylesheet $citationStylesheet
      * @TYPO3\CMS\Extbase\Annotation\IgnoreValidation("citationStylesheet")
-     * @return ResponseInterface
+     * @return string
      */
-    public function editAction(CitationStylesheet $citationStylesheet): ResponseInterface
+    public function editAction(CitationStylesheet $citationStylesheet): string
     {
         $this->view->assign('citationStylesheet', $citationStylesheet);
 
-        $this->moduleTemplate = $this->moduleTemplateFactory->create($this->request);
-        $this->moduleTemplate->setContent($this->view->render());
-        return $this->htmlResponse($this->moduleTemplate->renderContent());
+        return $this->view->render();
     }
 
     /**
