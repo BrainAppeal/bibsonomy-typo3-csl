@@ -1,98 +1,77 @@
 <?php
+declare(strict_types=1);
 
-namespace AcademicPuma\ExtBibsonomyCsl\Tests\Unit\Controller;
+namespace AcademicPuma\BibsonomyCsl\Tests\Unit\Controller;
 
-/***************************************************************
- *  Copyright notice
- *
- *  (c) 2015 Sebastian Böttger <boettger@cs.uni-kassel.de>, HothoData GmbH (http://www.academic-puma.de)
- *
- *  All rights reserved
- *
- *  This script is part of the TYPO3 project. The TYPO3 project is
- *  free software; you can redistribute it and/or modify
- *  it under the terms of the GNU General Public License as published by
- *  the Free Software Foundation; either version 2 of the License, or
- *  (at your option) any later version.
- *
- *  The GNU General Public License can be found at
- *  http://www.gnu.org/copyleft/gpl.html.
- *
- *  This script is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *  GNU General Public License for more details.
- *
- *  This copyright notice MUST APPEAR in all copies of the script!
- ***************************************************************/
+use PHPUnit\Framework\MockObject\MockObject;
+use TYPO3\TestingFramework\Core\AccessibleObjectInterface;
+use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
+use TYPO3Fluid\Fluid\View\ViewInterface;
 
 /**
- * Test case for class AcademicPuma\ExtBibsonomyCsl\Controller\AuthenticationController.
+ * Test case
  *
+ * @author Kevin Choong <choong.kvn@gmail.com>
  * @author Sebastian Böttger <boettger@cs.uni-kassel.de>
  */
-class AuthenticationControllerTest extends \TYPO3\CMS\Core\Tests\UnitTestCase
+class AuthenticationControllerTest extends UnitTestCase
 {
-
     /**
-     * @var \AcademicPuma\ExtBibsonomyCsl\Controller\AuthenticationController
+     * @var \AcademicPuma\BibsonomyCsl\Controller\AuthenticationController|MockObject|AccessibleObjectInterface
      */
-    protected $subject = null;
+    protected $subject;
 
-    protected function setUp()
+    protected function setUp(): void
     {
-
-        $this->subject = $this->getMock('AcademicPuma\\ExtBibsonomyCsl\\Controller\\AuthenticationController',
-            array('redirect', 'forward', 'addFlashMessage'), array(), '', false);
+        parent::setUp();
+        $this->subject = $this->getMockBuilder($this->buildAccessibleProxy(\AcademicPuma\BibsonomyCsl\Controller\AuthenticationController::class))
+            ->onlyMethods(['redirect', 'forward', 'addFlashMessage'])
+            ->disableOriginalConstructor()
+            ->getMock();
     }
 
-    protected function tearDown()
+    protected function tearDown(): void
     {
-
-        unset($this->subject);
-    }
-
-    /**
-     * @test
-     */
-    public function showActionAssignsTheGivenAuthenticationToView()
-    {
-
-        $authentication = new \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication();
-
-        $view = $this->getMock('TYPO3\\CMS\\Extbase\\Mvc\\View\\ViewInterface');
-        $this->inject($this->subject, 'view', $view);
-        $view->expects($this->once())->method('assign')->with('authentication', $authentication);
-
-        $this->subject->showAction($authentication);
+        parent::tearDown();
     }
 
     /**
      * @test
      */
-    public function newActionAssignsTheGivenAuthenticationToView()
+    public function listActionFetchesAllAuthenticationsFromRepositoryAndAssignsThemToView(): void
     {
+        $allAuthentications = $this->getMockBuilder(\TYPO3\CMS\Extbase\Persistence\ObjectStorage::class)
+            ->disableOriginalConstructor()
+            ->getMock();
 
-        $authentication = new \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication();
+        $authenticationRepository = $this->getMockBuilder(\AcademicPuma\BibsonomyCsl\Domain\Repository\AuthenticationRepository::class)
+            ->onlyMethods(['findAll'])
+            ->disableOriginalConstructor()
+            ->getMock();
+        $authenticationRepository->expects(self::once())->method('findAll')->will(self::returnValue($allAuthentications));
+        $this->subject->_set('authenticationRepository', $authenticationRepository);
 
-        $view = $this->getMock('TYPO3\\CMS\\Extbase\\Mvc\\View\\ViewInterface');
-        $view->expects($this->once())->method('assign')->with('newAuthentication', $authentication);
-        $this->inject($this->subject, 'view', $view);
+        $view = $this->getMockBuilder(ViewInterface::class)->getMock();
+        $view->expects(self::once())->method('assign')->with('authentications', $allAuthentications);
+        $this->subject->_set('view', $view);
 
-        $this->subject->newAction($authentication);
+        $this->subject->listAction();
     }
 
     /**
      * @test
      */
-    public function createActionAddsTheGivenAuthenticationToAuthenticationRepository()
+    public function createActionAddsTheGivenAuthenticationToAuthenticationRepository(): void
     {
+        $authentication = new \AcademicPuma\BibsonomyCsl\Domain\Model\Authentication();
 
-        $authentication = new \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication();
+        $authenticationRepository = $this->getMockBuilder(\AcademicPuma\BibsonomyCsl\Domain\Repository\AuthenticationRepository::class)
+            ->onlyMethods(['add'])
+            ->disableOriginalConstructor()
+            ->getMock();
 
-        $authenticationRepository = $this->getMock('', array('add'), array(), '', false);
-        $authenticationRepository->expects($this->once())->method('add')->with($authentication);
-        $this->inject($this->subject, 'authenticationRepository', $authenticationRepository);
+        $authenticationRepository->expects(self::once())->method('add')->with($authentication);
+        $this->subject->_set('authenticationRepository', $authenticationRepository);
 
         $this->subject->createAction($authentication);
     }
@@ -100,14 +79,13 @@ class AuthenticationControllerTest extends \TYPO3\CMS\Core\Tests\UnitTestCase
     /**
      * @test
      */
-    public function editActionAssignsTheGivenAuthenticationToView()
+    public function editActionAssignsTheGivenAuthenticationToView(): void
     {
+        $authentication = new \AcademicPuma\BibsonomyCsl\Domain\Model\Authentication();
 
-        $authentication = new \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication();
-
-        $view = $this->getMock('TYPO3\\CMS\\Extbase\\Mvc\\View\\ViewInterface');
-        $this->inject($this->subject, 'view', $view);
-        $view->expects($this->once())->method('assign')->with('authentication', $authentication);
+        $view = $this->getMockBuilder(ViewInterface::class)->getMock();
+        $this->subject->_set('view', $view);
+        $view->expects(self::once())->method('assign')->with('authentication', $authentication);
 
         $this->subject->editAction($authentication);
     }
@@ -115,14 +93,17 @@ class AuthenticationControllerTest extends \TYPO3\CMS\Core\Tests\UnitTestCase
     /**
      * @test
      */
-    public function updateActionUpdatesTheGivenAuthenticationInAuthenticationRepository()
+    public function updateActionUpdatesTheGivenAuthenticationInAuthenticationRepository(): void
     {
+        $authentication = new \AcademicPuma\BibsonomyCsl\Domain\Model\Authentication();
 
-        $authentication = new \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication();
+        $authenticationRepository = $this->getMockBuilder(\AcademicPuma\BibsonomyCsl\Domain\Repository\AuthenticationRepository::class)
+            ->onlyMethods(['update'])
+            ->disableOriginalConstructor()
+            ->getMock();
 
-        $authenticationRepository = $this->getMock('', array('update'), array(), '', false);
-        $authenticationRepository->expects($this->once())->method('update')->with($authentication);
-        $this->inject($this->subject, 'authenticationRepository', $authenticationRepository);
+        $authenticationRepository->expects(self::once())->method('update')->with($authentication);
+        $this->subject->_set('authenticationRepository', $authenticationRepository);
 
         $this->subject->updateAction($authentication);
     }
@@ -130,14 +111,17 @@ class AuthenticationControllerTest extends \TYPO3\CMS\Core\Tests\UnitTestCase
     /**
      * @test
      */
-    public function deleteActionRemovesTheGivenAuthenticationFromAuthenticationRepository()
+    public function deleteActionRemovesTheGivenAuthenticationFromAuthenticationRepository(): void
     {
+        $authentication = new \AcademicPuma\BibsonomyCsl\Domain\Model\Authentication();
 
-        $authentication = new \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication();
+        $authenticationRepository = $this->getMockBuilder(\AcademicPuma\BibsonomyCsl\Domain\Repository\AuthenticationRepository::class)
+            ->onlyMethods(['remove'])
+            ->disableOriginalConstructor()
+            ->getMock();
 
-        $authenticationRepository = $this->getMock('', array('remove'), array(), '', false);
-        $authenticationRepository->expects($this->once())->method('remove')->with($authentication);
-        $this->inject($this->subject, 'authenticationRepository', $authenticationRepository);
+        $authenticationRepository->expects(self::once())->method('remove')->with($authentication);
+        $this->subject->_set('authenticationRepository', $authenticationRepository);
 
         $this->subject->deleteAction($authentication);
     }

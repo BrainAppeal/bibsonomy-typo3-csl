@@ -1,13 +1,13 @@
 #
-# Extension Builder settings for extension ext_bibsonomy_csl
-# generated 2015-08-08T11:11:00Z
+# Extension Builder settings for extension bibsonomy_typo3
+# generated 2022-04-20T13:04:40Z
 #
 # See http://www.yaml.org/spec/1.2/spec.html
 #
 
 ---
 
-###########    Overwrite settings  ###########
+#############  Overwrite settings  ###########
 #
 # These settings only apply, if the roundtrip feature of the extension builder
 # is enabled in the extension manager
@@ -25,6 +25,8 @@
 #   preserved (renaming a property or DomainObject will result in new keys and new labels)
 #
 #   for other files: You will find a Split token at the end of the file
+#   see: \EBT\ExtensionBuilder\Service\RoundTrip::SPLIT_TOKEN
+#
 #   After this token you can write whatever you want and it will be appended
 #   everytime the code is generated
 #
@@ -33,9 +35,8 @@
 #   These settings may break the functionality of the extension builder!
 #   Handle with care!
 #
-#
 
-############  extension settings  ##############
+#############  Extension settings  ###########
 
 overwriteSettings:
   Classes:
@@ -45,30 +46,39 @@ overwriteSettings:
       Repository: merge
 
   Configuration:
-    #TCA: merge
+    #TCA merge not possible - use overrides directory
     #TypoScript: keep
 
   Resources:
     Private:
       #Language: merge
+      #Layouts: keep
+      #Partials: keep
       #Templates: keep
+      Backend:
+        #Layouts: keep
+        #Partials: keep
+        #Templates: keep
 
-  ext_icon.gif: keep
-
+  user_extension.svg: keep
 #  ext_localconf.php: merge
-
 #  ext_tables.php: merge
-
 #  ext_tables.sql: merge
 
-## use static date attribute in xliff files ##
-#staticDateInXliffFiles: 2015-08-08T11:11:00Z
+## add declare strict types in php files
+declareStrictTypes: true
 
-## list of error codes for warnings that should be ignored ##
+## use static date attribute in xliff files
+#staticDateInXliffFiles: '2022-04-20T13:04:40Z'
+
+## skip docComment (license header)
+#skipDocComment: false
+
+## list of error codes for warnings that should be ignored
 #ignoreWarnings:
   #503
 
-######### settings for classBuilder #############################
+#############  settings for classBuilder  #######################
 #
 # here you may define default parent classes for your classes
 # these settings only apply for new generated classes

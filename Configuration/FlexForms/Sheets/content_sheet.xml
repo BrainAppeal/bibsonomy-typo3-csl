@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<T3DataStructure>
+    <ROOT>
+        <TCEforms>
+            <sheetTitle>
+                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.tab
+            </sheetTitle>
+        </TCEforms>
+        <type>array</type>
+        <el>
+            <settings.content.sourceType>
+                <TCEforms>
+                    <label>
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.source.key
+                    </label>
+                    <config>
+                        <type>select</type>
+                        <renderType>selectSingle</renderType>
+                        <items>
+                            <numIndex index="0" type="array">
+                                <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.source.key.user</numIndex>
+                                <numIndex index="1">user</numIndex>
+                            </numIndex>
+                            <numIndex index="1" type="array">
+                                <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.source.key.group</numIndex>
+                                <numIndex index="1">group</numIndex>
+                            </numIndex>
+                            <numIndex index="2" type="array">
+                                <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.source.key.person</numIndex>
+                                <numIndex index="1">person</numIndex>
+                            </numIndex>
+                            <numIndex index="3" type="array">
+                                <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.source.key.viewable</numIndex>
+                                <numIndex index="1">viewable</numIndex>
+                            </numIndex>
+                        </items>
+                    </config>
+                </TCEforms>
+            </settings.content.sourceType>
+
+            <settings.content.sourceId>
+                <TCEforms>
+                    <label>
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.source.id
+                    </label>
+                    <config>
+                        <type>input</type>
+                        <size>30</size>
+                        <max>255</max>
+                    </config>
+                </TCEforms>
+            </settings.content.sourceId>
+
+            <settings.content.search>
+                <TCEforms>
+                    <label>
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.search
+                    </label>
+                    <config>
+                        <type>input</type>
+                        <size>30</size>
+                        <max>255</max>
+                    </config>
+                </TCEforms>
+            </settings.content.search>
+
+            <settings.content.tagsSelect>
+                <TCEforms>
+                    <label>
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.tags.select
+                    </label>
+                    <config>
+                        <type>input</type>
+                        <size>30</size>
+                        <max>255</max>
+                        <default></default>
+                    </config>
+                </TCEforms>
+            </settings.content.tagsSelect>
+
+            <settings.content.tagsUnselect>
+                <TCEforms>
+                    <label>
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.tags.unselect
+                    </label>
+                    <config>
+                        <type>input</type>
+                        <size>30</size>
+                        <max>255</max>
+                    </config>
+                </TCEforms>
+            </settings.content.tagsUnselect>
+
+            <settings.content.conceptsSelect>
+                <TCEforms>
+                    <label>
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.concepts.select
+                    </label>
+                    <config>
+                        <type>input</type>
+                        <size>30</size>
+                        <max>255</max>
+                    </config>
+                </TCEforms>
+            </settings.content.conceptsSelect>
+
+            <settings.content.conceptsUnselect>
+                <TCEforms>
+                    <label>
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.concepts.unselect
+                    </label>
+                    <config>
+                        <type>input</type>
+                        <size>30</size>
+                        <max>255</max>
+                    </config>
+                </TCEforms>
+            </settings.content.conceptsUnselect>
+
+            <settings.content.maxCount>
+                <TCEforms>
+                    <label>
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.maxcount
+                    </label>
+                    <config>
+                        <type>input</type>
+                        <size>6</size>
+                        <max>4</max>
+                        <default>100</default>
+                    </config>
+                </TCEforms>
+            </settings.content.maxCount>
+        </el>
+    </ROOT>
+</T3DataStructure>

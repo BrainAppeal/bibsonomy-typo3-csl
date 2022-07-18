@@ -1,12 +1,24 @@
 <?php
 
-/*
+declare(strict_types=1);
+
+namespace AcademicPuma\BibsonomyCsl\Controller;
+
+
+use AcademicPuma\BibsonomyCsl\Utils\ApiUtils;
+use AcademicPuma\BibsonomyCsl\Utils\BackendUtils;
+use AcademicPuma\RestClient\Config\DocumentType;
+use GuzzleHttp\Exception\GuzzleException;
+use Psr\Http\Message\ResponseInterface;
+
+/**
  *  PUMA/BibSonomy CSL (ext_bibsonomy_csl) is a TYPO3 extension which
  *  enables users to render publication lists from PUMA or BibSonomy in
  *  various styles.
  *
  *  Copyright notice
- *  (c) 2015 Sebastian Böttger <seboettg@gmail.com>
+ * (c) 2022 Kevin Choong <choong.kvn@gmail.com>
+ *          Sebastian Böttger <boettger@cs.uni-kassel.de>
  *
  *  HothoData GmbH (http://www.academic-puma.de)
  *  Knowledge and Data Engineering Group (University of Kassel)
@@ -27,91 +39,57 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-namespace AcademicPuma\ExtBibsonomyCsl\Controller;
-
-use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\DocumentRepository;
-
 /**
- * Action Controller for frontend plugin 'Bibsonomy Publication List'.
- * Contains an action to assign a list of publications and a compare method
- * for sorting the list of publications
- *
- * @package ext_bibsonomy_csl
- * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
- * @author Sebastian Böttger
- *
+ * DocumentController
  */
-class DocumentController extends DefaultActionController
+class DocumentController extends ApiActionController
 {
 
     /**
-     * publicationRepository
+     * action show
      *
-     * @var DocumentRepository
-     */
-    protected $documentRepository;
-
-    /**
-     * injectDocumentRepository
-     *
-     * @param DocumentRepository $documentRepository
-     *
-     * @return void
-     */
-    public function injectDocumentRepository(DocumentRepository $documentRepository)
-    {
-
-        $this->documentRepository = $documentRepository;
-    }
-
-    /**
-     * @return void
-     */
-    public function initializeAction()
-    {
-
-        if ($this->documentRepository == null) {
-            $this->documentRepository = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\DocumentRepository');
-        }
-    }
-
-    /**
      *
      * @param string $intraHash
      * @param string $fileName
      * @param string $userName
-     * @param string $preview
+     * @return ResponseInterface
+     * @throws GuzzleException
      */
-    public function previewAction($intraHash, $fileName, $userName, $preview)
+    public function showAction(string $intraHash, string $fileName, string $userName): ResponseInterface
     {
+        // create API accessor
+        $this->makeAccessor();
 
-        $accessor = $this->makeAccessor();
-        $this->documentRepository->getImage($accessor, $userName, $intraHash, $fileName, $preview);
+        // create REST client
+        $client = ApiUtils::getRestClient($this->accessor, $this->settings);
+
+        header('Content-Disposition: attachment; filename="' . basename($fileName) . '.jpg');
+        print $client->getDocumentFile($userName, $intraHash, $fileName, DocumentType::LARGE_PREVIEW)->file();
+
+        exit();
     }
 
     /**
+     * action download
      *
      * @param string $intraHash
      * @param string $fileName
      * @param string $userName
+     * @return ResponseInterface
+     * @throws GuzzleException
      */
-    public function downloadAction($intraHash, $fileName, $userName)
+    public function downloadAction(string $intraHash, string $fileName, string $userName): ResponseInterface
     {
+        // create API accessor
+        $this->makeAccessor();
 
-        $accessor = $this->makeAccessor();
-        $this->documentRepository->getDownload($accessor, $userName, $intraHash, $fileName);
-    }
+        // create REST client
+        $client = ApiUtils::getRestClient($this->accessor, $this->settings);
 
-    /**
-     *
-     * @param string $intraHash
-     * @param string $fileName
-     * @param string $userName
-     */
-    public function viewAction($intraHash, $fileName, $userName)
-    {
+        header('Content-Type: ' . BackendUtils::getMimeType($fileName));
+        header('Content-Disposition: inline; filename="' . $fileName . '"');
+        print $client->getDocumentFile($userName, $intraHash, $fileName)->file();
 
-        $accessor = $this->makeAccessor();
-        $this->documentRepository->getView($accessor, $userName, $intraHash, $fileName);
+        exit();
     }
 }

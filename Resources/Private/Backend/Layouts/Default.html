@@ -1,34 +1,27 @@
-<f:be.container>
-    <div class="typo3-fullDoc">
-        <div id="typo3-docheader">
-            <div id="typo3-docheader-row1">
-                <div class="buttonsleft">
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
+    data-namespace-typo3-fluid="true">
 
-                </div>
-                <div class="buttonsright">
-                    <f:be.buttons.shortcut/>
-                </div>
-            </div>
-            <div id="typo3-docheader-row2">
-                <div class="docheader-row2-left">
-                    <f:be.buttons.csh/>
-                    <f:be.menus.actionMenu>
-                        <f:be.menus.actionMenuItem label="Overview" controller="" action="list"/>
+<be:moduleLayout>
+    <f:be.pageRenderer />
 
-                    </f:be.menus.actionMenu>
-                </div>
-                <div class="docheader-row2-right">
-                    <f:be.pagePath/>
-                    <f:be.pageInfo/>
-                </div>
-            </div>
+    <be:moduleLayout.menu identifier="ModuleMenu">
+        <be:moduleLayout.menuItem label="Overview" uri="{f:uri.action(controller: 'Publication', action: 'list')}" />
+        <be:moduleLayout.menuItem label="Create new Publication" uri="{f:uri.action(controller: 'Publication', action: 'new')}" />
+        <be:moduleLayout.menuItem label="Overview" uri="{f:uri.action(controller: 'Document', action: 'list')}" />
+        <be:moduleLayout.menuItem label="Create new Document" uri="{f:uri.action(controller: 'Document', action: 'new')}" />
+        <be:moduleLayout.menuItem label="Overview" uri="{f:uri.action(controller: 'Tag', action: 'list')}" />
+        <be:moduleLayout.menuItem label="Create new Tag" uri="{f:uri.action(controller: 'Tag', action: 'new')}" />
+        <be:moduleLayout.menuItem label="Overview" uri="{f:uri.action(controller: 'CitationStylesheet', action: 'list')}" />
+        <be:moduleLayout.menuItem label="Create new CitationStylesheet" uri="{f:uri.action(controller: 'CitationStylesheet', action: 'new')}" />
+        <be:moduleLayout.menuItem label="Overview" uri="{f:uri.action(controller: 'Authentication', action: 'list')}" />
+        <be:moduleLayout.menuItem label="Create new Authentication" uri="{f:uri.action(controller: 'Authentication', action: 'new')}" />
+    </be:moduleLayout.menu>
 
-        </div>
-        <div id="typo3-docbody">
-            <div id="typo3-inner-docbody">
-                <f:flashMessages />
-                <f:render section="content"/>
-            </div>
-        </div>
-    </div>
-</f:be.container>
+    <f:render section="Buttons" />
+    <be:moduleLayout.button.shortcutButton displayName="Shortcut" />
+
+    <f:render section="Content" />
+</be:moduleLayout>
+</html>

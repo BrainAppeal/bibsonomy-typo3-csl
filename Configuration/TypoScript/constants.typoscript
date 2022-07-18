@@ -1,23 +1,43 @@
-plugin.tx_extbibsonomycsl {
+plugin.tx_extbibsonomycsl_publicationlist {
     view {
+        # cat=plugin.tx_extbibsonomycsl_publicationlist/file; type=string; label=Path to template root (FE)
         templateRootPath = EXT:ext_bibsonomy_csl/Resources/Private/Templates/
+        # cat=plugin.tx_extbibsonomycsl_publicationlist/file; type=string; label=Path to template partials (FE)
         partialRootPath = EXT:ext_bibsonomy_csl/Resources/Private/Partials/
+        # cat=plugin.tx_extbibsonomycsl_publicationlist/file; type=string; label=Path to template layouts (FE)
         layoutRootPath = EXT:ext_bibsonomy_csl/Resources/Private/Layouts/
     }
-
     persistence {
+        # cat=plugin.tx_extbibsonomycsl_publicationlist//a; type=string; label=Default storage PID
+        storagePid =
+    }
+}
+plugin.tx_extbibsonomycsl_tagcloud {
+    view {
+        # cat=plugin.tx_extbibsonomycsl_tagcloud/file; type=string; label=Path to template root (FE)
+        templateRootPath = EXT:ext_bibsonomy_csl/Resources/Private/Templates/
+        # cat=plugin.tx_extbibsonomycsl_tagcloud/file; type=string; label=Path to template partials (FE)
+        partialRootPath = EXT:ext_bibsonomy_csl/Resources/Private/Partials/
+        # cat=plugin.tx_extbibsonomycsl_tagcloud/file; type=string; label=Path to template layouts (FE)
+        layoutRootPath = EXT:ext_bibsonomy_csl/Resources/Private/Layouts/
+    }
+    persistence {
+        # cat=plugin.tx_extbibsonomycsl_tagcloud//a; type=string; label=Default storage PID
         storagePid =
     }
 }
 
-module.tx_extbibsonomycsl {
+module.tx_extbibsonomycsl_backend {
     view {
+        # cat=module.tx_extbibsonomycsl_backend/file; type=string; label=Path to template root (BE)
         templateRootPath = EXT:ext_bibsonomy_csl/Resources/Private/Backend/Templates/
+        # cat=module.tx_extbibsonomycsl_backend/file; type=string; label=Path to template partials (BE)
         partialRootPath = EXT:ext_bibsonomy_csl/Resources/Private/Backend/Partials/
+        # cat=module.tx_extbibsonomycsl_backend/file; type=string; label=Path to template layouts (BE)
         layoutRootPath = EXT:ext_bibsonomy_csl/Resources/Private/Backend/Layouts/
     }
-
     persistence {
+        # cat=module.tx_extbibsonomycsl_backend//a; type=string; label=Default storage PID
         storagePid =
     }
 }

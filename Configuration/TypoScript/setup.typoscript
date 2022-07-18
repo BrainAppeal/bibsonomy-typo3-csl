@@ -1,85 +1,93 @@
-// BibSonomy CSL
-plugin.tx_extbibsonomycsl {
-    view {
-        templateRootPath = {$plugin.tx_extbibsonomycsl.view.templateRootPath}
-        partialRootPath = {$plugin.tx_extbibsonomycsl.view.partialRootPath}
-        layoutRootPath = {$plugin.tx_extbibsonomycsl.view.layoutRootPath}
-    }
-
-    persistence {
-        storagePid = {$plugin.tx_extbibsonomycsl.persistence.storagePid}
-    }
-
-    features {
-        skipDefaultArguments = 1
-        ignoreAllEnableFieldsInBe = 1
-        requireCHashArgumentForActionArguments = 0
-    }
-}
-
 plugin.tx_extbibsonomycsl_publicationlist {
+    view {
+        templateRootPaths.0 = EXT:ext_bibsonomy_csl/Resources/Private/Templates/
+        templateRootPaths.1 = {$plugin.tx_extbibsonomycsl_publicationlist.view.templateRootPath}
+        partialRootPaths.0 = EXT:ext_bibsonomy_csl/Resources/Private/Partials/
+        partialRootPaths.1 = {$plugin.tx_extbibsonomycsl_publicationlist.view.partialRootPath}
+        layoutRootPaths.0 = EXT:ext_bibsonomy_csl/Resources/Private/Layouts/
+        layoutRootPaths.1 = {$plugin.tx_extbibsonomycsl_publicationlist.view.layoutRootPath}
+    }
+    persistence {
+        storagePid = {$plugin.tx_extbibsonomycsl_publicationlist.persistence.storagePid}
+        #recursive = 1
+    }
     features {
-        skipDefaultArguments = 1
-        ignoreAllEnableFieldsInBe = 1
-        requireCHashArgumentForActionArguments = 0
+        #skipDefaultArguments = 1
+        # if set to 1, the enable fields are ignored in BE context
+        ignoreAllEnableFieldsInBe = 0
+    }
+    mvc {
+        #callDefaultActionIfActionCantBeResolved = 1
+    }
+}
+plugin.tx_extbibsonomycsl_tagcloud {
+    view {
+        templateRootPaths.0 = EXT:ext_bibsonomy_csl/Resources/Private/Templates/
+        templateRootPaths.1 = {$plugin.tx_extbibsonomycsl_tagcloud.view.templateRootPath}
+        partialRootPaths.0 = EXT:ext_bibsonomy_csl/Resources/Private/Partials/
+        partialRootPaths.1 = {$plugin.tx_extbibsonomycsl_tagcloud.view.partialRootPath}
+        layoutRootPaths.0 = EXT:ext_bibsonomy_csl/Resources/Private/Layouts/
+        layoutRootPaths.1 = {$plugin.tx_extbibsonomycsl_tagcloud.view.layoutRootPath}
+    }
+    persistence {
+        storagePid = {$plugin.tx_extbibsonomycsl_tagcloud.persistence.storagePid}
+        #recursive = 1
+    }
+    features {
+        #skipDefaultArguments = 1
+        # if set to 1, the enable fields are ignored in BE context
+        ignoreAllEnableFieldsInBe = 0
+    }
+    mvc {
+        #callDefaultActionIfActionCantBeResolved = 1
     }
 }
 
+# these classes are only used in auto-generated templates
 plugin.tx_extbibsonomycsl._CSS_DEFAULT_STYLE (
-	textarea.f3-form-error {
-		background-color:#FF9F9F;
-		border: 1px #FF0000 solid;
-	}
+    textarea.f3-form-error {
+        background-color:#FF9F9F;
+        border: 1px #FF0000 solid;
+    }
 
-	input.f3-form-error {
-		background-color:#FF9F9F;
-		border: 1px #FF0000 solid;
-	}
+    input.f3-form-error {
+        background-color:#FF9F9F;
+        border: 1px #FF0000 solid;
+    }
 
-	.tx-ext-bibsonomy-csl table {
-		border-collapse:separate;
-		border-spacing:10px;
-	}
+    .tx-bibsonomy-csl table {
+        border-collapse:separate;
+        border-spacing:10px;
+    }
 
-	.tx-ext-bibsonomy-csl table th {
-		font-weight:bold;
-	}
+    .tx-bibsonomy-csl table th {
+        font-weight:bold;
+    }
 
-	.tx-ext-bibsonomy-csl table td {
-		vertical-align:top;
-	}
+    .tx-bibsonomy-csl table td {
+        vertical-align:top;
+    }
 
-	.typo3-messages .message-error {
-		color:red;
-	}
+    .typo3-messages .message-error {
+        color:red;
+    }
 
-	.typo3-messages .message-ok {
-		color:green;
-	}
-
+    .typo3-messages .message-ok {
+        color:green;
+    }
 )
 
-// Module configuration
-module.tx_extbibsonomycsl {
+# Module configuration
+module.tx_extbibsonomycsl_web_bibsonomycslbackend {
     persistence {
-        storagePid = {$module.tx_extbibsonomycsl.persistence.storagePid}
+        storagePid = {$module.tx_extbibsonomycsl_backend.persistence.storagePid}
     }
-
     view {
-        templateRootPath = {$module.tx_extbibsonomycsl.view.templateRootPath}
-        partialRootPath = {$module.tx_extbibsonomycsl.view.partialRootPath}
-        layoutRootPath = {$module.tx_extbibsonomycsl.view.layoutRootPath}
-    }
-}
-
-plugin.tx_extbibsonomycsl.settings.asset {
-    script {
-        name = script
-        path = EXT:ext_bibsonomy_csl/Resources/Public/Scripts/tx_extbibsonomycsl.js
-    }
-
-    styles {
-        name = styles
-        path = EXT:ext_bibsonomy_csl/Resources/Public/Styles/tx_extbibsonomycsl.css
+        templateRootPaths.0 = EXT:ext_bibsonomy_csl/Resources/Private/Backend/Templates/
+        templateRootPaths.1 = {$module.tx_extbibsonomycsl_backend.view.templateRootPath}
+        partialRootPaths.0 = EXT:ext_bibsonomy_csl/Resources/Private/Backend/Partials/
+        partialRootPaths.1 = {$module.tx_extbibsonomycsl_backend.view.partialRootPath}
+        layoutRootPaths.0 = EXT:ext_bibsonomy_csl/Resources/Private/Backend/Layouts/
+        layoutRootPaths.1 = {$module.tx_extbibsonomycsl_backend.view.layoutRootPath}
     }
 }

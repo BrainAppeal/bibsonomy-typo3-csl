@@ -1,15 +1,15 @@
 
-# cat=Main Configuration; type=string; label=Puma instances list URL
+# cat=General; type=string; label=URL for list of PUMA instances
 instanceListUrl = https://www.bibsonomy.org/resources_puma/addons/list.json
 
-# cat=Main Configuration; type=string; label=Default Host System
+# cat=General; type=string; label=Default Host System
 defaultHostSystemUrl = https://www.bibsonomy.org
 
-# cat=Main Configuration; type=string; label=OAuth Consumer Token
+# cat=OAuth; type=string; label=OAuth Consumer Token
 oauthConsumerToken =
 
-# cat=Main Configuration; type=string; label=OAuth Consumer Secret
+# cat=OAuth; type=string; label=OAuth Consumer Secret
 oauthConsumerSecret =
 
-# cat=Main Configuration; type=boolean; label=Enable Debug Log
-enableDebugLog = 0
+# cat=Custom; type=user[AcademicPuma\BibsonomyCsl\Backend\TextAreaViewHelper->render]; label=Customize entrytpes
+customEntrytypes =

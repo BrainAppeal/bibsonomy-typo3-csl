@@ -1,12 +1,20 @@
 <?php
 
-/*
+declare(strict_types=1);
+
+namespace AcademicPuma\BibsonomyCsl\Domain\Repository;
+
+
+use TYPO3\CMS\Extbase\Persistence\Repository;
+
+/**
  *  PUMA/BibSonomy CSL (ext_bibsonomy_csl) is a TYPO3 extension which
  *  enables users to render publication lists from PUMA or BibSonomy in
  *  various styles.
  *
  *  Copyright notice
- *  (c) 2015 Sebastian Böttger <seboettg@gmail.com>
+ * (c) 2022 Kevin Choong <choong.kvn@gmail.com>
+ *          Sebastian Böttger <boettger@cs.uni-kassel.de>
  *
  *  HothoData GmbH (http://www.academic-puma.de)
  *  Knowledge and Data Engineering Group (University of Kassel)
@@ -27,158 +35,9 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
-
-use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
-use AcademicPuma\ExtBibsonomyCsl\Lib\FilterCslFilesDirectoryIterator;
-use AcademicPuma\ExtBibSonomyCsl\Log\Logger;
-use TYPO3\CMS\Core\Database\Connection;
-use TYPO3\CMS\Core\Database\ConnectionPool;
-use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
-use TYPO3\CMS\Extbase\Persistence\Generic\Exception\RepositoryException;
-use TYPO3\CMS\Extbase\Persistence\QueryInterface;
-use TYPO3\CMS\Extbase\Persistence\Repository;
-
 /**
- *
- *
- * @package ext_bibsonomy_csl
- * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
- * @author Sebastian Böttger
+ * The repository for CitationStylesheets
  */
 class CitationStylesheetRepository extends Repository
 {
-
-    /**
-     * Fetches citation stylesheet from database by using given stylesheet ID, independent
-     * from page ID (pid).
-     *
-     * @param string $citationStylesheetId
-     *
-     * @return \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet
-     * @throws InvalidStylesheetException
-     */
-    public function findById($citationStylesheetId)
-    {
-
-        $query = $this->createQuery();
-        $query->getQuerySettings()
-            ->setIgnoreEnableFields(true)
-            ->setRespectStoragePage(false)
-            ->setIncludeDeleted(false)
-            ->setRespectSysLanguage(false)
-            ->setEnableFieldsToBeIgnored(['disabled', 'starttime', 'endtime']);
-
-        // temporary fix until better id system for stylesheets
-        // takes last of result list, since user uploaded at the end
-        $style = end($query->matching($query->equals("id", $citationStylesheetId))->execute()->toArray());
-
-        if (empty($style)) {
-            throw new InvalidStylesheetException("CSL style '" . $citationStylesheetId . "' not found. Import the missing style, clear the cache, and reload this page");
-        }
-
-        return $style;
-    }
-
-    /**
-     * @param \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet $style
-     *
-     * @throws RepositoryException
-     */
-    public function add($style)
-    {
-
-        $userId = $GLOBALS["BE_USER"]->user["uid"];
-
-        $query = $this->createQuery();
-
-        $constraints = [
-            $query->equals("id", $style->getId()),
-            $query->equals('cruser_id', $userId)
-        ];
-
-        if ($query->matching($query->logicalAnd($constraints))->count() > 0) {
-            throw new RepositoryException('Cannot insert style. A style with the ID "' . $style->getId() . '" already exists for the current user.');
-        }
-
-        $record = array(
-            'pid' => $style->getPid(),
-            'id' => $style->getId(),
-            'title' => $style->getTitle(),
-            'xml_source' => $style->getXmlSource(),
-            'tstamp' => time(),
-            'crdate' => time(),
-            'cruser_id' => $userId,
-        );
-
-        $db = GeneralUtility::makeInstance(ConnectionPool::class)->getConnectionForTable('tx_extbibsonomycsl_domain_model_citationstylesheet');
-        // TODO use query builder instead
-        try {
-            $db->insert(
-                'tx_extbibsonomycsl_domain_model_citationstylesheet',
-                $record,
-                [
-                    Connection::PARAM_INT,
-                    Connection::PARAM_STR,
-                    Connection::PARAM_STR,
-                    Connection::PARAM_STR,
-                    Connection::PARAM_INT,
-                    Connection::PARAM_INT,
-                    Connection::PARAM_INT,
-                ]
-            );
-        } catch (\Doctrine\DBAL\Connection $e) {
-            throw new RepositoryException('Could not create.');
-        }
-
-
-    }
-
-    public function findAllOfBEUser()
-    {
-
-        $userId = $GLOBALS["BE_USER"]->user["uid"];
-        $query = $this->createQuery();
-        $query->getQuerySettings()->setRespectStoragePage(false);
-
-        return $query->matching($query->equals('cruser_id', $userId))->setOrderings([
-            'crdate' => QueryInterface::ORDER_DESCENDING,
-        ])->execute();
-
-    }
-
-    /**
-     * @param $qry
-     *
-     * @return array
-     */
-    public function findAllStylesJsonByQuery($qry)
-    {
-
-        $stylesPath = ExtensionManagementUtility::extPath('ext_bibsonomy_csl') . 'vendor/academicpuma/citation-styles/';
-
-        $filePattern = $stylesPath;
-        if (!empty($qry)) {
-            $filePattern .= '*' . str_replace(' ', '*', $qry) . '*.csl';
-        }
-
-        $list = [];
-        try {
-            foreach (new FilterCslFilesDirectoryIterator($filePattern) as $style) {
-                $doc = new \DOMDocument();
-                $doc->loadXML(file_get_contents($style->getPathname()));
-                $item = new \stdClass();
-                $item->id = $doc->getElementsByTagName('id')->item(0)->nodeValue;
-                $item->title = $doc->getElementsByTagName('title')->item(0)->nodeValue;
-                $item->path = $style->getPathname();
-                $list[] = $item;
-            }
-        } catch (\Exception $e) {
-            $logger = Logger::getLogger(__CLASS__);
-            $logger->error('Error ' . $e->getMessage(), $e->getTrace());
-        }
-
-        return $list;
-    }
 }

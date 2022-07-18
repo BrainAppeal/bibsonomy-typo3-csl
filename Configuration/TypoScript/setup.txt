@@ -1,2 +1,0 @@
-# Important: This file is deprecated
-@import 'EXT:ext_bibsonomy_csl/Configuration/TypoScript/setup.typoscript'
