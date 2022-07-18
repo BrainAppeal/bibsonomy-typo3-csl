@@ -1,15 +1,11 @@
-# PHPStorm
-.idea/
-
-# Composer
-composer.lock
-vendor/
-public/
 .Build/
+.idea/
+vendor/
+composer.lock
+
+# Test configuration
+Tests/bootstrap.php
 
 # PHP Unit
 .phpunit.cache
 .phpunit.result.cache
-
-# Test bootstraping
-Tests/bootstrap.php

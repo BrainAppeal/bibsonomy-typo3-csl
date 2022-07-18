@@ -1,19 +1,31 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <label for="hostAddress">
-    <f:translate key="tx_extbibsonomycsl_domain_model_authentication.host_address"/>
+    <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.authentication.hostAddress"/>
     <span class="required">(required)</span>
-</label><br/>
+</label>
+<br/>
 <f:form.select property="hostAddress" options="{hosts}" optionValueField="key" optionLabelField="value"/><br/>
 
-<label for="hostUserName">
-    <f:translate key="tx_extbibsonomycsl_domain_model_authentication.host_user_name"/>
+<label for="userName">
+    <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.authentication.userName"/>
     <span class="required">(required)</span>
-</label><br/>
-<f:form.textfield property="hostUserName"/><br/>
+</label>
+<br/>
+<f:form.textfield property="userName"/>
 
-<label for="hostApiKey">
-    <f:translate key="tx_extbibsonomycsl_domain_model_authentication.host_api_key"/>
+<br/>
+
+<label for="apiKey">
+    <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.authentication.apiKey"/>
     <span class="required">(required)</span>
-</label><br/>
-<f:form.textfield property="hostApiKey"/><br/>
+</label>
+<br/>
+<f:form.textfield property="apiKey"/>
 
-<f:form.hidden property="enableOAuth" value="0"/><br/>
+<br/>
+
+<f:form.hidden property="oAuthEnabled" value="0"/>
+
+<br/>
+
+</html>

@@ -1,40 +1,27 @@
 <?php
+defined('TYPO3') || die();
 
-defined('TYPO3_MODE') or die();
-
-\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addLLrefForTCAdescr(
-    'tt_content.pi_flexform.extbibsonomycsl_publicationlist.list',
-    'EXT:ext_bibsonomy_csl/Configuration/FlexForms/locallang_csh_flexform.xml'
-);
-
-\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addLLrefForTCAdescr(
-    'tx_extbibsonomycsl_domain_model_citationstylesheet',
-    'EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_csh_tx_extbibsonomycsl_domain_model_citationstylesheet.xml'
-);
-
-\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addLLrefForTCAdescr(
-    'tx_extbibsonomycsl_domain_model_citationstylesheet',
-    'EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_csh_tx_extbibsonomycsl_domain_model_citationstylesheet.xml'
-);
-
-if (TYPO3_MODE === 'BE') {
-    /**
-     * Registers a Backend Module
-     */
+(static function() {
     \TYPO3\CMS\Extbase\Utility\ExtensionUtility::registerModule(
-        'ext_bibsonomy_csl',
-        'system', // Make module a submodule of 'web'
-        'bibsonomybackend', // Submodule key
-        'bottom', // Position
+        'ExtBibsonomyCsl',
+        'system',
+        'backend',
+        '',
         [
-            AcademicPuma\ExtBibsonomyCsl\Controller\BackendController::class => 'index, list, create, import, delete, upload, json',
-            AcademicPuma\ExtBibsonomyCsl\Controller\BasicAuthController::class => 'list, edit, update, new, create, delete',
-            AcademicPuma\ExtBibsonomyCsl\Controller\OAuthController::class => 'list, delete, oauth, callback'
-        ], // controller action
+            \AcademicPuma\BibsonomyCsl\Controller\BackendController::class => 'index',
+            \AcademicPuma\BibsonomyCsl\Controller\CitationStylesheetController::class => 'list, new, create, edit, update, delete',
+            \AcademicPuma\BibsonomyCsl\Controller\AuthenticationController::class => 'list, new, create, edit, update, delete',
+        ],
         [
             'access' => 'user,group',
-            'icon' => 'EXT:ext_bibsonomy_csl/Resources/Public/Icons/logo.svg',
-            'labels' => 'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_bibsonomybackend.xlf',
-        ] // module configuration
+            'icon'   => 'EXT:ext_bibsonomy_csl/Resources/Public/Icons/user_mod_backend.svg',
+            'labels' => 'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf',
+        ]
     );
-}
+
+    \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addLLrefForTCAdescr('tx_extbibsonomycsl_domain_model_citationstylesheet', 'EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_csh_tx_extbibsonomycsl_domain_model_citationstylesheet.xlf');
+    \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::allowTableOnStandardPages('tx_extbibsonomycsl_domain_model_citationstylesheet');
+
+    \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addLLrefForTCAdescr('tx_extbibsonomycsl_domain_model_authentication', 'EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_csh_tx_extbibsonomycsl_domain_model_authentication.xlf');
+    \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::allowTableOnStandardPages('tx_extbibsonomycsl_domain_model_authentication');
+})();

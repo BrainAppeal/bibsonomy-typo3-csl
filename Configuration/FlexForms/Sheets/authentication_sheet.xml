@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<T3DataStructure>
+    <ROOT>
+        <TCEforms>
+            <sheetTitle>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.tab
+            </sheetTitle>
+            <sheetDescription>
+                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.tab.description
+            </sheetDescription>
+        </TCEforms>
+        <type>array</type>
+        <el>
+            <settings.auth.beauth>
+                <TCEforms>
+                    <label>
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.enable.beauth.label
+                    </label>
+                    <onChange>reload</onChange>
+                    <config>
+                        <type>select</type>
+                        <renderType>selectSingle</renderType>
+                        <items>
+                            <numIndex index="0" type="array">
+                                <numIndex index="0">
+                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.enable.beauth.select.custom
+                                </numIndex>
+                                <numIndex index="1">false</numIndex>
+                            </numIndex>
+                            <numIndex index="1" type="array">
+                                <numIndex index="0">
+                                    LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.enable.beauth.select.beauth
+                                </numIndex>
+                                <numIndex index="1">true</numIndex>
+                            </numIndex>
+                        </items>
+                        <default>false</default>
+                    </config>
+                </TCEforms>
+            </settings.auth.beauth>
+
+            <settings.auth.beauthUser>
+                <TCEforms>
+                    <label>
+                        LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.beauth.label
+                    </label>
+                    <displayCond>FIELD:settings.auth.beauth:=:true</displayCond>
+                    <config>
+                        <type>select</type>
+                        <itemsProcFunc>AcademicPuma\BibsonomyCsl\Utils\BackendUtils->getAuthentications</itemsProcFunc>
+                        <renderType>selectSingle</renderType>
+                        <items>
+                            <!-- empty by default -->
+                        </items>
+                    </config>
+                </TCEforms>
+            </settings.auth.beauthUser>
+
+            <settings.auth.host>
+                <TCEforms>
+                    <label>LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.host
+                    </label>
+                    <displayCond>FIELD:settings.auth.beauth:=:false</displayCond>
+                    <config>
+                        <type>select</type>
+                        <itemsProcFunc>AcademicPuma\BibsonomyCsl\Utils\BackendUtils->getHosts</itemsProcFunc>
+                        <renderType>selectSingle</renderType>
+                        <items>
+                            <!-- empty by default -->
+                        </items>
+                    </config>
+                </TCEforms>
+            </settings.auth.host>
+
+            <settings.auth.userName>
+                <TCEforms>
+                    <label>LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.username
+                    </label>
+                    <displayCond>FIELD:settings.auth.beauth:=:false</displayCond>
+                    <config>
+                        <type>input</type>
+                        <size>20</size>
+                        <max>50</max>
+                    </config>
+                </TCEforms>
+            </settings.auth.userName>
+
+            <settings.auth.apiKey>
+                <TCEforms>
+                    <label>LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.apikey
+                    </label>
+                    <displayCond>FIELD:settings.auth.beauth:=:false</displayCond>
+                    <config>
+                        <type>input</type>
+                        <size>32</size>
+                        <max>32</max>
+                    </config>
+                </TCEforms>
+            </settings.auth.apiKey>
+
+            <settings.auth.ssl>
+                <TCEforms>
+                    <label>
+                        LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.ssl.verify
+                    </label>
+                    <config>
+                        <type>select</type>
+                        <renderType>selectSingle</renderType>
+                        <items>
+                            <numIndex index="0" type="array">
+                                <numIndex index="0">
+                                    LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.true
+                                </numIndex>
+                                <numIndex index="1">true</numIndex>
+                            </numIndex>
+                            <numIndex index="1" type="array">
+                                <numIndex index="0">
+                                    LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.false
+                                </numIndex>
+                                <numIndex index="1">false</numIndex>
+                            </numIndex>
+                            <numIndex index="2" type="array">
+                                <numIndex index="0">
+                                    LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.ssl.path
+                                </numIndex>
+                                <numIndex index="1">path</numIndex>
+                            </numIndex>
+                        </items>
+                        <maxitems>1</maxitems>
+                        <size>1</size>
+                        <default>true</default>
+                    </config>
+                </TCEforms>
+            </settings.auth.ssl>
+
+            <settings.sslPath>
+                <TCEforms>
+                    <label>LLL:EXT:bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.ssl.path
+                    </label>
+                    <displayCond>FIELD:settings.auth.ssl:=:path</displayCond>
+                    <config>
+                        <type>input</type>
+                        <size>32</size>
+                        <max>256</max>
+                    </config>
+                </TCEforms>
+            </settings.sslPath>
+        </el>
+    </ROOT>
+</T3DataStructure>

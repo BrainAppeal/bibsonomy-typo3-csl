@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<T3DataStructure>
+    <ROOT>
+        <TCEforms>
+            <sheetTitle>
+                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.custom.tab
+            </sheetTitle>
+        </TCEforms>
+        <type>array</type>
+        <el>
+
+            <settings.custom.authorsMode>
+                <TCEforms>
+                    <label>
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.custom.authors.mode
+                    </label>
+                    <config>
+                        <type>select</type>
+                        <renderType>selectSingle</renderType>
+                        <items>
+                            <numIndex index="0" type="array">
+                                <numIndex index="0">
+                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.custom.authors.mode.none
+                                </numIndex>
+                                <numIndex index="1">none</numIndex>
+                            </numIndex>
+                            <numIndex index="1" type="array">
+                                <numIndex index="0">
+                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.custom.authors.mode.link
+                                </numIndex>
+                                <numIndex index="1">link</numIndex>
+                            </numIndex>
+                            <numIndex index="2" type="array">
+                                <numIndex index="0">
+                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.custom.authors.mode.publication
+                                </numIndex>
+                                <numIndex index="1">publication</numIndex>
+                            </numIndex>
+                            <numIndex index="3" type="array">
+                                <numIndex index="0">
+                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.custom.authors.mode.both
+                                </numIndex>
+                                <numIndex index="1">both</numIndex>
+                            </numIndex>
+                        </items>
+                    </config>
+                </TCEforms>
+            </settings.custom.authorsMode>
+
+            <settings.custom.authorsList>
+                <TCEforms>
+                    <label>
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.custom.authors.list
+                    </label>
+                    <config>
+                        <type>text</type>
+                        <cols>45</cols>
+                        <rows>10</rows>
+                    </config>
+                </TCEforms>
+            </settings.custom.authorsList>
+
+            <settings.custom.css>
+                <TCEforms>
+                    <label>
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.custom.css
+                    </label>
+                    <config>
+                        <type>text</type>
+                        <cols>45</cols>
+                        <rows>10</rows>
+                    </config>
+                </TCEforms>
+            </settings.custom.css>
+
+        </el>
+    </ROOT>
+</T3DataStructure>

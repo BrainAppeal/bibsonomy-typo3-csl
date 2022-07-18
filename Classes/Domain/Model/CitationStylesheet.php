@@ -1,12 +1,20 @@
 <?php
 
-/*
+declare(strict_types=1);
+
+namespace AcademicPuma\BibsonomyCsl\Domain\Model;
+
+
+use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
+
+/**
  *  PUMA/BibSonomy CSL (ext_bibsonomy_csl) is a TYPO3 extension which
  *  enables users to render publication lists from PUMA or BibSonomy in
  *  various styles.
  *
  *  Copyright notice
- *  (c) 2015 Sebastian Böttger <seboettg@gmail.com>
+ * (c) 2022 Kevin Choong <choong.kvn@gmail.com>
+ *          Sebastian Böttger <boettger@cs.uni-kassel.de>
  *
  *  HothoData GmbH (http://www.academic-puma.de)
  *  Knowledge and Data Engineering Group (University of Kassel)
@@ -27,105 +35,53 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-namespace AcademicPuma\ExtBibsonomyCsl\Domain\Model;
-
-
 /**
- * CitationStylesheet
+ * Represents the XML source of a citation stylesheet (CSL).
  */
-class CitationStylesheet extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
+class CitationStylesheet extends AbstractEntity
 {
-
-    /**
-     * id
-     *
-     * @var string
-     */
-    protected $id = '';
-
-    /**
-     * title
-     *
-     * @var string
-     */
-    protected $title = '';
-
-    /**
-     * xmlSource
-     *
-     * @var string
-     */
+    protected $name = '';
     protected $xmlSource = '';
 
     /**
-     * Returns the id
-     *
-     * @return string $id
+     * @param string $name
+     * @param string $xmlSource
      */
-    public function getId()
+    public function __construct(string $name, string $xmlSource)
     {
-
-        return $this->id;
+        $this->name = $name;
+        $this->xmlSource = $xmlSource;
     }
 
     /**
-     * Sets the id
-     *
-     * @param string $id
-     *
-     * @return void
+     * @return string
      */
-    public function setId($id)
+    public function getName(): string
     {
-
-        $this->id = $id;
+        return $this->name;
     }
 
     /**
-     * Returns the title
-     *
-     * @return string $title
+     * @param string $name
      */
-    public function getTitle()
+    public function setName(string $name): void
     {
-
-        return $this->title;
+        $this->name = $name;
     }
 
     /**
-     * Sets the title
-     *
-     * @param string $title
-     *
-     * @return void
+     * @return string
      */
-    public function setTitle($title)
+    public function getXmlSource(): string
     {
-
-        $this->title = $title;
-    }
-
-    /**
-     * Returns the xmlSource
-     *
-     * @return string $xmlSource
-     */
-    public function getXmlSource()
-    {
-
         return $this->xmlSource;
     }
 
     /**
-     * Sets the xmlSource
-     *
      * @param string $xmlSource
-     *
-     * @return void
      */
-    public function setXmlSource($xmlSource)
+    public function setXmlSource(string $xmlSource): void
     {
-
         $this->xmlSource = $xmlSource;
     }
 

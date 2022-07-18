@@ -1,12 +1,36 @@
 <?php
 
-/*
+declare(strict_types=1);
+
+namespace AcademicPuma\BibsonomyCsl\Controller;
+
+use AcademicPuma\BibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
+use AcademicPuma\BibsonomyCsl\Utils\ApiUtils;
+use AcademicPuma\BibsonomyCsl\Utils\PostUtils;
+use AcademicPuma\RestClient\Config\Grouping;
+use AcademicPuma\RestClient\Config\Resourcetype;
+use AcademicPuma\RestClient\Config\Sorting;
+use AcademicPuma\RestClient\Model\Post;
+use AcademicPuma\RestClient\Model\Posts;
+use AcademicPuma\RestClient\RESTClient;
+use Exception;
+use GuzzleHttp\Exception\BadResponseException;
+use GuzzleHttp\Exception\GuzzleException;
+use Psr\Http\Message\ResponseInterface;
+use Seboettg\CiteProc\Exception\CiteProcException;
+use Seboettg\CiteProc\StyleSheet;
+use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
+
+/**
  *  PUMA/BibSonomy CSL (ext_bibsonomy_csl) is a TYPO3 extension which
  *  enables users to render publication lists from PUMA or BibSonomy in
  *  various styles.
  *
  *  Copyright notice
- *  (c) 2015 Sebastian Böttger <seboettg@gmail.com>
+ * (c) 2022 Kevin Choong <choong.kvn@gmail.com>
+ *          Sebastian Böttger <boettger@cs.uni-kassel.de>
  *
  *  HothoData GmbH (http://www.academic-puma.de)
  *  Knowledge and Data Engineering Group (University of Kassel)
@@ -27,78 +51,24 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-namespace AcademicPuma\ExtBibsonomyCsl\Controller;
-
-use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AbstractException;
-use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\AuthenticationException;
-use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\BadResponseException;
-use AcademicPuma\ExtBibsonomyCsl\Domain\Exception\InvalidStylesheetException;
-use AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
-use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
-use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
-use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository;
-use AcademicPuma\ExtBibsonomyCsl\Lib\Helper;
-use AcademicPuma\ExtBibsonomyCsl\Lib\PostYearComparatorAndFilter;
-use AcademicPuma\ExtBibsonomyCsl\Lib\PublicationFilter;
-use AcademicPuma\ExtBibsonomyCsl\Lib\PublicationTypeUtils;
-use AcademicPuma\ExtBibsonomyCsl\Lib\TYPO3Utils;
-use AcademicPuma\RestClient\Config\Sorting;
-use AcademicPuma\RestClient\Model\Posts;
-use AcademicPuma\RestClient\Renderer\CitationRenderer;
-use Seboettg\CiteProc\Exception\CiteProcException;
-use TYPO3\CMS\Core\Page\PageRenderer;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
-
 /**
- * Action Controller for frontend plugin 'Bibsonomy Publication List'.
- * Contains an action to assign a list of publications and a compare method
- * for sorting the list of publications
- *
- * @package ext_bibsonomy_csl
- * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
- * @author Sebastian Böttger
- *
+ * PublicationController
  */
-class PublicationController extends DefaultActionController
+class PublicationController extends ApiActionController
 {
-    /**
-     *
-     * @var array
-     */
-    private array $userDefinedTypeOrder;
 
-    /**
-     * publicationRepository
-     *
-     * @var PublicationRepository
-     */
-    protected PublicationRepository $publicationRepository;
-
-    /**
-     * injectPublicationRepository
-     *
-     * @param PublicationRepository $publicationRepository
-     *
-     * @return void
-     */
-    public function injectPublicationRepository(PublicationRepository $publicationRepository)
-    {
-        $this->publicationRepository = $publicationRepository;
-    }
+    const POST_COUNT_LIMIT = 250;
+    const SEARCHTYPE = 'searchindex';
 
     /**
      * citationStylesheetRepository
      *
      * @var CitationStylesheetRepository
      */
-    protected CitationStylesheetRepository $citationStylesheetRepository;
+    protected $citationStylesheetRepository = null;
 
     /**
-     * injectCitationStylesheetRepository
-     *
      * @param CitationStylesheetRepository $citationStylesheetRepository
-     *
-     * @return void
      */
     public function injectCitationStylesheetRepository(CitationStylesheetRepository $citationStylesheetRepository)
     {
@@ -106,336 +76,262 @@ class PublicationController extends DefaultActionController
     }
 
     /**
+     * action list
      *
-     * @var AuthenticationRepository
+     * @return ResponseInterface
+     * @throws CiteProcException
      */
-    protected AuthenticationRepository $authenticationRepository;
-
-    /**
-     * injectAuthenticationRepository
-     *
-     * @param AuthenticationRepository $authenticationRepository
-     *
-     * @return void
-     */
-    public function injectAuthenticationRepository(AuthenticationRepository $authenticationRepository)
+    public function listAction(): ResponseInterface
     {
-        $this->authenticationRepository = $authenticationRepository;
-    }
+        // create API accessor
+        $this->makeAccessor();
 
+        // assign settings to view
+        $this->view->assignMultiple([
+            'settings' => $this->settings,
+            'grouping' => $this->settings['grouping'],
+            'sorting' => $this->settings['sorting'],
+            'filtering' => $this->settings['filtering'],
+            'layout' => $this->settings['layout'],
+            'custom' => $this->settings['custom'],
+        ]);
 
-    private function prepareTypeOrder()
-    {
-        if (empty($this->userDefinedTypeOrder)) {
-
-            if (!empty($this->settings['bib_type_order'])) {
-                $this->userDefinedTypeOrder = explode(',', $this->settings['bib_type_order']);
-            } else {
-                $this->userDefinedTypeOrder = PublicationTypeUtils::$defaultTypeOrder;
-            }
+        // assign citation stylesheet
+        switch ($this->settings['layout']['stylesheet']) {
+            case 'default':
+                $databaseId = $this->settings['layout']['stylesheetDefault'];
+                if (!is_numeric($databaseId)) {
+                    // ID is not numeric, it means it's a default CSL of the plugin we have to load
+                    $fileContent = file_get_contents(GeneralUtility::getFileAbsFileName("EXT:ext_bibsonomy_csl/Resources/Private/CSL/$databaseId"));
+                    $this->view->assign('stylesheet', $fileContent);
+                } else {
+                    $stylesheet = $this->citationStylesheetRepository->findByUid($databaseId);
+                    $this->view->assign('stylesheet', $stylesheet->getXmlSource());
+                }
+                break;
+            case 'xml':
+                $this->view->assign('stylesheet', $this->settings['layout']['stylesheetXML']);
+                break;
+            case 'name':
+            default:
+                try {
+                    $this->view->assign('stylesheet', StyleSheet::loadStyleSheet($this->settings['layout']['stylesheetName']));
+                } catch (CiteProcException $e) {
+                    $this->view->assign('stylesheet', StyleSheet::loadStyleSheet('apa'));
+                }
+                break;
         }
-    }
 
-    private function getCitationStylesheet()
-    {
-        if (empty($this->settings["bib_ownstylesheet"])) {
-
-            $this->citationStylesheetRepository = $this->objectManager->get('AcademicPuma\\ExtBibsonomyCsl\\Domain\\Repository\\CitationStylesheetRepository');
-            $stylesheetId = $this->settings['bib_stylesheet'];
-            $citationStylesheet = $this->citationStylesheetRepository->findById($stylesheetId);
-
-        } else {
-            try {
-                $citationStylesheet = Helper::createStylesheetObject($this->settings['bib_ownstylesheet']);
-            } catch (InvalidStylesheetException $e) {
-                $citationStylesheet = '';
-            }
+        // get posts
+        $posts = $this->getPosts($this->settings);
+        $titles = [];
+        foreach ($posts as $post) {
+            $titles[] = $post->getResource()->getTitle();
         }
-        return $citationStylesheet;
-    }
+        $this->view->assign('listHash', md5(implode('', $titles)));
 
-    /**
-     *
-     * @param Posts $posts
-     * @param array $rawPostsMap
-     *
-     * @param CitationStylesheet $citationStylesheet
-     * @param string $listHash
-     * @internal param array $publications
-     */
-    private function viewAssignments(Posts $posts, array $rawPostsMap, CitationStylesheet $citationStylesheet, string $listHash)
-    {
-        // settings
-        $this->view->assign('settings', $this->settings);
+        // filtering, grouping & sorting of posts
+        $this->filterPosts($posts, $this->settings['filtering']);
+        $this->groupAndSortPosts($posts, $this->settings);
 
-        // posts
-        $this->view->assign('listHash', $listHash);
+        // prepare entrytype list with labels
+        if ($this->settings['grouping']['key'] == 'entrytype') {
+            $entrytypeLabels = $this->getEntrytypeLabels(array_keys($posts->toArray()), $this->settings['layout']['language']);
+            $this->view->assign('entrytypes', $entrytypeLabels);
+        }
+
+        // assign posts
         $this->view->assign('posts', $posts);
-        $this->view->assign('rawPostsMap', $rawPostsMap);
 
-        $this->view->assign('citationStylesheet', $citationStylesheet);
-        $this->view->assign('host', $this->settings['bib_server']);
-
-        // documents
-        $this->view->assign('linkDocument', strpos($this->settings['bib_link_doc'], 'link') !== false);
-        $this->view->assign('thumbDocument', strpos($this->settings['bib_link_doc'], 'thumb') !== false);
-
-        // sorting
-        $sr = $this->settings['bib_sorting'];
-        $gr = $this->settings['bib_grouping'];
-
-        // grouping
-        if (!is_numeric($gr)) {
-            $this->view->assign('grouping', $this->settings['bib_grouping']);
-        } else if ($gr == 1 || $sr === 'type') {
-            $this->view->assign('oldGrouping', 1);
-
-            if ($sr != 'title' && $sr != 'author') {
-                $this->view->assign('oldGroupingType', $sr);
+        // create author links
+        $authorsMode = $this->settings['custom']['authorsMode'];
+        $authorsList = $this->settings['custom']['authorsList'];
+        if ($authorsMode != 'none' && $authorsList) {
+            $entries = explode(PHP_EOL, $authorsList);
+            $authorLinks = [];
+            foreach ($entries as $entry) {
+                $authorLink = explode(';', $entry);
+                if (count($authorLink) == 3) {
+                    $authorLinks[$authorLink[0]] = [
+                        'name' => $authorLink[0],
+                        'url' => $authorLink[1] != 'none' ? $authorLink[1] : '',
+                        'email' => $authorLink[2] != 'none' ? $authorLink[2] : '',
+                    ];
+                }
             }
+            $this->view->assign('authorLinks', $authorLinks);
         }
-        $this->view->assign('displayJumpLabels', ($this->settings['bib_display_anchors'] && $this->settings['bib_grouping']));
 
-        // filter
-        $this->view->assign('inlineFilter', $this->settings['bib_inline_filter']);
+        return $this->htmlResponse();
+    }
 
-        // links
-        $this->view->assign('linkAbstract', $this->settings['bib_link_abstract']);
-        $this->view->assign('linkBibtex', $this->settings['bib_link_bibtex']);
-        $this->view->assign('linkEndnote', $this->settings['bib_link_endnote']);
-        $this->view->assign('linkUrl', $this->settings['bib_link_url']);
-        $this->view->assign('linkDoi', $this->settings['bib_link_doi']);
-        $this->view->assign('linkHost', $this->settings['bib_link_host']);
-        $this->view->assign('linkMisc', !empty($this->settings['bib_link_misc']));
+    /**
+     * action show
+     *
+     * @param string $intraHash
+     * @param string $userName
+     * @return ResponseInterface
+     */
+    public function showAction(string $intraHash, string $userName): ResponseInterface
+    {
+        // create API accessor
+        $this->makeAccessor();
 
-        // author links, generating map with author as key and their additional urls/emails as value
-        $authorLinkMap = [];
-        if (!empty($this->settings['bib_link_personal'])) {
-            $linkPersonalSettings = explode("\n", $this->settings['bib_link_personal']);
-            if (filter_var($linkPersonalSettings[0], FILTER_VALIDATE_URL) == false) {
-                // User entered additional urls and emails of authors directly in the settings
-                $authorLinkList = $linkPersonalSettings;
+        // create REST client
+        $client = ApiUtils::getRestClient($this->accessor, $this->settings);
+
+        try {
+            $client->getPostDetails($userName, $intraHash);
+            $post = $client->model();
+        } catch (BadResponseException|GuzzleException|Exception $e) {
+            $post = new Post();
+        }
+
+        $this->view->assign('post', $post);
+
+        return $this->htmlResponse();
+    }
+
+    public function getPosts(array $settings): Posts
+    {
+        // create REST client
+        $client = ApiUtils::getRestClient($this->accessor, $settings);
+
+        // get settings for request and model
+        $content = $settings['content'];
+        $grouping = $content['sourceType'];
+        $groupingName = $content['sourceId'];
+        $tags = $this->getFilterTags($client, $content);
+        $search = $content['search'];
+        $maxCount = $content['maxCount'];
+
+        $resourceType = Resourcetype::BIBTEX;
+        if ($grouping === Grouping::PERSON) {
+            $resourceType = Resourcetype::GOLD_STANDARD_PUBLICATION;
+        }
+
+        $layout = $settings['layout'];
+        $treatCurlyBraces = intval($layout['curlyBraces']);
+        $treatBackslashes = intval($layout['treatBackslashes']);
+        $bibtexCleaning = $layout['bibtexCleaning'] === '1';
+
+        // get posts
+
+        try {
+            $result = [];
+            $limit = !empty($maxCount) ? intval(filter_var($maxCount, FILTER_SANITIZE_NUMBER_INT)) : 0;
+
+            if ($limit > self::POST_COUNT_LIMIT) {
+                for ($i = 1; ($i * self::POST_COUNT_LIMIT) <= $limit + self::POST_COUNT_LIMIT; ++$i) {
+                    $start = ($i - 1) * self::POST_COUNT_LIMIT;
+                    $end = $start + self::POST_COUNT_LIMIT;
+                    if ($end > $limit) {
+                        $end = $limit;
+                    }
+
+                    $client->getPosts($resourceType, $grouping, $groupingName, $tags, '', $search, [], [], self::SEARCHTYPE, $start, $end)->model();
+                    $result = array_merge($result, $client->model($treatCurlyBraces, $treatBackslashes, $bibtexCleaning)->toArray());
+                }
             } else {
-                // User listed a url as the first element
-                // TODO Check, if text file
-                $txt_file = file_get_contents($linkPersonalSettings[0]);
-                $authorLinkList = explode("\n", $txt_file);
+                $client->getPosts($resourceType, $grouping, $groupingName, $tags, '', $search, [], [], self::SEARCHTYPE, 0, $limit)->model();
+                $result = $client->model($treatCurlyBraces, $treatBackslashes, $bibtexCleaning)->toArray();
+            }
+        } catch (BadResponseException|GuzzleException|Exception $e) {
+            return new Posts();
+        }
+
+        return new Posts($result);
+    }
+
+    private function filterPosts(Posts &$posts, array $settings): void
+    {
+        $filterDuplicates = $settings['duplicates'];
+        $filterYear = $settings['year'];
+        $filterNumericYear = $settings['numericYear'];
+        $filterEntrytypes = $settings['entrytypes'] != "" ? explode(" ", $settings['entrytypes']) : [];
+
+        $hashes = array();
+
+        foreach ($posts as $key => $post) {
+            $resource = $post->getResource();
+            $postYear = $resource->getYear();
+            $postEntrytype = $resource->getEntrytype();
+
+            // Filter posts with not the filter year
+            if ($filterYear) {
+                if ($postYear !== $filterYear) {
+                    unset($posts[$key]);
+                }
             }
 
-            foreach ($authorLinkList as $entry) {
-                if ($this->validateAuthorLinkEntry($entry)) {
-                    $entryArr = explode(';', $entry);
-                    $lastName = substr($entryArr[0], 0, strpos($entryArr[0], ','));
-                    $firstNameInitial = substr($entryArr[0], strpos($entryArr[0], ',') + 2, 1);
-                    $url = (trim($entryArr[1]) == 'none') ? 'none' : trim($entryArr[1]);
-                    $mail = (trim($entryArr[2]) == 'none') ? 'none' : trim($entryArr[2]);
-                    $authorLinkMap[$lastName] = ["initial" => $firstNameInitial, "url" => $url, "mail" => $mail];
+            // Filter posts with non-numeric year
+            if (!$filterNumericYear) {
+                if (!is_numeric($postYear)) {
+                    unset($posts[$key]);
+                }
+            }
+
+            // Filter posts with not in the included entrytypes
+            if ($filterEntrytypes) {
+                if (!in_array($postEntrytype, $filterEntrytypes)) {
+                    unset($posts[$key]);
+                }
+            }
+
+            // Filter duplicates
+            if ($filterDuplicates > 0) {
+                // Either use inter- or intrahash depending on the plugin settings
+                $hash = $filterDuplicates == 1 ? $post->getResource()->getIntraHash() : $post->getResource()->getInterHash();
+
+                if (in_array($hash, $hashes)) {
+                    unset($posts[$key]);
+                } else {
+                    $hashes[] = $hash;
                 }
             }
         }
-        $this->view->assign('authorLinks', !empty($this->settings['bib_link_personal']));
-        $this->view->assign('authorLinksMode', $this->settings['bib_link_personal_mode']);
-        $this->view->assign('authorLinkMap', $authorLinkMap);
-
-        // misc
-        $this->view->assign('citationNumber', $this->settings['bib_citation_number']);
-        $this->view->assign('showNotes', $this->settings['bib_show_notes']);
-        $this->view->assign('escapeBibtex', $this->settings['bibtex_escape_special']);
-        $this->view->assign('htmlencodeBibtex', $this->settings['bibtex_htmlencode_special']);
-        $this->view->assign('enableDetailsPage', $this->settings['enable_details_page']);
-        $this->view->assign('detailsPageUid', $this->settings['details_page']);
-
-        // extention
-        $this->view->assign('extpath', TYPO3Utils::getRelExtentionPath($this->request->getControllerExtensionKey()));
-        $this->view->assign('renderLanguage', $this->settings['bib_language']);
-        $this->view->assign('url', $this->uriBuilder->getRequest()->getRequestUri());
-
     }
 
-    private function addAdditionalHeaderData(string $customStyle = '')
+    private function groupAndSortPosts(Posts &$posts, array $settings)
     {
-        if (!empty($customStyle)) {
-            $pageRenderer = GeneralUtility::makeInstance(PageRenderer::class);
-            //appending custom style
-            $pageRenderer->addHeaderData('<style>' . $customStyle . '</style>');
-        }
-    }
+        $grouping = $settings['grouping'];
+        $groupingKey = $grouping['key'];
 
-    /**
-     * Assigns fetched publications to view.
-     *
-     * @throws AuthenticationException
-     * @throws BadResponseException
-     */
-    public function listAction()
-    {
-        global $GLOBALS;
+        $sorting = $settings['sorting'];
+        $sortKey = $sorting['sortKey'];
+        $sortOrder = $sorting['sortOrder'];
 
-        $accessor = $this->makeAccessor();
+        // grouping & sorting
+        if ($groupingKey != 'none') {
+            $posts = $this->prepareGrouping($posts, $groupingKey);
 
-        // LANGUAGE
-        $this->settings['bib_language'] = $this->settings['bib_language'] ? $this->settings['bib_language'] : 'en-US';
-
-        // POSTS
-        $posts = $this->publicationRepository->fetchPosts($this->settings, $accessor);
-        /*
-         * Raw posts don't need to be sorted, after they are fetched.
-         * Since they will only be used for the raw BibTeX in the publication.
-         */
-        $rawPosts = $this->publicationRepository->fetchPosts($this->settings, $accessor, true);
-        // creating a map for better performance, when looking up the raw posts with the intrahash as key
-        $rawPostsMap = [];
-        foreach ($rawPosts as $raw) {
-            $intraHash = $raw->getResource()->getIntraHash();
-            $rawPostsMap[$intraHash] = $raw;
-        }
-        $listHash = $this->publicationRepository->getListHash();
-
-        // First filter duplicates and non numeric years to avoid further grouping or filtering those posts.
-        $this->filterDuplicatesAndYears($posts);
-
-        // YEAR FILTER
-        if (!empty($this->settings['bib_year_filter'])) {
-
-            $filter = new PostYearComparatorAndFilter($this->settings['bib_sorting'], Sorting::ORDER_ASC,
-                $this->userDefinedTypeOrder, $this->settings['bib_year_filter']);
-
-            PublicationFilter::filterPublicationsByYear($posts, $filter);
-        }
-
-        // GROUPING / SORTING
-        if ($this->settings['bib_grouping'] !== 'none') {
-
-            $posts = $this->prepareGrouping($posts);
-
-            // Set/overwrite the sorting within the group for DBLP sort
-            if ($this->settings['bib_grouping'] == 'dblp') {
-                $this->settings['bib_sorting'] = 'dblp';
-                $this->settings['bib_sorting_order'] = 'desc';
+            // Set the sorting within the group for DBLP grouping
+            if ($grouping == 'dblp') {
+                $sortKey = 'dblp';
+                $sortOrder = 'desc';
             }
 
             // sort within sublists of groups
             $groupKeys = array_keys($posts->toArray()); //get groups
             foreach ($groupKeys as $groupKey) {
-
                 if ($posts[$groupKey] instanceof Posts) {
                     $sublist = new Posts($posts[$groupKey]->toArray());
                 } else {
                     $sublist = new Posts($posts[$groupKey]);
                 }
-
-                $sublist->sort($this->settings['bib_sorting'],
-                    $this->settings['bib_sorting_order'] === 'asc' ? Sorting::ORDER_ASC : Sorting::ORDER_DESC);
-
+                $sublist->sort($sortKey, $sortOrder === 'desc' ? Sorting::ORDER_DESC : Sorting::ORDER_ASC);
                 $posts[$groupKey] = $sublist;
             }
-
         } else {
-            $posts->sort($this->settings['bib_sorting'],  $this->settings['bib_sorting_order'] === 'asc' ? Sorting::ORDER_ASC : Sorting::ORDER_DESC);
+            $posts->sort($sortKey, $sortOrder === 'desc' ? Sorting::ORDER_DESC : Sorting::ORDER_ASC);
             $p = clone $posts;
             $posts->clear();
             $posts->add('', $p);
         }
-
-        // CUSTOM STYLE
-        $customStyle = $this->settings['bib_css_attribute_for_list_item'] ?? '';
-
-        // CITATION
-        $citationStylesheet = $this->getCitationStylesheet();
-        $citationRenderer = null;
-        try {
-            $additionalMarkup = [
-                "bibliography" => [
-                    "title" => function($cslItem, $renderedText) {
-                        return '<span class="citeproc-title">' . html_entity_decode($renderedText) . '</span>';
-                    },
-                    "citation-number" => function($cslItem, $renderedText) {
-                        return '<span class="citation-number">' . $cslItem->citationNumber . '</span>';
-                    }
-                ]
-            ];
-            $citationRenderer = new CitationRenderer($citationStylesheet->getXmlSource(), $this->settings['bib_language'], $additionalMarkup);
-            $customStyle .= $citationRenderer->renderCssStyles();
-        } catch (CiteProcException $e) {
-        } catch (\Exception $e) {
-            // TODO exception handling
-        }
-
-        foreach ($posts as $group) {
-            foreach ($group as $key => $item) {
-                $citationRenderer->reset();
-                $item->setCitationNumber($key + 1);
-            }
-        }
-
-        $this->viewAssignments($posts, $rawPostsMap, $citationStylesheet, $listHash);
-
-        $this->addAdditionalHeaderData($customStyle);
-
-        //$this->checkForFiles();
-    }
-
-
-    /**
-     * @param string $userName
-     * @param string $intraHash
-     *
-     * @throws
-     */
-    public function detailsAction($userName, $intraHash)
-    {
-        $accessor = $this->makeAccessor();
-
-        $post = $this->publicationRepository->findByUserAndHash($userName, $intraHash, $accessor);
-
-        $this->view->assign('post', $post);
-        $this->view->assign('host', $this->host);
     }
 
     /**
-     * for ajax request. renders and prints out BibTeX formatted style in a textarea
-     *
-     * @param string $userName
-     * @param string $intraHash
-     */
-    public function bibtexAction($userName, $intraHash)
-    {
-        try {
-            $url = $this->buildExportUrl($userName, $intraHash, 'bibtex');
-            $bibtex = $this->publicationRepository->getBibsonomyResponseBody($url);
-
-        } catch (AbstractException $e) {
-
-            $e->debug();
-        }
-
-        print '<textarea rows="10" style="width:100%;">' . $bibtex . '</textarea>';
-        die;
-    }
-
-    /**
-     * for ajax request. renders and prints out Endnote formatted style in a textarea
-     *
-     * @param string $userName
-     * @param string $intraHash
-     */
-    public function endnoteAction($userName, $intraHash)
-    {
-        try {
-            $url = $this->buildExportUrl($userName, $intraHash, 'endnote');
-            $endnote = $this->publicationRepository->getBibsonomyResponseBody($url);
-
-        } catch (AbstractException $e) {
-
-            $e->debug();
-        }
-
-        print '<textarea rows="10" style="width:100%;">' . $endnote . '</textarea>';
-        die;
-    }
-
-    /**
-     * prepares type order and filters publications (grouping by type) or does
+     * Prepares type order and filters publications (grouping by type) or does
      * pre-sorting (grouping by year). This function also transforms <code>$posts</code>
      * to an grouped Posts ArrayList.
      * for instance:
@@ -444,8 +340,6 @@ class PublicationController extends DefaultActionController
      *   [2010] => array(
      *          [0] => pub1
      *          [1] => pub2)
-     *   [2012] => array(
-     *          [0] => pub4)
      *   [2014] => array(
      *          [0] => pub3
      *          [1] => pub5)
@@ -453,178 +347,145 @@ class PublicationController extends DefaultActionController
      * </pre>
      *
      * @param Posts $posts un-grouped Posts ArrayList
-     *
+     * @param string $grouping
      * @return Posts
      */
-    private function prepareGrouping(Posts &$posts): Posts
+    private function prepareGrouping(Posts &$posts, string $grouping): Posts
     {
-        //backward compatibility
-        if (!is_numeric($this->settings['bib_grouping'])) {
-
-            switch ($this->settings['bib_grouping']) {
-                case 'type':
-                    $this->prepareTypeOrder();
-                    //pre-sorting
-                    $posts->sort('entrytype', null, $this->userDefinedTypeOrder);
-                    PublicationFilter::filterPublicationsByType($posts, $this->settings, $this->userDefinedTypeOrder);
-                    break;
-                case 'dblp':
-                    $posts->sort('year', Sorting::ORDER_DESC);
-                    $this->transformToYearGroupedArray($posts);
-                    break;
-                case 'year_asc': //pre-sorting (asc) for year grouping
-
-                    $posts->sort('year', Sorting::ORDER_ASC);
-                    $this->transformToYearGroupedArray($posts);
-                    break;
-                case 'year_desc': //pre-sorting (desc) for year grouping
-                default:
-                    $posts->sort('year', Sorting::ORDER_DESC);
-                    $this->transformToYearGroupedArray($posts);
-
-            }
-        } else { //transform old setting style to new setting style
-
-            if ($this->settings['bib_sorting'] === 'type') {
-
-                $this->prepareTypeOrder();
-                //presorting type
-                $posts->sort('entrytype');
-
-                PublicationFilter::filterPublicationsByType($posts, $this->settings, $this->userDefinedTypeOrder);
-
-            } else if ($this->settings['bib_sorting'] === 'year') {
-
-                if ($this->settings['bib_sorting_order'] === 'asc') {
-                    $posts->sort('year', Sorting::ORDER_ASC);
-                } else {
-                    $posts->sort('year', Sorting::ORDER_DESC);
-                }
-
-                if ($this->settings['bib_grouping']) {
-                    $this->transformToYearGroupedArray($posts);
-                } else {
-                    $sublist = new Posts();
-                    $sublist->add(0, $posts); //create pseudo group
-                    $posts = $sublist;
-                }
-            } else { //author and title
-                if ($this->settings['bib_sorting_order'] === 'asc') {
-                    $posts->sort($this->settings['bib_sorting'], Sorting::ORDER_ASC);
-                } else {
-                    $posts->sort($this->settings['bib_sorting'], Sorting::ORDER_DESC);
-                }
-                $sublist = new Posts();
-                $sublist->add(0, $posts); //create pseudo group
-                $posts = $sublist;
-            }
+        switch ($grouping) {
+            case 'entrytype':
+                $posts->sort('entrytype', Sorting::ORDER_ASC);
+                $this->transformToEntrytypeGroupedArray($posts, $this->settings['sorting']);
+                break;
+            case 'yearAsc':
+                //pre-sorting (asc) for year grouping
+                $posts->sort('year', Sorting::ORDER_ASC);
+                PostUtils::transformToYearGroupedArray($posts);
+                break;
+            case 'dblp':
+            case 'yearDesc':
+                //pre-sorting (desc) for year grouping
+            default:
+                $posts->sort('year', Sorting::ORDER_DESC);
+                PostUtils::transformToYearGroupedArray($posts);
         }
 
         return $posts;
     }
 
-    /**
-     * transforms publications list to multidimensional Posts Array List:
-     * 1st dimension represents the year of the data content
-     *
-     * @param Posts $posts pre-sorted (by year) publication list
-     */
-    private function transformToYearGroupedArray(Posts &$posts)
+    private function transformToEntrytypeGroupedArray(Posts &$posts, array $settings)
     {
-        $groupedPosts = [];
-        if (!empty($posts->toArray())) {
-            $year = $posts[0]->getResource()->getYear();
-            foreach ($posts as $post) {
-                if ($post->getResource()->getYear() !== $year) {
-                    $year = $post->getResource()->getYear();
-                }
-                $groupedPosts[$year][] = $post;
-            }
-            $posts->setArray($groupedPosts);
+        $sortKey = $settings['sortKey'];
+        $sortOrder = $settings['sortOrder'];
+
+        $processed = [];
+        for ($i = 0; $i < count($posts); ++$i) {
+            $entrytype = $posts[$i]->getResource()->getEntrytype();
+            $processed[$entrytype][] = $posts[$i];
+        }
+
+        $posts->replace([]);
+        foreach (array_keys($processed) as $group) {
+            $subList = new Posts($processed[$group]);
+            $subList->sort($sortKey, $sortOrder);
+            $posts->add($group, $subList);
         }
     }
 
-    /**
-     * Filters duplicate publications according to the plugin settings. (by inter- or intrahash)
-     * If the removed publications are of any interest, comment in the corresponding lines containing removedPublications.
-     * Also filters publications with non-numeric year specifications when the option to allow them is not activated.
-     *
-     * @param Posts $posts not grouped list of publications.
-     */
-    private function filterDuplicatesAndYears(Posts &$posts)
+    private function getEntrytypeLabels(array $entrytypes, string $lang = 'en-US'): array
     {
-        // Do something when filter duplicates is either 1 = filter by intrahash or 2 = filter by interhash
-        // or when non numeric values in the year field are not allowed.
-        if ($this->settings["bib_filter_duplicates"] > 0 || $this->settings["non_numeric_year"] == false) {
+        $result = [];
+        $customEntrytypesCsv = GeneralUtility::makeInstance(ExtensionConfiguration::class)
+            ->get('ext_bibsonomy_csl')['customEntrytypes'];
 
-            $hashes = array();
-//        $removedPublications = array();
-
-            // Iterate over all publications and either add them to the hashes array or remove them when already added.
-            /* @var Tx_ExtBibsonomyCsl_Domain_Model_Publication $pub */
-            foreach ($posts as $key => $pub) {
-
-                // YEAR SPECIFICATION FILTERING
-                if ($this->settings["non_numeric_year"] == false) {
-                    if (!is_numeric($pub->getResource()->getYear())) {
-                        unset($posts[$key]);
-                        //$removedPublications[] = $posts[$key]->getAuthor() . "<br />" . $posts[$key]->getTitle() . "<br />" . $posts[$key]->getIntraHash();
-                    }
-                }
-
-                // DUPLICATE FILTERING
-                if ($this->settings["bib_filter_duplicates"] > 0 && $pub != null) {
-
-                    // Either use inter- or intrahash depending on the plugin settings.
-                    $hash = $this->settings["bib_filter_duplicates"] == 1 ? $pub->getResource()->getIntraHash() : $pub->getResource()->getInterHash();
-
-                    if (in_array($hash, $hashes)) {
-                        unset($posts[$key]);
-                        //$removedPublications[] = $posts[$key]->getAuthor() . "<br />" . $posts[$key]->getTitle() . "<br />" . $posts[$key]->getIntraHash();
-                    } else {
-                        $hashes[] = $hash;
+        if ($customEntrytypesCsv) {
+            $customEntrytypesArr = explode(PHP_EOL, $customEntrytypesCsv);
+            if ($customEntrytypesArr) {
+                foreach ($customEntrytypesArr as $entrytype) {
+                    $entryArr = explode(',', $entrytype);
+                    if (count($entryArr) == 4) {
+                        $label = $lang == 'de-DE' ? $entryArr[2] : $entryArr[1];
+                        $result[$entryArr[0]] = [
+                            'label' => $label,
+                            'description' => $label,
+                        ];
                     }
                 }
             }
-
-            //var_dump($removedPublications);
         }
+
+        foreach ($entrytypes as $entrytype) {
+            if (!array_key_exists($entrytype, $result)) {
+                $label = LocalizationUtility::translate("entrytype.$entrytype", 'ExtBibsonomyCsl');
+                $label = $label ?: $entrytype;
+                $description = LocalizationUtility::translate("entrytype.$entrytype.desc", 'ExtBibsonomyCsl');
+                $description = $description ?: '';
+                $result[$entrytype] = [
+                    'label' => $label,
+                    'description' => $description,
+                ];
+            }
+        }
+
+        return $result;
     }
 
-    /**
-     * Validate the single entry the author list with
-     * links and e-mail of individual authors
-     *
-     * @param   $entry    string String with Lastname, Firstname; URL; E-Mail
-     *
-     * @return bool
-     * @throws
-     *
-     */
-    public function validateAuthorLinkEntry($entry)
+    private function getFilterTags(RESTClient $client, array $settings): array
     {
-        $entryArr = explode(';', $entry);
-        if (sizeof($entryArr) != 3) return false;
-        $regExNames = '/[A-zÀ-ÿ]+, [A-zÀ-ÿ]+/';
-        if (preg_match($regExNames, $entryArr[0]) == false) return false;
-        if (Helper::isUrl(trim($entryArr[1])) == false && trim($entryArr[1]) != 'none') return false;
-        // Not complex regular expression for email-validation, since we allow users to enter e-mails with any given escape at-character
-        $regExMail = '/([\w\(\)\[\].-]+|none)/';
-        if (preg_match($regExMail, trim($entryArr[2])) == false) return false;
-        return true;
-    }
+        $tags = [];
 
-    private function checkForFiles()
-    {
-        $resourceFactory = \TYPO3\CMS\Core\Utility\GeneralUtility::makeInstance(\TYPO3\CMS\Core\Resource\ResourceFactory::class);
-        $storage = $resourceFactory->getDefaultStorage();
-        $separator = PHP_OS == "Windows" || PHP_OS == "WINNT" ? "\\" : "/";
-        $newfile = str_replace(array('/', '\\'), $separator, PATH_site . "/fileadmin/ext_bibsonomy_csl/anass.txt");
-        fopen($newfile, "w") or die('could not create file' . $newfile);
-        /*        $newFile = $storage->addFile(
-                    'D:\Downloads\allied.txt',
-                    $storage->getRootLevelFolder(),
-                    'final_file_name.foo'
-                );*/
+        $groupingName = $settings['sourceId'];
+        $tagsSelected = $settings['tagsSelect'];
+        $tagsUnselected = $settings['tagsUnselect'];
+        $conceptsSelected = $settings['conceptsSelect'];
+        $conceptsUnselected = $settings['conceptsUnselect'];
+
+        // Add tags
+        if (!empty($tagsSelected)) {
+            $tags = array_merge($tags, explode(" ", $tagsSelected));
+        }
+
+        // Exclude content with tags by prepending sys:not: to the tags
+        if (!empty($tagsUnselected)) {
+            $tagsUnselectedArr = explode(" ", trim($tagsUnselected));
+            foreach ($tagsUnselectedArr as $tagUn) {
+                $tags[] = 'sys:not:' . trim(filter_var($tagUn, FILTER_SANITIZE_URL));
+            }
+        }
+
+        // Add subtags from concept
+        if (!empty($conceptsSelected)) {
+            $concepts = explode(" ", $conceptsSelected);
+
+            foreach ($concepts as $concept) {
+                try {
+                    $query = $client->getConceptDetails($concept, $groupingName);
+                    foreach ($query->model()->getSubTags() as $subtag) {
+                        $tags[] = $subtag->getName();
+                    }
+                } catch (BadResponseException|Exception $e) {
+
+                }
+            }
+        }
+
+        // Exclude content with concepts by prepending sys:not: to the subtags
+        if (!empty($conceptsUnselected)) {
+            $concepts = explode(" ", $conceptsUnselected);
+
+            foreach ($concepts as $concept) {
+
+                try {
+                    $query = $client->getConceptDetails($concept, $groupingName);
+                    foreach ($query->model()->getSubTags() as $subtag) {
+                        $tags[] = 'sys:not:' . trim(filter_var($subtag, FILTER_SANITIZE_URL));
+                    }
+                } catch (BadResponseException|Exception $e) {
+
+                }
+            }
+        }
+
+        return $tags;
     }
 }

@@ -1,42 +1,54 @@
 <?php
+defined('TYPO3') || die();
 
-defined('TYPO3_MODE') or die();
+(static function() {
+    \TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin(
+        'ExtBibsonomyCsl',
+        'PublicationList',
+        [
+            \AcademicPuma\BibsonomyCsl\Controller\PublicationController::class => 'list, show',
+            \AcademicPuma\BibsonomyCsl\Controller\DocumentController::class => 'show, download'
+        ],
+        // non-cacheable actions
+        []
+    );
 
-if (TYPO3_MODE === 'BE') {
-    $icons = [
-        'ext-bibsonomy-csl-icon' => 'logo.svg',
-    ];
-    $iconRegistry = \TYPO3\CMS\Core\Utility\GeneralUtility::makeInstance(\TYPO3\CMS\Core\Imaging\IconRegistry::class);
-    foreach ($icons as $identifier => $path) {
-        if (!$iconRegistry->isRegistered($identifier)) {
-            $iconRegistry->registerIcon(
-                $identifier,
-                \TYPO3\CMS\Core\Imaging\IconProvider\SvgIconProvider::class,
-                ['source' => 'EXT:ext_bibsonomy_csl/Resources/Public/Icons/' . $path]
-            );
-        }
-    }
-}
+    \TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin(
+        'ExtBibsonomyCsl',
+        'TagCloud',
+        [
+            \AcademicPuma\BibsonomyCsl\Controller\TagController::class => 'list'
+        ],
+        // non-cacheable actions
+        []
+    );
 
-\TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin(
-    'ext_bibsonomy_csl', // extension name
-    'PublicationList', // plugin name
-    [
-        AcademicPuma\ExtBibsonomyCsl\Controller\PublicationController::class => 'list, details',
-        AcademicPuma\ExtBibsonomyCsl\Controller\DocumentController::class => 'download, preview, view'
-    ], // controller actions
-    [], // noncacheable controller
-);
-
-\TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin(
-    'ext_bibsonomy_csl', // extension name
-    'TagCloud', // plugin name
-    [
-        AcademicPuma\ExtBibsonomyCsl\Controller\TagController::class => 'list'
-    ], // controller actions
-    [], // noncacheable controller
-);
-
-\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPageTSConfig('
-    @import \'EXT:ext_bibsonomy_csl/Configuration/TSConfig/ContentElement.tsconfig\'
-');
+    // wizards
+    \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPageTSConfig(
+        'mod {
+            wizards.newContentElement.wizardItems.plugins {
+                elements {
+                    publicationlist {
+                        iconIdentifier = ext_bibsonomy_csl-plugin-publicationlist
+                        title = LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:bibsonomycsl.publicationlist.name
+                        description = LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:bibsonomycsl.publicationlist.description
+                        tt_content_defValues {
+                            CType = list
+                            list_type = bibsonomycsl_publicationlist
+                        }
+                    }
+                    tagcloud {
+                        iconIdentifier = ext_bibsonomy_csl-plugin-tagcloud
+                        title = LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:bibsonomycsl.tagcloud.name
+                        description = LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:bibsonomycsl.tagcloud.description
+                        tt_content_defValues {
+                            CType = list
+                            list_type = bibsonomycsl_tagcloud
+                        }
+                    }
+                }
+                show = *
+            }
+       }'
+    );
+})();

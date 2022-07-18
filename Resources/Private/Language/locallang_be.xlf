@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+    <file source-language="en" datatype="plaintext" original="EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be"
+          date="2022-04-20T13:40:17Z" product-name="ext_bibsonomy_csl">
+        <header/>
+        <body>
+            <trans-unit id="bibsonomycsl.publicationlist.name">
+                <source>Publication List</source>
+            </trans-unit>
+            <trans-unit id="bibsonomycsl.publicationlist.description">
+                <source>Display a list of publications.</source>
+            </trans-unit>
+            <trans-unit id="bibsonomycsl.tagcloud.name">
+                <source>Tag Cloud</source>
+            </trans-unit>
+            <trans-unit id="bibsonomycsl.tagcloud.description">
+                <source>Display a tag cloud, that is generated from a publication list.</source>
+            </trans-unit>
+
+            <!-- FlexForm -->
+
+            <trans-unit id="flexform.true">
+                <source>true</source>
+            </trans-unit>
+            <trans-unit id="flexform.false">
+                <source>false</source>
+            </trans-unit>
+
+            <!-- About Tab -->
+            <trans-unit id="flexform.about.tab">
+                <source>About</source>
+            </trans-unit>
+            <trans-unit id="flexform.about.tab.description">
+                <source>BibSonomy TYPO3 Extension - Version 3.2.0</source>
+            </trans-unit>
+
+            <!-- Content Selection Tab -->
+
+            <trans-unit id="flexform.content.tab">
+                <source>Content Selection</source>
+            </trans-unit>
+            <trans-unit id="flexform.content.source.id">
+                <source>Insert the id of user, group, person or viewable source</source>
+            </trans-unit>
+            <trans-unit id="flexform.content.source.key">
+                <source>Select content source</source>
+            </trans-unit>
+            <trans-unit id="flexform.content.source.key.user">
+                <source>User</source>
+            </trans-unit>
+            <trans-unit id="flexform.content.source.key.group">
+                <source>Group</source>
+            </trans-unit>
+            <trans-unit id="flexform.content.source.key.person">
+                <source>Person</source>
+            </trans-unit>
+            <trans-unit id="flexform.content.source.key.viewable">
+                <source>Viewable</source>
+            </trans-unit>
+            <trans-unit id="flexform.content.concepts.select">
+                <source>Select content via concepts (whitespace separated)</source>
+            </trans-unit>
+            <trans-unit id="flexform.content.concepts.unselect">
+                <source>Unselect content via concepts (whitespace separated), excludes all publications which have at
+                    least one of the subtags of a concept
+                </source>
+            </trans-unit>
+            <trans-unit id="flexform.content.tags.select">
+                <source>Select content via tags (whitespace separated)</source>
+            </trans-unit>
+            <trans-unit id="flexform.content.tags.unselect">
+                <source>Unselect content via tags (whitespace separated), excludes all publications which have at least
+                    one of these tags
+                </source>
+            </trans-unit>
+            <trans-unit id="flexform.content.search">
+                <source>Select content fulltext search</source>
+            </trans-unit>
+            <trans-unit id="flexform.content.maxcount">
+                <source>Maximum number of publications</source>
+            </trans-unit>
+            <trans-unit id="flexform.content.custom.apiquery">
+                <source>Alternatively, define your own BibSonomy/PUMA API query to fetch a set of
+                    publications.\n(Ignores previous settings!)
+                </source>
+            </trans-unit>
+
+            <!-- Grouping/Sorting/Filtering Tab -->
+
+            <trans-unit id="flexform.sorting.tab">
+                <source>Grouping, Sorting and Filtering</source>
+            </trans-unit>
+            <trans-unit id="flexform.grouping">
+                <source>Group by</source>
+            </trans-unit>
+            <trans-unit id="flexform.grouping.anchors">
+                <source>Display jump labels on top of the list (if grouping is selected)</source>
+            </trans-unit>
+            <trans-unit id="flexform.grouping.none">
+                <source>None</source>
+            </trans-unit>
+            <trans-unit id="flexform.grouping.yearAsc">
+                <source>Year ascending</source>
+            </trans-unit>
+            <trans-unit id="flexform.grouping.yearDesc">
+                <source>Year descending</source>
+            </trans-unit>
+            <trans-unit id="flexform.grouping.entrytype">
+                <source>Entrytype</source>
+            </trans-unit>
+            <trans-unit id="flexform.grouping.dblp">
+                <source>DBLP</source>
+            </trans-unit>
+            <trans-unit id="flexform.sorting.sortKey">
+                <source>Sort by (within groups)</source>
+            </trans-unit>
+            <trans-unit id="flexform.sorting.sortKey.year">
+                <source>Year</source>
+            </trans-unit>
+            <trans-unit id="flexform.sorting.sortKey.title">
+                <source>Title</source>
+            </trans-unit>
+            <trans-unit id="flexform.sorting.sortKey.author">
+                <source>Author</source>
+            </trans-unit>
+            <trans-unit id="flexform.sorting.sortKey.entrytype">
+                <source>Entrytype</source>
+            </trans-unit>
+            <trans-unit id="flexform.sorting.sortKey.month">
+                <source>Month</source>
+            </trans-unit>
+            <trans-unit id="flexform.sorting.sortOrder">
+                <source>Sorting order</source>
+            </trans-unit>
+            <trans-unit id="flexform.sorting.sortOrder.asc">
+                <source>Ascending</source>
+            </trans-unit>
+            <trans-unit id="flexform.sorting.sortOrder.desc">
+                <source>Descending</source>
+            </trans-unit>
+            <trans-unit id="flexform.filtering.entrytype">
+                <source>Show only Publications of the following entrytypes</source>
+            </trans-unit>
+            <trans-unit id="flexform.filtering.year">
+                <source>Show only Publications of following year</source>
+            </trans-unit>
+            <trans-unit id="flexform.filtering.numericyear">
+                <source>Allow non-numeric year specifications</source>
+            </trans-unit>
+            <trans-unit id="flexform.filtering.duplicates">
+                <source>
+                    Filter Duplicates (See https://www.bibsonomy.org/help_en/InterIntraHash for more information)
+                </source>
+            </trans-unit>
+            <trans-unit id="flexform.filtering.duplicates.none">
+                <source>No Filter</source>
+            </trans-unit>
+            <trans-unit id="flexform.filtering.duplicates.soft">
+                <source>Soft Filter (by intrahash)</source>
+            </trans-unit>
+            <trans-unit id="flexform.filtering.duplicates.hard">
+                <source>Hard Filter (by interhash)</source>
+            </trans-unit>
+
+            <!-- Layout Tab -->
+
+            <trans-unit id="flexform.layout.tab">
+                <source>Layout</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.csl.lang">
+                <source>Choose your preferred language for this Publication List</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.csl.style">
+                <source>Choose the citation stylesheet mode</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.csl.style.default">
+                <source>Default</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.csl.style.name">
+                <source>Stylesheet Name</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.csl.style.xml">
+                <source>Custom Stylesheet (XML)</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.csl.default">
+                <source>Choose your preferred bibliography style for this publication list</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.csl.name">
+                <source>Insert the name of a CSL stylesheet (See https://csl.mendeley.com for a list of stylesheets)</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.csl.xml">
+                <source>Insert a custom CSL Stylesheet (XML)</source>
+            </trans-unit>
+
+            <trans-unit id="flexform.layout.thumbnail">
+                <source>Check this to show a thumbnail of the post. If private documents are available, it shows a preview instead of a placeholder</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.linkDocument">
+                <source>Check this to show a link of the private documents of your posts to download</source>
+            </trans-unit>
+
+            <trans-unit id="flexform.layout.link.abstract">
+                <source>Check this to enable toggle link for the publication abstract</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.link.bibtex">
+                <source>Check this to enable toggle link for BibTeX</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.link.csl">
+                <source>Check this to enable toggle link for CSL</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.link.endnote">
+                <source>Check this to enable toggle link for EndNote</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.link.url">
+                <source>Check this to show a link of the publication URL field</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.link.details">
+                <source>Check this to show a link for the details page of the publication</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.link.doi">
+                <source>Check this to show a DOI link of the publication</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.link.host">
+                <source>Check this to show a link to the post in the publication host</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.link.misc">
+                <source>The following keys from misc fields contain URLs. These URLs should be rendered as links (insert
+                    a comma-separated list of keys)
+                </source>
+            </trans-unit>
+
+            <trans-unit id="flexform.layout.notes">
+                <source>Check this to show notes of the publication</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.inlineFilter">
+                <source>Check this to enable inline filtering</source>
+            </trans-unit>
+
+            <trans-unit id="flexform.layout.curlybraces">
+                <source>Handle curly braces</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.curlybraces.remove">
+                <source>Remove all curly braces</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.curlybraces.keep">
+                <source>Keep all curly braces</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.curlybraces.keepmath">
+                <source>Keep curly braces in TeXs math mode</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.backslashes">
+                <source>Handle backslashes</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.backslashes.remove">
+                <source>Remove all backslashes</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.backslashes.keep">
+                <source>Keep all backslashes</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.backslashes.keepmath">
+                <source>Keep backslashes in TeXs math mode</source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.bibtex.cleaning">
+                <source>BibTex cleaning (e.g. conversion from {\"a} to ä, Texs math mode will stay untouched either
+                    way)
+                </source>
+            </trans-unit>
+
+            <!-- Custom Tab -->
+
+            <trans-unit id="flexform.custom.tab">
+                <source>Custom</source>
+            </trans-unit>
+            <trans-unit id="flexform.custom.css">
+                <source>Define layout modification using CSS</source>
+            </trans-unit>
+            <trans-unit id="flexform.custom.authors.list">
+                <source>
+                    Define personal websites and e-mails of authors. \n
+                    E.g. Lastname, Firstname;https://www.example.com;example(at)example.com (separated by lines, use 'none' for not available)
+                </source>
+            </trans-unit>
+            <trans-unit id="flexform.custom.authors.mode">
+                <source>Mode for personal author links</source>
+            </trans-unit>
+            <trans-unit id="flexform.custom.authors.mode.none">
+                <source>None</source>
+            </trans-unit>
+            <trans-unit id="flexform.custom.authors.mode.link">
+                <source>Link</source>
+            </trans-unit>
+            <trans-unit id="flexform.custom.authors.mode.publication">
+                <source>Inline Publication (Experimental)</source>
+            </trans-unit>
+            <trans-unit id="flexform.custom.authors.mode.both">
+                <source>Both</source>
+            </trans-unit>
+            <trans-unit id="flexform.custom.entrytype">
+                <source>Define custom entrytypes, e.g bibtexEntrytype, label, labelShort (separated by lines)</source>
+            </trans-unit>
+
+            <!-- Details Tab -->
+
+            <trans-unit id="flexform.details.tab">
+                <source>Details</source>
+            </trans-unit>
+            <trans-unit id="flexform.details.tab.description">
+                <source>Here you can configure a link to a details page on which the publication details should be
+                    displayed. Don't forget to to insert the Details View Plugin on the selected target page
+                </source>
+            </trans-unit>
+            <trans-unit id="flexform.details.enable">
+                <source>Create a link to a Details Page View for each publication.</source>
+            </trans-unit>
+            <trans-unit id="flexform.details.page.select">
+                <source>Choose a target page on which to display the details view</source>
+            </trans-unit>
+            <trans-unit id="flexform.details.urls">
+                <source>Enable clean URLs for downloads of publications and details page. (This option requires certain
+                    options on your apache server and TYPO3 installation and will not work, unless the requirements are
+                    all met.)
+                </source>
+            </trans-unit>
+
+            <!-- Authentication -->
+
+            <trans-unit id="flexform.authentication.tab">
+                <source>Authentication</source>
+            </trans-unit>
+            <trans-unit id="flexform.authentication.tab.description">
+                <source>Setup the PUMA/BibSonomy API credentials for this Plugin. You can select your pre-configured
+                    settings from the PUMA/BibSonomy Backend Module. Alternatively configure a custom API access below
+                    (Choose Host System and insert user name and API key)
+                </source>
+            </trans-unit>
+            <trans-unit id="flexform.authentication.enable.beauth.label">
+                <source>Use API credentials from PUMA/BibSonomy Backend Module</source>
+            </trans-unit>
+            <trans-unit id="flexform.authentication.beauth.label">
+                <source>Choose your account</source>
+            </trans-unit>
+            <trans-unit id="flexform.authentication.enable.beauth.select.beauth">
+                <source>pre-configured API configuration</source>
+            </trans-unit>
+            <trans-unit id="flexform.authentication.enable.beauth.select.custom">
+                <source>custom API configuration</source>
+            </trans-unit>
+            <trans-unit id="flexform.authentication.host">
+                <source>Choose your preferred Host System</source>
+            </trans-unit>
+            <trans-unit id="flexform.authentication.username">
+                <source>Your user name on the Host System</source>
+            </trans-unit>
+            <trans-unit id="flexform.authentication.apikey">
+                <source>Your API Key on the Host System</source>
+            </trans-unit>
+            <trans-unit id="flexform.authentication.ssl.verify">
+                <source>Verify SSL CA</source>
+            </trans-unit>
+            <trans-unit id="flexform.authentication.ssl.path">
+                <source>Custom path for SSL certificates</source>
+            </trans-unit>
+
+            <!-- About -->
+
+            <trans-unit id="flexform.debug">
+                <source>Check this to enable the debug mode</source>
+            </trans-unit>
+
+            <!-- Tags -->
+
+            <trans-unit id="flexform.tags.tab">
+                <source>Tag Cloud</source>
+            </trans-unit>
+            <trans-unit id="flexform.tags.related">
+                <source>Show related tags of (separate more than one tag by a space character)</source>
+            </trans-unit>
+            <trans-unit id="flexform.tags.blacklist">
+                <source>Ignore the following tags</source>
+            </trans-unit>
+            <trans-unit id="flexform.tags.maxcount">
+                <source>Maximum number of tags</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

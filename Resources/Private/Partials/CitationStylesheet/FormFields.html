@@ -1,15 +1,25 @@
-<label for="id">
-    <f:translate key="tx_extbibsonomycsl_domain_model_citationstylesheet.id"/>
-    <span class="required">(required)</span>
-</label><br/>
-<f:form.textfield property="id"/><br/>
-<label for="title">
-    <f:translate key="tx_extbibsonomycsl_domain_model_citationstylesheet.title"/>
-    <span class="required">(required)</span>
-</label><br/>
-<f:form.textfield property="title"/><br/>
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+
+<label for="name">
+    <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.citationstylesheet.name"/>
+    <i class="required">
+        <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.form.required"/>
+    </i>
+</label>
+<br/>
+<f:form.textfield property="name"/>
+
+<br/>
+
 <label for="xmlSource">
-    <f:translate key="tx_extbibsonomycsl_domain_model_citationstylesheet.xml_source"/>
-    <span class="required">(required)</span>
-</label><br/>
-<f:form.textfield property="xmlSource"/><br/>
+    <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.citationstylesheet.xmlSource"/>
+    <i class="required">
+        <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.form.required"/>
+    </i>
+</label>
+<br/>
+<f:form.textarea property="xmlSource" rows="15" cols="60" placeholder="XML"/>
+
+<br/>
+
+</html>

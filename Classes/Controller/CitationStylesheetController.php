@@ -1,12 +1,29 @@
 <?php
 
-/*
+declare(strict_types=1);
+
+namespace AcademicPuma\BibsonomyCsl\Controller;
+
+
+use AcademicPuma\BibsonomyCsl\Domain\Model\CitationStylesheet;
+use AcademicPuma\BibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
+use Psr\Http\Message\ResponseInterface;
+use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
+use TYPO3\CMS\Core\Messaging\AbstractMessage;
+use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
+use TYPO3\CMS\Extbase\Mvc\Exception\StopActionException;
+use TYPO3\CMS\Extbase\Persistence\Exception\IllegalObjectTypeException;
+use TYPO3\CMS\Extbase\Persistence\Exception\UnknownObjectException;
+use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
+
+/**
  *  PUMA/BibSonomy CSL (ext_bibsonomy_csl) is a TYPO3 extension which
  *  enables users to render publication lists from PUMA or BibSonomy in
  *  various styles.
  *
  *  Copyright notice
- *  (c) 2015 Sebastian Böttger <seboettg@gmail.com>
+ * (c) 2022 Kevin Choong <choong.kvn@gmail.com>
+ *          Sebastian Böttger <boettger@cs.uni-kassel.de>
  *
  *  HothoData GmbH (http://www.academic-puma.de)
  *  Knowledge and Data Engineering Group (University of Kassel)
@@ -27,84 +44,124 @@
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-namespace AcademicPuma\ExtBibsonomyCsl\Controller;
-
-use AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
-use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
-use TYPO3\CMS\Extbase\Mvc\Exception\StopActionException;
-
 /**
- *
- *
- * @package ext_bibsonomy_csl
- * @license http://www.gnu.org/licenses/gpl.html GNU General Public License, version 3 or later
- * @author Sebastian Böttger
- *
+ * CitationStylesheetController
  */
-class CitationStylesheetController extends DefaultActionController
+class CitationStylesheetController extends ActionController
 {
 
-    const EXAMPLE_CITE = '{"DOI":"","ISBN":"","URL":"","abstract":"","author":[{"family":"Einstein","given":"Albert"},{"family":"Grossmann","given":"Marcel"}],"citation-label":"Einstein1913","collection-title":"","container-title":"","editor":[],"event-place":"","id":"76b6a8740eec04a155f846436c8fb2a9marco.giovanell","issued":{"date-parts":[["1913"]],"literal":"1913"},"note":"CPAE 4, 13","page":"225-244, 245-261","publisher":"","title":"Entwurf einer verallgemeinerten Relativitätstheorie und eine Theorie\n\tder Gravitation. I. Physikalischer Teil von A. Einstein II. Mathematischer\n\tTeil von M. Grossmann","volume":"62"}';
+    protected $moduleTemplateFactory = null;
+    protected $moduleTemplate = null;
+
+    public function __construct(ModuleTemplateFactory $moduleTemplateFactory)
+    {
+        $this->moduleTemplateFactory = $moduleTemplateFactory;
+    }
 
     /**
      * citationStylesheetRepository
      *
      * @var CitationStylesheetRepository
      */
-    protected CitationStylesheetRepository $citationStylesheetRepository;
+    protected $citationStylesheetRepository = null;
 
     /**
-     * injectCitationStylesheetRepository
-     *
      * @param CitationStylesheetRepository $citationStylesheetRepository
-     *
-     * @return void
      */
     public function injectCitationStylesheetRepository(CitationStylesheetRepository $citationStylesheetRepository)
     {
-
         $this->citationStylesheetRepository = $citationStylesheetRepository;
     }
 
-    public function initializeAction()
-    {
-
-    }
-
     /**
+     * action list
      *
-     * @return void
+     * @return ResponseInterface
      */
-    public function listAction()
+    public function listAction(): ResponseInterface
     {
+        $citationStylesheets = $this->citationStylesheetRepository->findAll();
+        $this->view->assign('citationStylesheets', $citationStylesheets);
 
-        $result = $this->citationStylesheetRepository->findAll();
-        $this->view->assign('styles', $result);
-        $this->view->assign('example', self::EXAMPLE_CITE);
+        $this->moduleTemplate = $this->moduleTemplateFactory->create($this->request);
+        $this->moduleTemplate->setContent($this->view->render());
+        return $this->htmlResponse($this->moduleTemplate->renderContent());
     }
 
     /**
+     * action new
      *
-     * @param CitationStylesheet|null $stylesheet
+     * @return ResponseInterface
      */
-    public function newAction(CitationStylesheet $stylesheet = null)
+    public function newAction(): ResponseInterface
     {
-
-        $this->view->assign('stylesheet', $stylesheet);
+        $this->moduleTemplate = $this->moduleTemplateFactory->create($this->request);
+        $this->moduleTemplate->setContent($this->view->render());
+        return $this->htmlResponse($this->moduleTemplate->renderContent());
     }
 
     /**
+     * action create
      *
-     * @param CitationStylesheet $stylesheet
-     *
+     * @param CitationStylesheet $newCitationStylesheet
      * @throws StopActionException
+     * @throws IllegalObjectTypeException
      */
-    public function createAction(CitationStylesheet $stylesheet)
+    public function createAction(CitationStylesheet $newCitationStylesheet)
     {
-
-        $this->citationStylesheetRepository->add($stylesheet);
-        $this->addFlashMessage('Stylesheet added.', 'Success');
+        $message = LocalizationUtility::translate("LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.citationstylesheet.new.success",
+            'ExtBibsonomyCsl');
+        $this->addFlashMessage($message, "", AbstractMessage::OK);
+        $this->citationStylesheetRepository->add($newCitationStylesheet);
         $this->redirect('list');
     }
 
+    /**
+     * action edit
+     *
+     * @param CitationStylesheet $citationStylesheet
+     * @TYPO3\CMS\Extbase\Annotation\IgnoreValidation("citationStylesheet")
+     * @return ResponseInterface
+     */
+    public function editAction(CitationStylesheet $citationStylesheet): ResponseInterface
+    {
+        $this->view->assign('citationStylesheet', $citationStylesheet);
+
+        $this->moduleTemplate = $this->moduleTemplateFactory->create($this->request);
+        $this->moduleTemplate->setContent($this->view->render());
+        return $this->htmlResponse($this->moduleTemplate->renderContent());
+    }
+
+    /**
+     * action update
+     *
+     * @param CitationStylesheet $citationStylesheet
+     * @throws IllegalObjectTypeException
+     * @throws StopActionException
+     * @throws UnknownObjectException
+     */
+    public function updateAction(CitationStylesheet $citationStylesheet)
+    {
+        $message = LocalizationUtility::translate("LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.citationstylesheet.edit.success",
+            'ExtBibsonomyCsl');
+        $this->addFlashMessage($message, "", AbstractMessage::OK);
+        $this->citationStylesheetRepository->update($citationStylesheet);
+        $this->redirect('list');
+    }
+
+    /**
+     * action delete
+     *
+     * @param CitationStylesheet $citationStylesheet
+     * @throws IllegalObjectTypeException
+     * @throws StopActionException
+     */
+    public function deleteAction(CitationStylesheet $citationStylesheet)
+    {
+        $message = LocalizationUtility::translate("LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.citationstylesheet.delete.success",
+            'ExtBibsonomyCsl');
+        $this->addFlashMessage($message, "", AbstractMessage::WARNING);
+        $this->citationStylesheetRepository->remove($citationStylesheet);
+        $this->redirect('list');
+    }
 }
