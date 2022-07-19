@@ -410,7 +410,7 @@ class PublicationController extends ApiActionController
     private function getEntrytypeLabels(array $entrytypes, string $lang = 'en-US'): array
     {
         $result = [];
-        if (strpos($this->settings['bib_server'], 'bibsonomy') !== false) {
+        if (strpos($this->settings['bib_server'], 'wueresearch') !== false) {
             $customEntrytypesCsv = file_get_contents(
                 GeneralUtility::getFileAbsFileName('EXT:ext_bibsonomy_csl/Resources/Private/Custom/wueresearch/entrytypes.csv')
             );
