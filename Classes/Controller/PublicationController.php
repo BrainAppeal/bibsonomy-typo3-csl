@@ -17,8 +17,6 @@ use Exception;
 use GuzzleHttp\Exception\BadResponseException;
 use GuzzleHttp\Exception\GuzzleException;
 use Seboettg\CiteProc\Exception\CiteProcException;
-use Seboettg\CiteProc\StyleSheet;
-use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 
@@ -82,6 +80,9 @@ class PublicationController extends ApiActionController
      */
     public function listAction(): string
     {
+        // categorize the settings options, until fully updating for new flexforms
+        $this->categorizeSettings();
+
         // create API accessor
         $this->makeAccessor();
 
@@ -96,6 +97,7 @@ class PublicationController extends ApiActionController
         ]);
 
         // assign citation stylesheet
+        /*
         switch ($this->settings['layout']['stylesheet']) {
             case 'default':
                 $databaseId = $this->settings['layout']['stylesheetDefault'];
@@ -119,6 +121,20 @@ class PublicationController extends ApiActionController
                     $this->view->assign('stylesheet', StyleSheet::loadStyleSheet('apa'));
                 }
                 break;
+        }
+        */
+        if ($this->settings['layout']['stylesheetXML']) {
+            $this->view->assign('stylesheet', $this->settings['layout']['stylesheetXML']);
+        } else {
+            $databaseId = $this->settings['layout']['stylesheetDefault'];
+            if (!is_numeric($databaseId)) {
+                // ID is not numeric, it means it's a default CSL of the plugin we have to load
+                $fileContent = file_get_contents(GeneralUtility::getFileAbsFileName("EXT:ext_bibsonomy_csl/Resources/Private/CSL/$databaseId"));
+                $this->view->assign('stylesheet', $fileContent);
+            } else {
+                $stylesheet = $this->citationStylesheetRepository->findByUid($databaseId);
+                $this->view->assign('stylesheet', $stylesheet->getXmlSource());
+            }
         }
 
         // get posts
@@ -394,20 +410,23 @@ class PublicationController extends ApiActionController
     private function getEntrytypeLabels(array $entrytypes, string $lang = 'en-US'): array
     {
         $result = [];
-        $customEntrytypesCsv = GeneralUtility::makeInstance(ExtensionConfiguration::class)
-            ->get('ext_bibsonomy_csl')['customEntrytypes'];
+        if (strpos($this->settings['bib_server'], 'bibsonomy') !== false) {
+            $customEntrytypesCsv = file_get_contents(
+                GeneralUtility::getFileAbsFileName('EXT:ext_bibsonomy_csl/Resources/Private/Custom/wueresearch/entrytypes.csv')
+            );
 
-        if ($customEntrytypesCsv) {
-            $customEntrytypesArr = explode(PHP_EOL, $customEntrytypesCsv);
-            if ($customEntrytypesArr) {
-                foreach ($customEntrytypesArr as $entrytype) {
-                    $entryArr = explode(',', $entrytype);
-                    if (count($entryArr) == 4) {
-                        $label = $lang == 'de-DE' ? $entryArr[2] : $entryArr[1];
-                        $result[$entryArr[0]] = [
-                            'label' => $label,
-                            'description' => $label,
-                        ];
+            if ($customEntrytypesCsv) {
+                $customEntrytypesArr = explode(PHP_EOL, $customEntrytypesCsv);
+                if ($customEntrytypesArr) {
+                    foreach ($customEntrytypesArr as $entrytype) {
+                        $entryArr = explode(',', $entrytype);
+                        if (count($entryArr) == 4) {
+                            $label = $lang == 'de-DE' ? $entryArr[2] : $entryArr[1];
+                            $result[$entryArr[0]] = [
+                                'label' => $label,
+                                'description' => $label,
+                            ];
+                        }
                     }
                 }
             }
@@ -487,4 +506,68 @@ class PublicationController extends ApiActionController
 
         return $tags;
     }
+
+    private function categorizeSettings(): void
+    {
+        $this->settings['auth'] = [
+            'beauth' => $this->settings['authconfig'],
+            'beauthUser' => $this->settings['authentication'],
+            'host' => $this->settings['bib_server'],
+            'userName' => $this->settings['bib_login_name'],
+            'apiKey' => $this->settings['bib_api_key'],
+            'ssl' => $this->settings['ssl_verify'],
+            'sslPath' => $this->settings['sslPath'],
+        ];
+
+        $this->settings['content'] = [
+            'sourceType' => $this->settings['bib_content_key'],
+            'sourceId' => $this->settings['bib_content_value'],
+            'search' => $this->settings['bib_search'],
+            'tagsSelect' => $this->settings['bib_tags'],
+            'tagsUnselect' => $this->settings['bib_unselect_tags'],
+            'conceptsSelect' => $this->settings['bib_concepts'],
+            'conceptsUnselect' => $this->settings['bib_unselect_concepts'],
+            'maxCount' => $this->settings['bib_maxcount'],
+        ];
+
+        $this->settings['grouping'] = [
+            'key' => $this->settings['bib_grouping'],
+            'anchors' => $this->settings['bib_display_anchors'],
+        ];
+
+        $this->settings['sorting'] = [
+            'sortKey' => $this->settings['bib_sorting'],
+            'sortOrder' => $this->settings['bib_sorting_order'],
+        ];
+
+        $this->settings['filtering'] = [
+            'entrytypes' => $this->settings['bib_entrytypes'],
+            'numericYear' => $this->settings['non_numeric_year'],
+            'year' => $this->settings['bib_year_filter'],
+            'duplicates' => $this->settings['bib_filter_duplicates'],
+        ];
+
+        $this->settings['layout'] = [
+            'language' => $this->settings['bib_language'],
+            'stylesheetDefault' => $this->settings['bib_stylesheet'],
+            'stylesheetXML' => $this->settings['bib_ownstylesheet'],
+            'thumbnail' => $this->settings['bib_link_doc'] == 'thumbs' || $this->settings['bib_link_doc'] == 'thumbs-links' ? '1' : '0',
+            'linkDocument' => $this->settings['bib_link_doc'] == 'links' || $this->settings['bib_link_doc'] == 'thumbs-links' ? '1' : '0',
+            'linkAbstract' => $this->settings['bib_link_abstract'],
+            'linkBibtex' => $this->settings['bib_link_bibtex'],
+            'linkCsl' => $this->settings['bib_link_csl'],
+            'linkEndnote' => $this->settings['bib_link_endnote'],
+            'linkUrl' => $this->settings['bib_link_url'],
+            'linkDoi' => $this->settings['bib_link_doi'],
+            'linkHost' => $this->settings['bib_link_host'],
+            'linkMisc' => $this->settings['bib_link_misc'],
+            'linkDetails' => $this->settings['enable_details_page'],
+            'notes' => $this->settings['bib_show_notes'],
+            'inlineFilter' => $this->settings['bib_inline_filter'],
+            'curlyBraces' => $this->settings['curly_braces'],
+            'treatBackslashes' => $this->settings['treat_backslashes'],
+            'bibtexCleaning' => $this->settings['bibtex_cleaning'],
+        ];
+    }
+
 }

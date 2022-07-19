@@ -10,7 +10,7 @@
         </TCEforms>
         <type>array</type>
         <el>
-            <settings.auth.beauth>
+            <settings.authconfig>
                 <TCEforms>
                     <label>
                         LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.enable.beauth.label
@@ -36,14 +36,14 @@
                         <default>false</default>
                     </config>
                 </TCEforms>
-            </settings.auth.beauth>
+            </settings.authconfig>
 
-            <settings.auth.beauthUser>
+            <settings.authentication>
                 <TCEforms>
                     <label>
                         LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.beauth.label
                     </label>
-                    <displayCond>FIELD:settings.auth.beauth:=:true</displayCond>
+                    <displayCond>FIELD:settings.authconfig:=:true</displayCond>
                     <config>
                         <type>select</type>
                         <itemsProcFunc>AcademicPuma\BibsonomyCsl\Utils\BackendUtils->getAuthentications</itemsProcFunc>
@@ -53,13 +53,13 @@
                         </items>
                     </config>
                 </TCEforms>
-            </settings.auth.beauthUser>
+            </settings.authentication>
 
-            <settings.auth.host>
+            <settings.bib_server>
                 <TCEforms>
                     <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.host
                     </label>
-                    <displayCond>FIELD:settings.auth.beauth:=:false</displayCond>
+                    <displayCond>FIELD:settings.authconfig:=:false</displayCond>
                     <config>
                         <type>select</type>
                         <itemsProcFunc>AcademicPuma\BibsonomyCsl\Utils\BackendUtils->getHosts</itemsProcFunc>
@@ -69,35 +69,35 @@
                         </items>
                     </config>
                 </TCEforms>
-            </settings.auth.host>
+            </settings.bib_server>
 
-            <settings.auth.userName>
+            <settings.bib_login_name>
                 <TCEforms>
                     <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.username
                     </label>
-                    <displayCond>FIELD:settings.auth.beauth:=:false</displayCond>
+                    <displayCond>FIELD:settings.authconfig:=:false</displayCond>
                     <config>
                         <type>input</type>
                         <size>20</size>
                         <max>50</max>
                     </config>
                 </TCEforms>
-            </settings.auth.userName>
+            </settings.bib_login_name>
 
-            <settings.auth.apiKey>
+            <settings.bib_api_key>
                 <TCEforms>
                     <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.apikey
                     </label>
-                    <displayCond>FIELD:settings.auth.beauth:=:false</displayCond>
+                    <displayCond>FIELD:settings.authconfig:=:false</displayCond>
                     <config>
                         <type>input</type>
                         <size>32</size>
                         <max>32</max>
                     </config>
                 </TCEforms>
-            </settings.auth.apiKey>
+            </settings.bib_api_key>
 
-            <settings.auth.ssl>
+            <settings.ssl_verify>
                 <TCEforms>
                     <label>
                         LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.ssl.verify
@@ -130,13 +130,13 @@
                         <default>true</default>
                     </config>
                 </TCEforms>
-            </settings.auth.ssl>
+            </settings.ssl_verify>
 
             <settings.sslPath>
                 <TCEforms>
                     <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.ssl.path
                     </label>
-                    <displayCond>FIELD:settings.auth.ssl:=:path</displayCond>
+                    <displayCond>FIELD:settings.ssl_verify:=:path</displayCond>
                     <config>
                         <type>input</type>
                         <size>32</size>
