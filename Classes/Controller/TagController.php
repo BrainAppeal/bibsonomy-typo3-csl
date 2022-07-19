@@ -55,6 +55,9 @@ class TagController extends ApiActionController
      */
     public function listAction(): string
     {
+        // categorize the settings options, until fully updating for new flexforms
+        $this->categorizeSettings();
+
         // create API accessor
         $this->makeAccessor();
 
@@ -120,6 +123,27 @@ class TagController extends ApiActionController
                 unset($tags[$key]);
             }
         }
+    }
+
+    private function categorizeSettings(): void
+    {
+        $this->settings['auth'] = [
+            'beauth' => $this->settings['authconfig'],
+            'beauthUser' => $this->settings['authentication'],
+            'host' => $this->settings['bib_server'],
+            'userName' => $this->settings['bib_login_name'],
+            'apiKey' => $this->settings['bib_api_key'],
+            'ssl' => $this->settings['ssl_verify'],
+            'sslPath' => $this->settings['sslPath'],
+        ];
+
+        $this->settings['content'] = [
+            'sourceType' => $this->settings['bib_tag_content_key'],
+            'sourceId' => $this->settings['bib_tag_content_value'],
+            'related' => $this->settings['bib_tags'],
+            'blacklist' => $this->settings['bib_blacklist_tags'],
+            'maxCount' => $this->settings['bib_tag_maxcount'],
+        ];
     }
 
 }
