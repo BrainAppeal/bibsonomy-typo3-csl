@@ -1,6 +1,6 @@
 <?php
 
-namespace AcademicPuma\BibsonomyCsl\ViewHelpers;
+namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 use AcademicPuma\RestClient\Model\Post;
 use AcademicPuma\RestClient\Renderer\BibtexModelRenderer;

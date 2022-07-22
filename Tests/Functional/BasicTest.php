@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace AcademicPuma\BibsonomyCsl\Tests\Functional;
+namespace AcademicPuma\ExtBibsonomyCsl\Tests\Functional;
 
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace AcademicPuma\BibsonomyCsl\Tests\Unit\Controller;
+namespace AcademicPuma\ExtBibsonomyCsl\Tests\Unit\Controller;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\TestingFramework\Core\AccessibleObjectInterface;
@@ -17,14 +17,14 @@ use TYPO3Fluid\Fluid\View\ViewInterface;
 class DocumentControllerTest extends UnitTestCase
 {
     /**
-     * @var \AcademicPuma\BibsonomyCsl\Controller\DocumentController|MockObject|AccessibleObjectInterface
+     * @var \AcademicPuma\ExtBibsonomyCsl\Controller\DocumentController|MockObject|AccessibleObjectInterface
      */
     protected $subject;
 
     protected function setUp(): void
     {
         parent::setUp();
-        $this->subject = $this->getMockBuilder($this->buildAccessibleProxy(\AcademicPuma\BibsonomyCsl\Controller\DocumentController::class))
+        $this->subject = $this->getMockBuilder($this->buildAccessibleProxy(\AcademicPuma\ExtBibsonomyCsl\Controller\DocumentController::class))
             ->onlyMethods(['redirect', 'forward', 'addFlashMessage'])
             ->disableOriginalConstructor()
             ->getMock();
@@ -44,7 +44,7 @@ class DocumentControllerTest extends UnitTestCase
             ->disableOriginalConstructor()
             ->getMock();
 
-        $documentRepository = $this->getMockBuilder(\AcademicPuma\BibsonomyCsl\Domain\Repository\DocumentRepository::class)
+        $documentRepository = $this->getMockBuilder(\AcademicPuma\ExtBibsonomyCsl\Domain\Repository\DocumentRepository::class)
             ->onlyMethods(['findAll'])
             ->disableOriginalConstructor()
             ->getMock();
@@ -63,7 +63,7 @@ class DocumentControllerTest extends UnitTestCase
      */
     public function showActionAssignsTheGivenDocumentToView(): void
     {
-        $document = new \AcademicPuma\BibsonomyCsl\Domain\Model\Document();
+        $document = new \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Document();
 
         $view = $this->getMockBuilder(ViewInterface::class)->getMock();
         $this->subject->_set('view', $view);

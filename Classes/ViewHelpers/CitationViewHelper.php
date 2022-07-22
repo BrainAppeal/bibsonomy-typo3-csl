@@ -1,6 +1,6 @@
 <?php
 
-namespace AcademicPuma\BibsonomyCsl\ViewHelpers;
+namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 use AcademicPuma\RestClient\Renderer\CSLModelRenderer;
 use Closure;

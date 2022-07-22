@@ -46,7 +46,7 @@
                     <displayCond>FIELD:settings.authconfig:=:true</displayCond>
                     <config>
                         <type>select</type>
-                        <itemsProcFunc>AcademicPuma\BibsonomyCsl\Utils\BackendUtils->getAuthentications</itemsProcFunc>
+                        <itemsProcFunc>AcademicPuma\ExtBibsonomyCsl\Utils\BackendUtils->getAuthentications</itemsProcFunc>
                         <renderType>selectSingle</renderType>
                         <items>
                             <!-- empty by default -->
@@ -62,7 +62,7 @@
                     <displayCond>FIELD:settings.authconfig:=:false</displayCond>
                     <config>
                         <type>select</type>
-                        <itemsProcFunc>AcademicPuma\BibsonomyCsl\Utils\BackendUtils->getHosts</itemsProcFunc>
+                        <itemsProcFunc>AcademicPuma\ExtBibsonomyCsl\Utils\BackendUtils->getHosts</itemsProcFunc>
                         <renderType>selectSingle</renderType>
                         <items>
                             <!-- empty by default -->

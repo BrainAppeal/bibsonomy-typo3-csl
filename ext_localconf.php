@@ -6,8 +6,8 @@ defined('TYPO3') || die();
         'ExtBibsonomyCsl',
         'PublicationList',
         [
-            \AcademicPuma\BibsonomyCsl\Controller\PublicationController::class => 'list, show',
-            \AcademicPuma\BibsonomyCsl\Controller\DocumentController::class => 'show, download'
+            \AcademicPuma\ExtBibsonomyCsl\Controller\PublicationController::class => 'list, show',
+            \AcademicPuma\ExtBibsonomyCsl\Controller\DocumentController::class => 'show, download'
         ],
         // non-cacheable actions
         []
@@ -17,7 +17,7 @@ defined('TYPO3') || die();
         'ExtBibsonomyCsl',
         'TagCloud',
         [
-            \AcademicPuma\BibsonomyCsl\Controller\TagController::class => 'list'
+            \AcademicPuma\ExtBibsonomyCsl\Controller\TagController::class => 'list'
         ],
         // non-cacheable actions
         []

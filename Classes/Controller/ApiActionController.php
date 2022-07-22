@@ -1,8 +1,8 @@
 <?php
 
-namespace AcademicPuma\BibsonomyCsl\Controller;
+namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
-use AcademicPuma\BibsonomyCsl\Domain\Repository\AuthenticationRepository;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
 use AcademicPuma\RestClient\Authentication\BasicAuthAccessor;
 use AcademicPuma\RestClient\Authentication\OAuthAccessor;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;

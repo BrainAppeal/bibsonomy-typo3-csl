@@ -14,7 +14,7 @@
                     </label>
                     <config>
                         <type>select</type>
-                        <itemsProcFunc>AcademicPuma\BibsonomyCsl\Utils\BackendUtils->getLocales</itemsProcFunc>
+                        <itemsProcFunc>AcademicPuma\ExtBibsonomyCsl\Utils\BackendUtils->getLocales</itemsProcFunc>
                         <renderType>selectSingle</renderType>
                         <items>
                             <!-- empty by default -->
@@ -60,7 +60,7 @@
                     <displayCond>FIELD:settings.layout.stylesheet:=:default</displayCond>
                     <config>
                         <type>select</type>
-                        <itemsProcFunc>AcademicPuma\BibsonomyCsl\Utils\BackendUtils->getStylesheets</itemsProcFunc>
+                        <itemsProcFunc>AcademicPuma\ExtBibsonomyCsl\Utils\BackendUtils->getStylesheets</itemsProcFunc>
                         <renderType>selectSingle</renderType>
                         <items>
                         empty by default
@@ -128,7 +128,7 @@
                     </label>
                     <config>
                         <type>select</type>
-                        <itemsProcFunc>AcademicPuma\BibsonomyCsl\Utils\BackendUtils->getStylesheets</itemsProcFunc>
+                        <itemsProcFunc>AcademicPuma\ExtBibsonomyCsl\Utils\BackendUtils->getStylesheets</itemsProcFunc>
                         <renderType>selectSingle</renderType>
                         <items>
                             <!-- empty by default -->

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace AcademicPuma\BibsonomyCsl\Controller;
+namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 
-use AcademicPuma\BibsonomyCsl\Domain\Model\Authentication;
-use AcademicPuma\BibsonomyCsl\Domain\Repository\AuthenticationRepository;
-use AcademicPuma\BibsonomyCsl\Utils\BackendUtils;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
+use AcademicPuma\ExtBibsonomyCsl\Utils\BackendUtils;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 use TYPO3\CMS\Extbase\Mvc\Exception\StopActionException;
 use TYPO3\CMS\Extbase\Persistence\Exception\IllegalObjectTypeException;

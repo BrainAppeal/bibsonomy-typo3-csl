@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace AcademicPuma\BibsonomyCsl\Tests\Unit\Controller;
+namespace AcademicPuma\ExtBibsonomyCsl\Tests\Unit\Controller;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\TestingFramework\Core\AccessibleObjectInterface;
@@ -17,14 +17,14 @@ use TYPO3Fluid\Fluid\View\ViewInterface;
 class TagControllerTest extends UnitTestCase
 {
     /**
-     * @var \AcademicPuma\BibsonomyCsl\Controller\TagController|MockObject|AccessibleObjectInterface
+     * @var \AcademicPuma\ExtBibsonomyCsl\Controller\TagController|MockObject|AccessibleObjectInterface
      */
     protected $subject;
 
     protected function setUp(): void
     {
         parent::setUp();
-        $this->subject = $this->getMockBuilder($this->buildAccessibleProxy(\AcademicPuma\BibsonomyCsl\Controller\TagController::class))
+        $this->subject = $this->getMockBuilder($this->buildAccessibleProxy(\AcademicPuma\ExtBibsonomyCsl\Controller\TagController::class))
             ->onlyMethods(['redirect', 'forward', 'addFlashMessage'])
             ->disableOriginalConstructor()
             ->getMock();
@@ -44,7 +44,7 @@ class TagControllerTest extends UnitTestCase
             ->disableOriginalConstructor()
             ->getMock();
 
-        $tagRepository = $this->getMockBuilder(\AcademicPuma\BibsonomyCsl\Domain\Repository\TagRepository::class)
+        $tagRepository = $this->getMockBuilder(\AcademicPuma\ExtBibsonomyCsl\Domain\Repository\TagRepository::class)
             ->onlyMethods(['findAll'])
             ->disableOriginalConstructor()
             ->getMock();
@@ -63,7 +63,7 @@ class TagControllerTest extends UnitTestCase
      */
     public function showActionAssignsTheGivenTagToView(): void
     {
-        $tag = new \AcademicPuma\BibsonomyCsl\Domain\Model\Tag();
+        $tag = new \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Tag();
 
         $view = $this->getMockBuilder(ViewInterface::class)->getMock();
         $this->subject->_set('view', $view);

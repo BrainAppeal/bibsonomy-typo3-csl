@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace AcademicPuma\BibsonomyCsl\Tests\Unit\Domain\Model;
+namespace AcademicPuma\ExtBibsonomyCsl\Tests\Unit\Domain\Model;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\TestingFramework\Core\AccessibleObjectInterface;
@@ -16,7 +16,7 @@ use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 class AuthenticationTest extends UnitTestCase
 {
     /**
-     * @var \AcademicPuma\BibsonomyCsl\Domain\Model\Authentication|MockObject|AccessibleObjectInterface
+     * @var \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication|MockObject|AccessibleObjectInterface
      */
     protected $subject;
 
@@ -25,7 +25,7 @@ class AuthenticationTest extends UnitTestCase
         parent::setUp();
 
         $this->subject = $this->getAccessibleMock(
-            \AcademicPuma\BibsonomyCsl\Domain\Model\Authentication::class,
+            \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication::class,
             ['dummy']
         );
     }
