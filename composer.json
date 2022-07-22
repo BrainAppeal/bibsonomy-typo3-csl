@@ -61,12 +61,12 @@
     ],
     "autoload": {
         "psr-4": {
-            "AcademicPuma\\BibsonomyCsl\\": "Classes"
+            "AcademicPuma\\ExtBibsonomyCsl\\": "Classes"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "AcademicPuma\\BibsonomyCsl\\Tests\\": "Tests"
+            "AcademicPuma\\ExtBibsonomyCsl\\Tests\\": "Tests"
         }
     },
     "replace": {

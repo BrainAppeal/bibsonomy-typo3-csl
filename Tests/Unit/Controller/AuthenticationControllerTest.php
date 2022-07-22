@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace AcademicPuma\BibsonomyCsl\Tests\Unit\Controller;
+namespace AcademicPuma\ExtBibsonomyCsl\Tests\Unit\Controller;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\TestingFramework\Core\AccessibleObjectInterface;
@@ -17,14 +17,14 @@ use TYPO3Fluid\Fluid\View\ViewInterface;
 class AuthenticationControllerTest extends UnitTestCase
 {
     /**
-     * @var \AcademicPuma\BibsonomyCsl\Controller\AuthenticationController|MockObject|AccessibleObjectInterface
+     * @var \AcademicPuma\ExtBibsonomyCsl\Controller\AuthenticationController|MockObject|AccessibleObjectInterface
      */
     protected $subject;
 
     protected function setUp(): void
     {
         parent::setUp();
-        $this->subject = $this->getMockBuilder($this->buildAccessibleProxy(\AcademicPuma\BibsonomyCsl\Controller\AuthenticationController::class))
+        $this->subject = $this->getMockBuilder($this->buildAccessibleProxy(\AcademicPuma\ExtBibsonomyCsl\Controller\AuthenticationController::class))
             ->onlyMethods(['redirect', 'forward', 'addFlashMessage'])
             ->disableOriginalConstructor()
             ->getMock();
@@ -44,7 +44,7 @@ class AuthenticationControllerTest extends UnitTestCase
             ->disableOriginalConstructor()
             ->getMock();
 
-        $authenticationRepository = $this->getMockBuilder(\AcademicPuma\BibsonomyCsl\Domain\Repository\AuthenticationRepository::class)
+        $authenticationRepository = $this->getMockBuilder(\AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository::class)
             ->onlyMethods(['findAll'])
             ->disableOriginalConstructor()
             ->getMock();
@@ -63,9 +63,9 @@ class AuthenticationControllerTest extends UnitTestCase
      */
     public function createActionAddsTheGivenAuthenticationToAuthenticationRepository(): void
     {
-        $authentication = new \AcademicPuma\BibsonomyCsl\Domain\Model\Authentication();
+        $authentication = new \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication();
 
-        $authenticationRepository = $this->getMockBuilder(\AcademicPuma\BibsonomyCsl\Domain\Repository\AuthenticationRepository::class)
+        $authenticationRepository = $this->getMockBuilder(\AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository::class)
             ->onlyMethods(['add'])
             ->disableOriginalConstructor()
             ->getMock();
@@ -81,7 +81,7 @@ class AuthenticationControllerTest extends UnitTestCase
      */
     public function editActionAssignsTheGivenAuthenticationToView(): void
     {
-        $authentication = new \AcademicPuma\BibsonomyCsl\Domain\Model\Authentication();
+        $authentication = new \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication();
 
         $view = $this->getMockBuilder(ViewInterface::class)->getMock();
         $this->subject->_set('view', $view);
@@ -95,9 +95,9 @@ class AuthenticationControllerTest extends UnitTestCase
      */
     public function updateActionUpdatesTheGivenAuthenticationInAuthenticationRepository(): void
     {
-        $authentication = new \AcademicPuma\BibsonomyCsl\Domain\Model\Authentication();
+        $authentication = new \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication();
 
-        $authenticationRepository = $this->getMockBuilder(\AcademicPuma\BibsonomyCsl\Domain\Repository\AuthenticationRepository::class)
+        $authenticationRepository = $this->getMockBuilder(\AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository::class)
             ->onlyMethods(['update'])
             ->disableOriginalConstructor()
             ->getMock();
@@ -113,9 +113,9 @@ class AuthenticationControllerTest extends UnitTestCase
      */
     public function deleteActionRemovesTheGivenAuthenticationFromAuthenticationRepository(): void
     {
-        $authentication = new \AcademicPuma\BibsonomyCsl\Domain\Model\Authentication();
+        $authentication = new \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication();
 
-        $authenticationRepository = $this->getMockBuilder(\AcademicPuma\BibsonomyCsl\Domain\Repository\AuthenticationRepository::class)
+        $authenticationRepository = $this->getMockBuilder(\AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository::class)
             ->onlyMethods(['remove'])
             ->disableOriginalConstructor()
             ->getMock();

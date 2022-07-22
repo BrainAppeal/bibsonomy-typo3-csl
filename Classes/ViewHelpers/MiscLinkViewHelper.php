@@ -1,8 +1,8 @@
 <?php
 
-namespace AcademicPuma\BibsonomyCsl\ViewHelpers;
+namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
-use AcademicPuma\BibsonomyCsl\Utils\UrlUtils;
+use AcademicPuma\ExtBibsonomyCsl\Utils\UrlUtils;
 use Closure;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;

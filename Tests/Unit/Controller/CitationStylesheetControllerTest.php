@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace AcademicPuma\BibsonomyCsl\Tests\Unit\Controller;
+namespace AcademicPuma\ExtBibsonomyCsl\Tests\Unit\Controller;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\TestingFramework\Core\AccessibleObjectInterface;
@@ -17,14 +17,14 @@ use TYPO3Fluid\Fluid\View\ViewInterface;
 class CitationStylesheetControllerTest extends UnitTestCase
 {
     /**
-     * @var \AcademicPuma\BibsonomyCsl\Controller\CitationStylesheetController|MockObject|AccessibleObjectInterface
+     * @var \AcademicPuma\ExtBibsonomyCsl\Controller\CitationStylesheetController|MockObject|AccessibleObjectInterface
      */
     protected $subject;
 
     protected function setUp(): void
     {
         parent::setUp();
-        $this->subject = $this->getMockBuilder($this->buildAccessibleProxy(\AcademicPuma\BibsonomyCsl\Controller\CitationStylesheetController::class))
+        $this->subject = $this->getMockBuilder($this->buildAccessibleProxy(\AcademicPuma\ExtBibsonomyCsl\Controller\CitationStylesheetController::class))
             ->onlyMethods(['redirect', 'forward', 'addFlashMessage'])
             ->disableOriginalConstructor()
             ->getMock();
@@ -44,7 +44,7 @@ class CitationStylesheetControllerTest extends UnitTestCase
             ->disableOriginalConstructor()
             ->getMock();
 
-        $citationStylesheetRepository = $this->getMockBuilder(\AcademicPuma\BibsonomyCsl\Domain\Repository\CitationStylesheetRepository::class)
+        $citationStylesheetRepository = $this->getMockBuilder(\AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository::class)
             ->onlyMethods(['findAll'])
             ->disableOriginalConstructor()
             ->getMock();
@@ -63,9 +63,9 @@ class CitationStylesheetControllerTest extends UnitTestCase
      */
     public function createActionAddsTheGivenCitationStylesheetToCitationStylesheetRepository(): void
     {
-        $citationStylesheet = new \AcademicPuma\BibsonomyCsl\Domain\Model\CitationStylesheet();
+        $citationStylesheet = new \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet();
 
-        $citationStylesheetRepository = $this->getMockBuilder(\AcademicPuma\BibsonomyCsl\Domain\Repository\CitationStylesheetRepository::class)
+        $citationStylesheetRepository = $this->getMockBuilder(\AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository::class)
             ->onlyMethods(['add'])
             ->disableOriginalConstructor()
             ->getMock();
@@ -81,7 +81,7 @@ class CitationStylesheetControllerTest extends UnitTestCase
      */
     public function editActionAssignsTheGivenCitationStylesheetToView(): void
     {
-        $citationStylesheet = new \AcademicPuma\BibsonomyCsl\Domain\Model\CitationStylesheet();
+        $citationStylesheet = new \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet();
 
         $view = $this->getMockBuilder(ViewInterface::class)->getMock();
         $this->subject->_set('view', $view);
@@ -95,9 +95,9 @@ class CitationStylesheetControllerTest extends UnitTestCase
      */
     public function updateActionUpdatesTheGivenCitationStylesheetInCitationStylesheetRepository(): void
     {
-        $citationStylesheet = new \AcademicPuma\BibsonomyCsl\Domain\Model\CitationStylesheet();
+        $citationStylesheet = new \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet();
 
-        $citationStylesheetRepository = $this->getMockBuilder(\AcademicPuma\BibsonomyCsl\Domain\Repository\CitationStylesheetRepository::class)
+        $citationStylesheetRepository = $this->getMockBuilder(\AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository::class)
             ->onlyMethods(['update'])
             ->disableOriginalConstructor()
             ->getMock();
@@ -113,9 +113,9 @@ class CitationStylesheetControllerTest extends UnitTestCase
      */
     public function deleteActionRemovesTheGivenCitationStylesheetFromCitationStylesheetRepository(): void
     {
-        $citationStylesheet = new \AcademicPuma\BibsonomyCsl\Domain\Model\CitationStylesheet();
+        $citationStylesheet = new \AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet();
 
-        $citationStylesheetRepository = $this->getMockBuilder(\AcademicPuma\BibsonomyCsl\Domain\Repository\CitationStylesheetRepository::class)
+        $citationStylesheetRepository = $this->getMockBuilder(\AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository::class)
             ->onlyMethods(['remove'])
             ->disableOriginalConstructor()
             ->getMock();

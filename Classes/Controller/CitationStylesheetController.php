@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace AcademicPuma\BibsonomyCsl\Controller;
+namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 
-use AcademicPuma\BibsonomyCsl\Domain\Model\CitationStylesheet;
-use AcademicPuma\BibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
+use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
 use TYPO3\CMS\Core\Messaging\AbstractMessage;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 use TYPO3\CMS\Extbase\Mvc\Exception\StopActionException;

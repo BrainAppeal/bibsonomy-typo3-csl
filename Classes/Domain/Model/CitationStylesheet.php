@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AcademicPuma\BibsonomyCsl\Domain\Model;
+namespace AcademicPuma\ExtBibsonomyCsl\Domain\Model;
 
 
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;

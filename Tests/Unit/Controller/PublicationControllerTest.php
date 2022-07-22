@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace AcademicPuma\BibsonomyCsl\Tests\Unit\Controller;
+namespace AcademicPuma\ExtBibsonomyCsl\Tests\Unit\Controller;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\TestingFramework\Core\AccessibleObjectInterface;
@@ -17,14 +17,14 @@ use TYPO3Fluid\Fluid\View\ViewInterface;
 class PublicationControllerTest extends UnitTestCase
 {
     /**
-     * @var \AcademicPuma\BibsonomyCsl\Controller\PublicationController|MockObject|AccessibleObjectInterface
+     * @var \AcademicPuma\ExtBibsonomyCsl\Controller\PublicationController|MockObject|AccessibleObjectInterface
      */
     protected $subject;
 
     protected function setUp(): void
     {
         parent::setUp();
-        $this->subject = $this->getMockBuilder($this->buildAccessibleProxy(\AcademicPuma\BibsonomyCsl\Controller\PublicationController::class))
+        $this->subject = $this->getMockBuilder($this->buildAccessibleProxy(\AcademicPuma\ExtBibsonomyCsl\Controller\PublicationController::class))
             ->onlyMethods(['redirect', 'forward', 'addFlashMessage'])
             ->disableOriginalConstructor()
             ->getMock();
@@ -44,7 +44,7 @@ class PublicationControllerTest extends UnitTestCase
             ->disableOriginalConstructor()
             ->getMock();
 
-        $publicationRepository = $this->getMockBuilder(\AcademicPuma\BibsonomyCsl\Domain\Repository\PublicationRepository::class)
+        $publicationRepository = $this->getMockBuilder(\AcademicPuma\ExtBibsonomyCsl\Domain\Repository\PublicationRepository::class)
             ->onlyMethods(['findAll'])
             ->disableOriginalConstructor()
             ->getMock();
@@ -63,7 +63,7 @@ class PublicationControllerTest extends UnitTestCase
      */
     public function showActionAssignsTheGivenPublicationToView(): void
     {
-        $publication = new \AcademicPuma\BibsonomyCsl\Domain\Model\Publication();
+        $publication = new \AcademicPuma\ExtBibsonomyCsl\Domain\Model\Publication();
 
         $view = $this->getMockBuilder(ViewInterface::class)->getMock();
         $this->subject->_set('view', $view);

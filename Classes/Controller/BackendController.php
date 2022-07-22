@@ -1,6 +1,6 @@
 <?php
 
-namespace AcademicPuma\BibsonomyCsl\Controller;
+namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 

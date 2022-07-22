@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace AcademicPuma\BibsonomyCsl\Controller;
+namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 
-use AcademicPuma\BibsonomyCsl\Utils\ApiUtils;
-use AcademicPuma\BibsonomyCsl\Utils\BackendUtils;
+use AcademicPuma\ExtBibsonomyCsl\Utils\ApiUtils;
+use AcademicPuma\ExtBibsonomyCsl\Utils\BackendUtils;
 use AcademicPuma\RestClient\Config\DocumentType;
 use GuzzleHttp\Exception\GuzzleException;
 

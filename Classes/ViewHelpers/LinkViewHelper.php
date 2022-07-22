@@ -1,8 +1,8 @@
 <?php
 
-namespace AcademicPuma\BibsonomyCsl\ViewHelpers;
+namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
-use AcademicPuma\BibsonomyCsl\Utils\UrlUtils;
+use AcademicPuma\ExtBibsonomyCsl\Utils\UrlUtils;
 use AcademicPuma\RestClient\Model\Document;
 use AcademicPuma\RestClient\Model\Post;
 use Closure;

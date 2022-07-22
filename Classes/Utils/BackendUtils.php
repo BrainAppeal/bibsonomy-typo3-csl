@@ -1,6 +1,6 @@
 <?php
 
-namespace AcademicPuma\BibsonomyCsl\Utils;
+namespace AcademicPuma\ExtBibsonomyCsl\Utils;
 
 use Doctrine\DBAL\DBALException;
 use Doctrine\DBAL\Driver\Exception;
@@ -155,6 +155,9 @@ class BackendUtils
             $result = $queryBuilder
                 ->select('uid', 'name')
                 ->from($dbName)
+                ->where(
+                    $queryBuilder->expr()->eq('cruser_id', $userId)
+                )
                 ->execute();
             while ($row = $result->fetchAssociative()) {
                 $config['items'][] = array($row['name'], $row['uid']);
@@ -178,6 +181,9 @@ class BackendUtils
             $result = $queryBuilder
                 ->select('uid', 'host_address', 'user_name', 'api_key', 'o_auth_enabled')
                 ->from($dbName)
+                ->where(
+                    $queryBuilder->expr()->eq('cruser_id', $userId)
+                )
                 ->execute();
             while ($row = $result->fetchAssociative()) {
                 if ($row["o_auth_enabled"] == 0) {

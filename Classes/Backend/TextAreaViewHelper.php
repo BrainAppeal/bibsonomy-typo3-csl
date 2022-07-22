@@ -1,6 +1,6 @@
 <?php
 
-namespace AcademicPuma\BibsonomyCsl\Backend;
+namespace AcademicPuma\ExtBibsonomyCsl\Backend;
 
 use TYPO3Fluid\Fluid\Core\ViewHelper\TagBuilder;
 

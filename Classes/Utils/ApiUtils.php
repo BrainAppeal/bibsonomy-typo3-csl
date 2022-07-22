@@ -1,6 +1,6 @@
 <?php
 
-namespace AcademicPuma\BibsonomyCsl\Utils;
+namespace AcademicPuma\ExtBibsonomyCsl\Utils;
 
 use AcademicPuma\RestClient\RESTClient;
 
