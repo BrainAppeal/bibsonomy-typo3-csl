@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace AcademicPuma\ExtBibsonomyCsl\Domain\Repository;
 
 
+use TYPO3\CMS\Extbase\Persistence\QueryResultInterface;
 use TYPO3\CMS\Extbase\Persistence\Repository;
 
 /**
@@ -40,4 +41,15 @@ use TYPO3\CMS\Extbase\Persistence\Repository;
  */
 class CitationStylesheetRepository extends Repository
 {
+    /**
+     * Returns all objects of this repository for the given cruser id.
+     *
+     * @return QueryResultInterface|array
+     */
+    public function findByCruserId(int $cruserId)
+    {
+        $query = $this->createQuery();
+        $query->matching($query->equals('cruser_id', $cruserId));
+        return $query->execute();
+    }
 }
