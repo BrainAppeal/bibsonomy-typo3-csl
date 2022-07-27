@@ -146,21 +146,21 @@ class BackendUtils
 
         // Load stylesheets from database
         global $GLOBALS;
-        $userId = $GLOBALS["BE_USER"]->user["uid"];
+        $cruserId = $GLOBALS["BE_USER"]->user["cruser_id"];
 
         $dbName = "tx_extbibsonomycsl_domain_model_citationstylesheet";
         $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)
             ->getQueryBuilderForTable($dbName);
         try {
             $result = $queryBuilder
-                ->select('uid', 'name')
+                ->select('uid', 'title')
                 ->from($dbName)
                 ->where(
-                    $queryBuilder->expr()->eq('cruser_id', $userId)
+                    $queryBuilder->expr()->eq('cruser_id', $cruserId)
                 )
                 ->execute();
             while ($row = $result->fetchAssociative()) {
-                $config['items'][] = array($row['name'], $row['uid']);
+                $config['items'][] = array($row['title'], $row['uid']);
             }
         } catch (DBALException|Exception $e) {
             $e->getMessage();
@@ -172,17 +172,17 @@ class BackendUtils
     public static function getAuthentications(array &$config): array
     {
         global $GLOBALS;
-        $userId = $GLOBALS["BE_USER"]->user["uid"];
+        $cruserId = $GLOBALS["BE_USER"]->user["cruser_id"];
 
         $dbName = "tx_extbibsonomycsl_domain_model_authentication";
         $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)
             ->getQueryBuilderForTable($dbName);
         try {
             $result = $queryBuilder
-                ->select('uid', 'host_address', 'user_name', 'api_key', 'o_auth_enabled')
+                ->select('uid', 'host_address', 'host_user_name', 'host_api_key', 'enable_o_auth')
                 ->from($dbName)
                 ->where(
-                    $queryBuilder->expr()->eq('cruser_id', $userId)
+                    $queryBuilder->expr()->eq('cruser_id', $cruserId)
                 )
                 ->execute();
             while ($row = $result->fetchAssociative()) {

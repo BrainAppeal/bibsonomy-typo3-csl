@@ -95,6 +95,10 @@ class CitationStylesheetController extends ActionController
      */
     public function createAction(CitationStylesheet $newCitationStylesheet)
     {
+        global $GLOBALS;
+        $cruserId = $GLOBALS["BE_USER"]->user["cruser_id"];
+        $newCitationStylesheet->setCruserId($cruserId);
+
         $message = LocalizationUtility::translate("LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.citationstylesheet.new.success",
             'ExtBibsonomyCsl');
         $this->addFlashMessage($message, "", AbstractMessage::OK);
