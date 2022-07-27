@@ -2,9 +2,9 @@
 <f:layout name="Backend" />
 
 <f:section name="content">
-    <h1>
-        <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.citationstylesheet.list"/>
-    </h1>
+    <p>
+        <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.overview.description"/>
+    </p>
 
     <f:flashMessages />
 
@@ -12,7 +12,7 @@
         <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.citationstylesheet.new"/>
     </f:link.action>
 
-    <table class="bibsonomycsl_be_table">
+    <table class="bibsonomycsl-be-table">
         <tr>
             <th>
                 <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.citationstylesheet.name"/>
@@ -25,7 +25,7 @@
         <f:for each="{citationStylesheets}" as="citationStylesheet">
             <tr>
                 <td>
-                    {citationStylesheet.name}
+                    {citationStylesheet.title}
                 </td>
                 <td>
                     <f:link.action action="edit" arguments="{citationStylesheet : citationStylesheet}">

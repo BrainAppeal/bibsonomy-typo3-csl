@@ -2,6 +2,43 @@
 <f:layout name="Backend" />
 
 <f:section name="content">
+    <h1>
+        <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.overview.list"/>
+    </h1>
 
+    <table style="border: none">
+        <tr>
+            <td style="padding-right: 3em; min-width: 30%;">
+                <h4>
+                    <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.citationstylesheet"/>
+                </h4>
+                <ul style="list-style: none; padding:0; margin:0">
+                    <li>
+                        <core:icon size="small" identifier="actions-system-list-open"/>
+
+                        <a href="{f:uri.action(controller:'CitationStylesheet', action:'list')}"
+                           title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.overview.citationstylesheet')}">
+                            <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.overview.citationstylesheet"/>
+                        </a>
+                    </li>
+                </ul>
+            </td>
+
+            <td style="width: 65%;">
+                <h4>
+                    <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.overview.authentication"/>
+                </h4>
+                <ul style="list-style: none; padding:0; margin:0">
+                    <li>
+                        <core:icon size="small" identifier="status-user-admin"/>
+
+                        <a href="{f:uri.action(controller:'Authentication', action:'list')}">
+                            <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.overview.authentication"/>
+                        </a>
+                    </li>
+                </ul>
+            </td>
+        </tr>
+    </table>
 </f:section>
 </html>

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace AcademicPuma\ExtBibsonomyCsl\Domain\Model;
 
 
+use DateTime;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 
 /**
@@ -40,33 +41,246 @@ use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
  */
 class CitationStylesheet extends AbstractEntity
 {
-    protected $name = '';
+    /**
+     * @var DateTime
+     */
+    protected $crdate;
+
+    /**
+     * @var DateTime
+     */
+    protected $tstamp;
+
+    /**
+     * @var int
+     */
+    protected $sysLanguageUid = 0;
+
+    /**
+     * @var int
+     */
+    protected $l10nParent = 0;
+
+    /**
+     * @var DateTime
+     */
+    protected $starttime;
+
+    /**
+     * @var DateTime
+     */
+    protected $endtime;
+
+    /**
+     * keep it as string as it should be only used during imports
+     *
+     * @var string
+     */
+    protected $feGroup = '';
+
+    /**
+     * @var bool
+     */
+    protected $hidden = false;
+
+    /**
+     * @var bool
+     */
+    protected $deleted = false;
+
+    /**
+     * @var int
+     */
+    protected $cruserId = 0;
+
+    /**
+     * title
+     *
+     * @var string
+     */
+    protected $title = '';
+
+    /**
+     * xmlSource
+     *
+     * @var string
+     */
     protected $xmlSource = '';
 
     /**
-     * @param string $name
-     * @param string $xmlSource
+     * @return DateTime
      */
-    public function __construct(string $name, string $xmlSource)
+    public function getCrdate(): DateTime
     {
-        $this->name = $name;
-        $this->xmlSource = $xmlSource;
+        return $this->crdate;
+    }
+
+    /**
+     * @param DateTime $crdate
+     */
+    public function setCrdate(DateTime $crdate): void
+    {
+        $this->crdate = $crdate;
+    }
+
+    /**
+     * @return DateTime
+     */
+    public function getTstamp(): DateTime
+    {
+        return $this->tstamp;
+    }
+
+    /**
+     * @param DateTime $tstamp
+     */
+    public function setTstamp(DateTime $tstamp): void
+    {
+        $this->tstamp = $tstamp;
+    }
+
+    /**
+     * @return int
+     */
+    public function getSysLanguageUid(): int
+    {
+        return $this->sysLanguageUid;
+    }
+
+    /**
+     * @param int $sysLanguageUid
+     */
+    public function setSysLanguageUid(int $sysLanguageUid): void
+    {
+        $this->sysLanguageUid = $sysLanguageUid;
+    }
+
+    /**
+     * @return int
+     */
+    public function getL10nParent(): int
+    {
+        return $this->l10nParent;
+    }
+
+    /**
+     * @param int $l10nParent
+     */
+    public function setL10nParent(int $l10nParent): void
+    {
+        $this->l10nParent = $l10nParent;
+    }
+
+    /**
+     * @return DateTime
+     */
+    public function getStarttime(): DateTime
+    {
+        return $this->starttime;
+    }
+
+    /**
+     * @param DateTime $starttime
+     */
+    public function setStarttime(DateTime $starttime): void
+    {
+        $this->starttime = $starttime;
+    }
+
+    /**
+     * @return DateTime
+     */
+    public function getEndtime(): DateTime
+    {
+        return $this->endtime;
+    }
+
+    /**
+     * @param DateTime $endtime
+     */
+    public function setEndtime(DateTime $endtime): void
+    {
+        $this->endtime = $endtime;
     }
 
     /**
      * @return string
      */
-    public function getName(): string
+    public function getFeGroup(): string
     {
-        return $this->name;
+        return $this->feGroup;
     }
 
     /**
-     * @param string $name
+     * @param string $feGroup
      */
-    public function setName(string $name): void
+    public function setFeGroup(string $feGroup): void
     {
-        $this->name = $name;
+        $this->feGroup = $feGroup;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isHidden(): bool
+    {
+        return $this->hidden;
+    }
+
+    /**
+     * @param bool $hidden
+     */
+    public function setHidden(bool $hidden): void
+    {
+        $this->hidden = $hidden;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isDeleted(): bool
+    {
+        return $this->deleted;
+    }
+
+    /**
+     * @param bool $deleted
+     */
+    public function setDeleted(bool $deleted): void
+    {
+        $this->deleted = $deleted;
+    }
+
+    /**
+     * @return int
+     */
+    public function getCruserId(): int
+    {
+        return $this->cruserId;
+    }
+
+    /**
+     * @param int $cruserId
+     */
+    public function setCruserId(int $cruserId): void
+    {
+        $this->cruserId = $cruserId;
+    }
+
+    /**
+     * @return string
+     */
+    public function getTitle(): string
+    {
+        return $this->title;
+    }
+
+    /**
+     * @param string $title
+     */
+    public function setTitle(string $title): void
+    {
+        $this->title = $title;
     }
 
     /**

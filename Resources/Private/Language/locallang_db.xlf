@@ -120,6 +120,17 @@
             <trans-unit id="module.api.authentication.error">
                 <source>Could not find valid API credentials. Please check the extension settings.</source>
             </trans-unit>
+
+            <!-- Overview -->
+            <trans-unit id="module.overview.description">
+                <source>Use this Backend Module to save your API Credentials and to manage your custom CSL Stylesheets.</source>
+            </trans-unit>
+            <trans-unit id="module.overview.authentication">
+                <source>Manage your PUMA or BibSonomy API Access</source>
+            </trans-unit>
+            <trans-unit id="module.overview.citationstylesheet">
+                <source>Manage your citation stylesheets</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

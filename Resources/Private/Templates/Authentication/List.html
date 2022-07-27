@@ -12,7 +12,7 @@
         <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.authentication.new"/>
     </f:link.action>
 
-    <table class="bibsonomycsl_be_table">
+    <table class="bibsonomycsl-be-table">
         <tr>
             <th>
                 <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.authentication.userName"/>
@@ -31,13 +31,13 @@
         <f:for each="{authentications}" as="authentication">
             <tr>
                 <td>
-                    {authentication.userName}
+                    {authentication.hostUserName}
                 </td>
                 <td>
                     {authentication.hostAddress}
                 </td>
                 <td>
-                    {authentication.oAuthEnabled}
+                    {authentication.enableOAuth}
                 </td>
                 <td>
                     <f:link.action action="edit" arguments="{authentication : authentication}">

@@ -104,6 +104,10 @@ class AuthenticationController extends ActionController
      */
     public function createAction(Authentication $newAuthentication)
     {
+        global $GLOBALS;
+        $cruserId = $GLOBALS["BE_USER"]->user["cruser_id"];
+        $newAuthentication->setCruserId($cruserId);
+
         $this->addFlashMessage('The object was created. Please be aware that this action is publicly accessible unless you implement an access check. See https://docs.typo3.org/p/friendsoftypo3/extension-builder/master/en-us/User/Index.html', '', \TYPO3\CMS\Core\Messaging\AbstractMessage::WARNING);
         $this->authenticationRepository->add($newAuthentication);
         $this->redirect('list');

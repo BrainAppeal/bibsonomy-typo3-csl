@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace AcademicPuma\ExtBibsonomyCsl\Domain\Model;
 
 
+use DateTime;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 
 /**
@@ -40,26 +41,251 @@ use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
  */
 class Authentication extends AbstractEntity
 {
-    protected $hostAddress = '';
-    protected $userName = '';
-    protected $apiKey = '';
-    protected $accessToken = '';
-    protected $oAuthEnabled = false;
+    /**
+     * @var DateTime
+     */
+    protected $crdate;
 
     /**
-     * @param string $hostAddress
-     * @param string $userName
-     * @param string $apiKey
-     * @param string $accessToken
-     * @param bool $oAuthEnabled
+     * @var DateTime
      */
-    public function __construct(string $hostAddress = '', string $userName = '', string $apiKey = '', string $accessToken = '', bool $oAuthEnabled = false)
+    protected $tstamp;
+
+    /**
+     * @var int
+     */
+    protected $sysLanguageUid = 0;
+
+    /**
+     * @var int
+     */
+    protected $l10nParent = 0;
+
+    /**
+     * @var DateTime
+     */
+    protected $starttime;
+
+    /**
+     * @var DateTime
+     */
+    protected $endtime;
+
+    /**
+     * keep it as string as it should be only used during imports
+     *
+     * @var string
+     */
+    protected $feGroup = '';
+
+    /**
+     * @var bool
+     */
+    protected $hidden = false;
+
+    /**
+     * @var bool
+     */
+    protected $deleted = false;
+
+    /**
+     * @var int
+     */
+    protected $cruserId = 0;
+
+    /**
+     * hostAddress
+     *
+     * @var string
+     */
+    protected $hostAddress = '';
+
+    /**
+     * hostUserName
+     *
+     * @var string
+     */
+    protected $hostUserName = '';
+
+    /**
+     * hostApiKey
+     *
+     * @var string
+     */
+    protected $hostApiKey = '';
+
+    /**
+     * serializedAccessToken
+     *
+     * @var string
+     */
+    protected $serializedAccessToken = '';
+
+    /**
+     * enableOAuth
+     *
+     * @var boolean
+     */
+    protected $enableOAuth = false;
+
+    /**
+     * @return DateTime
+     */
+    public function getCrdate(): DateTime
     {
-        $this->hostAddress = $hostAddress;
-        $this->userName = $userName;
-        $this->apiKey = $apiKey;
-        $this->accessToken = $accessToken;
-        $this->oAuthEnabled = $oAuthEnabled;
+        return $this->crdate;
+    }
+
+    /**
+     * @param DateTime $crdate
+     */
+    public function setCrdate(DateTime $crdate): void
+    {
+        $this->crdate = $crdate;
+    }
+
+    /**
+     * @return DateTime
+     */
+    public function getTstamp(): DateTime
+    {
+        return $this->tstamp;
+    }
+
+    /**
+     * @param DateTime $tstamp
+     */
+    public function setTstamp(DateTime $tstamp): void
+    {
+        $this->tstamp = $tstamp;
+    }
+
+    /**
+     * @return int
+     */
+    public function getSysLanguageUid(): int
+    {
+        return $this->sysLanguageUid;
+    }
+
+    /**
+     * @param int $sysLanguageUid
+     */
+    public function setSysLanguageUid(int $sysLanguageUid): void
+    {
+        $this->sysLanguageUid = $sysLanguageUid;
+    }
+
+    /**
+     * @return int
+     */
+    public function getL10nParent(): int
+    {
+        return $this->l10nParent;
+    }
+
+    /**
+     * @param int $l10nParent
+     */
+    public function setL10nParent(int $l10nParent): void
+    {
+        $this->l10nParent = $l10nParent;
+    }
+
+    /**
+     * @return DateTime
+     */
+    public function getStarttime(): DateTime
+    {
+        return $this->starttime;
+    }
+
+    /**
+     * @param DateTime $starttime
+     */
+    public function setStarttime(DateTime $starttime): void
+    {
+        $this->starttime = $starttime;
+    }
+
+    /**
+     * @return DateTime
+     */
+    public function getEndtime(): DateTime
+    {
+        return $this->endtime;
+    }
+
+    /**
+     * @param DateTime $endtime
+     */
+    public function setEndtime(DateTime $endtime): void
+    {
+        $this->endtime = $endtime;
+    }
+
+    /**
+     * @return string
+     */
+    public function getFeGroup(): string
+    {
+        return $this->feGroup;
+    }
+
+    /**
+     * @param string $feGroup
+     */
+    public function setFeGroup(string $feGroup): void
+    {
+        $this->feGroup = $feGroup;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isHidden(): bool
+    {
+        return $this->hidden;
+    }
+
+    /**
+     * @param bool $hidden
+     */
+    public function setHidden(bool $hidden): void
+    {
+        $this->hidden = $hidden;
+    }
+
+    /**
+     * @return bool
+     */
+    public function isDeleted(): bool
+    {
+        return $this->deleted;
+    }
+
+    /**
+     * @param bool $deleted
+     */
+    public function setDeleted(bool $deleted): void
+    {
+        $this->deleted = $deleted;
+    }
+
+    /**
+     * @return int
+     */
+    public function getCruserId(): int
+    {
+        return $this->cruserId;
+    }
+
+    /**
+     * @param int $cruserId
+     */
+    public function setCruserId(int $cruserId): void
+    {
+        $this->cruserId = $cruserId;
     }
 
     /**
@@ -81,65 +307,65 @@ class Authentication extends AbstractEntity
     /**
      * @return string
      */
-    public function getUserName(): string
+    public function getHostUserName(): string
     {
-        return $this->userName;
+        return $this->hostUserName;
     }
 
     /**
-     * @param string $userName
+     * @param string $hostUserName
      */
-    public function setUserName(string $userName): void
+    public function setHostUserName(string $hostUserName): void
     {
-        $this->userName = $userName;
-    }
-
-    /**
-     * @return string
-     */
-    public function getApiKey(): string
-    {
-        return $this->apiKey;
-    }
-
-    /**
-     * @param string $apiKey
-     */
-    public function setApiKey(string $apiKey): void
-    {
-        $this->apiKey = $apiKey;
+        $this->hostUserName = $hostUserName;
     }
 
     /**
      * @return string
      */
-    public function getAccessToken(): string
+    public function getHostApiKey(): string
     {
-        return $this->accessToken;
+        return $this->hostApiKey;
     }
 
     /**
-     * @param string $accessToken
+     * @param string $hostApiKey
      */
-    public function setAccessToken(string $accessToken): void
+    public function setHostApiKey(string $hostApiKey): void
     {
-        $this->accessToken = $accessToken;
+        $this->hostApiKey = $hostApiKey;
+    }
+
+    /**
+     * @return string
+     */
+    public function getSerializedAccessToken(): string
+    {
+        return $this->serializedAccessToken;
+    }
+
+    /**
+     * @param string $serializedAccessToken
+     */
+    public function setSerializedAccessToken(string $serializedAccessToken): void
+    {
+        $this->serializedAccessToken = $serializedAccessToken;
     }
 
     /**
      * @return bool
      */
-    public function isOAuthEnabled(): bool
+    public function isEnableOAuth(): bool
     {
-        return $this->oAuthEnabled;
+        return $this->enableOAuth;
     }
 
     /**
-     * @param bool $oAuthEnabled
+     * @param bool $enableOAuth
      */
-    public function setOAuthEnabled(bool $oAuthEnabled): void
+    public function setEnableOAuth(bool $enableOAuth): void
     {
-        $this->oAuthEnabled = $oAuthEnabled;
+        $this->enableOAuth = $enableOAuth;
     }
 
 }

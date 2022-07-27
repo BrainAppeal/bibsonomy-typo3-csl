@@ -6,25 +6,25 @@
 <br/>
 <f:form.select property="hostAddress" options="{hosts}" optionValueField="key" optionLabelField="value"/><br/>
 
-<label for="userName">
+<label for="hostUserName">
     <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.authentication.userName"/>
     <span class="required">(required)</span>
 </label>
 <br/>
-<f:form.textfield property="userName"/>
+<f:form.textfield property="hostUserName"/>
 
 <br/>
 
-<label for="apiKey">
+<label for="hostApiKey">
     <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.authentication.apiKey"/>
     <span class="required">(required)</span>
 </label>
 <br/>
-<f:form.textfield property="apiKey"/>
+<f:form.textfield property="hostApiKey"/>
 
 <br/>
 
-<f:form.hidden property="oAuthEnabled" value="0"/>
+<f:form.hidden property="enableOAuth" value="0"/>
 
 <br/>
 
