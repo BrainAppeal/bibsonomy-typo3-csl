@@ -70,7 +70,10 @@ class CitationStylesheetController extends ActionController
      */
     public function listAction(): string
     {
-        $citationStylesheets = $this->citationStylesheetRepository->findAll();
+        global $GLOBALS;
+        $cruserId = $GLOBALS["BE_USER"]->user["cruser_id"];
+
+        $citationStylesheets = $this->citationStylesheetRepository->findByCruserId($cruserId);
         $this->view->assign('citationStylesheets', $citationStylesheets);
 
         return $this->view->render();
