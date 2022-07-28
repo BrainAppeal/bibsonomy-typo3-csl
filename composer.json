@@ -84,6 +84,12 @@
     "scripts": {
         "post-autoload-dump": [
             "TYPO3\\TestingFramework\\Composer\\ExtensionTestEnvironment::prepare"
+        ],
+        "extension-create-libs": [
+            "@composer install -d Resources/Private/Php/ComposerLibraries"
+        ],
+        "extension-build": [
+            "@extension-create-libs"
         ]
     },
     "extra": {

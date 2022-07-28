@@ -1,0 +1,50 @@
+{
+    "name": "non-composer-typo3-mode-libs-for/ext-bibsonomy-csl",
+    "description": "This file contains the wanted by EXT:ext-bibsonomy-csl libraries. Note: in replace defined libs are provided by TYPO3 source.",
+    "config": {
+        "platform": {
+            "php": "7.4"
+        },
+        "classmap-authoritative": true,
+        "prepend-autoloader": false
+    },
+    "require": {
+        "php": "^7.2 || ^8.0",
+        "academicpuma/restclient-php": "dev-develop",
+        "citation-style-language/locales": "@dev",
+        "citation-style-language/styles": "@dev",
+        "seboettg/citeproc-php": "^2.4"
+    },
+    "repositories": [
+        {
+            "type": "package",
+            "package": {
+                "name": "citation-style-language/locales",
+                "version": "1.0.0",
+                "source": {
+                    "type": "git",
+                    "url": "https://github.com/citation-style-language/locales.git",
+                    "reference": "master"
+                }
+            }
+        },
+        {
+            "type": "package",
+            "package": {
+                "name": "citation-style-language/styles",
+                "version": "1.0.0",
+                "source": {
+                    "type": "git",
+                    "url": "https://github.com/citation-style-language/styles.git",
+                    "reference": "master"
+                }
+            }
+        }
+    ],
+    "replace": {
+        "psr/event-dispatcher": "*",
+        "psr/http-client": "*",
+        "psr/http-factory": "*",
+        "symfony/event-dispatcher-contracts": "*"
+    }
+}
