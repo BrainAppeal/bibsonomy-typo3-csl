@@ -7,10 +7,8 @@
 <f:section name="content">
     <link rel="stylesheet" href="{f:uri.resource(path: 'Styles/bibsonomycsl-style.css')}"/>
 
-    <f:flashMessages/>
-
-    <f:if condition="{settings.debug">
-        <div class="bibsonomy-debug"><!-- TODO --></div>
+    <f:if condition="{settings.debug}">
+        <div class="bibsonomycsl-debug"><!-- TODO --></div>
     </f:if>
 
     <ul class="bibsonomy-tagcloud bibsonomy-inline-list">

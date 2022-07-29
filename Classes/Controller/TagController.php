@@ -137,7 +137,7 @@ class TagController extends ApiActionController
             'sslPath' => $this->settings['sslPath'],
         ];
 
-        $this->settings['content'] = [
+        $this->settings['tags'] = [
             'sourceType' => $this->settings['bib_tag_content_key'],
             'sourceId' => $this->settings['bib_tag_content_value'],
             'related' => $this->settings['bib_tags'],

@@ -273,6 +273,7 @@
                 </TCEforms>
             </settings.bib_link_misc>
 
+            <!--
             <settings.enable_details_page>
                 <TCEforms>
                     <label>
@@ -283,6 +284,7 @@
                     </config>
                 </TCEforms>
             </settings.enable_details_page>
+            -->
 
             <settings.bib_show_notes>
                 <TCEforms>
@@ -317,26 +319,26 @@
                         <items>
                             <numIndex index="0" type="array">
                                 <numIndex index="0">
-                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.curlybraces.remove
+                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.curlybraces.keep
                                 </numIndex>
                                 <numIndex index="1">0</numIndex>
                             </numIndex>
                             <numIndex index="1" type="array">
                                 <numIndex index="0">
-                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.curlybraces.keep
+                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.curlybraces.keepmath
                                 </numIndex>
                                 <numIndex index="1">1</numIndex>
                             </numIndex>
                             <numIndex index="2" type="array">
                                 <numIndex index="0">
-                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.curlybraces.keepmath
+                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.curlybraces.remove
                                 </numIndex>
                                 <numIndex index="1">2</numIndex>
                             </numIndex>
                         </items>
                         <maxitems>1</maxitems>
                         <size>1</size>
-                        <default>0</default>
+                        <default>2</default>
                     </config>
                 </TCEforms>
             </settings.curly_braces>
@@ -352,13 +354,13 @@
                         <items>
                             <numIndex index="0" type="array">
                                 <numIndex index="0">
-                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.backslashes.keepmath
+                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.backslashes.keep
                                 </numIndex>
                                 <numIndex index="1">0</numIndex>
                             </numIndex>
                             <numIndex index="1" type="array">
                                 <numIndex index="0">
-                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.backslashes.keep
+                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.backslashes.keepmath
                                 </numIndex>
                                 <numIndex index="1">1</numIndex>
                             </numIndex>
@@ -371,7 +373,7 @@
                         </items>
                         <maxitems>1</maxitems>
                         <size>1</size>
-                        <default>0</default>
+                        <default>1</default>
                     </config>
                 </TCEforms>
             </settings.treat_backslashes>

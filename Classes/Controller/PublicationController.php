@@ -561,7 +561,7 @@ class PublicationController extends ApiActionController
             'linkDoi' => $this->settings['bib_link_doi'],
             'linkHost' => $this->settings['bib_link_host'],
             'linkMisc' => $this->settings['bib_link_misc'],
-            'linkDetails' => $this->settings['enable_details_page'],
+            // 'linkDetails' => $this->settings['enable_details_page'],
             'notes' => $this->settings['bib_show_notes'],
             'inlineFilter' => $this->settings['bib_inline_filter'],
             'curlyBraces' => $this->settings['curly_braces'],

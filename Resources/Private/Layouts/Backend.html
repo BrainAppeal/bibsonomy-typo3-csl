@@ -1,8 +1,9 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
-	<link rel="stylesheet" href="{f:uri.resource(path: 'Styles/bibsonomycsl-backend.css')}"/>
+    <link rel="stylesheet" type="text/css" href="{f:uri.resource(path: 'Css/backend.css', extensionName: 'backend')}"/>
+	<link rel="stylesheet" type="text/css" href="{f:uri.resource(path: 'Styles/bibsonomycsl-backend.css')}"/>
 
-	<div class="tx-bibsonomy-csl">
-		<div>
+	<div class="be-bibsonomy-csl">
+		<div class="be-bibsonomy-csl-header">
 			<f:be.menus.actionMenu>
 				<f:be.menus.actionMenuItem label="{f:translate(key: 'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.menu.overview')}"
 										   controller="Backend"
@@ -18,6 +19,8 @@
 			</f:be.menus.actionMenu>
 		</div>
 
-		<f:render section="content" />
+        <f:flashMessages />
+
+		<f:render section="content"/>
 	</div>
 </html>
