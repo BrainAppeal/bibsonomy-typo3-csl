@@ -3,8 +3,12 @@
 
 <f:section name="content">
     <h1>
-        <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.overview.list"/>
+        <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.overview"/>
     </h1>
+
+    <p>
+        <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.overview.description"/>
+    </p>
 
     <table style="border: none">
         <tr>
@@ -14,10 +18,8 @@
                 </h4>
                 <ul style="list-style: none; padding:0; margin:0">
                     <li>
-                        <core:icon size="small" identifier="actions-system-list-open"/>
-
-                        <a href="{f:uri.action(controller:'CitationStylesheet', action:'list')}"
-                           title="{f:translate(key:'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.overview.citationstylesheet')}">
+                        <a href="{f:uri.action(controller:'CitationStylesheet', action:'list')}">
+                            <core:icon size="small" identifier="actions-system-list-open" alternativeMarkupIdentifier="inline"/>
                             <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.overview.citationstylesheet"/>
                         </a>
                     </li>
@@ -26,13 +28,12 @@
 
             <td style="width: 65%;">
                 <h4>
-                    <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.overview.authentication"/>
+                    <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.authentication"/>
                 </h4>
                 <ul style="list-style: none; padding:0; margin:0">
                     <li>
-                        <core:icon size="small" identifier="status-user-admin"/>
-
                         <a href="{f:uri.action(controller:'Authentication', action:'list')}">
+                            <core:icon size="small" identifier="status-user-admin" alternativeMarkupIdentifier="inline"/>
                             <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.overview.authentication"/>
                         </a>
                     </li>

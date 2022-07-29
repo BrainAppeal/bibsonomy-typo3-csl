@@ -1,8 +1,12 @@
-.bibsonomycsl-be-table {
+.be-bibsonomy-csl {
+    padding: 30px;
+}
+
+.be-bibsonomycsl-table {
     width: 60%;
     margin: 20px 0;
 }
 
-.bibsonomycsl-be-table th {
+.be-bibsonomycsl-table th {
     text-align:left;
 }

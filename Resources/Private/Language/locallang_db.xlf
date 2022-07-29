@@ -122,6 +122,9 @@
             </trans-unit>
 
             <!-- Overview -->
+            <trans-unit id="module.overview">
+                <source>PUMA/BibSonomy CSL - Backend</source>
+            </trans-unit>
             <trans-unit id="module.overview.description">
                 <source>Use this Backend Module to save your API Credentials and to manage your custom CSL Stylesheets.</source>
             </trans-unit>

@@ -9,10 +9,8 @@
     <script src="{f:uri.resource(path: 'Scripts/bibsonomycsl-script.js')}"></script>
     <link rel="stylesheet" href="{f:uri.resource(path: 'Styles/bibsonomycsl-style.css')}"/>
 
-    <f:flashMessages/>
-
-    <f:if condition="{settings.debug">
-        <div class="bibsonomy-debug"><!-- TODO --></div>
+    <f:if condition="{settings.debug}">
+        <div class="bibsonomycsl-debug"><!-- TODO --></div>
     </f:if>
 
     <h2>{post.resource.title}</h2>
