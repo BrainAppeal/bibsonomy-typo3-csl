@@ -60,6 +60,10 @@
         }
     ],
     "autoload": {
+        "classmap": [
+            "Classes",
+            "Resources/Private/Php/"
+        ],
         "psr-4": {
             "AcademicPuma\\ExtBibsonomyCsl\\": "Classes"
         }
@@ -70,7 +74,7 @@
         }
     },
     "replace": {
-        "typo3-ter/bibsonomy-csl": "self.version"
+        "typo3-ter/ext-bibsonomy-csl": "self.version"
     },
     "config": {
         "allow-plugins": {

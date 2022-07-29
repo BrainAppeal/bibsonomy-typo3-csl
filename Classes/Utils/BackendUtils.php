@@ -159,7 +159,7 @@ class BackendUtils
                     $queryBuilder->expr()->eq('cruser_id', $cruserId)
                 )
                 ->execute();
-            while ($row = $result->fetchAssociative()) {
+            while ($row = $result->fetch()) {
                 $config['items'][] = array($row['title'], $row['uid']);
             }
         } catch (DBALException|Exception $e) {
@@ -185,8 +185,8 @@ class BackendUtils
                     $queryBuilder->expr()->eq('cruser_id', $cruserId)
                 )
                 ->execute();
-            while ($row = $result->fetchAssociative()) {
-                if ($row["o_auth_enabled"] == 0) {
+            while ($row = $result->fetch()) {
+                if ($row["enable_o_auth"] == 0) {
                     $config['items'][] = array("{$row['host_address']}:{$row['user_name']} (API Key)", $row["uid"]);
                 } else {
                     $config['items'][] = array("{$row['host_address']}:{$row['user_name']} (OAuth)", $row["uid"]);
