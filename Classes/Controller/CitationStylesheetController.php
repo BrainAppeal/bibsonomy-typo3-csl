@@ -7,7 +7,12 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
+use AcademicPuma\RestClient\Renderer\XMLModelUnserializer;
+use Exception;
+use Seboettg\CiteProc\StyleSheet;
 use TYPO3\CMS\Core\Messaging\AbstractMessage;
+use TYPO3\CMS\Core\Utility\File\ExtendedFileUtility;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 use TYPO3\CMS\Extbase\Mvc\Exception\StopActionException;
 use TYPO3\CMS\Extbase\Persistence\Exception\IllegalObjectTypeException;
@@ -76,6 +81,12 @@ class CitationStylesheetController extends ActionController
         $citationStylesheets = $this->citationStylesheetRepository->findByCruserId($cruserId);
         $this->view->assign('citationStylesheets', $citationStylesheets);
 
+        // load example post for example citation
+        $exampleXml = file_get_contents(GeneralUtility::getFileAbsFileName("EXT:ext_bibsonomy_csl/Resources/Private/CSL/example.xml"));
+        $modelUnserializer = new XMLModelUnserializer($exampleXml);
+        $post = $modelUnserializer->convertToModel();
+        $this->view->assign('post', $post);
+
         return $this->view->render();
     }
 
@@ -85,6 +96,26 @@ class CitationStylesheetController extends ActionController
      * @return string
      */
     public function newAction(): string
+    {
+        return $this->view->render();
+    }
+
+    /**
+     * action upload
+     *
+     * @return string
+     */
+    public function uploadAction(): string
+    {
+        return $this->view->render();
+    }
+
+    /**
+     * action import
+     *
+     * @return string
+     */
+    public function importAction(): string
     {
         return $this->view->render();
     }
@@ -101,6 +132,40 @@ class CitationStylesheetController extends ActionController
         global $GLOBALS;
         $cruserId = $GLOBALS["BE_USER"]->user["cruser_id"];
         $newCitationStylesheet->setCruserId($cruserId);
+
+        if ($this->request->hasArgument('file')) {
+            $file = $this->request->getArgument('file');
+
+            if ($file) {
+                $fileUtility = GeneralUtility::makeInstance(ExtendedFileUtility::class);
+                $fileName = $fileUtility->getUniqueName($file['name'],
+                    GeneralUtility::getFileAbsFileName('uploads/'), 1);
+                GeneralUtility::upload_copy_move($file['tmp_name'], $fileName);
+
+                $uploadXml = file_get_contents($fileName);
+                $newCitationStylesheet->setXmlSource($uploadXml);
+            } else {
+                $error = LocalizationUtility::translate("LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.citationstylesheet.import.error",
+                    'ExtBibsonomyCsl');
+                $this->addFlashMessage($error, 'ERROR', AbstractMessage::ERROR);
+                $this->redirect('list');
+                return;
+            }
+        }
+
+        if ($this->request->hasArgument('import')) {
+            $import = $this->request->getArgument('import');
+            try {
+                $importXml = StyleSheet::loadStyleSheet($import);
+                $newCitationStylesheet->setXmlSource($importXml);
+            } catch (Exception $e) {
+                $error = LocalizationUtility::translate("LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.citationstylesheet.import.error",
+                    'ExtBibsonomyCsl');
+                $this->addFlashMessage($error, 'ERROR', AbstractMessage::ERROR);
+                $this->redirect('list');
+                return;
+            }
+        }
 
         $message = LocalizationUtility::translate("LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.citationstylesheet.new.success",
             'ExtBibsonomyCsl');

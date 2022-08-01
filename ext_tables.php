@@ -9,8 +9,8 @@ defined('TYPO3') || die();
         '',
         [
             \AcademicPuma\ExtBibsonomyCsl\Controller\BackendController::class => 'index',
-            \AcademicPuma\ExtBibsonomyCsl\Controller\CitationStylesheetController::class => 'list, new, create, edit, update, delete',
-            \AcademicPuma\ExtBibsonomyCsl\Controller\AuthenticationController::class => 'list, new, create, edit, update, delete',
+            \AcademicPuma\ExtBibsonomyCsl\Controller\CitationStylesheetController::class => 'list, new, create, edit, update, delete, upload, import',
+            \AcademicPuma\ExtBibsonomyCsl\Controller\AuthenticationController::class => 'list, new, create, edit, update, delete, oauth',
         ],
         [
             'access' => 'user,group',
