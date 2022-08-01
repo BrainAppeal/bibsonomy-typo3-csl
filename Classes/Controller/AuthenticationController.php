@@ -8,10 +8,12 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
 use AcademicPuma\ExtBibsonomyCsl\Utils\BackendUtils;
+use TYPO3\CMS\Core\Messaging\AbstractMessage;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 use TYPO3\CMS\Extbase\Mvc\Exception\StopActionException;
 use TYPO3\CMS\Extbase\Persistence\Exception\IllegalObjectTypeException;
 use TYPO3\CMS\Extbase\Persistence\Exception\UnknownObjectException;
+use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 
 /**
  *  PUMA/BibSonomy CSL (ext_bibsonomy_csl) is a TYPO3 extension which
@@ -111,7 +113,9 @@ class AuthenticationController extends ActionController
         $cruserId = $GLOBALS["BE_USER"]->user["cruser_id"];
         $newAuthentication->setCruserId($cruserId);
 
-        $this->addFlashMessage('The object was created. Please be aware that this action is publicly accessible unless you implement an access check. See https://docs.typo3.org/p/friendsoftypo3/extension-builder/master/en-us/User/Index.html', '', \TYPO3\CMS\Core\Messaging\AbstractMessage::WARNING);
+        $message = LocalizationUtility::translate("LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.authentication.new.success",
+            'ExtBibsonomyCsl');
+        $this->addFlashMessage($message, "", AbstractMessage::OK);
         $this->authenticationRepository->add($newAuthentication);
         $this->redirect('list');
     }
@@ -125,6 +129,15 @@ class AuthenticationController extends ActionController
      */
     public function editAction(Authentication $authentication): string
     {
+        $hosts = [];
+        $config = [];
+        foreach (BackendUtils::getHosts($config)['items'] as $host) {
+            $hosts[] = [
+                "key" => $host[1],
+                "value" => $host[0],
+            ];
+        }
+        $this->view->assign('hosts', $hosts);
         $this->view->assign('authentication', $authentication);
 
         return $this->view->render();

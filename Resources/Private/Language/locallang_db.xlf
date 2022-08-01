@@ -42,6 +42,9 @@
             <trans-unit id="module.actions">
                 <source>Actions</source>
             </trans-unit>
+            <trans-unit id="module.back">
+                <source>Back</source>
+            </trans-unit>
 
             <trans-unit id="module.form.required">
                 <source>(required)</source>
@@ -53,16 +56,40 @@
                 <source>Citation Stylesheet</source>
             </trans-unit>
             <trans-unit id="module.citationstylesheet.list">
-                <source>List of Citation Stylesheets</source>
+                <source>List of citation stylesheets</source>
             </trans-unit>
             <trans-unit id="module.citationstylesheet.new">
-                <source>New Citation Stylesheet</source>
+                <source>Add</source>
+            </trans-unit>
+            <trans-unit id="module.citationstylesheet.new.title">
+                <source>Add citation stylesheet</source>
             </trans-unit>
             <trans-unit id="module.citationstylesheet.new.success">
                 <source>The citation stylesheet has been successfully added.</source>
             </trans-unit>
+            <trans-unit id="module.citationstylesheet.upload">
+                <source>Upload</source>
+            </trans-unit>
+            <trans-unit id="module.citationstylesheet.upload.title">
+                <source>Upload citation stylesheet</source>
+            </trans-unit>
+            <trans-unit id="module.citationstylesheet.upload.error">
+                <source>Uploading citation stylesheet failed. Please check the content of the file.</source>
+            </trans-unit>
+            <trans-unit id="module.citationstylesheet.import">
+                <source>Import</source>
+            </trans-unit>
+            <trans-unit id="module.citationstylesheet.import.title">
+                <source>Import citation stylesheet</source>
+            </trans-unit>
+            <trans-unit id="module.citationstylesheet.import.error">
+                <source>Importing citation stylesheet failed. Please check the code name of the citation style. (See https://csl.mendeley.com for a list of stylesheets)</source>
+            </trans-unit>
+            <trans-unit id="module.citationstylesheet.import.help">
+                <source>There are hundreds of different citation stylesheets, which you can import here. See https://csl.mendeley.com for a list of stylesheets and their code name to insert here.</source>
+            </trans-unit>
             <trans-unit id="module.citationstylesheet.edit">
-                <source>Edit Citation Stylesheet</source>
+                <source>Edit citation stylesheet</source>
             </trans-unit>
             <trans-unit id="module.citationstylesheet.edit.success">
                 <source>The citation stylesheet has been successfully edited.</source>
@@ -72,6 +99,15 @@
             </trans-unit>
             <trans-unit id="module.citationstylesheet.name">
                 <source>Citation Stylesheet Name</source>
+            </trans-unit>
+            <trans-unit id="module.citationstylesheet.example">
+                <source>Example</source>
+            </trans-unit>
+            <trans-unit id="module.citationstylesheet.import">
+                <source>Import</source>
+            </trans-unit>
+            <trans-unit id="module.citationstylesheet.upload">
+                <source>Upload</source>
             </trans-unit>
             <trans-unit id="module.citationstylesheet.xmlSource">
                 <source>XML Source</source>
@@ -86,10 +122,13 @@
                 <source>List of Authentications</source>
             </trans-unit>
             <trans-unit id="module.authentication.new">
-                <source>New Authentications</source>
+                <source>Add Basic Auth</source>
             </trans-unit>
             <trans-unit id="module.authentication.new.success">
                 <source>The authentication has been successfully added.</source>
+            </trans-unit>
+            <trans-unit id="module.authentication.newOAuth">
+                <source>Add OAuth</source>
             </trans-unit>
             <trans-unit id="module.authentication.edit">
                 <source>Edit Authentication</source>

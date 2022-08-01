@@ -2,16 +2,22 @@
 <f:layout name="Backend" />
 
 <f:section name="content">
+
+    <div class="be-bibsonomy-csl-actions">
+        <f:link.action action="list">
+            <core:icon size="small" identifier="actions-arrow-left" alternativeMarkupIdentifier="inline"/>
+            <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.back"/>
+        </f:link.action>
+    </div>
+
     <h1>
         <f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.authentication.edit"/>
     </h1>
 
-    <f:flashMessages />
-
     <f:render partial="FormErrors" />
 
     <f:form action="update" name="authentication" object="{authentication}" >
-        <f:render partial="Authentication/FormFields" arguments="{authentication:authentication}" />
+        <f:render partial="Authentication/FormFields" arguments="{hosts:hosts, authentication:authentication}" />
         <f:form.submit value="{f:translate(key: 'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.button.save')}" />
     </f:form>
 </f:section>
