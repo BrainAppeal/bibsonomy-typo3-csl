@@ -31,6 +31,8 @@ Change log
 * Update to latest citeproc to support better affix handling
 * New default citation stylesheets
 * Updated backend module layout
+* Entrytypes are now sorted by the BibTeX entrytype and not the converted CSL types anymore
+* Updated plugin flexform layout
 
 ### Version 3.1.1 ###
 
