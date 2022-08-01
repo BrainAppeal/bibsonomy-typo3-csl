@@ -77,7 +77,7 @@ class ApiActionController extends ActionController
 
             $host = $auth->getHostAddress();
             $authSettings['host'] = $host;
-            if (!$auth->isOAuthEnabled()) {
+            if (!$auth->isEnableOAuth()) {
                 $apiUser = $auth->getUserName();
                 $apiKey = $auth->getApiKey();
                 $this->accessor = new BasicAuthAccessor($host, $apiUser, $apiKey);
