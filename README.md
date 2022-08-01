@@ -1,19 +1,19 @@
 BibSonomy/PUMA CSL
 =============
 
-[BibSonomy/PUMA CSL](http://typo3.org/extensions/repository/view/ext_bibsonomy_csl) is a TYPO3 extension to include publication lists from the social bookmarking and publication sharing systems [BibSonomy](http://www.bibsonomy.org), (academic) [PUMA](http://www.academic-puma.de) or from other sources.
+[BibSonomy/PUMA CSL](https://typo3.org/extensions/repository/view/ext_bibsonomy_csl) is a TYPO3 extension to include publication lists from the social bookmarking and publication sharing systems [BibSonomy](https://www.bibsonomy.org), (academic) [PUMA](https://www.academic-puma.de) or from other sources.
 
 Features
 --------
 * Display publication lists from BibSonomy/PUMA by using the [BibSonomy REST API](https://bitbucket.org/bibsonomy/bibsonomy/wiki/documentation/api/REST%20API)
 * Display publications from different sources in various styles (CSL Standard)
 * Display your BibSonomy/PUMA tag cloud
-* Layout bibliographies or publication lists with Citation Style Language (CSL) templates. See [citationstyles.org](http://citationstyles.org/).
-* Add and manage different CSL styles within TYPO3.
+* Layout bibliographies or publication lists with Citation Style Language (CSL) templates. See [citationstyles.org](https://citationstyles.org/) for more information or existing citation stylesheets.
+* Add and manage your own citation styles within TYPO3.
 
 Usage
 -----
-Have a look at [docs.typo3.org/typo3cms/extensions/ext_bibsonomy_csl](http://docs.typo3.org/typo3cms/extensions/ext_bibsonomy_csl/1.1.1/)
+Have a look at our [documentation](https://docs.typo3.org/typo3cms/extensions/ext_bibsonomy_csl/1.1.1/Manual/Index.html#introduction).
 
 Development
 -----------
