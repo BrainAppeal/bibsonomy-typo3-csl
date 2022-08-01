@@ -78,12 +78,12 @@ class ApiActionController extends ActionController
             $host = $auth->getHostAddress();
             $authSettings['host'] = $host;
             if (!$auth->isEnableOAuth()) {
-                $apiUser = $auth->getUserName();
-                $apiKey = $auth->getApiKey();
+                $apiUser = $auth->getHostUserName();
+                $apiKey = $auth->getHostApiKey();
                 $this->accessor = new BasicAuthAccessor($host, $apiUser, $apiKey);
             } else {
                 $extensionConfiguration = GeneralUtility::makeInstance(ExtensionConfiguration::class)->get('ext_bibsonomy_csl');
-                $this->accessor = new OAuthAccessor($host, unserialize($auth->getAccessToken()),
+                $this->accessor = new OAuthAccessor($host, unserialize($auth->getSerializedAccessToken()),
                     $extensionConfiguration['oauthConsumerToken'], $extensionConfiguration['oauthConsumerSecret']);
             }
         } else {
