@@ -10,7 +10,7 @@
             </trans-unit>
             <trans-unit id="mlang_labels_tabdescr">
                 <source>Backend module of PUMA/BibSonomy CSL extension. Backend users can use this extension in order to
-                    manage their own CSL Stylesheets as well as their PUMA or BibSonomy API accounts.
+                    manage their own custom citation stylesheets as well as their PUMA or BibSonomy API accounts.
                 </source>
             </trans-unit>
 
@@ -165,7 +165,7 @@
                 <source>PUMA/BibSonomy CSL - Backend</source>
             </trans-unit>
             <trans-unit id="module.overview.description">
-                <source>Use this Backend Module to save your API Credentials and to manage your custom CSL Stylesheets.</source>
+                <source>Use this Backend Module to save your API Credentials and to manage your custom citation stylesheets.</source>
             </trans-unit>
             <trans-unit id="module.overview.authentication">
                 <source>Manage your PUMA or BibSonomy API Access</source>

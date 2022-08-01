@@ -26,7 +26,11 @@ Change log
 
 ### Version 3.2.0 ###
 
-* Support for TYPO3 v11+
+* Rewritten the plugin and not rely on jquery
+* More plain JavaScript and no initializing buttons after load
+* Update to latest citeproc to support better affix handling
+* New default citation stylesheets
+* Updated backend module layout
 
 ### Version 3.1.1 ###
 
