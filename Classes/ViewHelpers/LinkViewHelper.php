@@ -142,7 +142,19 @@ class LinkViewHelper extends AbstractViewHelper
             $label = LocalizationUtility::translate('post.links.host.bibsonomy', 'ExtBibsonomyCsl');
         }
 
-        return self::createLink($host, $type, $label);
+        $hostUrl = $host;
+        /*
+         * If clause for BibSonomy, because of API-links in each individual link for posts
+         * and a seperate label for the post link
+         */
+        if (strpos($host, 'bibsonomy.org') >= 0) {
+            if (strpos($host, 'bibsonomy.org/api/') >= 0) {
+                $hrefArr = explode('/', $host);
+                $hostUrl = 'https://www.bibsonomy.org/bibtex/' . $hrefArr[7] . '/' . $hrefArr[5];
+            }
+        }
+
+        return self::createLink($hostUrl, $type, $label);
     }
 
     static private function renderUrl(string $url, string $type): string
