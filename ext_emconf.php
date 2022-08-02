@@ -1,7 +1,7 @@
 <?php
 
 $EM_CONF[$_EXTKEY] = [
-    'title' => 'BibSonomy CSL',
+    'title' => 'PUMA/BibSonomy CSL',
     'description' => 'TYPO3 extension for PUMA and BibSonomy using CSL',
     'category' => 'plugin',
     'author' => 'Kevin Choong, Sebastian Böttger',
