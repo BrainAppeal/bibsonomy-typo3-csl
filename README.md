@@ -1,7 +1,14 @@
 BibSonomy/PUMA CSL
 =============
 
-[BibSonomy/PUMA CSL](https://typo3.org/extensions/repository/view/ext_bibsonomy_csl) is a TYPO3 extension to include publication lists from the social bookmarking and publication sharing systems [BibSonomy](https://www.bibsonomy.org), (academic) [PUMA](https://www.academic-puma.de) or from other sources.
+[![TYPO3 10](https://img.shields.io/badge/TYPO3-10-orange.svg)](https://get.typo3.org/version/10)
+[![Latest Stable Version](http://poser.pugx.org/academicpuma/ext-bibsonomy-csl/v)](https://extensions.typo3.org/extension/ext_bibsonomy_csl) 
+[![Latest Unstable Version](http://poser.pugx.org/academicpuma/ext-bibsonomy-csl/v/unstable)](https://bitbucket.org/bibsonomy/bibsonomy-typo3-csl/)
+[![Total Downloads](http://poser.pugx.org/academicpuma/ext-bibsonomy-csl/downloads)](https://packagist.org/packages/academicpuma/ext-bibsonomy-csl)
+[![License](http://poser.pugx.org/academicpuma/ext-bibsonomy-csl/license)](https://packagist.org/packages/academicpuma/ext-bibsonomy-csl) 
+[![PHP Version Require](http://poser.pugx.org/academicpuma/ext-bibsonomy-csl/require/php)](https://www.php.net/releases/7_2_0.php)
+
+[BibSonomy/PUMA CSL](https://extensions.typo3.org/extension/ext_bibsonomy_csl) is a TYPO3 extension to include publication lists from the social bookmarking and publication sharing systems [BibSonomy](https://www.bibsonomy.org), (academic) [PUMA](https://www.academic-puma.de) or from other sources.
 
 Features
 --------
