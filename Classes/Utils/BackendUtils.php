@@ -198,4 +198,79 @@ class BackendUtils
 
         return $config;
     }
+
+    public static function categorizeSettings(array $settings): array
+    {
+        $categorizedSettings = [];
+
+        $categorizedSettings['auth'] = [
+            'beauth' => $settings['authconfig'],
+            'beauthUser' => $settings['authentication'],
+            'host' => $settings['bib_server'],
+            'userName' => $settings['bib_login_name'],
+            'apiKey' => $settings['bib_api_key'],
+            'ssl' => $settings['ssl_verify'],
+            'sslPath' => $settings['sslPath'],
+        ];
+
+        $categorizedSettings['content'] = [
+            'sourceType' => $settings['bib_content_key'],
+            'sourceId' => $settings['bib_content_value'],
+            'search' => $settings['bib_search'],
+            'tagsSelect' => $settings['bib_tags'],
+            'tagsUnselect' => $settings['bib_unselect_tags'],
+            'conceptsSelect' => $settings['bib_concepts'],
+            'conceptsUnselect' => $settings['bib_unselect_concepts'],
+            'maxCount' => $settings['bib_maxcount'],
+        ];
+
+        $categorizedSettings['grouping'] = [
+            'key' => $settings['bib_grouping'],
+            'anchors' => $settings['bib_display_anchors'],
+        ];
+
+        $categorizedSettings['sorting'] = [
+            'sortKey' => $settings['bib_sorting'],
+            'sortOrder' => $settings['bib_sorting_order'],
+        ];
+
+        $categorizedSettings['filtering'] = [
+            'entrytypes' => $settings['bib_entrytypes'],
+            'numericYear' => $settings['non_numeric_year'],
+            'year' => $settings['bib_year_filter'],
+            'duplicates' => $settings['bib_filter_duplicates'],
+        ];
+
+        $categorizedSettings['layout'] = [
+            'language' => $settings['bib_language'],
+            'stylesheetDefault' => $settings['bib_stylesheet'],
+            'stylesheetXML' => $settings['bib_ownstylesheet'],
+            'thumbnail' => $settings['bib_link_doc'] == 'thumbs' || $settings['bib_link_doc'] == 'thumbs-links' ? '1' : '0',
+            'linkDocument' => $settings['bib_link_doc'] == 'links' || $settings['bib_link_doc'] == 'thumbs-links' ? '1' : '0',
+            'linkAbstract' => $settings['bib_link_abstract'],
+            'linkBibtex' => $settings['bib_link_bibtex'],
+            'linkCsl' => $settings['bib_link_csl'],
+            'linkEndnote' => $settings['bib_link_endnote'],
+            'linkUrl' => $settings['bib_link_url'],
+            'linkDoi' => $settings['bib_link_doi'],
+            'linkHost' => $settings['bib_link_host'],
+            'linkMisc' => $settings['bib_link_misc'],
+            // 'linkDetails' => $settings['enable_details_page'],
+            'notes' => $settings['bib_show_notes'],
+            'inlineFilter' => $settings['bib_inline_filter'],
+            'curlyBraces' => $settings['curly_braces'],
+            'treatBackslashes' => $settings['treat_backslashes'],
+            'bibtexCleaning' => $settings['bibtex_cleaning'],
+        ];
+
+        $categorizedSettings['tags'] = [
+            'sourceType' => $settings['bib_tag_content_key'],
+            'sourceId' => $settings['bib_tag_content_value'],
+            'related' => $settings['bib_tags'],
+            'blacklist' => $settings['bib_blacklist_tags'],
+            'maxCount' => $settings['bib_tag_maxcount'],
+        ];
+
+        return $categorizedSettings;
+    }
 }
