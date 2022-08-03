@@ -6,6 +6,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
 use AcademicPuma\ExtBibsonomyCsl\Utils\ApiUtils;
+use AcademicPuma\ExtBibsonomyCsl\Utils\BackendUtils;
 use AcademicPuma\ExtBibsonomyCsl\Utils\PostUtils;
 use AcademicPuma\RestClient\Config\Grouping;
 use AcademicPuma\RestClient\Config\Resourcetype;
@@ -81,7 +82,7 @@ class PublicationController extends ApiActionController
     public function listAction(): string
     {
         // categorize the settings options, until fully updating for new flexforms
-        $this->categorizeSettings();
+        $this->settings = BackendUtils::categorizeSettings($this->settings);
 
         // create API accessor
         $this->makeAccessor();
@@ -189,6 +190,9 @@ class PublicationController extends ApiActionController
      */
     public function showAction(string $intraHash, string $userName): string
     {
+        // categorize the settings options, until fully updating for new flexforms
+        $this->settings = BackendUtils::categorizeSettings($this->settings);
+
         // create API accessor
         $this->makeAccessor();
 
@@ -505,69 +509,6 @@ class PublicationController extends ApiActionController
         }
 
         return $tags;
-    }
-
-    private function categorizeSettings(): void
-    {
-        $this->settings['auth'] = [
-            'beauth' => $this->settings['authconfig'],
-            'beauthUser' => $this->settings['authentication'],
-            'host' => $this->settings['bib_server'],
-            'userName' => $this->settings['bib_login_name'],
-            'apiKey' => $this->settings['bib_api_key'],
-            'ssl' => $this->settings['ssl_verify'],
-            'sslPath' => $this->settings['sslPath'],
-        ];
-
-        $this->settings['content'] = [
-            'sourceType' => $this->settings['bib_content_key'],
-            'sourceId' => $this->settings['bib_content_value'],
-            'search' => $this->settings['bib_search'],
-            'tagsSelect' => $this->settings['bib_tags'],
-            'tagsUnselect' => $this->settings['bib_unselect_tags'],
-            'conceptsSelect' => $this->settings['bib_concepts'],
-            'conceptsUnselect' => $this->settings['bib_unselect_concepts'],
-            'maxCount' => $this->settings['bib_maxcount'],
-        ];
-
-        $this->settings['grouping'] = [
-            'key' => $this->settings['bib_grouping'],
-            'anchors' => $this->settings['bib_display_anchors'],
-        ];
-
-        $this->settings['sorting'] = [
-            'sortKey' => $this->settings['bib_sorting'],
-            'sortOrder' => $this->settings['bib_sorting_order'],
-        ];
-
-        $this->settings['filtering'] = [
-            'entrytypes' => $this->settings['bib_entrytypes'],
-            'numericYear' => $this->settings['non_numeric_year'],
-            'year' => $this->settings['bib_year_filter'],
-            'duplicates' => $this->settings['bib_filter_duplicates'],
-        ];
-
-        $this->settings['layout'] = [
-            'language' => $this->settings['bib_language'],
-            'stylesheetDefault' => $this->settings['bib_stylesheet'],
-            'stylesheetXML' => $this->settings['bib_ownstylesheet'],
-            'thumbnail' => $this->settings['bib_link_doc'] == 'thumbs' || $this->settings['bib_link_doc'] == 'thumbs-links' ? '1' : '0',
-            'linkDocument' => $this->settings['bib_link_doc'] == 'links' || $this->settings['bib_link_doc'] == 'thumbs-links' ? '1' : '0',
-            'linkAbstract' => $this->settings['bib_link_abstract'],
-            'linkBibtex' => $this->settings['bib_link_bibtex'],
-            'linkCsl' => $this->settings['bib_link_csl'],
-            'linkEndnote' => $this->settings['bib_link_endnote'],
-            'linkUrl' => $this->settings['bib_link_url'],
-            'linkDoi' => $this->settings['bib_link_doi'],
-            'linkHost' => $this->settings['bib_link_host'],
-            'linkMisc' => $this->settings['bib_link_misc'],
-            // 'linkDetails' => $this->settings['enable_details_page'],
-            'notes' => $this->settings['bib_show_notes'],
-            'inlineFilter' => $this->settings['bib_inline_filter'],
-            'curlyBraces' => $this->settings['curly_braces'],
-            'treatBackslashes' => $this->settings['treat_backslashes'],
-            'bibtexCleaning' => $this->settings['bibtex_cleaning'],
-        ];
     }
 
 }

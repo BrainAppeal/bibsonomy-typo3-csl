@@ -5,14 +5,14 @@ defined('TYPO3') || die();
     'ExtBibsonomyCsl',
     'PublicationList',
     'Publication List',
-    'EXT:ext_bibsonomy_csl/Resources/Public/Icons/Extension.svg'
+    'ext-bibsonomy-csl-icon'
 );
 
 \TYPO3\CMS\Extbase\Utility\ExtensionUtility::registerPlugin(
     'ExtBibsonomyCsl',
     'TagCloud',
     'Tag Cloud',
-    'EXT:ext_bibsonomy_csl/Resources/Public/Icons/Extension.svg'
+    'ext-bibsonomy-csl-icon'
 );
 
 // plugin signature: <extension key without underscores> '_' <plugin name in lowercase>

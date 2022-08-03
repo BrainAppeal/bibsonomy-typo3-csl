@@ -343,7 +343,7 @@
                 <source>Authentication</source>
             </trans-unit>
             <trans-unit id="flexform.authentication.tab.description">
-                <source>Setup the PUMA/BibSonomy API credentials for this Plugin. You can select your pre-configured
+                <source>Setup the PUMA/BibSonomy API credentials for this plugin. You can select your pre-configured
                     settings from the PUMA/BibSonomy Backend Module. Alternatively configure a custom API access below
                     (Choose Host System and insert user name and API key)
                 </source>

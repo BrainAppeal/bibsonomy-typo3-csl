@@ -2,6 +2,22 @@
 defined('TYPO3') || die();
 
 (static function() {
+    if (TYPO3_MODE === 'BE') {
+        $icons = [
+            'ext-bibsonomy-csl-icon' => 'Extension.svg',
+        ];
+        $iconRegistry = \TYPO3\CMS\Core\Utility\GeneralUtility::makeInstance(\TYPO3\CMS\Core\Imaging\IconRegistry::class);
+        foreach ($icons as $identifier => $path) {
+            if (!$iconRegistry->isRegistered($identifier)) {
+                $iconRegistry->registerIcon(
+                    $identifier,
+                    \TYPO3\CMS\Core\Imaging\IconProvider\SvgIconProvider::class,
+                    ['source' => 'EXT:ext_bibsonomy_csl/Resources/Public/Icons/' . $path]
+                );
+            }
+        }
+    }
+
     \TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin(
         'ExtBibsonomyCsl',
         'PublicationList',
@@ -29,7 +45,7 @@ defined('TYPO3') || die();
             wizards.newContentElement.wizardItems.plugins {
                 elements {
                     publicationlist {
-                        iconIdentifier = ext_bibsonomy_csl-plugin-publicationlist
+                        iconIdentifier = ext-bibsonomy-csl-icon
                         title = LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:extbibsonomycsl.publicationlist.name
                         description = LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:extbibsonomycsl.publicationlist.description
                         tt_content_defValues {
@@ -38,7 +54,7 @@ defined('TYPO3') || die();
                         }
                     }
                     tagcloud {
-                        iconIdentifier = ext_bibsonomy_csl-plugin-tagcloud
+                        iconIdentifier = ext-bibsonomy-csl-icon
                         title = LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:extbibsonomycsl.tagcloud.name
                         description = LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:extbibsonomycsl.tagcloud.description
                         tt_content_defValues {

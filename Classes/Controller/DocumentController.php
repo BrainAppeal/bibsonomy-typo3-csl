@@ -56,6 +56,9 @@ class DocumentController extends ApiActionController
      */
     public function showAction(string $intraHash, string $fileName, string $userName): string
     {
+        // categorize the settings options, until fully updating for new flexforms
+        $this->settings = BackendUtils::categorizeSettings($this->settings);
+
         // create API accessor
         $this->makeAccessor();
 
@@ -79,6 +82,9 @@ class DocumentController extends ApiActionController
      */
     public function downloadAction(string $intraHash, string $fileName, string $userName): string
     {
+        // categorize the settings options, until fully updating for new flexforms
+        $this->settings = BackendUtils::categorizeSettings($this->settings);
+
         // create API accessor
         $this->makeAccessor();
 
