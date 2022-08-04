@@ -8,6 +8,7 @@ use Closure;
 use Exception;
 use Seboettg\CiteProc\CiteProc;
 use Seboettg\CiteProc\Exception\CiteProcException;
+use Seboettg\CiteProc\StyleSheet;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 use TYPO3Fluid\Fluid\Core\ViewHelper\Traits\CompileWithRenderStatic;
@@ -64,8 +65,8 @@ class CitationViewHelper extends AbstractViewHelper
     ): string
     {
         $post = $arguments['post'];
-        $language = $arguments['language'];
-        $stylesheet = $arguments['stylesheet'];
+        $language = $arguments['language'] ?: 'en-US';
+        $stylesheet = $arguments['stylesheet'] ?: StyleSheet::loadStyleSheet('apa');
         $checkStylesheet = $arguments['checkStylesheet'] == '1';
 
         if ($checkStylesheet && !BackendUtils::isStylesheetValid($stylesheet)) {
