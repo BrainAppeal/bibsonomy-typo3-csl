@@ -248,12 +248,17 @@ class PublicationController extends ApiActionController
                         $end = $limit;
                     }
 
-                    $client->getPosts($resourceType, $grouping, $groupingName, $tags, '', $search, [], [], self::SEARCHTYPE, $start, $end)->model();
-                    $result = array_merge($result, $client->model($treatCurlyBraces, $treatBackslashes, $bibtexCleaning)->toArray());
+                    $subResult = $client
+                        ->getPosts($resourceType, $grouping, $groupingName, $tags, '', $search, [], [], self::SEARCHTYPE, $start, $end)
+                        ->model($treatCurlyBraces, $treatBackslashes, $bibtexCleaning)
+                        ->toArray();
+                    $result = array_merge($result, $subResult);
                 }
             } else {
-                $client->getPosts($resourceType, $grouping, $groupingName, $tags, '', $search, [], [], self::SEARCHTYPE, 0, $limit)->model();
-                $result = $client->model($treatCurlyBraces, $treatBackslashes, $bibtexCleaning)->toArray();
+                $result = $client
+                    ->getPosts($resourceType, $grouping, $groupingName, $tags, '', $search, [], [], self::SEARCHTYPE, 0, $limit)
+                    ->model($treatCurlyBraces, $treatBackslashes, $bibtexCleaning)
+                    ->toArray();
             }
         } catch (BadResponseException|GuzzleException|Exception $e) {
             return new Posts();
