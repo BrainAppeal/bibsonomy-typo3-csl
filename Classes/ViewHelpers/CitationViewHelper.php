@@ -2,6 +2,7 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
+use AcademicPuma\ExtBibsonomyCsl\Utils\BackendUtils;
 use AcademicPuma\RestClient\Renderer\CSLModelRenderer;
 use Closure;
 use Exception;
@@ -53,6 +54,7 @@ class CitationViewHelper extends AbstractViewHelper
         $this->registerArgument('post', '\AcademicPuma\RestClient\Model\Post', 'The post to render as citation', true);
         $this->registerArgument('language', 'string', 'The language', true);
         $this->registerArgument('stylesheet', 'string', 'The CSL stylesheet as XML', true);
+        $this->registerArgument('checkStylesheet', 'string', 'Validate the CSL stylesheet before attempt to render citation', false);
     }
 
     public static function renderStatic(
@@ -64,6 +66,11 @@ class CitationViewHelper extends AbstractViewHelper
         $post = $arguments['post'];
         $language = $arguments['language'];
         $stylesheet = $arguments['stylesheet'];
+        $checkStylesheet = $arguments['checkStylesheet'] == '1';
+
+        if ($checkStylesheet && !BackendUtils::isStylesheetValid($stylesheet)) {
+            return '-';
+        }
 
         $additionalMarkup = [
             "bibliography" => [
