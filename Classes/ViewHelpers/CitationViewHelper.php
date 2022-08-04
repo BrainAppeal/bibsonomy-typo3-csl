@@ -75,15 +75,15 @@ class CitationViewHelper extends AbstractViewHelper
 
         $additionalMarkup = [
             "bibliography" => [
-                "author" => [
-                    'function' => function($cslItem, $renderedText) {
-                        return '<span class="csl-author">' . $renderedText . '</span>';
-                    },
-                    'affixes' => true
-                ],
                 "citation-number" => [
                     'function' => function($cslItem, $renderedText) {
                         return '<span class="csl-number">' . $cslItem->citationNumber . '</span>';
+                    },
+                    'affixes' => true
+                ],
+                "author" => [
+                    'function' => function($cslItem, $renderedText) {
+                        return '<span class="csl-author">' . $renderedText . '</span>';
                     },
                     'affixes' => true
                 ],
@@ -91,6 +91,9 @@ class CitationViewHelper extends AbstractViewHelper
                     'function' => function($cslItem, $renderedText) {
                         return '<span class="csl-title">' . $renderedText . '</span>';
                     },
+                    'affixes' => true
+                ],
+                "macro" => [
                     'affixes' => true
                 ]
             ]
