@@ -74,6 +74,15 @@ class BackendUtils
         return 'text/plain';
     }
 
+    public static function isStylesheetValid($stylesheet): bool
+    {
+        if (!empty($stylesheet) && strpos($stylesheet, '<?xml') === 0) {
+            return true;
+        }
+
+        return false;
+    }
+
     public static function getHosts(array &$config): array
     {
         // Add default hosts
