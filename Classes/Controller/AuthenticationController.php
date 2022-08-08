@@ -110,8 +110,8 @@ class AuthenticationController extends ActionController
     public function createAction(Authentication $newAuthentication)
     {
         global $GLOBALS;
-        $cruserId = $GLOBALS["BE_USER"]->user["cruser_id"];
-        $newAuthentication->setCruserId($cruserId);
+        $userId = $GLOBALS["BE_USER"]->user["uid"];
+        $newAuthentication->setCruserId($userId);
 
         $message = LocalizationUtility::translate("LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.authentication.new.success",
             'ExtBibsonomyCsl');

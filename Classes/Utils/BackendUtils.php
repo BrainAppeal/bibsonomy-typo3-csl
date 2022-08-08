@@ -155,7 +155,7 @@ class BackendUtils
 
         // Load stylesheets from database
         global $GLOBALS;
-        $cruserId = $GLOBALS["BE_USER"]->user["cruser_id"];
+        $userId = $GLOBALS["BE_USER"]->user["uid"];
 
         $dbName = "tx_extbibsonomycsl_domain_model_citationstylesheet";
         $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)
@@ -165,7 +165,7 @@ class BackendUtils
                 ->select('uid', 'title')
                 ->from($dbName)
                 ->where(
-                    $queryBuilder->expr()->eq('cruser_id', $cruserId)
+                    $queryBuilder->expr()->eq('cruser_id', $userId)
                 )
                 ->execute();
             while ($row = $result->fetch()) {
@@ -181,7 +181,7 @@ class BackendUtils
     public static function getAuthentications(array &$config): array
     {
         global $GLOBALS;
-        $cruserId = $GLOBALS["BE_USER"]->user["cruser_id"];
+        $userId = $GLOBALS["BE_USER"]->user["uid"];
 
         $dbName = "tx_extbibsonomycsl_domain_model_authentication";
         $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)
@@ -191,7 +191,7 @@ class BackendUtils
                 ->select('uid', 'host_address', 'host_user_name', 'host_api_key', 'enable_o_auth')
                 ->from($dbName)
                 ->where(
-                    $queryBuilder->expr()->eq('cruser_id', $cruserId)
+                    $queryBuilder->expr()->eq('cruser_id', $userId)
                 )
                 ->execute();
             while ($row = $result->fetch()) {
