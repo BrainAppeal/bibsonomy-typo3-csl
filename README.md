@@ -31,6 +31,15 @@ Before starting development of ext_bibsonomy_csl it is recommended to study the 
 Change log
 ----------
 
+### Version 3.2.1 ###
+
+* Fixed thumbnails and documents broken
+* Fixed entrytype labels
+* Fixed tag cloud not working
+* Fixed incorrect user IDs set
+* Fixed treatment options ignored
+* Added fallback for locales and CSL stylesheet
+
 ### Version 3.2.0 ###
 
 * Rewritten the plugin and not rely on jquery
