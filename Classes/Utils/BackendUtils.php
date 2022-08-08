@@ -160,6 +160,24 @@ class BackendUtils
         $dbName = "tx_extbibsonomycsl_domain_model_citationstylesheet";
         $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)
             ->getQueryBuilderForTable($dbName);
+
+        // Get old default stylesheets (REMOVE SOON)
+        try {
+            $result = $queryBuilder
+                ->select('uid', 'title')
+                ->from($dbName)
+                ->where(
+                    $queryBuilder->expr()->eq('cruser_id', 0)
+                )
+                ->execute();
+            while ($row = $result->fetch()) {
+                $config['items'][] = array($row['title'], $row['uid']);
+            }
+        } catch (DBALException|Exception $e) {
+            $e->getMessage();
+        }
+
+        // Get custom stylesheets of user
         try {
             $result = $queryBuilder
                 ->select('uid', 'title')
