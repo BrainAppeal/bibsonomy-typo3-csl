@@ -130,8 +130,8 @@ class CitationStylesheetController extends ActionController
     public function createAction(CitationStylesheet $newCitationStylesheet)
     {
         global $GLOBALS;
-        $cruserId = $GLOBALS["BE_USER"]->user["cruser_id"];
-        $newCitationStylesheet->setCruserId($cruserId);
+        $userId = $GLOBALS["BE_USER"]->user["uid"];
+        $newCitationStylesheet->setCruserId($userId);
 
         if ($this->request->hasArgument('file')) {
             $file = $this->request->getArgument('file');
