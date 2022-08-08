@@ -72,9 +72,9 @@ class AuthenticationController extends ActionController
     public function listAction(): string
     {
         global $GLOBALS;
-        $cruserId = $GLOBALS["BE_USER"]->user["cruser_id"];
+        $userId = $GLOBALS["BE_USER"]->user["uid"];
 
-        $authentications = $this->authenticationRepository->findByCruserId($cruserId);
+        $authentications = $this->authenticationRepository->findByCruserId($userId);
         $this->view->assign('authentications', $authentications);
 
         return $this->view->render();
