@@ -76,9 +76,9 @@ class CitationStylesheetController extends ActionController
     public function listAction(): string
     {
         global $GLOBALS;
-        $cruserId = $GLOBALS["BE_USER"]->user["cruser_id"];
+        $userId = $GLOBALS["BE_USER"]->user["uid"];
 
-        $citationStylesheets = $this->citationStylesheetRepository->findByCruserId($cruserId);
+        $citationStylesheets = $this->citationStylesheetRepository->findByCruserId($userId);
         $this->view->assign('citationStylesheets', $citationStylesheets);
 
         // load example post for example citation
