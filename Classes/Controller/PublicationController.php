@@ -128,14 +128,18 @@ class PublicationController extends ApiActionController
             $this->view->assign('stylesheet', $this->settings['layout']['stylesheetXML']);
         } else {
             $databaseId = $this->settings['layout']['stylesheetDefault'];
+            /*
             if (!is_numeric($databaseId)) {
                 // ID is not numeric, it means it's a default CSL of the plugin we have to load
                 $fileContent = file_get_contents(GeneralUtility::getFileAbsFileName("EXT:ext_bibsonomy_csl/Resources/Private/CSL/$databaseId"));
                 $this->view->assign('stylesheet', $fileContent);
             } else {
-                $stylesheet = $this->citationStylesheetRepository->findByUid($databaseId);
+                $stylesheet = $this->citationStylesheetRepository->findById($databaseId);
                 $this->view->assign('stylesheet', $stylesheet->getXmlSource());
             }
+            */
+            $stylesheet = $this->citationStylesheetRepository->findById($databaseId);
+            $this->view->assign('stylesheet', $stylesheet->getXmlSource());
         }
 
         // get posts
@@ -377,17 +381,17 @@ class PublicationController extends ApiActionController
     private function prepareGrouping(Posts &$posts, string $grouping): Posts
     {
         switch ($grouping) {
-            case 'entrytype':
+            case 'type':
                 $posts->sort('entrytype', Sorting::ORDER_ASC);
                 $this->transformToEntrytypeGroupedArray($posts, $this->settings['sorting']);
                 break;
-            case 'yearAsc':
+            case 'year_asc':
                 //pre-sorting (asc) for year grouping
                 $posts->sort('year', Sorting::ORDER_ASC);
                 PostUtils::transformToYearGroupedArray($posts);
                 break;
             case 'dblp':
-            case 'yearDesc':
+            case 'year_desc':
                 //pre-sorting (desc) for year grouping
             default:
                 $posts->sort('year', Sorting::ORDER_DESC);

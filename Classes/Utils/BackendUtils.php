@@ -146,12 +146,14 @@ class BackendUtils
     public static function getStylesheets(array &$config): array
     {
         // Add default stylesheets
+        /*
         $config['items'][] = array('BibSonomy CSL Style', 'everyAware.csl');
         $config['items'][] = array('APA', 'apa.csl');
         $config['items'][] = array('Springer LNCS', 'springer-lecture-notes-in-computer-science.csl');
         $config['items'][] = array('DIN 1505-2', 'din-1505-2.csl');
         $config['items'][] = array('IEEE', 'ieee.csl');
         $config['items'][] = array('Chicago Manual of Style', 'chicago-author-date.csl');
+        */
 
         // Load stylesheets from database
         global $GLOBALS;
@@ -164,14 +166,14 @@ class BackendUtils
         // Get old default stylesheets (REMOVE SOON)
         try {
             $result = $queryBuilder
-                ->select('uid', 'title')
+                ->select('id', 'title')
                 ->from($dbName)
                 ->where(
                     $queryBuilder->expr()->eq('cruser_id', 0)
                 )
                 ->execute();
             while ($row = $result->fetch()) {
-                $config['items'][] = array($row['title'], $row['uid']);
+                $config['items'][] = array($row['title'], $row['id']);
             }
         } catch (DBALException|Exception $e) {
             $e->getMessage();
@@ -180,14 +182,14 @@ class BackendUtils
         // Get custom stylesheets of user
         try {
             $result = $queryBuilder
-                ->select('uid', 'title')
+                ->select('id', 'title')
                 ->from($dbName)
                 ->where(
                     $queryBuilder->expr()->eq('cruser_id', $userId)
                 )
                 ->execute();
             while ($row = $result->fetch()) {
-                $config['items'][] = array($row['title'], $row['uid']);
+                $config['items'][] = array($row['title'], $row['id']);
             }
         } catch (DBALException|Exception $e) {
             $e->getMessage();
@@ -214,9 +216,9 @@ class BackendUtils
                 ->execute();
             while ($row = $result->fetch()) {
                 if ($row["enable_o_auth"] == 0) {
-                    $config['items'][] = array("{$row['host_address']}:{$row['user_name']} (API Key)", $row["uid"]);
+                    $config['items'][] = array("{$row['host_address']}:{$row['host_user_name']} (API Key)", $row["uid"]);
                 } else {
-                    $config['items'][] = array("{$row['host_address']}:{$row['user_name']} (OAuth)", $row["uid"]);
+                    $config['items'][] = array("{$row['host_address']}:{$row['host_user_name']} (OAuth)", $row["uid"]);
                 }
             }
         } catch (DBALException|Exception $e) {

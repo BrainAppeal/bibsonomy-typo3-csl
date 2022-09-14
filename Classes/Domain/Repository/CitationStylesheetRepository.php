@@ -52,4 +52,16 @@ class CitationStylesheetRepository extends Repository
         $query->matching($query->equals('cruser_id', $cruserId));
         return $query->execute();
     }
+
+    /**
+     * Returns all objects of this repository for the given id.
+     *
+     * @return object
+     */
+    public function findById($id)
+    {
+        $query = $this->createQuery();
+        $query->matching($query->equals('id', $id));
+        return $query->execute()->getFirst();
+    }
 }
