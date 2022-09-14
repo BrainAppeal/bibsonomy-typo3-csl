@@ -31,6 +31,10 @@ Before starting development of ext_bibsonomy_csl it is recommended to study the 
 Change log
 ----------
 
+### Version 3.2.2 ###
+
+* Fixed previous flexform settings not loading
+
 ### Version 3.2.1 ###
 
 * Fixed thumbnails and documents broken

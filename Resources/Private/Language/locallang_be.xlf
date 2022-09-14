@@ -31,7 +31,7 @@
                 <source>About</source>
             </trans-unit>
             <trans-unit id="flexform.about.tab.description">
-                <source>BibSonomy TYPO3 Extension - Version 3.2.1</source>
+                <source>BibSonomy TYPO3 Extension - Version 3.2.2</source>
             </trans-unit>
 
             <!-- Content Selection Tab -->
