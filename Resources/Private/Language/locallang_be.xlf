@@ -276,8 +276,18 @@
                 <source>Keep backslashes in TeXs math mode</source>
             </trans-unit>
             <trans-unit id="flexform.layout.bibtex.cleaning">
-                <source>BibTex cleaning (e.g. conversion from {\"a} to ä, Texs math mode will stay untouched either
-                    way)
+                <source>
+                    LaTeX prettify (e.g. conversion from {\"a} to ä, Texs math mode will stay untouched either way)
+                </source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.bibtex.escape">
+                <source>
+                    Escape special characters in the BibTeX code of the publications (e.g. %, &amp;, ~, #, _)
+                </source>
+            </trans-unit>
+            <trans-unit id="flexform.layout.bibtex.htmlencode">
+                <source>
+                    HTML-encode special characters in the BibTeX code of the publications (e.g. ~, --, ---)
                 </source>
             </trans-unit>
 

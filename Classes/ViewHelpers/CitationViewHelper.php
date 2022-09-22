@@ -89,7 +89,7 @@ class CitationViewHelper extends AbstractViewHelper
                 ],
                 "title" => [
                     'function' => function($cslItem, $renderedText) {
-                        return '<span class="csl-title">' . $renderedText . '</span>';
+                        return '<span class="csl-title">' . htmlspecialchars_decode($renderedText) . '</span>';
                     },
                     'affixes' => true
                 ],
@@ -104,7 +104,7 @@ class CitationViewHelper extends AbstractViewHelper
             $cslRenderer = new CSLModelRenderer();
             $citeProc = new CiteProc($stylesheet, $language, $additionalMarkup);
             $csl = $cslRenderer->render($post);
-            $output .= $citeProc->render(array((object) $csl));
+            $output .= $citeProc->render(json_decode(json_encode(array($csl))));
         } catch (Exception | CiteProcException $e) {
             return $e->getMessage();
         }

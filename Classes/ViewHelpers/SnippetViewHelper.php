@@ -55,6 +55,8 @@ class SnippetViewHelper extends AbstractViewHelper
         $this->registerArgument('post', '\AcademicPuma\RestClient\Model\Post', 'The post to render as citation', true);
         $this->registerArgument('type', 'string', 'The snippet type', true);
         $this->registerArgument('mode', 'string', 'Link or Snippet', true);
+        $this->registerArgument('encode', 'string', 'Encode symbols for HTML', false);
+        $this->registerArgument('escape', 'string', 'Escape special characters in text', false);
     }
 
     public static function renderStatic(
@@ -66,6 +68,8 @@ class SnippetViewHelper extends AbstractViewHelper
         $post = $arguments['post'];
         $type = $arguments['type'];
         $mode = $arguments['mode'];
+        $encode = $arguments['encode'] == '1';
+        $escape = $arguments['escape'] == '1';
 
         switch ($arguments['type']) {
             case 'abstract':
@@ -74,7 +78,7 @@ class SnippetViewHelper extends AbstractViewHelper
                 }
                 break;
             case 'bibtex':
-                return self::renderBibtex($post, $type, $mode);
+                return self::renderBibtex($post, $type, $mode, $encode, $escape);
             case 'csl':
                 return self::renderCSL($post, $type, $mode);
             case 'endnote':
@@ -101,7 +105,7 @@ class SnippetViewHelper extends AbstractViewHelper
         }
     }
 
-    private static function renderBibtex(Post $post, string $type, string $mode): string
+    private static function renderBibtex(Post $post, string $type, string $mode, bool $encode, bool $escape): string
     {
         $intrahash = $post->getResource()->getIntraHash();
         $postId = "bibsonomy-post-$intrahash";
@@ -111,7 +115,16 @@ class SnippetViewHelper extends AbstractViewHelper
         if ($mode == 'snippet') {
             $renderer = new BibtexModelRenderer();
             $bibtex = $renderer->render($post);
-            return self::createSnippet($snippetId, $type, $bibtex);
+
+            if ($encode) {
+                $old = ['~', '---', '--'];
+                $new = ['&nbsp;', '&mdash;', '&ndash;'];
+                $bibtex = htmlspecialchars_decode(str_replace($old, $new, $bibtex));
+            }
+
+            $containerClasses = $escape ? "bibsonomy-snippet-bibtex-escaped" : "";
+
+            return self::createSnippet($snippetId, $type, $bibtex, $containerClasses);
         } else {
             return self::createLink($postId, $snippetId, $type, $label);
         }
@@ -165,7 +178,7 @@ class SnippetViewHelper extends AbstractViewHelper
         return $button->render();
     }
 
-    static private function createSnippet(string $snippetId, string $type, string $content): string
+    static private function createSnippet(string $snippetId, string $type, string $content, string $containerClasses = ''): string
     {
         $textarea = new TagBuilder('textarea');
         $textarea->addAttribute('readonly', 'readonly');
@@ -175,7 +188,7 @@ class SnippetViewHelper extends AbstractViewHelper
 
         $container = new TagBuilder('div');
         $container->addAttribute('id', $snippetId);
-        $container->addAttribute('class', "bibsonomy-snippet bibsonomy-snippet-$type");
+        $container->addAttribute('class', "bibsonomy-snippet bibsonomy-snippet-$type $containerClasses");
         $container->setContent($textarea->render());
         return $container->render();
     }

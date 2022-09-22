@@ -9,6 +9,7 @@ use AcademicPuma\ExtBibsonomyCsl\Utils\ApiUtils;
 use AcademicPuma\ExtBibsonomyCsl\Utils\BackendUtils;
 use AcademicPuma\ExtBibsonomyCsl\Utils\PostUtils;
 use AcademicPuma\RestClient\Config\Grouping;
+use AcademicPuma\RestClient\Config\ModelUtils;
 use AcademicPuma\RestClient\Config\Resourcetype;
 use AcademicPuma\RestClient\Config\Sorting;
 use AcademicPuma\RestClient\Model\Post;
@@ -144,9 +145,15 @@ class PublicationController extends ApiActionController
 
         // get posts
         $posts = $this->getPosts($this->settings);
+        $rawPosts = $this->getPosts($this->settings, true);
+
+        // generate raw post map, list hash and set keywords for BibTeX in each post
+        $rawPostsMap = [];
         $titles = [];
-        foreach ($posts as $post) {
+        foreach ($rawPosts as $post) {
+            $rawPostsMap[$post->getResource()->getIntraHash()] = $post;
             $titles[] = $post->getResource()->getTitle();
+            $post->getResource()->setKeywords($post->getTag());
         }
         $this->view->assign('listHash', md5(implode('', $titles)));
 
@@ -162,6 +169,7 @@ class PublicationController extends ApiActionController
 
         // assign posts
         $this->view->assign('posts', $posts);
+        $this->view->assign('rawPosts', $rawPostsMap);
 
         // create author links
         $authorsMode = $this->settings['custom']['authorsMode'];
@@ -215,7 +223,7 @@ class PublicationController extends ApiActionController
         return $this->view->render();
     }
 
-    public function getPosts(array $settings): Posts
+    public function getPosts(array $settings, bool $raw = false): Posts
     {
         // create REST client
         $client = ApiUtils::getRestClient($this->accessor, $settings);
@@ -238,8 +246,14 @@ class PublicationController extends ApiActionController
         $treatBackslashes = intval($layout['treatBackslashes']);
         $bibtexCleaning = $layout['bibtexCleaning'] === '1';
 
-        // get posts
+        // retrieve posts as raw in terms of their BibTeX body
+        if ($raw) {
+            $treatCurlyBraces = ModelUtils::CB_KEEP;
+            $treatBackslashes = ModelUtils::BS_KEEP;
+            $bibtexCleaning = false;
+        }
 
+        // get posts
         try {
             $result = [];
             $limit = !empty($maxCount) ? intval(filter_var($maxCount, FILTER_SANITIZE_NUMBER_INT)) : 0;
@@ -494,7 +508,7 @@ class PublicationController extends ApiActionController
                     foreach ($query->model()->getSubTags() as $subtag) {
                         $tags[] = $subtag->getName();
                     }
-                } catch (BadResponseException|Exception $e) {
+                } catch (BadResponseException|GuzzleException|Exception $e) {
 
                 }
             }
@@ -511,7 +525,7 @@ class PublicationController extends ApiActionController
                     foreach ($query->model()->getSubTags() as $subtag) {
                         $tags[] = 'sys:not:' . trim(filter_var($subtag, FILTER_SANITIZE_URL));
                     }
-                } catch (BadResponseException|Exception $e) {
+                } catch (BadResponseException|GuzzleException|Exception $e) {
 
                 }
             }
