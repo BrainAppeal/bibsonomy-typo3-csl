@@ -290,6 +290,8 @@ class BackendUtils
             'curlyBraces' => $settings['curly_braces'],
             'treatBackslashes' => $settings['treat_backslashes'],
             'bibtexCleaning' => $settings['bibtex_cleaning'],
+            'bibtexEscape' => $settings['bibtex_escape_special'],
+            'bibtexHtmlEncode' => $settings['bibtex_htmlencode_special'],
         ];
 
         $categorizedSettings['tags'] = [

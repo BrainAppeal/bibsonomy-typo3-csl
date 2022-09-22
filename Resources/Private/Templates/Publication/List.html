@@ -41,7 +41,8 @@
 
             <ul class="bibsonomy-posts">
                 <f:for each="{groups}" as="post">
-                    <li class="bibsonomy-post" id="bibsonomy-post-{post.resource.intrahash}">
+                    <f:variable name="intrahash" value="{post.resource.intrahash}"/>
+                    <li class="bibsonomy-post" id="bibsonomy-post-{intrahash}">
                         <f:if condition="{layout.thumbnail} == '1'">
                             <div class="bibsonomy-thumbnail {f:if(condition: '{post.documents -> f:count()} > 0', then: 'bibsonomy-zoom')}">
                                 <bibsonomy:Thumbnail post="{post}" enableLink="{layout.linkDocument}"/>
@@ -61,13 +62,16 @@
                         <div class="clearfix"><!-- keep me --></div>
 
                         <div class="bibsonomy-links">
+                            <!-- Get the raw post for an accurate export of snippets -->
+                            <f:variable name="rawPost" value="{rawPosts.{intrahash}}"/>
+
                             <ul class="bibsonomy-links-list bibsonomy-inline-list">
                                 <f:if condition="{layout.linkAbstract} == '1'">
                                     <bibsonomy:Snippet post="{post}" type="abstract" mode="link"/>
                                 </f:if>
 
                                 <f:if condition="{layout.linkBibtex} == '1'">
-                                    <bibsonomy:Snippet post="{post}" type="bibtex" mode="link"/>
+                                    <bibsonomy:Snippet post="{rawPost}" type="bibtex" mode="link"/>
                                 </f:if>
 
                                 <f:if condition="{layout.linkCsl} == '1'">
@@ -116,7 +120,8 @@
                             </f:if>
 
                             <f:if condition="{layout.linkBibtex} == '1'">
-                                <bibsonomy:Snippet post="{post}" type="bibtex" mode="snippet"/>
+                                <bibsonomy:Snippet post="{rawPost}" type="bibtex" mode="snippet"
+                                                   encode="{layout.bibtexHtmlEncode}" escape="{layout.bibtexEscape}"/>
                             </f:if>
 
                             <f:if condition="{layout.linkCsl} == '1'">
