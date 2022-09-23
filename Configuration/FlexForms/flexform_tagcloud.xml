@@ -104,6 +104,8 @@
                 </el>
             </ROOT>
         </bib_general>
+
+        <!-- Authentication -->
         <bib_login>
             <ROOT>
                 <TCEforms>
