@@ -31,6 +31,12 @@ Before starting development of ext_bibsonomy_csl it is recommended to study the 
 Change log
 ----------
 
+### Version 3.2.3 ###
+
+* Fixed previous flexform settings not loading for tagcloud
+* Fixed various escape/encoding options for LaTeX and BibTeX not working
+* Fixed citation not rendering all fields
+
 ### Version 3.2.2 ###
 
 * Fixed previous flexform settings not loading
