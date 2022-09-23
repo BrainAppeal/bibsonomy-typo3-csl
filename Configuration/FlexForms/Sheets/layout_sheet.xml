@@ -385,6 +385,7 @@
                     </label>
                     <config>
                         <type>check</type>
+                        <default>1</default>
                     </config>
                 </TCEforms>
             </settings.bibtex_cleaning>
@@ -396,6 +397,7 @@
                     </label>
                     <config>
                         <type>check</type>
+                        <default>1</default>
                     </config>
                 </TCEforms>
             </settings.bibtex_escape_special>
@@ -407,6 +409,7 @@
                     </label>
                     <config>
                         <type>check</type>
+                        <default>1</default>
                     </config>
                 </TCEforms>
             </settings.bibtex_htmlencode_special>

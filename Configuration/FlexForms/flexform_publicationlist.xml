@@ -732,9 +732,34 @@
                             </label>
                             <config>
                                 <type>check</type>
+                                <default>1</default>
                             </config>
                         </TCEforms>
                     </settings.bibtex_cleaning>
+
+                    <settings.bibtex_escape_special>
+                        <TCEforms>
+                            <label>
+                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.bibtex.escape
+                            </label>
+                            <config>
+                                <type>check</type>
+                                <default>1</default>
+                            </config>
+                        </TCEforms>
+                    </settings.bibtex_escape_special>
+
+                    <settings.bibtex_htmlencode_special>
+                        <TCEforms>
+                            <label>
+                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.bibtex.htmlencode
+                            </label>
+                            <config>
+                                <type>check</type>
+                                <default>1</default>
+                            </config>
+                        </TCEforms>
+                    </settings.bibtex_htmlencode_special>
 
                 </el>
             </ROOT>
