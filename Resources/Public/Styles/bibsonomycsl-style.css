@@ -45,6 +45,7 @@
 }
 
 .bibsonomy-link-anchor {
+    text-transform: capitalize;
     margin-left: 0 !important;
     margin-right: 1.0em;
 }
@@ -108,6 +109,7 @@
 }
 
 .bibsonomy-group-name {
+    text-transform: capitalize;
     font-size: 1.5em;
 }
 

@@ -153,7 +153,7 @@ class PublicationController extends ApiActionController
         foreach ($rawPosts as $post) {
             $rawPostsMap[$post->getResource()->getIntraHash()] = $post;
             $titles[] = $post->getResource()->getTitle();
-            $post->getResource()->setKeywords($post->getTag());
+            $post->getResource()->setKeywords($post->getTag()->toArray());
         }
         $this->view->assign('listHash', md5(implode('', $titles)));
 
