@@ -298,16 +298,20 @@
         <layout>
             <group>
                 <group delimiter=" ">
-                    <text macro="title"/>
+                    <text macro="title" suffix=" "/>
                     <text macro="author" suffix=" "/>
                     <group delimiter=", ">
-                        <group prefix="in ">
+                        <group prefix="in " delimiter=", ">
                             <choose>
-                                <if type="chapter article-magazine article-newspaper article-journal entry-encyclopedia entry paper-conference"
+                                <if type="chapter article-magazine article-newspaper article-journal entry-encyclopedia entry"
                                     match="any">
                                     <text variable="container-title" font-style="italic"/>
                                 </if>
                                 <else-if type="book" match="any">
+                                    <text variable="collection-title" font-style="italic"/>
+                                </else-if>
+                                <else-if type="paper-conference" match="any">
+                                    <text variable="container-title" font-style="italic"/>
                                     <text variable="collection-title" font-style="italic"/>
                                 </else-if>
                             </choose>
