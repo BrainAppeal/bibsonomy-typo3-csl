@@ -1,15 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
-namespace AcademicPuma\ExtBibsonomyCsl\Controller;
-
-
-use AcademicPuma\ExtBibsonomyCsl\Utils\ApiUtils;
-use AcademicPuma\ExtBibsonomyCsl\Utils\BackendUtils;
-use AcademicPuma\RestClient\Config\DocumentType;
-use GuzzleHttp\Exception\GuzzleException;
-
 /**
  *  PUMA/BibSonomy CSL (ext_bibsonomy_csl) is a TYPO3 extension which
  *  enables users to render publication lists from PUMA or BibSonomy in
@@ -37,6 +27,13 @@ use GuzzleHttp\Exception\GuzzleException;
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+
+namespace AcademicPuma\ExtBibsonomyCsl\Controller;
+
+use AcademicPuma\ExtBibsonomyCsl\Utils\ApiUtils;
+use AcademicPuma\ExtBibsonomyCsl\Utils\BackendUtils;
+use AcademicPuma\RestClient\Config\DocumentType;
+use GuzzleHttp\Exception\GuzzleException;
 
 /**
  * DocumentController

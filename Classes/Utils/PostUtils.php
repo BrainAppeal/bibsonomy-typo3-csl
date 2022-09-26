@@ -1,11 +1,5 @@
 <?php
 
-namespace AcademicPuma\ExtBibsonomyCsl\Utils;
-
-use AcademicPuma\RestClient\Config\Entrytype;
-use AcademicPuma\RestClient\Model\Posts;
-
-
 /**
  *  PUMA/BibSonomy CSL (ext_bibsonomy_csl) is a TYPO3 extension which
  *  enables users to render publication lists from PUMA or BibSonomy in
@@ -33,6 +27,11 @@ use AcademicPuma\RestClient\Model\Posts;
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+
+namespace AcademicPuma\ExtBibsonomyCsl\Utils;
+
+use AcademicPuma\RestClient\Config\Entrytype;
+use AcademicPuma\RestClient\Model\Posts;
 
 /**
  * PostUtils
