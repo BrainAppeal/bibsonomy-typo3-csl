@@ -1,15 +1,5 @@
 <?php
 
-namespace AcademicPuma\ExtBibsonomyCsl\Utils;
-
-use Doctrine\DBAL\DBALException;
-use Doctrine\DBAL\Driver\Exception;
-use ReflectionClass;
-use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
-use TYPO3\CMS\Core\Database\ConnectionPool;
-use TYPO3\CMS\Core\Http\RequestFactory as RequestFactoryAlias;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
-
 /**
  *  PUMA/BibSonomy CSL (ext_bibsonomy_csl) is a TYPO3 extension which
  *  enables users to render publication lists from PUMA or BibSonomy in
@@ -37,6 +27,16 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+
+namespace AcademicPuma\ExtBibsonomyCsl\Utils;
+
+use Doctrine\DBAL\DBALException;
+use Doctrine\DBAL\Driver\Exception;
+use ReflectionClass;
+use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
+use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Http\RequestFactory as RequestFactoryAlias;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
  * BackendUtils

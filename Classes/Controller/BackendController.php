@@ -1,9 +1,5 @@
 <?php
 
-namespace AcademicPuma\ExtBibsonomyCsl\Controller;
-
-use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
-
 /**
  *  PUMA/BibSonomy CSL (ext_bibsonomy_csl) is a TYPO3 extension which
  *  enables users to render publication lists from PUMA or BibSonomy in
@@ -31,6 +27,10 @@ use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
  *  You should have received a copy of the GNU General Public License
  *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+
+namespace AcademicPuma\ExtBibsonomyCsl\Controller;
+
+use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 
 /**
  * BackendController
