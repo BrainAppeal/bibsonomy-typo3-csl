@@ -8,7 +8,7 @@
         </TCEforms>
         <type>array</type>
         <el>
-            <settings.bib_content_key>
+            <settings.content.sourceType>
                 <TCEforms>
                     <label>
                         LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.source.key
@@ -36,9 +36,9 @@
                         </items>
                     </config>
                 </TCEforms>
-            </settings.bib_content_key>
+            </settings.content.sourceType>
 
-            <settings.bib_content_value>
+            <settings.content.sourceId>
                 <TCEforms>
                     <label>
                         LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.source.id
@@ -49,9 +49,9 @@
                         <max>255</max>
                     </config>
                 </TCEforms>
-            </settings.bib_content_value>
+            </settings.content.sourceId>
 
-            <settings.bib_search>
+            <settings.content.search>
                 <TCEforms>
                     <label>
                         LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.search
@@ -62,9 +62,9 @@
                         <max>255</max>
                     </config>
                 </TCEforms>
-            </settings.bib_search>
+            </settings.content.search>
 
-            <settings.bib_tags>
+            <settings.content.tagsSelect>
                 <TCEforms>
                     <label>
                         LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.tags.select
@@ -73,12 +73,11 @@
                         <type>input</type>
                         <size>30</size>
                         <max>255</max>
-                        <default></default>
                     </config>
                 </TCEforms>
-            </settings.bib_tags>
+            </settings.content.tagsSelect>
 
-            <settings.bib_unselect_tags>
+            <settings.content.tagsUnselect>
                 <TCEforms>
                     <label>
                         LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.tags.unselect
@@ -89,9 +88,9 @@
                         <max>255</max>
                     </config>
                 </TCEforms>
-            </settings.bib_unselect_tags>
+            </settings.content.tagsUnselect>
 
-            <settings.bib_concepts>
+            <settings.content.conceptsSelect>
                 <TCEforms>
                     <label>
                         LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.concepts.select
@@ -102,9 +101,9 @@
                         <max>255</max>
                     </config>
                 </TCEforms>
-            </settings.bib_concepts>
+            </settings.content.conceptsSelect>
 
-            <settings.bib_unselect_concepts>
+            <settings.content.conceptsUnselect>
                 <TCEforms>
                     <label>
                         LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.concepts.unselect
@@ -115,9 +114,9 @@
                         <max>255</max>
                     </config>
                 </TCEforms>
-            </settings.bib_unselect_concepts>
+            </settings.content.conceptsUnselect>
 
-            <settings.bib_maxcount>
+            <settings.content.maxCount>
                 <TCEforms>
                     <label>
                         LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.maxcount
@@ -129,7 +128,7 @@
                         <default>100</default>
                     </config>
                 </TCEforms>
-            </settings.bib_maxcount>
+            </settings.content.maxCount>
         </el>
     </ROOT>
 </T3DataStructure>

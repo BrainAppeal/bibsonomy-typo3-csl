@@ -7,7 +7,7 @@
         </TCEforms>
         <type>array</type>
         <el>
-            <settings.bib_grouping>
+            <settings.grouping.key>
                 <TCEforms>
                     <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.grouping</label>
                     <onChange>reload</onChange>
@@ -48,26 +48,26 @@
                         </items>
                     </config>
                 </TCEforms>
-            </settings.bib_grouping>
+            </settings.grouping.key>
 
-            <settings.bib_display_anchors>
+            <settings.grouping.anchors>
                 <TCEforms>
                     <label>
                         LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.grouping.anchors
                     </label>
-                    <displayCond>FIELD:settings.bib_grouping:!=:none</displayCond>
+                    <displayCond>FIELD:settings.grouping.key:!=:none</displayCond>
                     <config>
                         <type>check</type>
                     </config>
                 </TCEforms>
-            </settings.bib_display_anchors>
+            </settings.grouping.anchors>
 
-            <settings.bib_sorting>
+            <settings.sorting.sortKey>
                 <TCEforms>
                     <label>
                         LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.sorting.sortKey
                     </label>
-                    <displayCond>FIELD:settings.bib_grouping:!=:dblp</displayCond>
+                    <displayCond>FIELD:settings.grouping.key:!=:dblp</displayCond>
                     <config>
                         <type>select</type>
                         <renderType>selectSingle</renderType>
@@ -105,14 +105,14 @@
                         </items>
                     </config>
                 </TCEforms>
-            </settings.bib_sorting>
+            </settings.sorting.sortKey>
 
-            <settings.bib_sorting_order>
+            <settings.sorting.sortOrder>
                 <TCEforms>
                     <label>
                         LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.sorting.sortOrder
                     </label>
-                    <displayCond>FIELD:settings.bib_grouping:!=:dblp</displayCond>
+                    <displayCond>FIELD:settings.grouping.key:!=:dblp</displayCond>
                     <config>
                         <type>select</type>
                         <renderType>selectSingle</renderType>
@@ -132,9 +132,9 @@
                         </items>
                     </config>
                 </TCEforms>
-            </settings.bib_sorting_order>
+            </settings.sorting.sortOrder>
 
-            <settings.bib_entrytypes>
+            <settings.filtering.entrytypes>
                 <TCEforms>
                     <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.filtering.entrytype
                     </label>
@@ -144,9 +144,9 @@
                         <max>255</max>
                     </config>
                 </TCEforms>
-            </settings.bib_entrytypes>
+            </settings.filtering.entrytypes>
 
-            <settings.non_numeric_year>
+            <settings.filtering.numericYear>
                 <TCEforms>
                     <label>
                         LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.filtering.numericyear
@@ -156,9 +156,9 @@
                         <default>1</default>
                     </config>
                 </TCEforms>
-            </settings.non_numeric_year>
+            </settings.filtering.numericYear>
 
-            <settings.bib_year_filter>
+            <settings.filtering.year>
                 <TCEforms>
                     <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.filtering.year
                     </label>
@@ -168,9 +168,9 @@
                         <max>4</max>
                     </config>
                 </TCEforms>
-            </settings.bib_year_filter>
+            </settings.filtering.year>
 
-            <settings.bib_filter_duplicates>
+            <settings.filtering.duplicates>
                 <TCEforms>
                     <label>
                         LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.filtering.duplicates
@@ -178,7 +178,7 @@
                     <config>
                         <type>select</type>
                         <renderType>selectSingle</renderType>
-                        <default>0</default>
+                        <default>1</default>
                         <items>
                             <numIndex index="0" type="array">
                                 <numIndex index="0">
@@ -201,7 +201,7 @@
                         </items>
                     </config>
                 </TCEforms>
-            </settings.bib_filter_duplicates>
+            </settings.filtering.duplicates>
         </el>
     </ROOT>
 </T3DataStructure>
