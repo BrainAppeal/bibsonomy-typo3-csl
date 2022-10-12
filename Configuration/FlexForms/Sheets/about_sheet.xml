@@ -10,7 +10,6 @@
         </TCEforms>
         <type>array</type>
         <el>
-
             <settings.debug>
                 <TCEforms>
                     <label>
@@ -21,7 +20,6 @@
                     </config>
                 </TCEforms>
             </settings.debug>
-
         </el>
     </ROOT>
 </T3DataStructure>

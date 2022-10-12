@@ -8,7 +8,7 @@
         </TCEforms>
         <type>array</type>
         <el>
-            <settings.bib_tag_content_key>
+            <settings.tags.sourceType>
                 <TCEforms>
                     <label>
                         LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.source.key
@@ -36,9 +36,9 @@
                         </items>
                     </config>
                 </TCEforms>
-            </settings.bib_tag_content_key>
+            </settings.tags.sourceType>
 
-            <settings.bib_tag_content_value>
+            <settings.tags.sourceId>
                 <TCEforms>
                     <label>
                         LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.source.id
@@ -49,9 +49,9 @@
                         <max>255</max>
                     </config>
                 </TCEforms>
-            </settings.bib_tag_content_value>
+            </settings.tags.sourceId>
 
-            <settings.bib_tags>
+            <settings.tags.related>
                 <TCEforms>
                     <label>
                         LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.tags.related
@@ -62,9 +62,9 @@
                         <max>255</max>
                     </config>
                 </TCEforms>
-            </settings.bib_tags>
+            </settings.tags.related>
 
-            <settings.bib_blacklist_tags>
+            <settings.tags.blacklist>
                 <TCEforms>
                     <label>
                         LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.tags.blacklist
@@ -75,9 +75,9 @@
                         <max>255</max>
                     </config>
                 </TCEforms>
-            </settings.bib_blacklist_tags>
+            </settings.tags.blacklist>
 
-            <settings.bib_tag_maxcount>
+            <settings.tags.maxcount>
                 <TCEforms>
                     <label>
                         LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.tags.maxcount
@@ -89,7 +89,7 @@
                         <default>100</default>
                     </config>
                 </TCEforms>
-            </settings.bib_tag_maxcount>
+            </settings.tags.maxcount>
         </el>
     </ROOT>
 </T3DataStructure>
