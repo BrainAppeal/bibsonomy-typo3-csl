@@ -132,7 +132,7 @@
                 </TCEforms>
             </settings.auth.ssl>
 
-            <settings.sslPath>
+            <settings.auth.sslPath>
                 <TCEforms>
                     <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.authentication.ssl.path
                     </label>
@@ -143,7 +143,7 @@
                         <max>256</max>
                     </config>
                 </TCEforms>
-            </settings.sslPath>
+            </settings.auth.sslPath>
         </el>
     </ROOT>
 </T3DataStructure>

@@ -53,9 +53,6 @@ class TagController extends ApiActionController
      */
     public function listAction(): string
     {
-        // categorize the settings options, until fully updating for new flexforms
-        $this->settings = BackendUtils::categorizeSettings($this->settings);
-
         // create API accessor
         $this->makeAccessor();
 
