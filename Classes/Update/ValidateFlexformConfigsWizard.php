@@ -21,12 +21,12 @@ class ValidateFlexformConfigsWizard implements UpgradeWizardInterface, Repeatabl
     /**
      * Identifier for this upgrade wizard
      */
-    const IDENTIFIER = 'extBibsonomyCsl_validateFlexformConfigsWizard';
+    const IDENTIFIER = "extBibsonomyCsl_validateFlexformConfigsWizard";
 
     /**
      * Namespace for the registry
      */
-    const REGISTRY_NAMESPACE = 'ValidateFlexformConfigsWizard';
+    const REGISTRY_NAMESPACE = "ValidateFlexformConfigsWizard";
 
     /**
      * Number of records fetched per database query
@@ -37,22 +37,53 @@ class ValidateFlexformConfigsWizard implements UpgradeWizardInterface, Repeatabl
     /**
      * Table to migrate records from
      */
-    const TT_CONTENT = 'tt_content';
+    const TT_CONTENT = "tt_content";
 
     /**
      * Table to migrate citation stylesheets from
      */
-    const STYLESHEET_TABLE = 'tx_extbibsonomycsl_domain_model_citationstylesheet';
+    const STYLESHEET_TABLE = "tx_extbibsonomycsl_domain_model_citationstylesheet";
 
     /**
      * Table column containing the list type
      */
-    const LIST_TYPE = 'list_type';
+    const LIST_TYPE = "list_type";
+
+    /**
+     * List type for publication list plugin instances
+     */
+    const PUBLICATION_LIST_TYPE = "extbibsonomycsl_publicationlist";
+
+    /**
+     * List type for tag cloud plugin instances
+     */
+    const TAG_CLOUD_TYPE = "extbibsonomycsl_tagcloud";
 
     /**
      * Table column holding the migration to be
      */
-    const FLEXFORM_COL = 'pi_flexform';
+    const FLEXFORM_COL = "pi_flexform";
+
+    /**
+     * Default citation stylesheet name to fall back to
+     */
+    const DEFAULT_STYLESHEET = "everyAware.csl";
+
+    /**
+     * List of all preset citation stylesheet of the plugin
+     */
+    const PRESET_STYLESHEETS = [
+        "apa.csl",
+        "chicago-library-list.csl",
+        "din-1505-2.csl",
+        "everyAware.csl",
+        "harvard-limerick.csl",
+        "ieee.csl",
+        "modern-humanities-research-association.csl",
+        "modern-language-association.csl",
+        "nature.csl",
+        "springer-lecture-notes-in-computer-science.csl",
+    ];
 
     /**
      * @var ResourceStorage
@@ -68,27 +99,6 @@ class ValidateFlexformConfigsWizard implements UpgradeWizardInterface, Repeatabl
      * @var array
      */
     protected $recordOffset = [];
-
-    /**
-     * Default citation stylesheet name to fall back to
-     */
-    const DEFAULT_STYLESHEET = 'everyAware.csl';
-
-    /**
-     * List of all preset citation stylesheet of the plugin
-     */
-    const PRESET_STYLESHEETS = [
-        'apa.csl',
-        'chicago-library-list.csl',
-        'din-1505-2.csl',
-        'everyAware.csl',
-        'harvard-limerick.csl',
-        'ieee.csl',
-        'modern-humanities-research-association.csl',
-        'modern-language-association.csl',
-        'nature.csl',
-        'springer-lecture-notes-in-computer-science.csl',
-    ];
 
     /**
      * Return the identifier for this wizard
@@ -174,8 +184,14 @@ class ValidateFlexformConfigsWizard implements UpgradeWizardInterface, Repeatabl
             ->removeAll()
             ->add(GeneralUtility::makeInstance(DeletedRestriction::class));
         $queryBuilder
-            ->select('uid', 'pid', self::LIST_TYPE, self::FLEXFORM_COL)
+            ->select('uid', 'pid', 'cruser_id', self::LIST_TYPE, self::FLEXFORM_COL)
             ->from(self::TT_CONTENT)
+            ->where(
+                $queryBuilder->expr()->eq(self::LIST_TYPE, $queryBuilder->createNamedParameter(self::PUBLICATION_LIST_TYPE))
+            )
+            ->orWhere(
+                $queryBuilder->expr()->eq(self::LIST_TYPE, $queryBuilder->createNamedParameter(self::TAG_CLOUD_TYPE))
+            )
             ->orderBy('uid')
             ->setFirstResult($limit);
         return $queryBuilder->execute()->fetchAll();
@@ -198,12 +214,11 @@ class ValidateFlexformConfigsWizard implements UpgradeWizardInterface, Repeatabl
         $original = simplexml_load_string($entry[self::FLEXFORM_COL]);
         $validated = null;
 
-        $listType = $entry[self::LIST_TYPE];
-        switch ($listType) {
-            case "extbibsonomycsl_publicationlist":
+        switch ($entry[self::LIST_TYPE]) {
+            case self::PUBLICATION_LIST_TYPE:
                 $validated = $this->getValidatedConfigForPublicationList($original, $entry['cruser_id']);
                 break;
-            case "extbibsonomycsl_tagcloud":
+            case self::TAG_CLOUD_TYPE:
                 $validated = $this->getValidatedConfigForTagCloud($original);
                 break;
             default:
@@ -215,7 +230,7 @@ class ValidateFlexformConfigsWizard implements UpgradeWizardInterface, Repeatabl
             $queryBuilder->update(self::TT_CONTENT)
                 ->set(self::FLEXFORM_COL, $validated->asXML())
                 ->where(
-                    $queryBuilder->expr()->eq('uid', $entry['uid'])
+                    $queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($entry['uid'], \PDO::PARAM_INT))
                 )
                 ->execute();
         }
@@ -223,16 +238,20 @@ class ValidateFlexformConfigsWizard implements UpgradeWizardInterface, Repeatabl
 
     public function getValidatedConfigForPublicationList(SimpleXMLElement $toValidate, string $cruserId): SimpleXMLElement
     {
-        $config = simplexml_load_file("../../Resources/Private/Update/PublicationListFlexformDefault.xml");
+        $config = simplexml_load_file(__DIR__ . "/../../Resources/Private/Update/PublicationListFlexformDefault.xml");
 
         $this->applyValidatedConfig($toValidate, $config, WizardUtils::PUBLICATIONLIST_FIELDS);
 
         // Validate language code
         $langCode = $config->xpath(WizardUtils::getXPathForField("settings.layout.language"));
-        if ($langCode) {
-            if (!str_contains($langCode[0]->value, "-")) {
-                $langCode[0]->value = "en-US";
-            }
+        if ($langCode && !str_contains($langCode[0]->value, "-")) {
+            $langCode[0]->value = "en-US";
+        }
+
+        // Validate grouping key
+        $groupingKey = $config->xpath(WizardUtils::getXPathForField("settings.grouping.key"));
+        if ($groupingKey && $groupingKey[0]->value == "type") {
+            $groupingKey[0]->value = "entrytype";
         }
 
         // Validate personal author links mode
@@ -250,25 +269,18 @@ class ValidateFlexformConfigsWizard implements UpgradeWizardInterface, Repeatabl
                 $selectedStylesheet[0]->value = $userStylesheet["uid"];
             }
 
-            $presetStylesheet = $this->getStylesheet($legacyStylesheetId[0], 0);
-            if ($presetStylesheet) {
-                if ($presetStylesheet["id"]) {
-                    // all legacy preset stylesheets are urls, hence we extract the file name to use for the new ID for preset stylesheets
-                    $fileName = $presetStylesheet["id"];
+            // all legacy preset stylesheets are urls, hence we extract the file name to use for the new ID for preset stylesheets
+            $fileName = $legacyStylesheetId[0];
 
-                    if (strrpos($fileName, "/")) {
-                        $fileName = substr($fileName, strrpos($fileName, "/") + 1);
-                    }
-
-                    if (!StringUtils::endsWith($fileName, ".csl")) {
-                        $fileName .= ".csl";
-                    }
-
-                    $selectedStylesheet[0]->value = in_array($fileName, self::PRESET_STYLESHEETS) ? $fileName : self::DEFAULT_STYLESHEET;
-                } else {
-                    $selectedStylesheet[0]->value = self::DEFAULT_STYLESHEET;
-                }
+            if (strrpos($fileName, "/")) {
+                $fileName = substr($fileName, strrpos($fileName, "/") + 1);
             }
+
+            if (!StringUtils::endsWith($fileName, ".csl")) {
+                $fileName .= ".csl";
+            }
+
+            $selectedStylesheet[0]->value = in_array($fileName, self::PRESET_STYLESHEETS) ? $fileName : self::DEFAULT_STYLESHEET;
         }
 
         return $config;
@@ -276,7 +288,7 @@ class ValidateFlexformConfigsWizard implements UpgradeWizardInterface, Repeatabl
 
     public function getValidatedConfigForTagCloud(SimpleXMLElement $toValidate): SimpleXMLElement
     {
-        $config = simplexml_load_file("../../Resources/Private/Update/TagCloudFlexformDefault.xml");
+        $config = simplexml_load_file(__DIR__ . "/../../Resources/Private/Update/TagCloudFlexformDefault.xml");
 
         $this->applyValidatedConfig($toValidate, $config, WizardUtils::TAGCLOUD_FIELDS);
 
@@ -290,7 +302,7 @@ class ValidateFlexformConfigsWizard implements UpgradeWizardInterface, Repeatabl
             foreach ($fieldPaths as $fp) {
                 $hits = $toValidate->xpath(WizardUtils::getXPathForFieldValue($fp));
                 if ($hits) {
-                    $element = $toValidate->xpath(WizardUtils::getXPathForField($field));
+                    $element = $config->xpath(WizardUtils::getXPathForField($field));
                     $element[0]->value = $hits[0];
                     break;
                 }
@@ -314,8 +326,8 @@ class ValidateFlexformConfigsWizard implements UpgradeWizardInterface, Repeatabl
             ->select('uid', 'pid', 'cruser_id', 'id')
             ->from(self::STYLESHEET_TABLE)
             ->where(
-                $queryBuilder->expr()->eq('id', $id),
-                $queryBuilder->expr()->eq('cruser_id', $cruserId)
+                $queryBuilder->expr()->eq('id', $queryBuilder->createNamedParameter($id)),
+                $queryBuilder->expr()->eq('cruser_id', $queryBuilder->createNamedParameter($cruserId, \PDO::PARAM_INT))
             )
             ->orderBy('uid');
         $result = $queryBuilder->execute()->fetchAll();
