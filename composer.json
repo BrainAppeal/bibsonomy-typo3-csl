@@ -32,7 +32,7 @@
         "ext-simplexml": "*"
     },
     "require-dev": {
-        "typo3/testing-framework": "^6.9.0"
+        "typo3/testing-framework": "^6.16.0"
     },
     "repositories": [
         {

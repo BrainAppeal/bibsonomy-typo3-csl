@@ -358,23 +358,23 @@
                     (Choose Host System and insert user name and API key)
                 </source>
             </trans-unit>
-            <trans-unit id="flexform.authentication.enable.beauth.label">
-                <source>Use API credentials from PUMA/BibSonomy Backend Module</source>
+            <trans-unit id="flexform.authentication.type">
+                <source>Use custom or pre-configured API credentials</source>
             </trans-unit>
-            <trans-unit id="flexform.authentication.beauth.label">
-                <source>Choose your account</source>
+            <trans-unit id="flexform.authentication.type.beauth">
+                <source>Pre-configured API configuration</source>
             </trans-unit>
-            <trans-unit id="flexform.authentication.enable.beauth.select.beauth">
-                <source>pre-configured API configuration</source>
+            <trans-unit id="flexform.authentication.type.custom">
+                <source>Custom API configuration</source>
             </trans-unit>
-            <trans-unit id="flexform.authentication.enable.beauth.select.custom">
-                <source>custom API configuration</source>
+            <trans-unit id="flexform.authentication.beauth">
+                <source>Choose your pre-configured backend configuration</source>
             </trans-unit>
             <trans-unit id="flexform.authentication.host">
                 <source>Choose your preferred Host System</source>
             </trans-unit>
             <trans-unit id="flexform.authentication.username">
-                <source>Your user name on the Host System</source>
+                <source>Your username on the Host System</source>
             </trans-unit>
             <trans-unit id="flexform.authentication.apikey">
                 <source>Your API Key on the Host System</source>

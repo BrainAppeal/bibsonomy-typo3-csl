@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes" ?>
 <T3DataStructure>
+    <meta type="array">
+        <langChildren>0</langChildren>
+        <langDisable>1</langDisable>
+    </meta>
     <sheets>
         <s_content>FILE:EXT:ext_bibsonomy_csl/Configuration/FlexForms/Sheets/content_sheet.xml</s_content>
         <s_sorting>FILE:EXT:ext_bibsonomy_csl/Configuration/FlexForms/Sheets/sorting_sheet.xml</s_sorting>

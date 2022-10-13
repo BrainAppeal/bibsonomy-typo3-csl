@@ -8,7 +8,6 @@
         </TCEforms>
         <type>array</type>
         <el>
-
             <settings.custom.authorsMode>
                 <TCEforms>
                     <label>
@@ -72,7 +71,6 @@
                     </config>
                 </TCEforms>
             </settings.custom.css>
-
         </el>
     </ROOT>
 </T3DataStructure>

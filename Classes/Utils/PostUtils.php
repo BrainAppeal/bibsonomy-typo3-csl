@@ -38,7 +38,7 @@ use AcademicPuma\RestClient\Model\Posts;
  */
 class PostUtils
 {
-    public static $DEFAULT_ENTRYTYPES = [
+    public const DEFAULT_ENTRYTYPES = [
         Entrytype::ARTICLE,
         Entrytype::BOOK,
         Entrytype::BOOKLET,
@@ -87,7 +87,7 @@ class PostUtils
 
     public static function isDefaultEntrytype(string $type): bool
     {
-        return in_array($type, self::$DEFAULT_ENTRYTYPES);
+        return in_array($type, self::DEFAULT_ENTRYTYPES);
     }
 
 }

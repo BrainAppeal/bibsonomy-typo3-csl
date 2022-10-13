@@ -45,6 +45,7 @@ use Exception;
 use GuzzleHttp\Exception\BadResponseException;
 use GuzzleHttp\Exception\GuzzleException;
 use Seboettg\CiteProc\Exception\CiteProcException;
+use Seboettg\CiteProc\StyleSheet;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 
@@ -80,9 +81,6 @@ class PublicationController extends ApiActionController
      */
     public function listAction(): string
     {
-        // categorize the settings options, until fully updating for new flexforms
-        $this->settings = BackendUtils::categorizeSettings($this->settings);
-
         // create API accessor
         $this->makeAccessor();
 
@@ -97,14 +95,18 @@ class PublicationController extends ApiActionController
         ]);
 
         // assign citation stylesheet
-        /*
         switch ($this->settings['layout']['stylesheet']) {
             case 'default':
                 $databaseId = $this->settings['layout']['stylesheetDefault'];
                 if (!is_numeric($databaseId)) {
                     // ID is not numeric, it means it's a default CSL of the plugin we have to load
                     $fileContent = file_get_contents(GeneralUtility::getFileAbsFileName("EXT:ext_bibsonomy_csl/Resources/Private/CSL/$databaseId"));
-                    $this->view->assign('stylesheet', $fileContent);
+                    if ($fileContent) {
+                        $this->view->assign('stylesheet', $fileContent);
+                    } else {
+                        $this->view->assign('stylesheet', StyleSheet::loadStyleSheet('apa'));
+                    }
+
                 } else {
                     $stylesheet = $this->citationStylesheetRepository->findByUid($databaseId);
                     $this->view->assign('stylesheet', $stylesheet->getXmlSource());
@@ -121,24 +123,6 @@ class PublicationController extends ApiActionController
                     $this->view->assign('stylesheet', StyleSheet::loadStyleSheet('apa'));
                 }
                 break;
-        }
-        */
-        if ($this->settings['layout']['stylesheetXML']) {
-            $this->view->assign('stylesheet', $this->settings['layout']['stylesheetXML']);
-        } else {
-            $databaseId = $this->settings['layout']['stylesheetDefault'];
-            /*
-            if (!is_numeric($databaseId)) {
-                // ID is not numeric, it means it's a default CSL of the plugin we have to load
-                $fileContent = file_get_contents(GeneralUtility::getFileAbsFileName("EXT:ext_bibsonomy_csl/Resources/Private/CSL/$databaseId"));
-                $this->view->assign('stylesheet', $fileContent);
-            } else {
-                $stylesheet = $this->citationStylesheetRepository->findById($databaseId);
-                $this->view->assign('stylesheet', $stylesheet->getXmlSource());
-            }
-            */
-            $stylesheet = $this->citationStylesheetRepository->findById($databaseId);
-            $this->view->assign('stylesheet', $stylesheet->getXmlSource());
         }
 
         // get posts
@@ -200,9 +184,6 @@ class PublicationController extends ApiActionController
      */
     public function showAction(string $intraHash, string $userName): string
     {
-        // categorize the settings options, until fully updating for new flexforms
-        $this->settings = BackendUtils::categorizeSettings($this->settings);
-
         // create API accessor
         $this->makeAccessor();
 
