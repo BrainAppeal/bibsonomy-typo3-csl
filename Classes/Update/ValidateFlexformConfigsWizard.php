@@ -54,10 +54,6 @@ class ValidateFlexformConfigsWizard implements UpgradeWizardInterface, Repeatabl
      */
     const FLEXFORM_COL = 'pi_flexform';
 
-    const DEFAULT_STYLESHEET = 'everyAware.csl';
-
-    const PRESET_STYLESHEETS = ['apa.csl', 'chicago-author-date.csl', 'din-1505-2.csl', 'everyAware.csl', 'ieee.csl', 'springer-lecture-notes-in-computer-science.csl'];
-
     /**
      * @var ResourceStorage
      */
@@ -72,6 +68,27 @@ class ValidateFlexformConfigsWizard implements UpgradeWizardInterface, Repeatabl
      * @var array
      */
     protected $recordOffset = [];
+
+    /**
+     * Default citation stylesheet name to fall back to
+     */
+    const DEFAULT_STYLESHEET = 'everyAware.csl';
+
+    /**
+     * List of all preset citation stylesheet of the plugin
+     */
+    const PRESET_STYLESHEETS = [
+        'apa.csl',
+        'chicago-library-list.csl',
+        'din-1505-2.csl',
+        'everyAware.csl',
+        'harvard-limerick.csl',
+        'ieee.csl',
+        'modern-humanities-research-association.csl',
+        'modern-language-association.csl',
+        'nature.csl',
+        'springer-lecture-notes-in-computer-science.csl',
+    ];
 
     /**
      * Return the identifier for this wizard
@@ -240,7 +257,7 @@ class ValidateFlexformConfigsWizard implements UpgradeWizardInterface, Repeatabl
                     $fileName = $presetStylesheet["id"];
 
                     if (strrpos($fileName, "/")) {
-                        $fileName = substr($fileName, strrpos($fileName,"/") + 1);
+                        $fileName = substr($fileName, strrpos($fileName, "/") + 1);
                     }
 
                     if (!StringUtils::endsWith($fileName, ".csl")) {
