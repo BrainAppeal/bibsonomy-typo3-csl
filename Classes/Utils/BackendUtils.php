@@ -168,14 +168,14 @@ class BackendUtils
         // Get custom stylesheets of user
         try {
             $result = $queryBuilder
-                ->select('id', 'title')
+                ->select('uid', 'title')
                 ->from($dbName)
                 ->where(
                     $queryBuilder->expr()->eq('cruser_id', $userId)
                 )
                 ->execute();
             while ($row = $result->fetch()) {
-                $config['items'][] = array($row['title'], $row['id']);
+                $config['items'][] = array($row['title'], $row['uid']);
             }
         } catch (DBALException|Exception $e) {
             $e->getMessage();

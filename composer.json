@@ -29,6 +29,7 @@
         "ext-dom": "*",
         "ext-iconv": "*",
         "ext-json": "*",
+        "ext-pdo": "*",
         "ext-simplexml": "*"
     },
     "require-dev": {
