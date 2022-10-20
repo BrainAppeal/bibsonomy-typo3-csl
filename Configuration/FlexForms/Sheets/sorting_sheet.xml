@@ -10,7 +10,6 @@
             <settings.grouping.key>
                 <TCEforms>
                     <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.grouping</label>
-                    <onChange>reload</onChange>
                     <config>
                         <type>select</type>
                         <renderType>selectSingle</renderType>
@@ -55,7 +54,6 @@
                     <label>
                         LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.grouping.anchors
                     </label>
-                    <displayCond>FIELD:settings.grouping.key:!=:none</displayCond>
                     <config>
                         <type>check</type>
                     </config>
@@ -67,7 +65,6 @@
                     <label>
                         LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.sorting.sortKey
                     </label>
-                    <displayCond>FIELD:settings.grouping.key:!=:dblp</displayCond>
                     <config>
                         <type>select</type>
                         <renderType>selectSingle</renderType>
@@ -112,7 +109,6 @@
                     <label>
                         LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.sorting.sortOrder
                     </label>
-                    <displayCond>FIELD:settings.grouping.key:!=:dblp</displayCond>
                     <config>
                         <type>select</type>
                         <renderType>selectSingle</renderType>

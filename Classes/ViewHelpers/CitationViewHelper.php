@@ -89,7 +89,7 @@ class CitationViewHelper extends AbstractViewHelper
                 ],
                 "title" => [
                     'function' => function($cslItem, $renderedText) {
-                        return '<span class="csl-title">' . htmlspecialchars_decode($renderedText) . '</span>';
+                        return '<span class="csl-title">' . htmlspecialchars_decode($cslItem->title) . '</span>';
                     },
                     'affixes' => true
                 ],

@@ -65,8 +65,8 @@ class ApiActionController extends ActionController
     public function makeAccessor(): void
     {
         $authSettings = $this->settings['auth'];
-        if (filter_var($authSettings['beauth'], FILTER_VALIDATE_BOOLEAN)) {
-            $auth = $this->authenticationRepository->findByUid($this->settings['auth']['beauthUser']);
+        if ($authSettings['type'] == "beauth") {
+            $auth = $this->authenticationRepository->findByUid($authSettings['beauth']['user']);
 
             if (empty($auth)) {
                 $message = LocalizationUtility::translate("LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.api.authentication.error",
@@ -76,7 +76,6 @@ class ApiActionController extends ActionController
             }
 
             $host = $auth->getHostAddress();
-            $authSettings['host'] = $host;
             if (!$auth->isEnableOAuth()) {
                 $apiUser = $auth->getHostUserName();
                 $apiKey = $auth->getHostApiKey();
@@ -87,9 +86,9 @@ class ApiActionController extends ActionController
                     $extensionConfiguration['oauthConsumerToken'], $extensionConfiguration['oauthConsumerSecret']);
             }
         } else {
-            $host = $authSettings['host'];
-            $apiUser = $authSettings['userName'];
-            $apiKey = $authSettings['apiKey'];
+            $host = $authSettings['custom']['host'];
+            $apiUser = $authSettings['custom']['userName'];
+            $apiKey = $authSettings['custom']['apiKey'];
             $this->accessor = new BasicAuthAccessor($host, $apiUser, $apiKey);
         }
 
