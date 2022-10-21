@@ -31,6 +31,7 @@ class WizardUtils
         "settings.layout.stylesheetDefault" => ["settings.layout.stylesheetDefault", "settings.bib_stylesheet"],
         "settings.layout.stylesheetName" => ["settings.layout.stylesheetName"],
         "settings.layout.stylesheetXML" => ["settings.layout.stylesheetXML", "settings.bib_ownstylesheet"],
+        "settings.layout.thumbnail" => [],
         "settings.layout.linkDocument" => ["settings.layout.linkDocument", "settings.bib_link_doc"],
         "settings.layout.linkAbstract" => ["settings.layout.linkAbstract", "settings.bib_link_abstract"],
         "settings.layout.linkBibtex" => ["settings.layout.linkBibtex", "settings.bib_link_bibtex"],

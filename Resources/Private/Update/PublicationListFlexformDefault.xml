@@ -74,8 +74,11 @@
                 <field index="settings.layout.stylesheetXML">
                     <value index="vDEF"></value>
                 </field>
+                <field index="settings.layout.thumbnail">
+                    <value index="vDEF">1</value>
+                </field>
                 <field index="settings.layout.linkDocument">
-                    <value index="vDEF">nothing</value>
+                    <value index="vDEF">0</value>
                 </field>
                 <field index="settings.layout.linkAbstract">
                     <value index="vDEF">0</value>

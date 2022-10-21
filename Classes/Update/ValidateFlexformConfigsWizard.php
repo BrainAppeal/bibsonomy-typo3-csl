@@ -255,10 +255,31 @@ class ValidateFlexformConfigsWizard implements UpgradeWizardInterface, Repeatabl
         }
 
         // Validate personal author links mode
-        $authorsMode = $config->xpath(WizardUtils::getXPathForField("settings.custom.authorsMode"));
-        if ($authorsMode[0]->value == "modal") {
-            $authorsMode[0]->value = "link";
+        $thumbnail = $config->xpath(WizardUtils::getXPathForField("settings.layout.thumbnail"));
+        $linkDocument = $config->xpath(WizardUtils::getXPathForField("settings.layout.linkDocument"));
+        if (!is_numeric($linkDocument[0]->value)) {
+            switch ($linkDocument[0]->value) {
+                case "nothing":
+                    $thumbnail[0]->value = "0";
+                    $linkDocument[0]->value = "0";
+                    break;
+                case "links":
+                    $thumbnail[0]->value = "0";
+                    $linkDocument[0]->value = "1";
+                    break;
+                case "thumbs-links":
+                    $thumbnail[0]->value = "1";
+                    $linkDocument[0]->value = "1";
+                    break;
+                case "thumbs":
+                    $thumbnail[0]->value = "1";
+                    $linkDocument[0]->value = "0";
+                    break;
+            }
         }
+
+        // Validate thumbnail and document link
+        $authorsMode = $config->xpath(WizardUtils::getXPathForField("settings.custom.authorsMode"));
 
         // Validate selected citation stylesheet
         $legacyStylesheetId = $toValidate->xpath(WizardUtils::getXPathForFieldValue("settings.bib_stylesheet"));
