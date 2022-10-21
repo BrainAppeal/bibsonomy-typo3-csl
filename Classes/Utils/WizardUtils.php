@@ -88,6 +88,15 @@ class WizardUtils
         "settings.debug" => ["settings.debug"],
     ];
 
+    public static function getXMLField(\SimpleXMLElement $element, string $fieldName): ?\SimpleXMLElement
+    {
+        return null;
+    }
+
+    public static function getXMLFieldValue(\SimpleXMLElement $element, string $fieldName): ?string
+    {
+        return null;
+    }
 
     public static function getXPathForField(string $fieldName): string
     {
