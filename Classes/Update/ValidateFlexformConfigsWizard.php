@@ -243,55 +243,58 @@ class ValidateFlexformConfigsWizard implements UpgradeWizardInterface, Repeatabl
         $this->applyValidatedConfig($toValidate, $config, WizardUtils::PUBLICATIONLIST_FIELDS);
 
         // Validate language code
-        $langCode = $config->xpath(WizardUtils::getXPathForField("settings.layout.language"));
-        if ($langCode && !str_contains($langCode[0]->value, "-")) {
-            $langCode[0]->value = "en-US";
+        $langCode = WizardUtils::getXMLField($config, "settings.layout.language");
+        if ($langCode && !str_contains($langCode->value, "-")) {
+            $langCode->value = "en-US";
         }
 
         // Validate grouping key
-        $groupingKey = $config->xpath(WizardUtils::getXPathForField("settings.grouping.key"));
-        if ($groupingKey && $groupingKey[0]->value == "type") {
-            $groupingKey[0]->value = "entrytype";
+        $groupingKey = WizardUtils::getXMLField($config, "settings.grouping.key");
+        if ($groupingKey && $groupingKey->value == "type") {
+            $groupingKey->value = "entrytype";
         }
 
         // Validate personal author links mode
-        $thumbnail = $config->xpath(WizardUtils::getXPathForField("settings.layout.thumbnail"));
-        $linkDocument = $config->xpath(WizardUtils::getXPathForField("settings.layout.linkDocument"));
-        if (!is_numeric($linkDocument[0]->value)) {
-            switch ($linkDocument[0]->value) {
+        $authorsMode = WizardUtils::getXMLField($config, "settings.custom.authorsMode");
+        if ($authorsMode->value == "modal") {
+            $authorsMode->value = "link";
+        }
+
+        // Validate thumbnail and document link
+        $thumbnail = WizardUtils::getXMLField($config, "settings.layout.thumbnail");
+        $linkDocument = WizardUtils::getXMLField($config, "settings.layout.linkDocument");
+        if (!is_numeric($linkDocument->value)) {
+            switch ($linkDocument->value) {
                 case "nothing":
-                    $thumbnail[0]->value = "0";
-                    $linkDocument[0]->value = "0";
+                    $thumbnail->value = "0";
+                    $linkDocument->value = "0";
                     break;
                 case "links":
-                    $thumbnail[0]->value = "0";
-                    $linkDocument[0]->value = "1";
+                    $thumbnail->value = "0";
+                    $linkDocument->value = "1";
                     break;
                 case "thumbs-links":
-                    $thumbnail[0]->value = "1";
-                    $linkDocument[0]->value = "1";
+                    $thumbnail->value = "1";
+                    $linkDocument->value = "1";
                     break;
                 case "thumbs":
-                    $thumbnail[0]->value = "1";
-                    $linkDocument[0]->value = "0";
+                    $thumbnail->value = "1";
+                    $linkDocument->value = "0";
                     break;
             }
         }
 
-        // Validate thumbnail and document link
-        $authorsMode = $config->xpath(WizardUtils::getXPathForField("settings.custom.authorsMode"));
-
         // Validate selected citation stylesheet
-        $legacyStylesheetId = $toValidate->xpath(WizardUtils::getXPathForFieldValue("settings.bib_stylesheet"));
-        $selectedStylesheet = $config->xpath(WizardUtils::getXPathForField("settings.layout.stylesheetDefault"));
+        $legacyStylesheetId = WizardUtils::getXMLFieldValue($toValidate, "settings.bib_stylesheet");
+        $selectedStylesheet = WizardUtils::getXMLField($config, "settings.layout.stylesheetDefault");
         if ($legacyStylesheetId) {
-            $userStylesheet = $this->getStylesheet($legacyStylesheetId[0], $cruserId);
+            $userStylesheet = $this->getStylesheet($legacyStylesheetId, $cruserId);
             if ($userStylesheet) {
-                $selectedStylesheet[0]->value = $userStylesheet["uid"];
+                $selectedStylesheet->value = $userStylesheet["uid"];
             }
 
             // all legacy preset stylesheets are urls, hence we extract the file name to use for the new ID for preset stylesheets
-            $fileName = $legacyStylesheetId[0];
+            $fileName = $legacyStylesheetId;
 
             if (strrpos($fileName, "/")) {
                 $fileName = substr($fileName, strrpos($fileName, "/") + 1);
@@ -301,7 +304,7 @@ class ValidateFlexformConfigsWizard implements UpgradeWizardInterface, Repeatabl
                 $fileName .= ".csl";
             }
 
-            $selectedStylesheet[0]->value = in_array($fileName, self::PRESET_STYLESHEETS) ? $fileName : self::DEFAULT_STYLESHEET;
+            $selectedStylesheet->value = in_array($fileName, self::PRESET_STYLESHEETS) ? $fileName : self::DEFAULT_STYLESHEET;
         }
 
         return $config;
@@ -321,21 +324,21 @@ class ValidateFlexformConfigsWizard implements UpgradeWizardInterface, Repeatabl
         foreach ($fields as $field => $fieldPaths) {
             // Iterate through possible previous value paths
             foreach ($fieldPaths as $fp) {
-                $hits = $toValidate->xpath(WizardUtils::getXPathForFieldValue($fp));
-                if ($hits) {
-                    $element = $config->xpath(WizardUtils::getXPathForField($field));
-                    $element[0]->value = $hits[0];
+                $hit = WizardUtils::getXMLFieldValue($toValidate, $fp);
+                if ($hit) {
+                    $element = WizardUtils::getXMLField($config, $field);
+                    $element->value = $hit;
                     break;
                 }
             }
         }
 
         // Validate authentication type
-        $authType = $config->xpath(WizardUtils::getXPathForField("settings.auth.type"));
-        if ($authType[0]->value == "true" || $authType[0]->value == "beauth") {
-            $authType[0]->value = "beauth";
+        $authType = WizardUtils::getXMLField($config, "settings.auth.type");
+        if ($authType->value == "true" || $authType->value == "beauth") {
+            $authType->value = "beauth";
         } else {
-            $authType[0]->value = "custom";
+            $authType->value = "custom";
         }
     }
 
