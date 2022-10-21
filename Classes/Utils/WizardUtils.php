@@ -31,7 +31,7 @@ class WizardUtils
         "settings.layout.stylesheetDefault" => ["settings.layout.stylesheetDefault", "settings.bib_stylesheet"],
         "settings.layout.stylesheetName" => ["settings.layout.stylesheetName"],
         "settings.layout.stylesheetXML" => ["settings.layout.stylesheetXML", "settings.bib_ownstylesheet"],
-        "settings.layout.thumbnail" => [],
+        "settings.layout.thumbnail" => ["settings.layout.thumbnail"],
         "settings.layout.linkDocument" => ["settings.layout.linkDocument", "settings.bib_link_doc"],
         "settings.layout.linkAbstract" => ["settings.layout.linkAbstract", "settings.bib_link_abstract"],
         "settings.layout.linkBibtex" => ["settings.layout.linkBibtex", "settings.bib_link_bibtex"],
@@ -90,20 +90,30 @@ class WizardUtils
 
     public static function getXMLField(\SimpleXMLElement $element, string $fieldName): ?\SimpleXMLElement
     {
-        return null;
+        return self::getFirstElementByXPath($element, WizardUtils::getXPathForField($fieldName));
     }
 
-    public static function getXMLFieldValue(\SimpleXMLElement $element, string $fieldName): ?string
+    public static function getXMLFieldValue(\SimpleXMLElement $element, string $fieldName): ?\SimpleXMLElement
     {
+        return self::getFirstElementByXPath($element, WizardUtils::getXPathForFieldValue($fieldName));
+    }
+
+    private static function getFirstElementByXPath(\SimpleXMLElement $element, string $path): ?\SimpleXMLElement
+    {
+        $field = $element->xpath($path);
+        if ($field) {
+            return $field[0];
+        }
+
         return null;
     }
 
-    public static function getXPathForField(string $fieldName): string
+    private static function getXPathForField(string $fieldName): string
     {
         return "//field[@index='$fieldName']";
     }
 
-    public static function getXPathForFieldValue(string $fieldName): string
+    private static function getXPathForFieldValue(string $fieldName): string
     {
         return "//field[@index='$fieldName']/value";
     }

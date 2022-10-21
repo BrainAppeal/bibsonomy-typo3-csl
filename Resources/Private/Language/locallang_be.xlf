@@ -226,14 +226,12 @@
                     a comma-separated list of keys)
                 </source>
             </trans-unit>
-
             <trans-unit id="flexform.layout.notes">
                 <source>Check this to show notes of the publication</source>
             </trans-unit>
             <trans-unit id="flexform.layout.inlineFilter">
                 <source>Check this to enable inline filtering</source>
             </trans-unit>
-
             <trans-unit id="flexform.layout.curlybraces">
                 <source>Handle curly braces</source>
             </trans-unit>
