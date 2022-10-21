@@ -96,35 +96,25 @@
                 </TCEforms>
             </settings.layout.stylesheetXML>
 
+            <settings.layout.thumbnail>
+                <TCEforms>
+                    <label>
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.thumbnail
+                    </label>
+                    <config>
+                        <type>check</type>
+                        <default>1</default>
+                    </config>
+                </TCEforms>
+            </settings.layout.thumbnail>
+
             <settings.layout.linkDocument>
                 <TCEforms>
-                    <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.link.doc</label>
-                    <!-- Show thumbnails and links of private documents of your publications, when documents available -->
+                    <label>
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.linkDocument
+                    </label>
                     <config>
-                        <type>select</type>
-                        <renderType>selectSingle</renderType>
-                        <items>
-                            <numIndex index="0" type="array">
-                                <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.link.doc.nothing</numIndex>
-                                <!-- No thumbnails/no document links -->
-                                <numIndex index="1">nothing</numIndex>
-                            </numIndex>
-                            <numIndex index="1" type="array">
-                                <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.link.doc.thumbs</numIndex>
-                                <!-- Show thumbnails but do not link documents -->
-                                <numIndex index="1">thumbs</numIndex>
-                            </numIndex>
-                            <numIndex index="2" type="array">
-                                <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.link.doc.thumbs.links</numIndex>
-                                <!-- Show thumbnails and link documents -->
-                                <numIndex index="1">thumbs-links</numIndex>
-                            </numIndex>
-                            <numIndex index="3" type="array">
-                                <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.layout.link.doc.links</numIndex>
-                                <!-- Only show links to documents -->
-                                <numIndex index="1">links</numIndex>
-                            </numIndex>
-                        </items>
+                        <type>check</type>
                     </config>
                 </TCEforms>
             </settings.layout.linkDocument>
