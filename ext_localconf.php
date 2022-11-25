@@ -68,6 +68,6 @@ defined('TYPO3') || die();
        }'
     );
 
-    $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['ext/install']['update']['extBibsonomyCsl_validateFlexformConfigsWizard']
-        = \AcademicPuma\ExtBibsonomyCsl\Update\ValidateFlexformConfigsWizard::class;
+    $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['ext/install']['update']['extBibsonomyCsl_flexformConfigValidationWizard']
+        = \AcademicPuma\ExtBibsonomyCsl\Update\FlexformConfigValidationWizard::class;
 })();
