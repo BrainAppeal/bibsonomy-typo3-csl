@@ -20,9 +20,9 @@ class FlexformValidator
     {
         switch ($entry[Flexform::LIST_TYPE]) {
             case Flexform::PUBLICATION_LIST_TYPE:
-                return  $this->getValidatedConfigForPublicationList($entry);
+                return  $this->validateForPublicationList($entry);
             case Flexform::TAG_CLOUD_TYPE:
-                return $this->getValidatedConfigForTagCloud($entry);
+                return $this->validateForTagCloud($entry);
             default:
                 return null;
         }
@@ -61,7 +61,7 @@ class FlexformValidator
         return $entry;
     }
 
-    public function getValidatedConfigForPublicationList(SimpleXMLElement $toValidate): SimpleXMLElement
+    public function validateForPublicationList(SimpleXMLElement $toValidate): SimpleXMLElement
     {
         $config = simplexml_load_file(__DIR__ . "/../../Resources/Private/Update/PublicationListFlexformDefault.xml");
 
@@ -75,8 +75,20 @@ class FlexformValidator
 
         // Validate grouping key
         $groupingKey = WizardUtils::getXMLField($config, "settings.grouping.key");
-        if ($groupingKey && $groupingKey->value == "type") {
-            $groupingKey->value = "entrytype";
+        if ($groupingKey) {
+            switch ($groupingKey->value) {
+                case "type":
+                    $groupingKey->value = "entrytype";
+                    break;
+                case "year_asc":
+                    $groupingKey->value = "yearAsc";
+                    break;
+                case "year_desc":
+                    $groupingKey->value = "yearDesc";
+                    break;
+                default:
+                    break;
+            }
         }
 
         // Validate personal author links mode
@@ -112,7 +124,7 @@ class FlexformValidator
         return $config;
     }
 
-    public function getValidatedConfigForTagCloud(SimpleXMLElement $toValidate): SimpleXMLElement
+    public function validateForTagCloud(SimpleXMLElement $toValidate): SimpleXMLElement
     {
         $config = simplexml_load_file(__DIR__ . "/../../Resources/Private/Update/TagCloudFlexformDefault.xml");
 

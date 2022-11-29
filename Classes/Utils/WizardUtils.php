@@ -90,12 +90,12 @@ class WizardUtils
 
     public static function getXMLField(\SimpleXMLElement $element, string $fieldName): ?\SimpleXMLElement
     {
-        return self::getFirstElementByXPath($element, WizardUtils::getXPathForField($fieldName));
+        return self::getFirstElementByXPath($element, self::getXPathForField($fieldName));
     }
 
     public static function getXMLFieldValue(\SimpleXMLElement $element, string $fieldName): ?\SimpleXMLElement
     {
-        return self::getFirstElementByXPath($element, WizardUtils::getXPathForFieldValue($fieldName));
+        return self::getFirstElementByXPath($element, self::getXPathForFieldValue($fieldName));
     }
 
     private static function getFirstElementByXPath(\SimpleXMLElement $element, string $path): ?\SimpleXMLElement

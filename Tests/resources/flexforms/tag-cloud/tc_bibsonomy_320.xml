@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<T3FlexForms>
+    <data>
+        <sheet index="s_tags">
+            <language index="lDEF">
+                <field index="settings.bib_tag_content_key">
+                    <value index="vDEF">user</value>
+                </field>
+                <field index="settings.bib_tag_content_value">
+                    <value index="vDEF">citationstyle</value>
+                </field>
+                <field index="settings.bib_tags">
+                    <value index="vDEF">citationstyle</value>
+                </field>
+                <field index="settings.bib_blacklist_tags">
+                    <value index="vDEF">wifi</value>
+                </field>
+                <field index="settings.bib_tag_maxcount">
+                    <value index="vDEF">100</value>
+                </field>
+            </language>
+        </sheet>
+        <sheet index="s_authentication">
+            <language index="lDEF">
+                <field index="settings.authconfig">
+                    <value index="vDEF">false</value>
+                </field>
+                <field index="settings.bib_server">
+                    <value index="vDEF">https://www.bibsonomy.org/</value>
+                </field>
+                <field index="settings.bib_login_name">
+                    <value index="vDEF">username</value>
+                </field>
+                <field index="settings.bib_api_key">
+                    <value index="vDEF">apikey</value>
+                </field>
+                <field index="settings.ssl_verify">
+                    <value index="vDEF">true</value>
+                </field>
+            </language>
+        </sheet>
+        <sheet index="s_about">
+            <language index="lDEF">
+                <field index="settings.debug">
+                    <value index="vDEF">0</value>
+                </field>
+            </language>
+        </sheet>
+    </data>
+</T3FlexForms>

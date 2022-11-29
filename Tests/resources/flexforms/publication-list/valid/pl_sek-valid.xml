@@ -32,7 +32,7 @@
         <sheet index="s_sorting">
             <language index="lDEF">
                 <field index="settings.grouping.key">
-                    <value index="vDEF">year_desc</value>
+                    <value index="vDEF">yearDesc</value>
                 </field>
                 <field index="settings.grouping.anchors">
                     <value index="vDEF">1</value>
