@@ -61,7 +61,7 @@ class FlexformValidator
         return $entry;
     }
 
-    protected function getValidatedConfigForPublicationList(SimpleXMLElement $toValidate): SimpleXMLElement
+    public function getValidatedConfigForPublicationList(SimpleXMLElement $toValidate): SimpleXMLElement
     {
         $config = simplexml_load_file(__DIR__ . "/../../Resources/Private/Update/PublicationListFlexformDefault.xml");
 
@@ -112,7 +112,7 @@ class FlexformValidator
         return $config;
     }
 
-    protected function getValidatedConfigForTagCloud(SimpleXMLElement $toValidate): SimpleXMLElement
+    public function getValidatedConfigForTagCloud(SimpleXMLElement $toValidate): SimpleXMLElement
     {
         $config = simplexml_load_file(__DIR__ . "/../../Resources/Private/Update/TagCloudFlexformDefault.xml");
 
