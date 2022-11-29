@@ -40,6 +40,15 @@ class FlexformConfigValidationWizard implements UpgradeWizardInterface, Repeatab
      */
     const STYLESHEET_TABLE = "tx_extbibsonomycsl_domain_model_citationstylesheet";
 
+    /**
+     * Table to migrate records from
+     */
+    const TT_CONTENT = "tt_content";
+
+    /**
+     * Table column holding the migration to be
+     */
+    const FLEXFORM_COL = "pi_flexform";
 
     /**
      * @var ResourceStorage
@@ -102,12 +111,12 @@ class FlexformConfigValidationWizard implements UpgradeWizardInterface, Repeatab
             $this->registry = GeneralUtility::makeInstance(Registry::class);
             $this->recordOffset = $this->registry->get(self::REGISTRY_NAMESPACE, 'recordOffset', []);
 
-            if (!isset($this->recordOffset[Flexform::TT_CONTENT])) {
-                $this->recordOffset[Flexform::TT_CONTENT] = 0;
+            if (!isset($this->recordOffset[self::TT_CONTENT])) {
+                $this->recordOffset[self::TT_CONTENT] = 0;
             }
 
             do {
-                $limit = $this->recordOffset[Flexform::TT_CONTENT] . ',' . self::RECORDS_PER_QUERY;
+                $limit = $this->recordOffset[self::TT_CONTENT] . ',' . self::RECORDS_PER_QUERY;
                 $records = $this->getRecordsFromTable($limit);
                 foreach ($records as $record) {
                     $this->validateEntry($record);
@@ -135,18 +144,18 @@ class FlexformConfigValidationWizard implements UpgradeWizardInterface, Repeatab
     protected function getRecordsFromTable(int $limit): array
     {
         $connectionPool = GeneralUtility::makeInstance(ConnectionPool::class);
-        $queryBuilder = $connectionPool->getQueryBuilderForTable(Flexform::TT_CONTENT);
+        $queryBuilder = $connectionPool->getQueryBuilderForTable(self::TT_CONTENT);
         $queryBuilder->getRestrictions()
             ->removeAll()
             ->add(GeneralUtility::makeInstance(DeletedRestriction::class));
         $queryBuilder
-            ->select('uid', 'pid', 'cruser_id', Flexform::LIST_TYPE, Flexform::FLEXFORM_COL)
-            ->from(Flexform::TT_CONTENT)
+            ->select('uid', 'pid', 'cruser_id', WizardUtils::LIST_TYPE, self::FLEXFORM_COL)
+            ->from(self::TT_CONTENT)
             ->where(
-                $queryBuilder->expr()->eq(Flexform::LIST_TYPE, $queryBuilder->createNamedParameter(Flexform::PUBLICATION_LIST_TYPE))
+                $queryBuilder->expr()->eq(WizardUtils::LIST_TYPE, $queryBuilder->createNamedParameter(WizardUtils::PUBLICATION_LIST_TYPE))
             )
             ->orWhere(
-                $queryBuilder->expr()->eq(Flexform::LIST_TYPE, $queryBuilder->createNamedParameter(Flexform::TAG_CLOUD_TYPE))
+                $queryBuilder->expr()->eq(WizardUtils::LIST_TYPE, $queryBuilder->createNamedParameter(WizardUtils::TAG_CLOUD_TYPE))
             )
             ->orderBy('uid')
             ->setFirstResult($limit);
@@ -161,29 +170,31 @@ class FlexformConfigValidationWizard implements UpgradeWizardInterface, Repeatab
     protected function validateEntry(array $entry)
     {
         // sanity checks
-        if (empty($entry[Flexform::FLEXFORM_COL])) {
+        if (empty($entry[self::FLEXFORM_COL])) {
             return;
         }
 
         $connectionPool = GeneralUtility::makeInstance(ConnectionPool::class);
 
-        $original = simplexml_load_string($entry[Flexform::FLEXFORM_COL]);
+        $original = simplexml_load_string($entry[self::FLEXFORM_COL]);
         $validator = new FlexformValidator();
         $validated = $validator->validate($original);
 
-
         // Validate selected citation stylesheet
-        if ($entry[Flexform::LIST_TYPE] == Flexform::PUBLICATION_LIST_TYPE) {
-            $legacyStylesheetId = WizardUtils::getXMLFieldValue($original, "settings.bib_stylesheet");
-            $legacyStylesheet = $this->getStylesheet($legacyStylesheetId, $entry['cruser_id']);
-
-            $validated = $validator->validateStylesheet($validated, $legacyStylesheetId, $legacyStylesheet);
+        if ($entry[WizardUtils::LIST_TYPE] == WizardUtils::PUBLICATION_LIST_TYPE) {
+            $stylesheetMode = WizardUtils::getXMLFieldValue($validated, "settings.layout.stylesheet");
+            if ($stylesheetMode == "default") {
+                // Validate, if stylesheet mode is default
+                $legacyStylesheetId = WizardUtils::getXMLFieldValue($original, "settings.bib_stylesheet");
+                $legacyStylesheet = $this->getStylesheet($legacyStylesheetId, $entry['cruser_id']);
+                $validated = $validator->validateStylesheet($validated, $legacyStylesheetId, $legacyStylesheet);
+            }
         }
 
         if ($validated) {
-            $queryBuilder = $connectionPool->getQueryBuilderForTable(Flexform::TT_CONTENT);
-            $queryBuilder->update(Flexform::TT_CONTENT)
-                ->set(Flexform::FLEXFORM_COL, $validated->asXML())
+            $queryBuilder = $connectionPool->getQueryBuilderForTable(self::TT_CONTENT);
+            $queryBuilder->update(self::TT_CONTENT)
+                ->set(self::FLEXFORM_COL, $validated->asXML())
                 ->where(
                     $queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($entry['uid'], \PDO::PARAM_INT))
                 )

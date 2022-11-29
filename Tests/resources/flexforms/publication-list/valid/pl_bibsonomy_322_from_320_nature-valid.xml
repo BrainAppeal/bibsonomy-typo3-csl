@@ -4,16 +4,16 @@
         <sheet index="s_content">
             <language index="lDEF">
                 <field index="settings.content.sourceType">
-                    <value index="vDEF">user</value>
+                    <value index="vDEF">group</value>
                 </field>
                 <field index="settings.content.sourceId">
-                    <value index="vDEF">citationstyle</value>
+                    <value index="vDEF">kde</value>
                 </field>
                 <field index="settings.content.search">
                     <value index="vDEF"/>
                 </field>
                 <field index="settings.content.tagsSelect">
-                    <value index="vDEF">citationstyle</value>
+                    <value index="vDEF"/>
                 </field>
                 <field index="settings.content.tagsUnselect">
                     <value index="vDEF"/>
@@ -41,7 +41,7 @@
                     <value index="vDEF">year</value>
                 </field>
                 <field index="settings.sorting.sortOrder">
-                    <value index="vDEF">desc</value>
+                    <value index="vDEF">asc</value>
                 </field>
                 <field index="settings.filtering.entrytypes">
                     <value index="vDEF"/>
@@ -63,7 +63,7 @@
                     <value index="vDEF">en-US</value>
                 </field>
                 <field index="settings.layout.stylesheet">
-                    <value index="vDEF">default</value>
+                    <value index="vDEF">xml</value>
                 </field>
                 <field index="settings.layout.stylesheetDefault">
                     <value index="vDEF">everyAware.csl</value>
@@ -72,10 +72,164 @@
                     <value index="vDEF"/>
                 </field>
                 <field index="settings.layout.stylesheetXML">
-                    <value index="vDEF"/>
+                    <value index="vDEF">&lt;?xml version="1.0" encoding="utf-8"?&gt;
+                        &lt;style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-GB"&gt;
+                        &lt;info&gt;
+                        &lt;title&gt;Nature&lt;/title&gt;
+                        &lt;id&gt;http://www.zotero.org/styles/nature&lt;/id&gt;
+                        &lt;link href="http://www.zotero.org/styles/nature" rel="self"/&gt;
+                        &lt;link href="http://www.nature.com/nature/authors/gta/index.html#a5.4" rel="documentation"/&gt;
+                        &lt;link href="http://www.nature.com/srep/publish/guidelines#references" rel="documentation"/&gt;
+                        &lt;author&gt;
+                        &lt;name&gt;Michael Berkowitz&lt;/name&gt;
+                        &lt;email&gt;mberkowi@gmu.edu&lt;/email&gt;
+                        &lt;/author&gt;
+                        &lt;category citation-format="numeric"/&gt;
+                        &lt;category field="science"/&gt;
+                        &lt;category field="generic-base"/&gt;
+                        &lt;issn&gt;0028-0836&lt;/issn&gt;
+                        &lt;eissn&gt;1476-4687&lt;/eissn&gt;
+                        &lt;updated&gt;2022-07-01T16:03:34+00:00&lt;/updated&gt;
+                        &lt;rights license="http://creativecommons.org/licenses/by-sa/3.0/"&gt;This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License&lt;/rights&gt;
+                        &lt;/info&gt;
+                        &lt;macro name="title"&gt;
+                        &lt;choose&gt;
+                        &lt;if type="bill book graphic legal_case legislation motion_picture report song" match="any"&gt;
+                        &lt;text variable="title" font-style="italic"/&gt;
+                        &lt;/if&gt;
+                        &lt;else&gt;
+                        &lt;text variable="title"/&gt;
+                        &lt;/else&gt;
+                        &lt;/choose&gt;
+                        &lt;/macro&gt;
+                        &lt;macro name="author"&gt;
+                        &lt;names variable="author"&gt;
+                        &lt;name sort-separator=", " delimiter=", " and="symbol" initialize-with=". " delimiter-precedes-last="never" name-as-sort-order="all"/&gt;
+                        &lt;label form="short" prefix=", "/&gt;
+                        &lt;et-al font-style="italic"/&gt;
+                        &lt;/names&gt;
+                        &lt;/macro&gt;
+                        &lt;macro name="access"&gt;
+                        &lt;choose&gt;
+                        &lt;if variable="volume" type="article" match="any"/&gt;
+                        &lt;else-if variable="DOI"&gt;
+                        &lt;text variable="DOI" prefix="doi:"/&gt;
+                        &lt;/else-if&gt;
+                        &lt;/choose&gt;
+                        &lt;/macro&gt;
+                        &lt;macro name="issuance"&gt;
+                        &lt;choose&gt;
+                        &lt;if type="bill book graphic legal_case legislation motion_picture song thesis chapter paper-conference" match="any"&gt;
+                        &lt;group delimiter="; " suffix="."&gt;
+                        &lt;group delimiter=", " prefix="(" suffix=")"&gt;
+                        &lt;text variable="publisher" form="long"/&gt;
+                        &lt;date variable="issued"&gt;
+                        &lt;date-part name="year"/&gt;
+                        &lt;/date&gt;
+                        &lt;/group&gt;
+                        &lt;/group&gt;
+                        &lt;/if&gt;
+                        &lt;else-if type="article"&gt;
+                        &lt;group delimiter=" "&gt;
+                        &lt;choose&gt;
+                        &lt;if variable="genre" match="any"&gt;
+                        &lt;text variable="genre" text-case="capitalize-first"/&gt;
+                        &lt;/if&gt;
+                        &lt;else&gt;
+                        &lt;text term="article" text-case="capitalize-first"/&gt;
+                        &lt;/else&gt;
+                        &lt;/choose&gt;
+                        &lt;text term="at"/&gt;
+                        &lt;choose&gt;
+                        &lt;if variable="DOI" match="any"&gt;
+                        &lt;text variable="DOI" prefix="https://doi.org/"/&gt;
+                        &lt;/if&gt;
+                        &lt;else&gt;
+                        &lt;text variable="URL"/&gt;
+                        &lt;/else&gt;
+                        &lt;/choose&gt;
+                        &lt;date date-parts="year" form="text" variable="issued" prefix="(" suffix=")"/&gt;
+                        &lt;/group&gt;
+                        &lt;/else-if&gt;
+                        &lt;else-if type="report webpage post post-weblog" match="any"&gt;
+                        &lt;group delimiter=" "&gt;
+                        &lt;text variable="URL"/&gt;
+                        &lt;date date-parts="year" form="text" variable="issued" prefix="(" suffix=")"/&gt;
+                        &lt;/group&gt;
+                        &lt;/else-if&gt;
+                        &lt;else&gt;
+                        &lt;date variable="issued" prefix="(" suffix=")"&gt;
+                        &lt;date-part name="year"/&gt;
+                        &lt;/date&gt;
+                        &lt;/else&gt;
+                        &lt;/choose&gt;
+                        &lt;/macro&gt;
+                        &lt;macro name="container-title"&gt;
+                        &lt;choose&gt;
+                        &lt;if type="article-journal"&gt;
+                        &lt;text variable="container-title" font-style="italic" form="short"/&gt;
+                        &lt;/if&gt;
+                        &lt;else&gt;
+                        &lt;text variable="container-title" font-style="italic"/&gt;
+                        &lt;/else&gt;
+                        &lt;/choose&gt;
+                        &lt;/macro&gt;
+                        &lt;macro name="editor"&gt;
+                        &lt;choose&gt;
+                        &lt;if type="chapter paper-conference" match="any"&gt;
+                        &lt;names variable="editor" prefix="(" suffix=")"&gt;
+                        &lt;label form="short" suffix=" "/&gt;
+                        &lt;name and="symbol" delimiter-precedes-last="never" initialize-with=". " name-as-sort-order="all"/&gt;
+                        &lt;/names&gt;
+                        &lt;/if&gt;
+                        &lt;/choose&gt;
+                        &lt;/macro&gt;
+                        &lt;macro name="volume"&gt;
+                        &lt;choose&gt;
+                        &lt;if type="article-journal" match="any"&gt;
+                        &lt;text variable="volume" font-weight="bold" suffix=","/&gt;
+                        &lt;/if&gt;
+                        &lt;else&gt;
+                        &lt;group delimiter=" "&gt;
+                        &lt;label variable="volume" form="short"/&gt;
+                        &lt;text variable="volume"/&gt;
+                        &lt;/group&gt;
+                        &lt;/else&gt;
+                        &lt;/choose&gt;
+                        &lt;/macro&gt;
+                        &lt;citation collapse="citation-number"&gt;
+                        &lt;sort&gt;
+                        &lt;key variable="citation-number"/&gt;
+                        &lt;/sort&gt;
+                        &lt;layout vertical-align="sup" delimiter=","&gt;
+                        &lt;text variable="citation-number"/&gt;
+                        &lt;/layout&gt;
+                        &lt;/citation&gt;
+                        &lt;bibliography et-al-min="6" et-al-use-first="1" second-field-align="flush" entry-spacing="0" line-spacing="2"&gt;
+                        &lt;layout suffix="."&gt;
+                        &lt;text variable="citation-number" suffix="."/&gt;
+                        &lt;group delimiter=" "&gt;
+                        &lt;text macro="author" suffix="."/&gt;
+                        &lt;text macro="title" suffix="."/&gt;
+                        &lt;choose&gt;
+                        &lt;if type="chapter paper-conference" match="any"&gt;
+                        &lt;text term="in"/&gt;
+                        &lt;/if&gt;
+                        &lt;/choose&gt;
+                        &lt;text macro="container-title"/&gt;
+                        &lt;text macro="editor"/&gt;
+                        &lt;text macro="volume"/&gt;
+                        &lt;text variable="page"/&gt;
+                        &lt;text macro="issuance"/&gt;
+                        &lt;text macro="access"/&gt;
+                        &lt;/group&gt;
+                        &lt;/layout&gt;
+                        &lt;/bibliography&gt;
+                        &lt;/style&gt;
+                    </value>
                 </field>
                 <field index="settings.layout.thumbnail">
-                    <value index="vDEF">1</value>
+                    <value index="vDEF">0</value>
                 </field>
                 <field index="settings.layout.linkDocument">
                     <value index="vDEF">0</value>
@@ -84,7 +238,7 @@
                     <value index="vDEF">1</value>
                 </field>
                 <field index="settings.layout.linkBibtex">
-                    <value index="vDEF">1</value>
+                    <value index="vDEF">0</value>
                 </field>
                 <field index="settings.layout.linkCsl">
                     <value index="vDEF">0</value>
@@ -96,10 +250,10 @@
                     <value index="vDEF">0</value>
                 </field>
                 <field index="settings.layout.linkDoi">
-                    <value index="vDEF">0</value>
+                    <value index="vDEF">1</value>
                 </field>
                 <field index="settings.layout.linkHost">
-                    <value index="vDEF">0</value>
+                    <value index="vDEF">1</value>
                 </field>
                 <field index="settings.layout.linkMisc">
                     <value index="vDEF"/>
@@ -108,16 +262,16 @@
                     <value index="vDEF">0</value>
                 </field>
                 <field index="settings.layout.inlineFilter">
-                    <value index="vDEF">1</value>
+                    <value index="vDEF">0</value>
                 </field>
                 <field index="settings.layout.curlyBraces">
-                    <value index="vDEF">1</value>
+                    <value index="vDEF">0</value>
                 </field>
                 <field index="settings.layout.treatBackslashes">
-                    <value index="vDEF">1</value>
+                    <value index="vDEF">0</value>
                 </field>
                 <field index="settings.layout.bibtexCleaning">
-                    <value index="vDEF">1</value>
+                    <value index="vDEF">0</value>
                 </field>
                 <field index="settings.layout.bibtexEscape">
                     <value index="vDEF">1</value>
@@ -149,7 +303,7 @@
                     <value index="vDEF">https://www.bibsonomy.org/</value>
                 </field>
                 <field index="settings.auth.custom.userName">
-                    <value index="vDEF">username</value>
+                    <value index="vDEF">usernane</value>
                 </field>
                 <field index="settings.auth.custom.apiKey">
                     <value index="vDEF">apikey</value>

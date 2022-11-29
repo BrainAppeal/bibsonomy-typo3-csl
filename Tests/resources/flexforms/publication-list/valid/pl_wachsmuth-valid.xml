@@ -63,7 +63,7 @@
                     <value index="vDEF">en-US</value>
                 </field>
                 <field index="settings.layout.stylesheet">
-                    <value index="vDEF">default</value>
+                    <value index="vDEF">xml</value>
                 </field>
                 <field index="settings.layout.stylesheetDefault">
                     <value index="vDEF">everyAware.csl</value>

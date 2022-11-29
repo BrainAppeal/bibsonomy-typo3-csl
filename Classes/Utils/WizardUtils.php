@@ -4,6 +4,33 @@ namespace AcademicPuma\ExtBibsonomyCsl\Utils;
 
 class WizardUtils
 {
+    /**
+     * Table column containing the list type
+     */
+    const LIST_TYPE = "list_type";
+
+    /**
+     * List type for publication list plugin instances
+     */
+    const PUBLICATION_LIST_TYPE = "extbibsonomycsl_publicationlist";
+
+    /**
+     * List type for tag cloud plugin instances
+     */
+    const TAG_CLOUD_TYPE = "extbibsonomycsl_tagcloud";
+
+    public const PUBLICATIONLIST_LEGACY_SHEETS = [
+        "bib_general" => "s_content",
+        "bib_ordering" => "s_sorting",
+        "bib_layout" => "s_layout",
+        "bib_login" => "s_authentication",
+    ];
+
+    public const TAGCLOUD_LEGACY_SHEETS = [
+        "bib_general" => "s_content",
+        "bib_login" => "s_authentication",
+    ];
+
     public const PUBLICATIONLIST_FIELDS = [
         // Content selection
         "settings.content.sourceType" => ["settings.bib_content_key", "settings.content.sourceType"],
@@ -98,7 +125,7 @@ class WizardUtils
         return self::getFirstElementByXPath($element, self::getXPathForFieldValue($fieldName));
     }
 
-    private static function getFirstElementByXPath(\SimpleXMLElement $element, string $path): ?\SimpleXMLElement
+    public static function getFirstElementByXPath(\SimpleXMLElement $element, string $path): ?\SimpleXMLElement
     {
         $field = $element->xpath($path);
         if ($field) {
@@ -116,6 +143,11 @@ class WizardUtils
     private static function getXPathForFieldValue(string $fieldName): string
     {
         return "//field[@index='$fieldName']/value";
+    }
+
+    public static function getXPathForSheet(string $sheetName): string
+    {
+        return "//sheet[@index='$sheetName']";
     }
 
 }

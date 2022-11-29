@@ -17,30 +17,43 @@ class FlexformValidatorTest extends UnitTestCase
     public function flexformPublicationListProvider(): array
     {
         return [
+            // 0
             [simplexml_load_string(file_get_contents(self::FLEXFORM_PUBLICATION_LIST_PATH . "pl_bibsonomy_310_db.xml")),
                 file_get_contents(self::FLEXFORM_PUBLICATION_LIST_EXPECTED_PATH . "pl_bibsonomy_310_db-valid.xml")],
+            // 1
             [simplexml_load_string(file_get_contents(self::FLEXFORM_PUBLICATION_LIST_PATH . "pl_bibsonomy_310_lncs.xml")),
                 file_get_contents(self::FLEXFORM_PUBLICATION_LIST_EXPECTED_PATH . "pl_bibsonomy_310_lncs-valid.xml")],
+            // 2
             [simplexml_load_string(file_get_contents(self::FLEXFORM_PUBLICATION_LIST_PATH . "pl_bibsonomy_320_everyaware.xml")),
                 file_get_contents(self::FLEXFORM_PUBLICATION_LIST_EXPECTED_PATH . "pl_bibsonomy_320_everyaware-valid.xml")],
+            // 3
             [simplexml_load_string(file_get_contents(self::FLEXFORM_PUBLICATION_LIST_PATH . "pl_bibsonomy_321_apa.xml")),
                 file_get_contents(self::FLEXFORM_PUBLICATION_LIST_EXPECTED_PATH . "pl_bibsonomy_321_apa-valid.xml")],
+            // 4
             [simplexml_load_string(file_get_contents(self::FLEXFORM_PUBLICATION_LIST_PATH . "pl_bibsonomy_321_db.xml")),
                 file_get_contents(self::FLEXFORM_PUBLICATION_LIST_EXPECTED_PATH . "pl_bibsonomy_321_db-valid.xml")],
+            // 5
             [simplexml_load_string(file_get_contents(self::FLEXFORM_PUBLICATION_LIST_PATH . "pl_bibsonomy_322_db.xml")),
                 file_get_contents(self::FLEXFORM_PUBLICATION_LIST_EXPECTED_PATH . "pl_bibsonomy_322_db-valid.xml")],
+            // 6
             [simplexml_load_string(file_get_contents(self::FLEXFORM_PUBLICATION_LIST_PATH . "pl_bibsonomy_322_from_320_nature.xml")),
                 file_get_contents(self::FLEXFORM_PUBLICATION_LIST_EXPECTED_PATH . "pl_bibsonomy_322_from_320_nature-valid.xml")],
+            // 7
             [simplexml_load_string(file_get_contents(self::FLEXFORM_PUBLICATION_LIST_PATH . "pl_bibsonomy_322_from_321_everyaware.xml")),
                 file_get_contents(self::FLEXFORM_PUBLICATION_LIST_EXPECTED_PATH . "pl_bibsonomy_322_from_321_everyaware-valid.xml")],
+            // 8
             [simplexml_load_string(file_get_contents(self::FLEXFORM_PUBLICATION_LIST_PATH . "pl_bibsonomy_322_harvard.xml")),
                 file_get_contents(self::FLEXFORM_PUBLICATION_LIST_EXPECTED_PATH . "pl_bibsonomy_322_harvard-valid.xml")],
+            // 9
             [simplexml_load_string(file_get_contents(self::FLEXFORM_PUBLICATION_LIST_PATH . "pl_bibsonomy_323_chicago.xml")),
                 file_get_contents(self::FLEXFORM_PUBLICATION_LIST_EXPECTED_PATH . "pl_bibsonomy_323_chicago-valid.xml")],
+            // 10
             [simplexml_load_string(file_get_contents(self::FLEXFORM_PUBLICATION_LIST_PATH . "pl_geissler.xml")),
                 file_get_contents(self::FLEXFORM_PUBLICATION_LIST_EXPECTED_PATH . "pl_geissler-valid.xml")],
+            // 11
             [simplexml_load_string(file_get_contents(self::FLEXFORM_PUBLICATION_LIST_PATH . "pl_sek.xml")),
                 file_get_contents(self::FLEXFORM_PUBLICATION_LIST_EXPECTED_PATH . "pl_sek-valid.xml")],
+            // 12
             [simplexml_load_string(file_get_contents(self::FLEXFORM_PUBLICATION_LIST_PATH . "pl_wachsmuth.xml")),
                 file_get_contents(self::FLEXFORM_PUBLICATION_LIST_EXPECTED_PATH . "pl_wachsmuth-valid.xml")]
         ];
@@ -70,14 +83,19 @@ class FlexformValidatorTest extends UnitTestCase
     public function flexformTagCloudProvider(): array
     {
         return [
+            // 0
             [simplexml_load_string(file_get_contents(self::FLEXFORM_TAG_CLOUD_PATH . "tc_bibsonomy_310.xml")),
                 file_get_contents(self::FLEXFORM_TAG_CLOUD_EXPECTED_PATH . "tc_bibsonomy_310-valid.xml")],
+            // 1
             [simplexml_load_string(file_get_contents(self::FLEXFORM_TAG_CLOUD_PATH . "tc_bibsonomy_320.xml")),
                 file_get_contents(self::FLEXFORM_TAG_CLOUD_EXPECTED_PATH . "tc_bibsonomy_320-valid.xml")],
+            // 2
             [simplexml_load_string(file_get_contents(self::FLEXFORM_TAG_CLOUD_PATH . "tc_bibsonomy_321.xml")),
                 file_get_contents(self::FLEXFORM_TAG_CLOUD_EXPECTED_PATH . "tc_bibsonomy_321-valid.xml")],
+            // 3
             [simplexml_load_string(file_get_contents(self::FLEXFORM_TAG_CLOUD_PATH . "tc_bibsonomy_322.xml")),
                 file_get_contents(self::FLEXFORM_TAG_CLOUD_EXPECTED_PATH . "tc_bibsonomy_322-valid.xml")],
+            // 4
             [simplexml_load_string(file_get_contents(self::FLEXFORM_TAG_CLOUD_PATH . "tc_bibsonomy_323.xml")),
                 file_get_contents(self::FLEXFORM_TAG_CLOUD_EXPECTED_PATH . "tc_bibsonomy_323-valid.xml")],
         ];

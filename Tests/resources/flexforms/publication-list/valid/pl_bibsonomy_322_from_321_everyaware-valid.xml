@@ -4,16 +4,16 @@
         <sheet index="s_content">
             <language index="lDEF">
                 <field index="settings.content.sourceType">
-                    <value index="vDEF">user</value>
+                    <value index="vDEF">group</value>
                 </field>
                 <field index="settings.content.sourceId">
-                    <value index="vDEF">citationstyle</value>
+                    <value index="vDEF">kde</value>
                 </field>
                 <field index="settings.content.search">
                     <value index="vDEF"/>
                 </field>
                 <field index="settings.content.tagsSelect">
-                    <value index="vDEF">citationstyle</value>
+                    <value index="vDEF"/>
                 </field>
                 <field index="settings.content.tagsUnselect">
                     <value index="vDEF"/>
@@ -32,7 +32,7 @@
         <sheet index="s_sorting">
             <language index="lDEF">
                 <field index="settings.grouping.key">
-                    <value index="vDEF">entrytype</value>
+                    <value index="vDEF">yearDesc</value>
                 </field>
                 <field index="settings.grouping.anchors">
                     <value index="vDEF">1</value>
@@ -41,10 +41,10 @@
                     <value index="vDEF">title</value>
                 </field>
                 <field index="settings.sorting.sortOrder">
-                    <value index="vDEF">desc</value>
+                    <value index="vDEF">asc</value>
                 </field>
                 <field index="settings.filtering.entrytypes">
-                    <value index="vDEF">article</value>
+                    <value index="vDEF"/>
                 </field>
                 <field index="settings.filtering.numericYear">
                     <value index="vDEF">1</value>
@@ -53,7 +53,7 @@
                     <value index="vDEF"/>
                 </field>
                 <field index="settings.filtering.duplicates">
-                    <value index="vDEF">2</value>
+                    <value index="vDEF">1</value>
                 </field>
             </language>
         </sheet>
@@ -87,7 +87,7 @@
                     <value index="vDEF">1</value>
                 </field>
                 <field index="settings.layout.linkCsl">
-                    <value index="vDEF">0</value>
+                    <value index="vDEF">1</value>
                 </field>
                 <field index="settings.layout.linkEndnote">
                     <value index="vDEF">0</value>
@@ -111,7 +111,7 @@
                     <value index="vDEF">0</value>
                 </field>
                 <field index="settings.layout.curlyBraces">
-                    <value index="vDEF">2</value>
+                    <value index="vDEF">1</value>
                 </field>
                 <field index="settings.layout.treatBackslashes">
                     <value index="vDEF">1</value>
