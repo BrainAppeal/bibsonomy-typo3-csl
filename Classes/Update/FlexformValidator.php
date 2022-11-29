@@ -5,11 +5,31 @@ namespace AcademicPuma\ExtBibsonomyCsl\Update;
 use AcademicPuma\ExtBibsonomyCsl\Utils\WizardUtils;
 use AcademicPuma\RestClient\Util\StringUtils;
 use SimpleXMLElement;
-use TYPO3\CMS\Core\Database\ConnectionPool;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 class FlexformValidator
 {
+
+    /**
+     * Default citation stylesheet name to fall back to
+     */
+    const DEFAULT_STYLESHEET = "everyAware.csl";
+
+    /**
+     * List of all preset citation stylesheet of the plugin
+     */
+    const PRESET_STYLESHEETS = [
+        "apa.csl",
+        "chicago-library-list.csl",
+        "din-1505-2.csl",
+        "everyAware.csl",
+        "harvard-limerick.csl",
+        "ieee.csl",
+        "modern-humanities-research-association.csl",
+        "modern-language-association.csl",
+        "nature.csl",
+        "springer-lecture-notes-in-computer-science.csl",
+    ];
+
     /**
      * Validate a single entry.
      *
@@ -18,10 +38,10 @@ class FlexformValidator
      */
     public function validate(SimpleXMLElement $entry): ?SimpleXMLElement
     {
-        switch ($entry[Flexform::LIST_TYPE]) {
-            case Flexform::PUBLICATION_LIST_TYPE:
+        switch ($entry[WizardUtils::LIST_TYPE]) {
+            case WizardUtils::PUBLICATION_LIST_TYPE:
                 return  $this->validateForPublicationList($entry);
-            case Flexform::TAG_CLOUD_TYPE:
+            case WizardUtils::TAG_CLOUD_TYPE:
                 return $this->validateForTagCloud($entry);
             default:
                 return null;
@@ -55,7 +75,7 @@ class FlexformValidator
                 $fileName .= ".csl";
             }
 
-            $selectedStylesheet->value = in_array($fileName, Flexform::PRESET_STYLESHEETS) ? $fileName : Flexform::DEFAULT_STYLESHEET;
+            $selectedStylesheet->value = in_array($fileName, self::PRESET_STYLESHEETS) ? $fileName : self::DEFAULT_STYLESHEET;
         }
 
         return $entry;
@@ -63,8 +83,10 @@ class FlexformValidator
 
     public function validateForPublicationList(SimpleXMLElement $toValidate): SimpleXMLElement
     {
-        $config = simplexml_load_file(__DIR__ . "/../../Resources/Private/Update/PublicationListFlexformDefault.xml");
+        // Priorities legacy sheets, so we get rid of duplicate sheets with different names (due to bug in 3.2.X versions)
+        $this->handleLegacySheets($toValidate, WizardUtils::PUBLICATIONLIST_LEGACY_SHEETS);
 
+        $config = simplexml_load_file(__DIR__ . "/../../Resources/Private/Update/PublicationListFlexformDefault.xml");
         $this->applyValidatedConfig($toValidate, $config, WizardUtils::PUBLICATIONLIST_FIELDS);
 
         // Validate language code
@@ -121,16 +143,41 @@ class FlexformValidator
             }
         }
 
+        // Set mode correctly, in case the setting didn't exist yet
+        $stylesheetMode = WizardUtils::getXMLField($config, "settings.layout.stylesheet");
+        $stylesheetName = WizardUtils::getXMLFieldValue($config, "settings.layout.stylesheetName");
+        $stylesheetXML = WizardUtils::getXMLFieldValue($config, "settings.layout.stylesheetXML");
+        if ($stylesheetXML && $stylesheetXML != "") {
+            $stylesheetMode->value = "xml";
+        } elseif ($stylesheetName && $stylesheetName != "") {
+            $stylesheetMode->value = "name";
+        }
+
         return $config;
     }
 
     public function validateForTagCloud(SimpleXMLElement $toValidate): SimpleXMLElement
     {
-        $config = simplexml_load_file(__DIR__ . "/../../Resources/Private/Update/TagCloudFlexformDefault.xml");
+        // Priorities legacy sheets, so we get rid of duplicate sheets with different names (due to bug in 3.2.X versions)
+        $this->handleLegacySheets($toValidate, WizardUtils::TAGCLOUD_LEGACY_SHEETS);
 
+        $config = simplexml_load_file(__DIR__ . "/../../Resources/Private/Update/TagCloudFlexformDefault.xml");
         $this->applyValidatedConfig($toValidate, $config, WizardUtils::TAGCLOUD_FIELDS);
 
         return $config;
+    }
+
+    protected function handleLegacySheets(SimpleXMLElement $xml, array $legacySheets): void
+    {
+        foreach ($legacySheets as $legacy => $toDelete) {
+            $legacySheet = WizardUtils::getFirstElementByXPath($xml, WizardUtils::getXPathForSheet($legacy));
+            if ($legacySheet) {
+                $toDeleteSheet = WizardUtils::getFirstElementByXPath($xml, WizardUtils::getXPathForSheet($toDelete));
+                if ($toDeleteSheet) {
+                    unset($toDeleteSheet[0][0]);
+                }
+            }
+        }
     }
 
     protected function applyValidatedConfig(SimpleXMLElement $toValidate, SimpleXMLElement $config, array $fields): void
