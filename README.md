@@ -31,7 +31,8 @@ Before starting development of ext_bibsonomy_csl it is recommended to study the 
 Change log
 ----------
 
-### Version 4.0.0 ###
+### Version 3.3.0 ###
+
 * Categorize flexform configuration for better maintenance
 * Update wizard for current and future changes to the flexform
 

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<T3FlexForms>
+    <data>
+        <sheet index="s_tags">
+            <language index="lDEF">
+                <field index="settings.tags.sourceType">
+                    <value index="vDEF">group</value>
+                </field>
+                <field index="settings.tags.sourceId">
+                    <value index="vDEF">kde</value>
+                </field>
+                <field index="settings.tags.related">
+                    <value index="vDEF"/>
+                </field>
+                <field index="settings.tags.blacklist">
+                    <value index="vDEF"/>
+                </field>
+                <field index="settings.tags.maxcount">
+                    <value index="vDEF">100</value>
+                </field>
+            </language>
+        </sheet>
+        <sheet index="s_authentication">
+            <language index="lDEF">
+                <field index="settings.auth.type">
+                    <value index="vDEF">custom</value>
+                </field>
+                <field index="settings.auth.custom.host">
+                    <value index="vDEF">https://www.bibsonomy.org/</value>
+                </field>
+                <field index="settings.auth.custom.userName">
+                    <value index="vDEF">username</value>
+                </field>
+                <field index="settings.auth.custom.apiKey">
+                    <value index="vDEF">apikey</value>
+                </field>
+                <field index="settings.auth.beauth.user">
+                    <value index="vDEF"/>
+                </field>
+                <field index="settings.auth.ssl">
+                    <value index="vDEF">true</value>
+                </field>
+                <field index="settings.auth.sslPath">
+                    <value index="vDEF"/>
+                </field>
+            </language>
+        </sheet>
+        <sheet index="s_about">
+            <language index="lDEF">
+                <field index="settings.debug">
+                    <value index="vDEF">0</value>
+                </field>
+            </language>
+        </sheet>
+    </data>
+</T3FlexForms>

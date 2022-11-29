@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<T3FlexForms>
+    <data>
+        <sheet index="bib_general">
+            <language index="lDEF">
+                <field index="settings.bib_content_key">
+                    <value index="vDEF">user</value>
+                </field>
+                <field index="settings.bib_content_value">
+                    <value index="vDEF">citationstyle</value>
+                </field>
+                <field index="settings.bib_tags">
+                    <value index="vDEF">citationstyle</value>
+                </field>
+                <field index="settings.bib_concepts">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.bib_unselect_tags">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.bib_unselect_concepts">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.bib_search">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.bib_maxcount">
+                    <value index="vDEF">100</value>
+                </field>
+            </language>
+        </sheet>
+        <sheet index="bib_ordering">
+            <language index="lDEF">
+                <field index="settings.bib_grouping">
+                    <value index="vDEF">year_desc</value>
+                </field>
+                <field index="settings.bib_display_anchors">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.bib_sorting">
+                    <value index="vDEF">title</value>
+                </field>
+                <field index="settings.bib_sorting_order">
+                    <value index="vDEF">desc</value>
+                </field>
+                <field index="settings.bib_year_filter">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.non_numeric_year">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.bib_inline_filter">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.bib_filter_duplicates">
+                    <value index="vDEF">0</value>
+                </field>
+            </language>
+        </sheet>
+        <sheet index="bib_layout">
+            <language index="lDEF">
+                <field index="settings.bib_stylesheet">
+                    <value index="vDEF">http://www.zotero.org/styles/lncs</value>
+                </field>
+                <field index="settings.bib_language">
+                    <value index="vDEF">de-DE</value>
+                </field>
+                <field index="settings.bib_ownstylesheet">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.bib_link_abstract">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.bib_link_bibtex">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.bib_link_endnote">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.bib_link_url">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.bib_link_doi">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.bib_link_host">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.bib_citation_number">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.bib_link_personal_mode">
+                    <value index="vDEF">none</value>
+                </field>
+                <field index="settings.bib_link_personal">
+                    <value index="vDEF">Lastname, Firstname; http://www.example.com; example(at)example.com</value>
+                </field>
+                <field index="settings.bib_show_notes">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.bib_link_misc">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.bib_link_doc">
+                    <value index="vDEF">thumbs-links</value>
+                </field>
+                <field index="settings.curly_braces">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.treat_backslashes">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.bibtex_cleaning">
+                    <value index="vDEF">true</value>
+                </field>
+                <field index="settings.bibtex_escape_special">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.bibtex_htmlencode_special">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.bib_css_attribute_for_list_item">
+                    <value index="vDEF">.tx-extbibsonomycsl-notes {
+                        font-style: italic;
+                        }
+
+                        .bibsonomy_publications {
+                        font-size: 1.0em;
+                        }
+
+                        .bibsonomy_publications span.citeproc-title {
+                        text-decoration: none;
+                        font-weight: bold;
+                        font-size: 1.1em;
+                        }
+
+                        .bibsonomy_publications span.biblink {
+                        display: block;
+                        font-size: 1.0em;
+                        line-height: 2em;
+                        margin-right: 1.5em;
+                        float: left;
+                        }
+                    </value>
+                </field>
+            </language>
+        </sheet>
+        <sheet index="bib_details">
+            <language index="lDEF">
+                <field index="settings.enable_details_page">
+                    <value index="vDEF">0</value>
+                </field>
+            </language>
+        </sheet>
+        <sheet index="bib_login">
+            <language index="lDEF">
+                <field index="settings.authconfig">
+                    <value index="vDEF">custom</value>
+                </field>
+                <field index="settings.bib_server">
+                    <value index="vDEF">https://www.bibsonomy.org/</value>
+                </field>
+                <field index="settings.bib_login_name">
+                    <value index="vDEF">username</value>
+                </field>
+                <field index="settings.bib_api_key">
+                    <value index="vDEF">apikey</value>
+                </field>
+                <field index="settings.ssl_verify">
+                    <value index="vDEF">true</value>
+                </field>
+            </language>
+        </sheet>
+    </data>
+</T3FlexForms>

@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<T3FlexForms>
+    <data>
+        <sheet index="s_content">
+            <language index="lDEF">
+                <field index="settings.bib_content_key">
+                    <value index="vDEF">user</value>
+                </field>
+                <field index="settings.bib_content_value">
+                    <value index="vDEF">citationstyle</value>
+                </field>
+                <field index="settings.bib_search">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.bib_tags">
+                    <value index="vDEF">citationstyle</value>
+                </field>
+                <field index="settings.bib_unselect_tags">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.bib_concepts">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.bib_unselect_concepts">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.bib_maxcount">
+                    <value index="vDEF">100</value>
+                </field>
+            </language>
+        </sheet>
+        <sheet index="s_sorting">
+            <language index="lDEF">
+                <field index="settings.bib_grouping">
+                    <value index="vDEF">entrytype</value>
+                </field>
+                <field index="settings.bib_display_anchors">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.bib_sorting">
+                    <value index="vDEF">year</value>
+                </field>
+                <field index="settings.bib_sorting_order">
+                    <value index="vDEF">desc</value>
+                </field>
+                <field index="settings.bib_entrytypes">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.non_numeric_year">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.bib_year_filter">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.bib_filter_duplicates">
+                    <value index="vDEF">1</value>
+                </field>
+            </language>
+        </sheet>
+        <sheet index="s_layout">
+            <language index="lDEF">
+                <field index="settings.bib_language">
+                    <value index="vDEF">en-US</value>
+                </field>
+                <field index="settings.bib_stylesheet">
+                    <value index="vDEF">everyAware.csl</value>
+                </field>
+                <field index="settings.bib_ownstylesheet">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.bib_link_doc">
+                    <value index="vDEF">thumbs</value>
+                </field>
+                <field index="settings.bib_link_abstract">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.bib_link_bibtex">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.bib_link_csl">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.bib_link_endnote">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.bib_link_url">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.bib_link_doi">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.bib_link_host">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.bib_link_misc">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.bib_show_notes">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.bib_inline_filter">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.curly_braces">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.treat_backslashes">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.bibtex_cleaning">
+                    <value index="vDEF">1</value>
+                </field>
+            </language>
+        </sheet>
+        <sheet index="s_custom">
+            <language index="lDEF">
+                <field index="settings.custom.authorsMode">
+                    <value index="vDEF">none</value>
+                </field>
+                <field index="settings.custom.authorsList">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.custom.css">
+                    <value index="vDEF"></value>
+                </field>
+            </language>
+        </sheet>
+        <sheet index="s_authentication">
+            <language index="lDEF">
+                <field index="settings.authconfig">
+                    <value index="vDEF">false</value>
+                </field>
+                <field index="settings.bib_server">
+                    <value index="vDEF">https://www.bibsonomy.org/</value>
+                </field>
+                <field index="settings.bib_login_name">
+                    <value index="vDEF">username</value>
+                </field>
+                <field index="settings.bib_api_key">
+                    <value index="vDEF">apikey</value>
+                </field>
+                <field index="settings.ssl_verify">
+                    <value index="vDEF">true</value>
+                </field>
+            </language>
+        </sheet>
+        <sheet index="s_about">
+            <language index="lDEF">
+                <field index="settings.debug">
+                    <value index="vDEF">0</value>
+                </field>
+            </language>
+        </sheet>
+        <sheet index="bib_general">
+            <language index="lDEF">
+                <field index="settings.bib_content_key">
+                    <value index="vDEF">group</value>
+                </field>
+                <field index="settings.bib_content_value">
+                    <value index="vDEF">kde</value>
+                </field>
+                <field index="settings.bib_search">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.bib_tags">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.bib_unselect_tags">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.bib_concepts">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.bib_unselect_concepts">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.bib_maxcount">
+                    <value index="vDEF">100</value>
+                </field>
+            </language>
+        </sheet>
+        <sheet index="bib_ordering">
+            <language index="lDEF">
+                <field index="settings.bib_grouping">
+                    <value index="vDEF">type</value>
+                </field>
+                <field index="settings.bib_display_anchors">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.bib_sorting">
+                    <value index="vDEF">year</value>
+                </field>
+                <field index="settings.bib_sorting_order">
+                    <value index="vDEF">asc</value>
+                </field>
+                <field index="settings.bib_entrytypes">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.non_numeric_year">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.bib_year_filter">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.bib_filter_duplicates">
+                    <value index="vDEF">1</value>
+                </field>
+            </language>
+        </sheet>
+        <sheet index="bib_layout">
+            <language index="lDEF">
+                <field index="settings.bib_language">
+                    <value index="vDEF">en-US</value>
+                </field>
+                <field index="settings.bib_stylesheet">
+                    <value index="vDEF">http://www.bibsonomy.org/styles/everyAware.csl</value>
+                </field>
+                <field index="settings.bib_ownstylesheet">
+                    <value index="vDEF">&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+                        &lt;style xmlns=&quot;http://purl.org/net/xbiblio/csl&quot; class=&quot;in-text&quot; version=&quot;1.0&quot; demote-non-dropping-particle=&quot;sort-only&quot; default-locale=&quot;en-GB&quot;&gt;
+                        &lt;info&gt;
+                        &lt;title&gt;Nature&lt;/title&gt;
+                        &lt;id&gt;http://www.zotero.org/styles/nature&lt;/id&gt;
+                        &lt;link href=&quot;http://www.zotero.org/styles/nature&quot; rel=&quot;self&quot;/&gt;
+                        &lt;link href=&quot;http://www.nature.com/nature/authors/gta/index.html#a5.4&quot; rel=&quot;documentation&quot;/&gt;
+                        &lt;link href=&quot;http://www.nature.com/srep/publish/guidelines#references&quot; rel=&quot;documentation&quot;/&gt;
+                        &lt;author&gt;
+                        &lt;name&gt;Michael Berkowitz&lt;/name&gt;
+                        &lt;email&gt;mberkowi@gmu.edu&lt;/email&gt;
+                        &lt;/author&gt;
+                        &lt;category citation-format=&quot;numeric&quot;/&gt;
+                        &lt;category field=&quot;science&quot;/&gt;
+                        &lt;category field=&quot;generic-base&quot;/&gt;
+                        &lt;issn&gt;0028-0836&lt;/issn&gt;
+                        &lt;eissn&gt;1476-4687&lt;/eissn&gt;
+                        &lt;updated&gt;2022-07-01T16:03:34+00:00&lt;/updated&gt;
+                        &lt;rights license=&quot;http://creativecommons.org/licenses/by-sa/3.0/&quot;&gt;This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License&lt;/rights&gt;
+                        &lt;/info&gt;
+                        &lt;macro name=&quot;title&quot;&gt;
+                        &lt;choose&gt;
+                        &lt;if type=&quot;bill book graphic legal_case legislation motion_picture report song&quot; match=&quot;any&quot;&gt;
+                        &lt;text variable=&quot;title&quot; font-style=&quot;italic&quot;/&gt;
+                        &lt;/if&gt;
+                        &lt;else&gt;
+                        &lt;text variable=&quot;title&quot;/&gt;
+                        &lt;/else&gt;
+                        &lt;/choose&gt;
+                        &lt;/macro&gt;
+                        &lt;macro name=&quot;author&quot;&gt;
+                        &lt;names variable=&quot;author&quot;&gt;
+                        &lt;name sort-separator=&quot;, &quot; delimiter=&quot;, &quot; and=&quot;symbol&quot; initialize-with=&quot;. &quot; delimiter-precedes-last=&quot;never&quot; name-as-sort-order=&quot;all&quot;/&gt;
+                        &lt;label form=&quot;short&quot; prefix=&quot;, &quot;/&gt;
+                        &lt;et-al font-style=&quot;italic&quot;/&gt;
+                        &lt;/names&gt;
+                        &lt;/macro&gt;
+                        &lt;macro name=&quot;access&quot;&gt;
+                        &lt;choose&gt;
+                        &lt;if variable=&quot;volume&quot; type=&quot;article&quot; match=&quot;any&quot;/&gt;
+                        &lt;else-if variable=&quot;DOI&quot;&gt;
+                        &lt;text variable=&quot;DOI&quot; prefix=&quot;doi:&quot;/&gt;
+                        &lt;/else-if&gt;
+                        &lt;/choose&gt;
+                        &lt;/macro&gt;
+                        &lt;macro name=&quot;issuance&quot;&gt;
+                        &lt;choose&gt;
+                        &lt;if type=&quot;bill book graphic legal_case legislation motion_picture song thesis chapter paper-conference&quot; match=&quot;any&quot;&gt;
+                        &lt;group delimiter=&quot;; &quot; suffix=&quot;.&quot;&gt;
+                        &lt;group delimiter=&quot;, &quot; prefix=&quot;(&quot; suffix=&quot;)&quot;&gt;
+                        &lt;text variable=&quot;publisher&quot; form=&quot;long&quot;/&gt;
+                        &lt;date variable=&quot;issued&quot;&gt;
+                        &lt;date-part name=&quot;year&quot;/&gt;
+                        &lt;/date&gt;
+                        &lt;/group&gt;
+                        &lt;/group&gt;
+                        &lt;/if&gt;
+                        &lt;else-if type=&quot;article&quot;&gt;
+                        &lt;group delimiter=&quot; &quot;&gt;
+                        &lt;choose&gt;
+                        &lt;if variable=&quot;genre&quot; match=&quot;any&quot;&gt;
+                        &lt;text variable=&quot;genre&quot; text-case=&quot;capitalize-first&quot;/&gt;
+                        &lt;/if&gt;
+                        &lt;else&gt;
+                        &lt;text term=&quot;article&quot; text-case=&quot;capitalize-first&quot;/&gt;
+                        &lt;/else&gt;
+                        &lt;/choose&gt;
+                        &lt;text term=&quot;at&quot;/&gt;
+                        &lt;choose&gt;
+                        &lt;if variable=&quot;DOI&quot; match=&quot;any&quot;&gt;
+                        &lt;text variable=&quot;DOI&quot; prefix=&quot;https://doi.org/&quot;/&gt;
+                        &lt;/if&gt;
+                        &lt;else&gt;
+                        &lt;text variable=&quot;URL&quot;/&gt;
+                        &lt;/else&gt;
+                        &lt;/choose&gt;
+                        &lt;date date-parts=&quot;year&quot; form=&quot;text&quot; variable=&quot;issued&quot; prefix=&quot;(&quot; suffix=&quot;)&quot;/&gt;
+                        &lt;/group&gt;
+                        &lt;/else-if&gt;
+                        &lt;else-if type=&quot;report webpage post post-weblog&quot; match=&quot;any&quot;&gt;
+                        &lt;group delimiter=&quot; &quot;&gt;
+                        &lt;text variable=&quot;URL&quot;/&gt;
+                        &lt;date date-parts=&quot;year&quot; form=&quot;text&quot; variable=&quot;issued&quot; prefix=&quot;(&quot; suffix=&quot;)&quot;/&gt;
+                        &lt;/group&gt;
+                        &lt;/else-if&gt;
+                        &lt;else&gt;
+                        &lt;date variable=&quot;issued&quot; prefix=&quot;(&quot; suffix=&quot;)&quot;&gt;
+                        &lt;date-part name=&quot;year&quot;/&gt;
+                        &lt;/date&gt;
+                        &lt;/else&gt;
+                        &lt;/choose&gt;
+                        &lt;/macro&gt;
+                        &lt;macro name=&quot;container-title&quot;&gt;
+                        &lt;choose&gt;
+                        &lt;if type=&quot;article-journal&quot;&gt;
+                        &lt;text variable=&quot;container-title&quot; font-style=&quot;italic&quot; form=&quot;short&quot;/&gt;
+                        &lt;/if&gt;
+                        &lt;else&gt;
+                        &lt;text variable=&quot;container-title&quot; font-style=&quot;italic&quot;/&gt;
+                        &lt;/else&gt;
+                        &lt;/choose&gt;
+                        &lt;/macro&gt;
+                        &lt;macro name=&quot;editor&quot;&gt;
+                        &lt;choose&gt;
+                        &lt;if type=&quot;chapter paper-conference&quot; match=&quot;any&quot;&gt;
+                        &lt;names variable=&quot;editor&quot; prefix=&quot;(&quot; suffix=&quot;)&quot;&gt;
+                        &lt;label form=&quot;short&quot; suffix=&quot; &quot;/&gt;
+                        &lt;name and=&quot;symbol&quot; delimiter-precedes-last=&quot;never&quot; initialize-with=&quot;. &quot; name-as-sort-order=&quot;all&quot;/&gt;
+                        &lt;/names&gt;
+                        &lt;/if&gt;
+                        &lt;/choose&gt;
+                        &lt;/macro&gt;
+                        &lt;macro name=&quot;volume&quot;&gt;
+                        &lt;choose&gt;
+                        &lt;if type=&quot;article-journal&quot; match=&quot;any&quot;&gt;
+                        &lt;text variable=&quot;volume&quot; font-weight=&quot;bold&quot; suffix=&quot;,&quot;/&gt;
+                        &lt;/if&gt;
+                        &lt;else&gt;
+                        &lt;group delimiter=&quot; &quot;&gt;
+                        &lt;label variable=&quot;volume&quot; form=&quot;short&quot;/&gt;
+                        &lt;text variable=&quot;volume&quot;/&gt;
+                        &lt;/group&gt;
+                        &lt;/else&gt;
+                        &lt;/choose&gt;
+                        &lt;/macro&gt;
+                        &lt;citation collapse=&quot;citation-number&quot;&gt;
+                        &lt;sort&gt;
+                        &lt;key variable=&quot;citation-number&quot;/&gt;
+                        &lt;/sort&gt;
+                        &lt;layout vertical-align=&quot;sup&quot; delimiter=&quot;,&quot;&gt;
+                        &lt;text variable=&quot;citation-number&quot;/&gt;
+                        &lt;/layout&gt;
+                        &lt;/citation&gt;
+                        &lt;bibliography et-al-min=&quot;6&quot; et-al-use-first=&quot;1&quot; second-field-align=&quot;flush&quot; entry-spacing=&quot;0&quot; line-spacing=&quot;2&quot;&gt;
+                        &lt;layout suffix=&quot;.&quot;&gt;
+                        &lt;text variable=&quot;citation-number&quot; suffix=&quot;.&quot;/&gt;
+                        &lt;group delimiter=&quot; &quot;&gt;
+                        &lt;text macro=&quot;author&quot; suffix=&quot;.&quot;/&gt;
+                        &lt;text macro=&quot;title&quot; suffix=&quot;.&quot;/&gt;
+                        &lt;choose&gt;
+                        &lt;if type=&quot;chapter paper-conference&quot; match=&quot;any&quot;&gt;
+                        &lt;text term=&quot;in&quot;/&gt;
+                        &lt;/if&gt;
+                        &lt;/choose&gt;
+                        &lt;text macro=&quot;container-title&quot;/&gt;
+                        &lt;text macro=&quot;editor&quot;/&gt;
+                        &lt;text macro=&quot;volume&quot;/&gt;
+                        &lt;text variable=&quot;page&quot;/&gt;
+                        &lt;text macro=&quot;issuance&quot;/&gt;
+                        &lt;text macro=&quot;access&quot;/&gt;
+                        &lt;/group&gt;
+                        &lt;/layout&gt;
+                        &lt;/bibliography&gt;
+                        &lt;/style&gt;
+                    </value>
+                </field>
+                <field index="settings.bib_link_doc">
+                    <value index="vDEF">nothing</value>
+                </field>
+                <field index="settings.bib_link_abstract">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.bib_link_bibtex">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.bib_link_csl">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.bib_link_endnote">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.bib_link_url">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.bib_link_doi">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.bib_link_host">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.bib_link_misc">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.bib_show_notes">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.bib_inline_filter">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.curly_braces">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.treat_backslashes">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.bibtex_cleaning">
+                    <value index="vDEF">0</value>
+                </field>
+            </language>
+        </sheet>
+        <sheet index="bib_login">
+            <language index="lDEF">
+                <field index="settings.authconfig">
+                    <value index="vDEF">custom</value>
+                </field>
+                <field index="settings.ssl_verify">
+                    <value index="vDEF">true</value>
+                </field>
+                <field index="settings.bib_server">
+                    <value index="vDEF">https://www.bibsonomy.org/</value>
+                </field>
+                <field index="settings.bib_login_name">
+                    <value index="vDEF">usernane</value>
+                </field>
+                <field index="settings.bib_api_key">
+                    <value index="vDEF">apikey</value>
+                </field>
+            </language>
+        </sheet>
+    </data>
+</T3FlexForms>
