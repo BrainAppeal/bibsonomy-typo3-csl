@@ -4,6 +4,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\Update;
 
 use AcademicPuma\ExtBibsonomyCsl\Utils\WizardUtils;
 use AcademicPuma\RestClient\Util\StringUtils;
+use Exception;
 use RuntimeException;
 use SimpleXMLElement;
 use TYPO3\CMS\Core\Database\ConnectionPool;
@@ -105,6 +106,12 @@ class FlexformConfigValidationWizard implements UpgradeWizardInterface, Repeatab
      */
     public function executeUpdate(): bool
     {
+        // Check, if PHP extension "Simple XML" is enabled
+        if (!extension_loaded('simplexml')) {
+            // echo "Simple XML is required for this upgrade wizard. Please check your PHP configuration and enable the extension.";
+            return false;
+        }
+
         try {
             $storages = GeneralUtility::makeInstance(StorageRepository::class)->findAll();
             $this->storage = $storages[0];
@@ -127,7 +134,7 @@ class FlexformConfigValidationWizard implements UpgradeWizardInterface, Repeatab
             $this->registry->remove(self::REGISTRY_NAMESPACE, 'recordOffset');
         } catch (\Exception $e) {
             // Silently catch db errors
-            echo $e->getMessage();
+            // echo $e->getMessage();
             return false;
         }
         return true;
