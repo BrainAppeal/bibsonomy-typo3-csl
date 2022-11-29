@@ -75,7 +75,7 @@
                     <value index="vDEF"></value>
                 </field>
                 <field index="settings.layout.thumbnail">
-                    <value index="vDEF">1</value>
+                    <value index="vDEF">0</value>
                 </field>
                 <field index="settings.layout.linkDocument">
                     <value index="vDEF">0</value>

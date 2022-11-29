@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<T3FlexForms>
+    <data>
+        <sheet index="s_content">
+            <language index="lDEF">
+                <field index="settings.content.sourceType">
+                    <value index="vDEF">group</value>
+                </field>
+                <field index="settings.content.sourceId">
+                    <value index="vDEF">kde</value>
+                </field>
+                <field index="settings.content.search">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.content.tagsSelect">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.content.tagsUnselect">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.content.conceptsSelect">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.content.conceptsUnselect">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.content.maxCount">
+                    <value index="vDEF">100</value>
+                </field>
+            </language>
+        </sheet>
+        <sheet index="s_sorting">
+            <language index="lDEF">
+                <field index="settings.grouping.key">
+                    <value index="vDEF">none</value>
+                </field>
+                <field index="settings.grouping.anchors">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.sorting.sortKey">
+                    <value index="vDEF">year</value>
+                </field>
+                <field index="settings.sorting.sortOrder">
+                    <value index="vDEF">desc</value>
+                </field>
+                <field index="settings.filtering.entrytypes">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.filtering.numericYear">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.filtering.year">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.filtering.duplicates">
+                    <value index="vDEF">1</value>
+                </field>
+            </language>
+        </sheet>
+        <sheet index="s_layout">
+            <language index="lDEF">
+                <field index="settings.layout.language">
+                    <value index="vDEF">en-US</value>
+                </field>
+                <field index="settings.layout.stylesheet">
+                    <value index="vDEF">default</value>
+                </field>
+                <field index="settings.layout.stylesheetDefault">
+                    <value index="vDEF">everyAware.csl</value>
+                </field>
+                <field index="settings.layout.thumbnail">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.layout.linkDocument">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.layout.linkAbstract">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.layout.linkBibtex">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.layout.linkCsl">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.layout.linkEndnote">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.layout.linkUrl">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.layout.linkDoi">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.layout.linkHost">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.layout.linkMisc">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.layout.notes">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.layout.inlineFilter">
+                    <value index="vDEF">0</value>
+                </field>
+                <field index="settings.layout.curlyBraces">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.layout.treatBackslashes">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.layout.bibtexCleaning">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.layout.bibtexEscape">
+                    <value index="vDEF">1</value>
+                </field>
+                <field index="settings.layout.bibtexHtmlEncode">
+                    <value index="vDEF">1</value>
+                </field>
+            </language>
+        </sheet>
+        <sheet index="s_custom">
+            <language index="lDEF">
+                <field index="settings.custom.authorsMode">
+                    <value index="vDEF">none</value>
+                </field>
+                <field index="settings.custom.authorsList">
+                    <value index="vDEF"></value>
+                </field>
+                <field index="settings.custom.css">
+                    <value index="vDEF"></value>
+                </field>
+            </language>
+        </sheet>
+        <sheet index="s_authentication">
+            <language index="lDEF">
+                <field index="settings.auth.type">
+                    <value index="vDEF">custom</value>
+                </field>
+                <field index="settings.auth.custom.host">
+                    <value index="vDEF">https://www.bibsonomy.org/</value>
+                </field>
+                <field index="settings.auth.custom.userName">
+                    <value index="vDEF">username</value>
+                </field>
+                <field index="settings.auth.custom.apiKey">
+                    <value index="vDEF">apikey</value>
+                </field>
+                <field index="settings.auth.ssl">
+                    <value index="vDEF">true</value>
+                </field>
+            </language>
+        </sheet>
+        <sheet index="s_about">
+            <language index="lDEF">
+                <field index="settings.debug">
+                    <value index="vDEF">0</value>
+                </field>
+            </language>
+        </sheet>
+    </data>
+</T3FlexForms>

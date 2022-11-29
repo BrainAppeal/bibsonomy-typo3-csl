@@ -185,7 +185,7 @@ class FlexformConfigValidationWizard implements UpgradeWizardInterface, Repeatab
 
         $original = simplexml_load_string($entry[self::FLEXFORM_COL]);
         $validator = new FlexformValidator();
-        $validated = $validator->validate($original);
+        $validated = $validator->validate($original, $entry[WizardUtils::LIST_TYPE]);
 
         // Validate selected citation stylesheet
         if ($entry[WizardUtils::LIST_TYPE] == WizardUtils::PUBLICATION_LIST_TYPE) {
@@ -193,7 +193,7 @@ class FlexformConfigValidationWizard implements UpgradeWizardInterface, Repeatab
             if ($stylesheetMode == "default") {
                 // Validate, if stylesheet mode is default
                 $legacyStylesheetId = WizardUtils::getXMLFieldValue($original, "settings.bib_stylesheet");
-                $legacyStylesheet = $this->getStylesheet($legacyStylesheetId, $entry['cruser_id']);
+                $legacyStylesheet = $legacyStylesheetId ? $this->getStylesheet($legacyStylesheetId, $entry['cruser_id']) : [];
                 $validated = $validator->validateStylesheet($validated, $legacyStylesheetId, $legacyStylesheet);
             }
         }

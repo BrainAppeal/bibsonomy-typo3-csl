@@ -48,14 +48,17 @@ class FlexformValidatorTest extends UnitTestCase
             [simplexml_load_string(file_get_contents(self::FLEXFORM_PUBLICATION_LIST_PATH . "pl_bibsonomy_323_chicago.xml")),
                 file_get_contents(self::FLEXFORM_PUBLICATION_LIST_EXPECTED_PATH . "pl_bibsonomy_323_chicago-valid.xml")],
             // 10
+            [simplexml_load_string(file_get_contents(self::FLEXFORM_PUBLICATION_LIST_PATH . "pl_bibsonomy_330_everyaware.xml")),
+                file_get_contents(self::FLEXFORM_PUBLICATION_LIST_EXPECTED_PATH . "pl_bibsonomy_330_everyaware-valid.xml")],
+            // 11
             [simplexml_load_string(file_get_contents(self::FLEXFORM_PUBLICATION_LIST_PATH . "pl_geissler.xml")),
                 file_get_contents(self::FLEXFORM_PUBLICATION_LIST_EXPECTED_PATH . "pl_geissler-valid.xml")],
-            // 11
+            // 12
             [simplexml_load_string(file_get_contents(self::FLEXFORM_PUBLICATION_LIST_PATH . "pl_sek.xml")),
                 file_get_contents(self::FLEXFORM_PUBLICATION_LIST_EXPECTED_PATH . "pl_sek-valid.xml")],
-            // 12
+            // 13
             [simplexml_load_string(file_get_contents(self::FLEXFORM_PUBLICATION_LIST_PATH . "pl_wachsmuth.xml")),
-                file_get_contents(self::FLEXFORM_PUBLICATION_LIST_EXPECTED_PATH . "pl_wachsmuth-valid.xml")]
+                file_get_contents(self::FLEXFORM_PUBLICATION_LIST_EXPECTED_PATH . "pl_wachsmuth-valid.xml")],
         ];
     }
 
@@ -98,6 +101,9 @@ class FlexformValidatorTest extends UnitTestCase
             // 4
             [simplexml_load_string(file_get_contents(self::FLEXFORM_TAG_CLOUD_PATH . "tc_bibsonomy_323.xml")),
                 file_get_contents(self::FLEXFORM_TAG_CLOUD_EXPECTED_PATH . "tc_bibsonomy_323-valid.xml")],
+            // 5
+            [simplexml_load_string(file_get_contents(self::FLEXFORM_TAG_CLOUD_PATH . "tc_bibsonomy_330.xml")),
+                file_get_contents(self::FLEXFORM_TAG_CLOUD_EXPECTED_PATH . "tc_bibsonomy_330-valid.xml")],
         ];
     }
 

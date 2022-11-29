@@ -34,11 +34,12 @@ class FlexformValidator
      * Validate a single entry.
      *
      * @param SimpleXMLElement $entry
+     * @param string $listType
      * @return SimpleXMLElement|null
      */
-    public function validate(SimpleXMLElement $entry): ?SimpleXMLElement
+    public function validate(SimpleXMLElement $entry, string $listType): ?SimpleXMLElement
     {
-        switch ($entry[WizardUtils::LIST_TYPE]) {
+        switch ($listType) {
             case WizardUtils::PUBLICATION_LIST_TYPE:
                 return  $this->validateForPublicationList($entry);
             case WizardUtils::TAG_CLOUD_TYPE:
@@ -58,7 +59,7 @@ class FlexformValidator
      */
     public function validateStylesheet(SimpleXMLElement $entry, ?string $legacyStylesheetId, ?array $legacyStylesheet): SimpleXMLElement
     {
-        if ($legacyStylesheetId) {
+        if ($legacyStylesheetId != null) {
             $selectedStylesheet = WizardUtils::getXMLField($entry, "settings.layout.stylesheetDefault");
             if ($legacyStylesheet) {
                 $selectedStylesheet->value = $legacyStylesheet["uid"];
