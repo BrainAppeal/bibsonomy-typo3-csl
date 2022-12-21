@@ -32,7 +32,6 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
 use AcademicPuma\ExtBibsonomyCsl\Utils\ApiUtils;
-use AcademicPuma\ExtBibsonomyCsl\Utils\BackendUtils;
 use AcademicPuma\ExtBibsonomyCsl\Utils\PostUtils;
 use AcademicPuma\RestClient\Config\Grouping;
 use AcademicPuma\RestClient\Config\ModelUtils;
@@ -374,7 +373,7 @@ class PublicationController extends ApiActionController
     private function prepareGrouping(Posts &$posts, string $grouping): Posts
     {
         switch ($grouping) {
-            case 'type':
+            case 'entrytype':
                 $posts->sort('entrytype', Sorting::ORDER_ASC);
                 $this->transformToEntrytypeGroupedArray($posts, $this->settings['sorting']);
                 break;
