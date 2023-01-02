@@ -71,6 +71,11 @@ class SnippetViewHelper extends AbstractViewHelper
         $encode = $arguments['encode'] == '1';
         $escape = $arguments['escape'] == '1';
 
+        // temporary fix for when post is not in raw post map
+        if ($post == null) {
+            return "";
+        }
+
         switch ($arguments['type']) {
             case 'abstract':
                 if ($post->getResource()->getBibtexAbstract()) {

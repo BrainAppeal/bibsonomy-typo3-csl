@@ -136,6 +136,16 @@ class PublicationController extends ApiActionController
             $titles[] = $post->getResource()->getTitle();
             $post->getResource()->setKeywords($post->getTag()->toArray());
         }
+
+        // temporary fix for when post is not in raw post map
+        foreach ($posts as $post) {
+            if (!array_key_exists($post->getResource()->getIntraHash(), $rawPostsMap)) {
+                $rawPostsMap[$post->getResource()->getIntraHash()] = $post;
+                $titles[] = $post->getResource()->getTitle();
+                $post->getResource()->setKeywords($post->getTag()->toArray());
+            }
+        }
+
         $this->view->assign('listHash', md5(implode('', $titles)));
 
         // filtering, grouping & sorting of posts
