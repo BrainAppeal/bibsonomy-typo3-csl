@@ -66,7 +66,7 @@
                     <value index="vDEF">default</value>
                 </field>
                 <field index="settings.layout.stylesheetDefault">
-                    <value index="vDEF">everyAware.csl</value>
+                    <value index="vDEF">lncs.csl</value>
                 </field>
                 <field index="settings.layout.stylesheetName">
                     <value index="vDEF"/>

@@ -152,10 +152,10 @@ class BackendUtils
         $config['items'][] = array('DIN 1505-2', 'din-1505-2.csl');
         $config['items'][] = array('Harvard (University of Limerick)', 'harvard-limerick.csl');
         $config['items'][] = array('IEEE', 'ieee.csl');
-        $config['items'][] = array('Modern Humanities Research Association', 'modern-humanities-research-association.csl');
-        $config['items'][] = array('Modern Language Association', 'modern-language-association.csl');
+        $config['items'][] = array('Modern Humanities Research Association', 'mhra.csl');
+        $config['items'][] = array('Modern Language Association', 'mla.csl');
         $config['items'][] = array('Nature', 'nature.csl');
-        $config['items'][] = array('Springer LNCS', 'springer-lecture-notes-in-computer-science.csl');
+        $config['items'][] = array('Springer LNCS', 'lncs.csl');
 
         // Load stylesheets from database
         global $GLOBALS;

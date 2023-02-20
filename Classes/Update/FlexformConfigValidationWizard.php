@@ -4,6 +4,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\Update;
 
 use AcademicPuma\ExtBibsonomyCsl\Utils\WizardUtils;
 use AcademicPuma\RestClient\Util\StringUtils;
+use Doctrine\DBAL\DBALException;
 use Exception;
 use RuntimeException;
 use SimpleXMLElement;
@@ -146,7 +147,7 @@ class FlexformConfigValidationWizard implements UpgradeWizardInterface, Repeatab
      *
      * @param int $limit Maximum number records to select
      * @return array
-     * @throws RuntimeException
+     * @throws RuntimeException|DBALException
      */
     protected function getRecordsFromTable(int $limit): array
     {

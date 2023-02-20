@@ -24,10 +24,10 @@ class FlexformValidator
         "everyAware.csl",
         "harvard-limerick.csl",
         "ieee.csl",
-        "modern-humanities-research-association.csl",
-        "modern-language-association.csl",
+        "mhra.csl",
+        "mla.csl",
         "nature.csl",
-        "springer-lecture-notes-in-computer-science.csl",
+        "lncs.csl",
     ];
 
     /**

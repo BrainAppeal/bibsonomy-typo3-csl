@@ -70,11 +70,11 @@ class WizardUtils
         "settings.layout.linkMisc" => ["settings.bib_link_misc", "settings.layout.linkMisc"],
         "settings.layout.notes" => ["settings.bib_show_notes", "settings.layout.notes"],
         "settings.layout.inlineFilter" => ["settings.bib_inline_filter", "settings.layout.inlineFilter"],
-        "settings.layout.curlyBraces" => ["settings.curly_braces", "settings.layout.curlyBraces"],
-        "settings.layout.treatBackslashes" => ["settings.treat_backslashes", "settings.layout.treatBackslashes"],
-        "settings.layout.bibtexCleaning" => ["settings.bibtex_cleaning", "settings.layout.bibtexCleaning"],
-        "settings.layout.bibtexEscape" => ["settings.bibtex_escape_special", "settings.layout.bibtexEscape"],
-        "settings.layout.bibtexHtmlEncode" => ["settings.bibtex_htmlencode_special", "settings.layout.bibtexHtmlEncode"],
+//        "settings.layout.curlyBraces" => ["settings.curly_braces", "settings.layout.curlyBraces"],
+//        "settings.layout.treatBackslashes" => ["settings.treat_backslashes", "settings.layout.treatBackslashes"],
+//        "settings.layout.bibtexCleaning" => ["settings.bibtex_cleaning", "settings.layout.bibtexCleaning"],
+//        "settings.layout.bibtexEscape" => ["settings.bibtex_escape_special", "settings.layout.bibtexEscape"],
+//        "settings.layout.bibtexHtmlEncode" => ["settings.bibtex_htmlencode_special", "settings.layout.bibtexHtmlEncode"],
 
         // Custom
         "settings.custom.authorsMode" => ["settings.bib_link_personal_mode", "settings.custom.authorsMode"],
