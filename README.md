@@ -31,6 +31,11 @@ Before starting development of ext_bibsonomy_csl it is recommended to study the 
 Change log
 ----------
 
+### Version 3.3.1 ###
+
+* Fixed old default stylesheet selection not being properly copied when using the update wizard
+* Fixed old parameters being copied but incorrect due to inconsistency of the values
+
 ### Version 3.3.0 ###
 
 * Categorize flexform configuration for better maintenance
