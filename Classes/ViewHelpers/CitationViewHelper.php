@@ -74,27 +74,30 @@ class CitationViewHelper extends AbstractViewHelper
             return '-';
         }
 
+        $authorFunction = function($cslItem, $renderedText) {
+            return CitationUtils::authorFunctionWithoutLink($cslItem, $renderedText);
+        };
+
+        $citationNumberFunction = function($cslItem, $renderedText) {
+            return CitationUtils::hiddenFunction($cslItem, $renderedText);
+        };
+
+        $titleFunction = function($cslItem, $renderedText) {
+            return CitationUtils::titleFunctionWithoutLink($cslItem, $renderedText);
+        };
+
         $additionalMarkup = [
             "bibliography" => [
-                "citation-number" => [
-                    'function' => function($cslItem, $renderedText) {
-                        return CitationUtils::hiddenFunction($cslItem, $renderedText);
-                    },
+                "author" => [
+                    'function' => $authorFunction,
                     'affixes' => true
                 ],
-                "author" => [
-                    'function' => function($cslItem, $renderedText) {
-                        return CitationUtils::authorFunctionWithoutLink($cslItem, $renderedText);
-                    },
+                "citation-number" => [
+                    'function' => $citationNumberFunction,
                     'affixes' => true
                 ],
                 "title" => [
-                    'function' => function($cslItem, $renderedText) {
-                        return CitationUtils::titleFunctionWithoutLink($cslItem, $renderedText);
-                    },
-                    'affixes' => true
-                ],
-                "macro" => [
+                    'function' => $titleFunction,
                     'affixes' => true
                 ]
             ]
@@ -105,7 +108,7 @@ class CitationViewHelper extends AbstractViewHelper
             $cslRenderer = new CSLModelRenderer();
             $citeProc = new CiteProc($stylesheet, $language, $additionalMarkup);
             $csl = $cslRenderer->render($post);
-            $output .= $citeProc->render(json_decode(json_encode(array($csl))));
+            $output .= $citeProc->render(json_decode(json_encode(array($csl)))); // TODO refactor
         } catch (Exception | CiteProcException $e) {
             return $e->getMessage();
         }
