@@ -27,11 +27,12 @@
             </trans-unit>
 
             <!-- About Tab -->
+
             <trans-unit id="flexform.about.tab">
                 <source>About</source>
             </trans-unit>
             <trans-unit id="flexform.about.tab.description">
-                <source>PUMA/BibSonomy TYPO3 Extension - Version 3.3.1</source>
+                <source>PUMA/BibSonomy TYPO3 Extension - Version 3.3.2</source>
             </trans-unit>
 
             <!-- Content Selection Tab -->

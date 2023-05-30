@@ -19,11 +19,9 @@
         "issues": "https://bitbucket.org/bibsonomy/bibsonomy-typo3-csl/issues/"
     },
     "require": {
-        "php": "^7.2 || ^8.0",
+        "php": "^7.3 || ^8.0",
         "academicpuma/restclient-php": "^1.2.2",
-        "seboettg/citeproc-php": "^2.5",
-        "citation-style-language/locales": "@dev",
-        "citation-style-language/styles": "@dev",
+        "seboettg/citeproc-php": "^2.6",
         "ext-curl": "*",
         "ext-dom": "*",
         "ext-iconv": "*",
@@ -35,32 +33,6 @@
         "typo3/cms-core": "^10.4 || ^11.5",
         "typo3/testing-framework": "^6.16"
     },
-    "repositories": [
-        {
-            "type": "package",
-            "package": {
-                "name": "citation-style-language/locales",
-                "version": "1.0.0",
-                "source": {
-                    "type": "git",
-                    "url": "https://github.com/citation-style-language/locales.git",
-                    "reference": "master"
-                }
-            }
-        },
-        {
-            "type": "package",
-            "package": {
-                "name": "citation-style-language/styles",
-                "version": "1.0.0",
-                "source": {
-                    "type": "git",
-                    "url": "https://github.com/citation-style-language/styles.git",
-                    "reference": "master"
-                }
-            }
-        }
-    ],
     "autoload": {
         "psr-4": {
             "AcademicPuma\\ExtBibsonomyCsl\\": "Classes"

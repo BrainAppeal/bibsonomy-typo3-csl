@@ -31,6 +31,7 @@
 namespace AcademicPuma\ExtBibsonomyCsl\ViewHelpers;
 
 use AcademicPuma\ExtBibsonomyCsl\Utils\BackendUtils;
+use AcademicPuma\ExtBibsonomyCsl\Utils\CitationUtils;
 use AcademicPuma\RestClient\Renderer\CSLModelRenderer;
 use Closure;
 use Exception;
@@ -77,19 +78,19 @@ class CitationViewHelper extends AbstractViewHelper
             "bibliography" => [
                 "citation-number" => [
                     'function' => function($cslItem, $renderedText) {
-                        return '<span class="csl-number">' . $cslItem->citationNumber . '</span>';
+                        return CitationUtils::hiddenFunction($cslItem, $renderedText);
                     },
                     'affixes' => true
                 ],
                 "author" => [
                     'function' => function($cslItem, $renderedText) {
-                        return '<span class="csl-author">' . $renderedText . '</span>';
+                        return CitationUtils::authorFunctionWithoutLink($cslItem, $renderedText);
                     },
                     'affixes' => true
                 ],
                 "title" => [
                     'function' => function($cslItem, $renderedText) {
-                        return '<span class="csl-title">' . htmlspecialchars_decode($cslItem->title) . '</span>';
+                        return CitationUtils::titleFunctionWithoutLink($cslItem, $renderedText);
                     },
                     'affixes' => true
                 ],

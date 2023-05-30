@@ -31,6 +31,10 @@ Before starting development of ext_bibsonomy_csl it is recommended to study the 
 Change log
 ----------
 
+### Version 3.3.2 ###
+* Added citation stylesheet debug information, when the option has been activated
+* Fixed spacing and formatting break around the title in each citation
+
 ### Version 3.3.1 ###
 
 * Fixed old default stylesheet selection not being properly copied when using the update wizard

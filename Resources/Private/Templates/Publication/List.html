@@ -11,7 +11,9 @@
     <bibsonomy:CSS css="{custom.css}"/>
 
     <f:if condition="{settings.debug}">
-        <div class="bibsonomycsl-debug"><!-- TODO --></div>
+        <div class="bibsonomycsl-debug" style="display: none;">
+            <bibsonomy:Debug language="{layout.language}" stylesheet="{stylesheet}" />
+        </div>
     </f:if>
 
     <div class="bibsonomy-container" id="bibsonomy-container-{listHash}">
