@@ -75,15 +75,15 @@ class CitationViewHelper extends AbstractViewHelper
         }
 
         $authorFunction = function($cslItem, $renderedText) {
-            return CitationUtils::authorFunctionWithoutLink($cslItem, $renderedText);
+            return CitationUtils::authorWithoutLink($cslItem, $renderedText);
         };
 
         $citationNumberFunction = function($cslItem, $renderedText) {
-            return CitationUtils::hiddenFunction($cslItem, $renderedText);
+            return CitationUtils::hidden($cslItem, $renderedText);
         };
 
         $titleFunction = function($cslItem, $renderedText) {
-            return CitationUtils::titleFunctionWithoutLink($cslItem, $renderedText);
+            return CitationUtils::titleWithoutLink($cslItem, $renderedText);
         };
 
         $additionalMarkup = [
