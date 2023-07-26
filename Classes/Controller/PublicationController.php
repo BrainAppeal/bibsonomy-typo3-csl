@@ -32,6 +32,7 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
 use AcademicPuma\ExtBibsonomyCsl\Utils\ApiUtils;
+use AcademicPuma\ExtBibsonomyCsl\Utils\BackendUtils;
 use AcademicPuma\ExtBibsonomyCsl\Utils\PostUtils;
 use AcademicPuma\RestClient\Config\Grouping;
 use AcademicPuma\RestClient\Config\ModelUtils;
@@ -223,6 +224,23 @@ class PublicationController extends ApiActionController
         $tags = $this->getFilterTags($client, $content);
         $search = $content['search'];
         $maxCount = $content['maxCount'];
+        $sortKeys = [];
+        $sortOrders = [];
+
+        // handle search index supported operations, like sorted results and filtering by fields
+        if (BackendUtils::isIndexSupported($this->host)) {
+            // handle sorted results
+            $sorting = $settings['sorting'];
+            $sortKeys[] = $sorting['sortKey'];
+            $sortOrders[] = $sorting['sortOrder'];
+
+            // handle filtering by year
+            $filterYear = $settings['filtering']['year'];
+            if ($filterYear) {
+                $filterYearSearch = "year:\"{$filterYear}\"";
+                $search = $search ? $search . " AND {$filterYearSearch}" : $filterYearSearch;
+            }
+        }
 
         $resourceType = Resourcetype::BIBTEX;
         if ($grouping === Grouping::PERSON) {
@@ -244,7 +262,7 @@ class PublicationController extends ApiActionController
         // get posts
         try {
             $result = [];
-            $limit = !empty($maxCount) ? intval(filter_var($maxCount, FILTER_SANITIZE_NUMBER_INT)) : 0;
+            $limit = !empty($maxCount) ? intval(filter_var($maxCount, FILTER_SANITIZE_NUMBER_INT)) : 100;
 
             if ($limit > self::POST_COUNT_LIMIT) {
                 for ($i = 1; ($i * self::POST_COUNT_LIMIT) <= $limit + self::POST_COUNT_LIMIT; ++$i) {
@@ -255,14 +273,14 @@ class PublicationController extends ApiActionController
                     }
 
                     $subResult = $client
-                        ->getPosts($resourceType, $grouping, $groupingName, $tags, '', $search, [], [], self::SEARCHTYPE, $start, $end)
+                        ->getPosts($resourceType, $grouping, $groupingName, $tags, '', $search, $sortKeys, $sortOrders, self::SEARCHTYPE, $start, $end)
                         ->model($treatCurlyBraces, $treatBackslashes, $bibtexCleaning)
                         ->toArray();
                     $result = array_merge($result, $subResult);
                 }
             } else {
                 $result = $client
-                    ->getPosts($resourceType, $grouping, $groupingName, $tags, '', $search, [], [], self::SEARCHTYPE, 0, $limit)
+                    ->getPosts($resourceType, $grouping, $groupingName, $tags, '', $search, $sortKeys, $sortOrders, self::SEARCHTYPE, 0, $limit)
                     ->model($treatCurlyBraces, $treatBackslashes, $bibtexCleaning)
                     ->toArray();
             }
@@ -288,24 +306,21 @@ class PublicationController extends ApiActionController
             $postEntrytype = $resource->getEntrytype();
 
             // Filter posts with not the filter year
-            if ($filterYear) {
-                if ($postYear !== $filterYear) {
-                    unset($posts[$key]);
-                }
+            if ($filterYear && $postYear !== $filterYear) {
+                unset($posts[$key]);
+                continue;
             }
 
             // Filter posts with non-numeric year
-            if (!$filterNumericYear) {
-                if (!is_numeric($postYear)) {
-                    unset($posts[$key]);
-                }
+            if (!$filterNumericYear && !is_numeric($postYear)) {
+                unset($posts[$key]);
+                continue;
             }
 
             // Filter posts with not in the included entrytypes
-            if ($filterEntrytypes) {
-                if (!in_array($postEntrytype, $filterEntrytypes)) {
-                    unset($posts[$key]);
-                }
+            if ($filterEntrytypes && !in_array($postEntrytype, $filterEntrytypes)) {
+                unset($posts[$key]);
+                continue;
             }
 
             // Filter duplicates
@@ -387,13 +402,13 @@ class PublicationController extends ApiActionController
                 $posts->sort('entrytype', Sorting::ORDER_ASC);
                 $this->transformToEntrytypeGroupedArray($posts, $this->settings['sorting']);
                 break;
-            case 'year_asc':
+            case 'yearAsc':
                 //pre-sorting (asc) for year grouping
                 $posts->sort('year', Sorting::ORDER_ASC);
                 PostUtils::transformToYearGroupedArray($posts);
                 break;
             case 'dblp':
-            case 'year_desc':
+            case 'yearDesc':
                 //pre-sorting (desc) for year grouping
             default:
                 $posts->sort('year', Sorting::ORDER_DESC);
