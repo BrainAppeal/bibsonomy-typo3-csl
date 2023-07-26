@@ -242,10 +242,7 @@ class PublicationController extends ApiActionController
             }
         }
 
-        $resourceType = Resourcetype::BIBTEX;
-        if ($grouping === Grouping::PERSON) {
-            $resourceType = Resourcetype::GOLD_STANDARD_PUBLICATION;
-        }
+        $resourceType = $grouping === Grouping::PERSON ? Resourcetype::GOLD_STANDARD_PUBLICATION : Resourcetype::BIBTEX;
 
         $layout = $settings['layout'];
         $treatCurlyBraces = intval($layout['curlyBraces']);
