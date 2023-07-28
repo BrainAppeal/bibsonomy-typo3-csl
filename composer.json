@@ -20,7 +20,7 @@
     },
     "require": {
         "php": "^7.3 || ^8.0",
-        "academicpuma/restclient-php": "^1.2.2",
+        "academicpuma/restclient-php": "^1.2.4",
         "seboettg/citeproc-php": "^2.6",
         "ext-curl": "*",
         "ext-dom": "*",

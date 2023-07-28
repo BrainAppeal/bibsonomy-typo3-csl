@@ -31,6 +31,11 @@ Before starting development of ext_bibsonomy_csl it is recommended to study the 
 Change log
 ----------
 
+### Version 3.3.3 ###
+* Supporting search index operations for certain host systems
+* Supporting TYPO3 proxy settings for HTTP requests
+* Fixed empty citation showing, when the citation style has citation numbers
+
 ### Version 3.3.2 ###
 * Added citation stylesheet debug information, when the option has been activated
 * Fixed spacing and formatting break around the title in each citation

@@ -64,7 +64,9 @@ class ApiActionController extends ActionController
 
     public function makeAccessor(): void
     {
+        $proxy = $GLOBALS['TYPO3_CONF_VARS']['HTTP']['proxy'] ?: "";
         $authSettings = $this->settings['auth'];
+
         if ($authSettings['type'] == "beauth") {
             $auth = $this->authenticationRepository->findByUid($authSettings['beauth']['user']);
 
@@ -79,17 +81,17 @@ class ApiActionController extends ActionController
             if (!$auth->isEnableOAuth()) {
                 $apiUser = $auth->getHostUserName();
                 $apiKey = $auth->getHostApiKey();
-                $this->accessor = new BasicAuthAccessor($host, $apiUser, $apiKey);
+                $this->accessor = new BasicAuthAccessor($host, $apiUser, $apiKey, $proxy);
             } else {
                 $extensionConfiguration = GeneralUtility::makeInstance(ExtensionConfiguration::class)->get('ext_bibsonomy_csl');
-                $this->accessor = new OAuthAccessor($host, unserialize($auth->getSerializedAccessToken()),
+                $this->accessor = new OAuthAccessor($host, unserialize($auth->getSerializedAccessToken(), $proxy),
                     $extensionConfiguration['oauthConsumerToken'], $extensionConfiguration['oauthConsumerSecret']);
             }
         } else {
             $host = $authSettings['custom']['host'];
             $apiUser = $authSettings['custom']['userName'];
             $apiKey = $authSettings['custom']['apiKey'];
-            $this->accessor = new BasicAuthAccessor($host, $apiUser, $apiKey);
+            $this->accessor = new BasicAuthAccessor($host, $apiUser, $apiKey, $proxy);
         }
 
         $this->host = $host;
