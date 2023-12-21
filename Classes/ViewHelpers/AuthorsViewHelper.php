@@ -46,7 +46,7 @@ class AuthorsViewHelper extends AbstractViewHelper
 
     protected $escapeOutput = false;
 
-    public function initializeArguments()
+    public function initializeArguments(): void
     {
         $this->registerArgument('post', '\AcademicPuma\RestClient\Model\Post', 'The post to render as citation', true);
         $this->registerArgument('authorLinks', 'array', 'The list of personal author links', true);
@@ -60,18 +60,18 @@ class AuthorsViewHelper extends AbstractViewHelper
     ): string
     {
         $post = $arguments['post'];
-        $authorLinks = $arguments['authorLinks'];
+        $authorLinks = $arguments['authorLinks'] ?? [];
         $mode = $arguments['mode'];
 
         $authors = explode(' and ', $post->getResource()->getAuthor());
-        $exisitingAuthors = [];
+        $existingAuthors = [];
         foreach ($authors as $author) {
             if (array_key_exists($author, $authorLinks)) {
-                $exisitingAuthors[] = $author;
+                $existingAuthors[] = $author;
             }
         }
 
-        if (count($exisitingAuthors) > 0) {
+        if (count($existingAuthors) > 0) {
             $intrahash = $post->getResource()->getIntraHash();
             $snippetId = "bibsonomy-authors-$intrahash";
 
@@ -79,7 +79,7 @@ class AuthorsViewHelper extends AbstractViewHelper
                 $table = new TagBuilder('table');
                 $tableRows = [];
                 $tableRows[] = "<tr><th>Name</th><th>Website</th><th>E-Mail</th></tr>";
-                foreach ($exisitingAuthors as $author) {
+                foreach ($existingAuthors as $author) {
                     $tableRows[] = "<tr><td>{$author}</td><td>{$authorLinks[$author]['url']}</td><td>{$authorLinks[$author]['email']}</td></tr>";
                 }
                 $table->setContent(implode('', $tableRows));

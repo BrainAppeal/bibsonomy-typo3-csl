@@ -34,6 +34,9 @@ use AcademicPuma\ExtBibsonomyCsl\Utils\ApiUtils;
 use AcademicPuma\ExtBibsonomyCsl\Utils\BackendUtils;
 use AcademicPuma\RestClient\Config\DocumentType;
 use GuzzleHttp\Exception\GuzzleException;
+use TYPO3\CMS\Core\Http\HtmlResponse;
+use TYPO3\CMS\Core\Http\Response;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
  * DocumentController
@@ -53,14 +56,17 @@ class DocumentController extends ApiActionController
      */
     public function showAction(string $intraHash, string $fileName, string $userName): string
     {
-        // create API accessor
+        // create API accessor and REST client
         $this->makeAccessor();
-
-        // create REST client
         $client = ApiUtils::getRestClient($this->accessor, $this->settings);
 
-        header('Content-Disposition: attachment; filename="' . basename($fileName) . '.jpg');
-        print $client->getDocumentFile($userName, $intraHash, $fileName, DocumentType::LARGE_PREVIEW)->file();
+        $response = $client->getDocumentFile($userName, $intraHash, $fileName, DocumentType::LARGE_PREVIEW)->getQuery();
+        if ($response->getStatusCode() === 200) {
+            header('Content-Disposition: attachment; filename="' . basename($fileName) . '.jpg');
+            print $response->getStream();
+        } else {
+            print '';
+        }
 
         exit();
     }
@@ -74,17 +80,21 @@ class DocumentController extends ApiActionController
      * @return string
      * @throws GuzzleException
      */
-    public function downloadAction(string $intraHash, string $fileName, string $userName): string
+    public function downloadAction(string $intraHash, string $fileName, string $userName): string | HtmlResponse
     {
-        // create API accessor
         $this->makeAccessor();
-
-        // create REST client
         $client = ApiUtils::getRestClient($this->accessor, $this->settings);
+        $response = $client->getDocumentFile($userName, $intraHash, $fileName)->getQuery();
 
-        header('Content-Type: ' . BackendUtils::getMimeType($fileName));
-        header('Content-Disposition: inline; filename="' . $fileName . '"');
-        print $client->getDocumentFile($userName, $intraHash, $fileName)->file();
+        if ($response->getStatusCode() === 200) {
+            header('Content-Type: ' . BackendUtils::getMimeType($fileName));
+            header('Content-Disposition: inline; filename="' . $fileName . '"');
+            print $response->getStream();
+        } else {
+            $message = 'Unable to retrieve the requested document. Please try again later.';
+            header('Content-Type: text/plain');
+            print $message;
+        }
 
         exit();
     }

@@ -3,11 +3,8 @@
 namespace AcademicPuma\ExtBibsonomyCsl\Update;
 
 use AcademicPuma\ExtBibsonomyCsl\Utils\WizardUtils;
-use AcademicPuma\RestClient\Util\StringUtils;
 use Doctrine\DBAL\DBALException;
-use Exception;
 use RuntimeException;
-use SimpleXMLElement;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\Restriction\DeletedRestriction;
 use TYPO3\CMS\Core\Registry;
@@ -30,12 +27,6 @@ class FlexformConfigValidationWizard implements UpgradeWizardInterface, Repeatab
      * Namespace for the registry
      */
     const REGISTRY_NAMESPACE = "FlexformConfigValidationWizard";
-
-    /**
-     * Number of records fetched per database query
-     * Used to prevent memory overflows for huge databases
-     */
-    const RECORDS_PER_QUERY = 5000;
 
     /**
      * Table to migrate citation stylesheets from
@@ -61,11 +52,6 @@ class FlexformConfigValidationWizard implements UpgradeWizardInterface, Repeatab
      * @var Registry
      */
     protected $registry;
-
-    /**
-     * @var array
-     */
-    protected $recordOffset = [];
 
     /**
      * Return the identifier for this wizard
@@ -114,25 +100,34 @@ class FlexformConfigValidationWizard implements UpgradeWizardInterface, Repeatab
         }
 
         try {
-            $storages = GeneralUtility::makeInstance(StorageRepository::class)->findAll();
-            $this->storage = $storages[0];
-            $this->registry = GeneralUtility::makeInstance(Registry::class);
-            $this->recordOffset = $this->registry->get(self::REGISTRY_NAMESPACE, 'recordOffset', []);
+            $connectionPool = GeneralUtility::makeInstance(ConnectionPool::class);
+            $queryBuilder = $connectionPool->getQueryBuilderForTable(self::TT_CONTENT);
+            $queryBuilder->getRestrictions()
+                ->removeAll()
+                ->add(GeneralUtility::makeInstance(DeletedRestriction::class));
 
-            if (!isset($this->recordOffset[self::TT_CONTENT])) {
-                $this->recordOffset[self::TT_CONTENT] = 0;
-            }
+            $limit = 5000;
+            $offset = 0;
 
             do {
-                $limit = $this->recordOffset[self::TT_CONTENT] . ',' . self::RECORDS_PER_QUERY;
-                $records = $this->getRecordsFromTable($limit);
+                $queryBuilder
+                    ->select('uid', 'pid', 'cruser_id', WizardUtils::LIST_TYPE, self::FLEXFORM_COL)
+                    ->from(self::TT_CONTENT)
+                    ->where(
+                        $queryBuilder->expr()->eq(WizardUtils::LIST_TYPE, $queryBuilder->createNamedParameter(WizardUtils::PUBLICATION_LIST_TYPE))
+                    )
+                    ->orWhere(
+                        $queryBuilder->expr()->eq(WizardUtils::LIST_TYPE, $queryBuilder->createNamedParameter(WizardUtils::TAG_CLOUD_TYPE))
+                    )
+                    ->orderBy('uid')
+                    ->setMaxResults($limit)
+                    ->setFirstResult($offset);
+                $records = $queryBuilder->execute()->fetchAll();
                 foreach ($records as $record) {
                     $this->validateEntry($record);
                 }
-                $this->registry->set(self::REGISTRY_NAMESPACE, 'recordOffset', $this->recordOffset);
-            } while (count($records) === self::RECORDS_PER_QUERY);
-
-            $this->registry->remove(self::REGISTRY_NAMESPACE, 'recordOffset');
+                $offset += $limit;
+            } while (count($records) > 0);
         } catch (\Exception $e) {
             // Silently catch db errors
             // echo $e->getMessage();
@@ -142,40 +137,11 @@ class FlexformConfigValidationWizard implements UpgradeWizardInterface, Repeatab
     }
 
     /**
-     * Get records from table where the field to migrate is not empty (NOT NULL and != '')
-     * and also not numeric (which means that it is migrated)
-     *
-     * @param int $limit Maximum number records to select
-     * @return array
-     * @throws RuntimeException|DBALException
-     */
-    protected function getRecordsFromTable(int $limit): array
-    {
-        $connectionPool = GeneralUtility::makeInstance(ConnectionPool::class);
-        $queryBuilder = $connectionPool->getQueryBuilderForTable(self::TT_CONTENT);
-        $queryBuilder->getRestrictions()
-            ->removeAll()
-            ->add(GeneralUtility::makeInstance(DeletedRestriction::class));
-        $queryBuilder
-            ->select('uid', 'pid', 'cruser_id', WizardUtils::LIST_TYPE, self::FLEXFORM_COL)
-            ->from(self::TT_CONTENT)
-            ->where(
-                $queryBuilder->expr()->eq(WizardUtils::LIST_TYPE, $queryBuilder->createNamedParameter(WizardUtils::PUBLICATION_LIST_TYPE))
-            )
-            ->orWhere(
-                $queryBuilder->expr()->eq(WizardUtils::LIST_TYPE, $queryBuilder->createNamedParameter(WizardUtils::TAG_CLOUD_TYPE))
-            )
-            ->orderBy('uid')
-            ->setFirstResult($limit);
-        return $queryBuilder->execute()->fetchAll();
-    }
-
-    /**
      * Validate a single entry.
      *
      * @param array $entry
      */
-    protected function validateEntry(array $entry)
+    protected function validateEntry(array $entry): void
     {
         // sanity checks
         if (empty($entry[self::FLEXFORM_COL])) {

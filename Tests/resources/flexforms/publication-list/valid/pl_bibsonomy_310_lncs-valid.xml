@@ -117,7 +117,7 @@
                     <value index="vDEF">0</value>
                 </field>
                 <field index="settings.layout.bibtexCleaning">
-                    <value index="vDEF">true</value>
+                    <value index="vDEF">1</value>
                 </field>
                 <field index="settings.layout.bibtexEscape">
                     <value index="vDEF">1</value>
