@@ -31,6 +31,12 @@ Before starting development of ext_bibsonomy_csl it is recommended to study the 
 Change log
 ----------
 
+### Version 3.3.4 ###
+* Fixed limit issues for the FlexformUpdateWizard
+* Fixed bool flags just being copied and not properly converted in the FlexformUpdateWizard
+* Fixed PHP8 compatibility issues
+* Supporting only TYPO3 v11.5+ and PHP 8.0+ from now on
+
 ### Version 3.3.3 ###
 * Supporting search index operations for certain host systems
 * Supporting TYPO3 proxy settings for HTTP requests

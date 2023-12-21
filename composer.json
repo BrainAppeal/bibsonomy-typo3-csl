@@ -30,6 +30,7 @@
         "ext-simplexml": "*"
     },
     "require-dev": {
+        "typo3/tailor": "^1.5.0",
         "typo3/cms-core": "^11.5",
         "typo3/testing-framework": "^6.16"
     },
