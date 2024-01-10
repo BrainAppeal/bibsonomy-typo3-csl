@@ -31,7 +31,7 @@ Before starting development of ext_bibsonomy_csl it is recommended to study the 
 Change log
 ----------
 
-### Version 3.3.4 ###
+### Version 3.3.5 ###
 * Fixed limit issues for the FlexformUpdateWizard
 * Fixed bool flags just being copied and not properly converted in the FlexformUpdateWizard
 * Fixed PHP8 compatibility issues
