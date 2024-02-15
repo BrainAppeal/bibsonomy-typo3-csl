@@ -32,7 +32,7 @@
                 <source>About</source>
             </trans-unit>
             <trans-unit id="flexform.about.tab.description">
-                <source>PUMA/BibSonomy TYPO3 Extension - Version 3.3.5</source>
+                <source>PUMA/BibSonomy TYPO3 Extension - Version 3.3.6</source>
             </trans-unit>
 
             <!-- Content Selection Tab -->
@@ -80,10 +80,14 @@
             <trans-unit id="flexform.content.maxcount">
                 <source>Maximum number of publications</source>
             </trans-unit>
-            <trans-unit id="flexform.content.custom.apiquery">
-                <source>Alternatively, define your own BibSonomy/PUMA API query to fetch a set of
-                    publications.\n(Ignores previous settings!)
-                </source>
+            <trans-unit id="flexform.content.searchtype">
+                <source>Select query search type. It is recommended to just leave it as 'Search Index', as it supports more features. If there are any problems with the list of publications, you may try to change it to 'Local'.</source>
+            </trans-unit>
+            <trans-unit id="flexform.content.searchtype.searchindex">
+                <source>Search Index</source>
+            </trans-unit>
+            <trans-unit id="flexform.content.searchtype.local">
+                <source>Local</source>
             </trans-unit>
 
             <!-- Grouping/Sorting/Filtering Tab -->

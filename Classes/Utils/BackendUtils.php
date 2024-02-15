@@ -64,12 +64,6 @@ class BackendUtils
         'odp' => 'application/vnd.oasis.opendocument.presentation'
     );
 
-    public static $INDEX_SUPPORTED = array(
-        'uni-stuttgart.de',
-        'uni-wuerzburg.de',
-        'bibsonomy.azg',
-    );
-
     public static function getMimeType($fileName): string
     {
         $match = array();

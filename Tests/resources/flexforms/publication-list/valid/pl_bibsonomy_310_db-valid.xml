@@ -27,6 +27,9 @@
                 <field index="settings.content.maxCount">
                     <value index="vDEF">100</value>
                 </field>
+                <field index="settings.content.searchType">
+                    <value index="vDEF">searchindex</value>
+                </field>
             </language>
         </sheet>
         <sheet index="s_sorting">

@@ -41,6 +41,7 @@ class WizardUtils
         "settings.content.conceptsSelect" => ["settings.bib_concepts", "settings.content.conceptsSelect"],
         "settings.content.conceptsUnselect" => ["settings.bib_unselect_concepts", "settings.content.conceptsUnselect"],
         "settings.content.maxCount" => ["settings.bib_maxcount", "settings.content.maxCount"],
+        "settings.content.searchType" => ["settings.content.searchType"],
 
         //  Grouping, sorting, filtering
         "settings.grouping.key" => ["settings.bib_grouping", "settings.grouping.key"],

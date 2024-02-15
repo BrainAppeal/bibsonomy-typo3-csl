@@ -129,6 +129,29 @@
                     </config>
                 </TCEforms>
             </settings.content.maxCount>
+
+            <settings.content.searchType>
+                <TCEforms>
+                    <label>
+                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.searchtype
+                    </label>
+                    <config>
+                        <type>select</type>
+                        <renderType>selectSingle</renderType>
+                        <items>
+                            <numIndex index="0" type="array">
+                                <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.searchtype.searchindex</numIndex>
+                                <numIndex index="1">searchindex</numIndex>
+                            </numIndex>
+                            <numIndex index="1" type="array">
+                                <numIndex index="0">LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.content.searchtype.local</numIndex>
+                                <numIndex index="1">local</numIndex>
+                            </numIndex>
+                        </items>
+                        <default>searchindex</default>
+                    </config>
+                </TCEforms>
+            </settings.content.searchType>
         </el>
     </ROOT>
 </T3DataStructure>

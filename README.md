@@ -32,6 +32,11 @@ Change log
 ----------
 
 ### Version 3.3.5 ###
+* Add searchtype selection to switch between 'Search Index' and 'Local' query (Default: Search Index)
+* Apply certain query params, when search index is selected
+* Update RestClient dependency
+
+### Version 3.3.5 ###
 * Fixed limit issues for the FlexformUpdateWizard
 * Fixed bool flags just being copied and not properly converted in the FlexformUpdateWizard
 * Fixed PHP8 compatibility issues

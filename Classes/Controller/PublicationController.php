@@ -32,7 +32,6 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
 use AcademicPuma\ExtBibsonomyCsl\Utils\ApiUtils;
-use AcademicPuma\ExtBibsonomyCsl\Utils\BackendUtils;
 use AcademicPuma\ExtBibsonomyCsl\Utils\PostUtils;
 use AcademicPuma\RestClient\Config\Grouping;
 use AcademicPuma\RestClient\Config\ModelUtils;
@@ -56,7 +55,6 @@ class PublicationController extends ApiActionController
 {
 
     const POST_COUNT_LIMIT = 250;
-    const SEARCHTYPE = 'searchindex';
 
     /**
      * citationStylesheetRepository
@@ -224,14 +222,15 @@ class PublicationController extends ApiActionController
         $tags = $this->getFilterTags($client, $content);
         $search = $content['search'];
         $maxCount = $content['maxCount'];
+        $searchType = $content['searchType'] === 'local' ? 'local' : 'searchindex';
         $sortKeys = [];
         $sortOrders = [];
 
         // handle search index supported operations, like sorted results and filtering by fields
-        if (BackendUtils::isIndexSupported($this->host)) {
+        if ($searchType === 'searchindex') {
             // handle sorted results
             $sorting = $settings['sorting'];
-            $sortKeys[] = $sorting['sortKey'];
+            $sortKeys[] = $this->mapSortKey($sorting['sortKey']);
             $sortOrders[] = $sorting['sortOrder'];
 
             // handle filtering by year
@@ -270,14 +269,14 @@ class PublicationController extends ApiActionController
                     }
 
                     $subResult = $client
-                        ->getPosts($resourceType, $grouping, $groupingName, $tags, '', $search, $sortKeys, $sortOrders, self::SEARCHTYPE, $start, $end)
+                        ->getPosts($resourceType, $grouping, $groupingName, $tags, '', $search, $sortKeys, $sortOrders, $searchType, $start, $end)
                         ->model($treatCurlyBraces, $treatBackslashes, $bibtexCleaning)
                         ->toArray();
                     $result = array_merge($result, $subResult);
                 }
             } else {
                 $result = $client
-                    ->getPosts($resourceType, $grouping, $groupingName, $tags, '', $search, $sortKeys, $sortOrders, self::SEARCHTYPE, 0, $limit)
+                    ->getPosts($resourceType, $grouping, $groupingName, $tags, '', $search, $sortKeys, $sortOrders, $searchType, 0, $limit)
                     ->model($treatCurlyBraces, $treatBackslashes, $bibtexCleaning)
                     ->toArray();
             }
@@ -534,4 +533,20 @@ class PublicationController extends ApiActionController
         return $tags;
     }
 
+    private function mapSortKey(string $sortKey): string
+    {
+        switch ($sortKey) {
+            case 'author':
+                return 'author';
+            case 'title':
+                return 'title';
+            case 'entrytype':
+                return 'entrytype';
+            case 'month':
+                return 'month';
+            case 'year':
+            default:
+                return 'pubdate';
+        }
+    }
 }
