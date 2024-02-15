@@ -31,7 +31,7 @@ Before starting development of ext_bibsonomy_csl it is recommended to study the 
 Change log
 ----------
 
-### Version 3.3.5 ###
+### Version 3.3.6 ###
 * Add searchtype selection to switch between 'Search Index' and 'Local' query (Default: Search Index)
 * Apply certain query params, when search index is selected
 * Update RestClient dependency
