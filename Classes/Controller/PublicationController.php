@@ -360,11 +360,17 @@ class PublicationController extends ApiActionController
                 } else {
                     $sublist = new Posts($posts[$groupKey]);
                 }
-                $sublist->sort($sortKey, $sortOrder === 'desc' ? Sorting::ORDER_DESC : Sorting::ORDER_ASC);
+                // Only sort, when local is used, because results are not already sorted. Also sort for dblp, because of special handling
+                if ($sortKey === 'local' || $sortKey === 'dblp') {
+                    $sublist->sort($sortKey, $sortOrder === 'desc' ? Sorting::ORDER_DESC : Sorting::ORDER_ASC);
+                }
                 $posts[$groupKey] = $sublist;
             }
         } else {
-            $posts->sort($sortKey, $sortOrder === 'desc' ? Sorting::ORDER_DESC : Sorting::ORDER_ASC);
+            // Only sort, when local is used, because results are not already sorted. Also sort for dblp, because of special handling
+            if ($sortKey === 'local' || $sortKey === 'dblp') {
+                $posts->sort($sortKey, $sortOrder === 'desc' ? Sorting::ORDER_DESC : Sorting::ORDER_ASC);
+            }
             $p = clone $posts;
             $posts->clear();
             $posts->add('', $p);
