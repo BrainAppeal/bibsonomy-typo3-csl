@@ -49,7 +49,7 @@ class LinkViewHelper extends AbstractViewHelper
 
     protected $escapeOutput = false;
 
-    public function initializeArguments()
+    public function initializeArguments(): void
     {
         $this->registerArgument('post', '\AcademicPuma\RestClient\Model\Post', 'The post to render as citation', true);
         $this->registerArgument('type', 'string', 'The link type', true);
@@ -59,8 +59,7 @@ class LinkViewHelper extends AbstractViewHelper
         array $arguments,
         Closure $renderChildrenClosure,
         RenderingContextInterface $renderingContext
-    ): string
-    {
+    ): string {
         $post = $arguments['post'];
         $resource = $post->getResource();
         $type = $arguments['type'];
@@ -171,7 +170,7 @@ class LinkViewHelper extends AbstractViewHelper
         $link->setContent($label);
 
         $button = new TagBuilder('li');
-        $button->addAttribute('class', 'bibsonomy-link bibsonomy-link-' . $type );
+        $button->addAttribute('class', 'bibsonomy-link bibsonomy-link-' . $type);
         $button->setContent('[ ' . $link->render() . ' ]');
 
         return $button->render();

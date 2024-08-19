@@ -45,7 +45,7 @@ class AnchorViewHelper extends AbstractViewHelper
 
     protected $escapeOutput = false;
 
-    public function initializeArguments()
+    public function initializeArguments(): void
     {
         $this->registerArgument('group', 'string', 'The group name', true);
         $this->registerArgument('groupingKey', 'string', 'The grouping key', true);
@@ -56,13 +56,12 @@ class AnchorViewHelper extends AbstractViewHelper
         array $arguments,
         Closure $renderChildrenClosure,
         RenderingContextInterface $renderingContext
-    ): string
-    {
+    ): string {
         $group = $arguments['group'];
         $groupingKey = $arguments['groupingKey'];
         $entrytypes = $arguments['entrytypes'];
 
-        $label= $groupingKey == 'entrytype' ? self::getEntrytypeLabel($group, $entrytypes): $group;
+        $label = $groupingKey == 'entrytype' ? self::getEntrytypeLabel($group, $entrytypes) : $group;
 
         $link = new TagBuilder('a');
         $link->addAttribute('href', "#posts_$group");
@@ -84,5 +83,4 @@ class AnchorViewHelper extends AbstractViewHelper
 
         return $entrytype;
     }
-
 }

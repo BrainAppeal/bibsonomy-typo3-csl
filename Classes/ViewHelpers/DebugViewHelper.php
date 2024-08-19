@@ -45,7 +45,7 @@ class DebugViewHelper extends AbstractViewHelper
 
     protected $escapeOutput = false;
 
-    public function initializeArguments()
+    public function initializeArguments(): void
     {
         $this->registerArgument('language', 'string', 'The language', true);
         $this->registerArgument('stylesheet', 'string', 'The CSL stylesheet as XML', true);
@@ -55,8 +55,7 @@ class DebugViewHelper extends AbstractViewHelper
         array $arguments,
         Closure $renderChildrenClosure,
         RenderingContextInterface $renderingContext
-    ): string
-    {
+    ): string {
         $language = $arguments['language'];
         $stylesheet = $arguments['stylesheet'];
 

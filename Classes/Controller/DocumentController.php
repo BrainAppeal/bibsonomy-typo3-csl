@@ -35,8 +35,6 @@ use AcademicPuma\ExtBibsonomyCsl\Utils\BackendUtils;
 use AcademicPuma\RestClient\Config\DocumentType;
 use GuzzleHttp\Exception\GuzzleException;
 use TYPO3\CMS\Core\Http\HtmlResponse;
-use TYPO3\CMS\Core\Http\Response;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
  * DocumentController

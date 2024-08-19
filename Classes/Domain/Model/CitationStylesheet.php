@@ -295,5 +295,4 @@ class CitationStylesheet extends AbstractEntity
     {
         $this->xmlSource = $xmlSource;
     }
-
 }

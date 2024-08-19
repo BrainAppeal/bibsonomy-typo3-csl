@@ -49,7 +49,7 @@ class ThumbnailViewHelper extends AbstractViewHelper
 
     protected $escapeOutput = false;
 
-    public function initializeArguments()
+    public function initializeArguments(): void
     {
         $this->registerArgument('post', '\AcademicPuma\RestClient\Model\Post', 'The post to render as citation', true);
         $this->registerArgument('enableLink', 'string', 'Enable link to download on click', true);
@@ -59,8 +59,7 @@ class ThumbnailViewHelper extends AbstractViewHelper
         array                     $arguments,
         Closure                   $renderChildrenClosure,
         RenderingContextInterface $renderingContext
-    ): string
-    {
+    ): string {
         $enableLink = $arguments['enableLink'] == '1';
         $post = $arguments['post'];
         $documents = $post->getDocuments();

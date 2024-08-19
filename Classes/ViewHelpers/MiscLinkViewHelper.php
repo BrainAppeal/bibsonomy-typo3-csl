@@ -46,7 +46,7 @@ class MiscLinkViewHelper extends AbstractViewHelper
 
     protected $escapeOutput = false;
 
-    public function initializeArguments()
+    public function initializeArguments(): void
     {
         $this->registerArgument('post', '\AcademicPuma\RestClient\Model\Post', 'The post to render as citation', true);
         $this->registerArgument('misc', 'string', 'List of misc fields to link', true);
@@ -56,8 +56,7 @@ class MiscLinkViewHelper extends AbstractViewHelper
         array $arguments,
         Closure $renderChildrenClosure,
         RenderingContextInterface $renderingContext
-    ): string
-    {
+    ): string {
         $links = array();
         $bibtex = $arguments['post']->getResource();
         $miscItems = explode(',', $arguments['misc']);

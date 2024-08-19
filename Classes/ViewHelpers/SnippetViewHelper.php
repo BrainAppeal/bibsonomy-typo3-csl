@@ -50,7 +50,7 @@ class SnippetViewHelper extends AbstractViewHelper
 
     protected $escapeOutput = false;
 
-    public function initializeArguments()
+    public function initializeArguments(): void
     {
         $this->registerArgument('post', '\AcademicPuma\RestClient\Model\Post', 'The post to render as citation', true);
         $this->registerArgument('type', 'string', 'The snippet type', true);
@@ -63,8 +63,7 @@ class SnippetViewHelper extends AbstractViewHelper
         array                     $arguments,
         Closure                   $renderChildrenClosure,
         RenderingContextInterface $renderingContext
-    ): string
-    {
+    ): string {
         $post = $arguments['post'];
         $type = $arguments['type'];
         $mode = $arguments['mode'];
@@ -197,5 +196,4 @@ class SnippetViewHelper extends AbstractViewHelper
         $container->setContent($textarea->render());
         return $container->render();
     }
-
 }

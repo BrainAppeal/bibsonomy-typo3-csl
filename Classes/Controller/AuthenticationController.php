@@ -33,7 +33,8 @@ namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Model\Authentication;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
 use AcademicPuma\ExtBibsonomyCsl\Utils\BackendUtils;
-use TYPO3\CMS\Core\Messaging\AbstractMessage;
+use Psr\Http\Message\ResponseInterface;
+use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 use TYPO3\CMS\Extbase\Mvc\Exception\StopActionException;
 use TYPO3\CMS\Extbase\Persistence\Exception\IllegalObjectTypeException;
@@ -53,10 +54,7 @@ class AuthenticationController extends ActionController
      */
     protected $authenticationRepository = null;
 
-    /**
-     * @param AuthenticationRepository $authenticationRepository
-     */
-    public function injectAuthenticationRepository(AuthenticationRepository $authenticationRepository)
+    public function __construct(AuthenticationRepository $authenticationRepository)
     {
         $this->authenticationRepository = $authenticationRepository;
     }
@@ -66,7 +64,7 @@ class AuthenticationController extends ActionController
      *
      * @return string
      */
-    public function listAction(): string
+    public function listAction(): ResponseInterface
     {
         global $GLOBALS;
         $userId = $GLOBALS["BE_USER"]->user["uid"];
@@ -74,7 +72,7 @@ class AuthenticationController extends ActionController
         $authentications = $this->authenticationRepository->findByCruserId($userId);
         $this->view->assign('authentications', $authentications);
 
-        return $this->view->render();
+        return $this->htmlResponse($this->view->render());
     }
 
     /**
@@ -82,7 +80,7 @@ class AuthenticationController extends ActionController
      *
      * @return string
      */
-    public function newAction(): string
+    public function newAction(): ResponseInterface
     {
         $hosts = [];
         $config = [];
@@ -94,7 +92,7 @@ class AuthenticationController extends ActionController
         }
         $this->view->assign('hosts', $hosts);
 
-        return $this->view->render();
+        return $this->htmlResponse($this->view->render());
     }
 
     /**
@@ -104,15 +102,17 @@ class AuthenticationController extends ActionController
      * @throws StopActionException
      * @throws IllegalObjectTypeException
      */
-    public function createAction(Authentication $newAuthentication)
+    public function createAction(Authentication $newAuthentication): void
     {
         global $GLOBALS;
         $userId = $GLOBALS["BE_USER"]->user["uid"];
         $newAuthentication->setCruserId($userId);
 
-        $message = LocalizationUtility::translate("LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.authentication.new.success",
-            'ExtBibsonomyCsl');
-        $this->addFlashMessage($message, "", AbstractMessage::OK);
+        $message = LocalizationUtility::translate(
+            "LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.authentication.new.success",
+            'ExtBibsonomyCsl'
+        );
+        $this->addFlashMessage($message, "", ContextualFeedbackSeverity::OK);
         $this->authenticationRepository->add($newAuthentication);
         $this->redirect('list');
     }
@@ -121,10 +121,10 @@ class AuthenticationController extends ActionController
      * action edit
      *
      * @param Authentication $authentication
-     * @TYPO3\CMS\Extbase\Annotation\IgnoreValidation("authentication")
      * @return string
      */
-    public function editAction(Authentication $authentication): string
+    #[\TYPO3\CMS\Extbase\Annotation\IgnoreValidation(['value' => 'authentication'])]
+    public function editAction(Authentication $authentication): ResponseInterface
     {
         $hosts = [];
         $config = [];
@@ -137,7 +137,7 @@ class AuthenticationController extends ActionController
         $this->view->assign('hosts', $hosts);
         $this->view->assign('authentication', $authentication);
 
-        return $this->view->render();
+        return $this->htmlResponse($this->view->render());
     }
 
     /**
@@ -148,9 +148,9 @@ class AuthenticationController extends ActionController
      * @throws StopActionException
      * @throws UnknownObjectException
      */
-    public function updateAction(Authentication $authentication)
+    public function updateAction(Authentication $authentication): void
     {
-        $this->addFlashMessage('The object was updated. Please be aware that this action is publicly accessible unless you implement an access check. See https://docs.typo3.org/p/friendsoftypo3/extension-builder/master/en-us/User/Index.html', '', \TYPO3\CMS\Core\Messaging\AbstractMessage::WARNING);
+        // $this->addFlashMessage('The object was updated. Please be aware that this action is publicly accessible unless you implement an access check. See https://docs.typo3.org/p/friendsoftypo3/extension-builder/master/en-us/User/Index.html', '', ContextualFeedbackSeverity::WARNING);
         $this->authenticationRepository->update($authentication);
         $this->redirect('list');
     }
@@ -162,9 +162,9 @@ class AuthenticationController extends ActionController
      * @throws IllegalObjectTypeException
      * @throws StopActionException
      */
-    public function deleteAction(Authentication $authentication)
+    public function deleteAction(Authentication $authentication): void
     {
-        $this->addFlashMessage('The object was deleted. Please be aware that this action is publicly accessible unless you implement an access check. See https://docs.typo3.org/p/friendsoftypo3/extension-builder/master/en-us/User/Index.html', '', \TYPO3\CMS\Core\Messaging\AbstractMessage::WARNING);
+        // $this->addFlashMessage('The object was deleted. Please be aware that this action is publicly accessible unless you implement an access check. See https://docs.typo3.org/p/friendsoftypo3/extension-builder/master/en-us/User/Index.html', '', ContextualFeedbackSeverity::WARNING);
         $this->authenticationRepository->remove($authentication);
         $this->redirect('list');
     }

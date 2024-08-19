@@ -31,7 +31,6 @@
 namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
 use AcademicPuma\ExtBibsonomyCsl\Utils\ApiUtils;
-use AcademicPuma\ExtBibsonomyCsl\Utils\BackendUtils;
 use AcademicPuma\RestClient\Config\Sorting;
 use AcademicPuma\RestClient\Config\TagOrder;
 use AcademicPuma\RestClient\Config\TagRelation;
@@ -39,6 +38,7 @@ use AcademicPuma\RestClient\Model\Tags;
 use Exception;
 use GuzzleHttp\Exception\BadResponseException;
 use GuzzleHttp\Exception\GuzzleException;
+use Psr\Http\Message\ResponseInterface;
 
 /**
  * TagController
@@ -51,7 +51,7 @@ class TagController extends ApiActionController
      *
      * @return string
      */
-    public function listAction(): string
+    public function listAction(): ResponseInterface
     {
         // create API accessor
         $this->makeAccessor();
@@ -76,7 +76,7 @@ class TagController extends ApiActionController
         // assign tags
         $this->view->assign('tags', $tags);
 
-        return $this->view->render();
+        return $this->htmlResponse($this->view->render());
     }
 
     public function getTags(array $settings): Tags
@@ -91,17 +91,24 @@ class TagController extends ApiActionController
 
         if (count($relatedTags) > 0) {
             try {
-                $client->getTagRelation($grouping, $groupingName, TagRelation::RELATED, $relatedTags,
-                    TagOrder::FREQUENCY, 0, $limit);
+                $client->getTagRelation(
+                    $grouping,
+                    $groupingName,
+                    TagRelation::RELATED,
+                    $relatedTags,
+                    TagOrder::FREQUENCY,
+                    0,
+                    $limit
+                );
                 $result = $client->model()->toArray();
-            } catch (BadResponseException|GuzzleException|Exception $e) {
+            } catch (BadResponseException | GuzzleException | Exception $e) {
                 return new Tags();
             }
         } else {
             try {
                 $client->getTags($grouping, $groupingName, '', TagOrder::FREQUENCY, 0, $limit);
                 $result = $client->model()->toArray();
-            } catch (BadResponseException|GuzzleException|Exception $e) {
+            } catch (BadResponseException | GuzzleException | Exception $e) {
                 return new Tags();
             }
         }
@@ -119,5 +126,4 @@ class TagController extends ApiActionController
             }
         }
     }
-
 }

@@ -48,7 +48,7 @@ class TagCloudViewHelper extends AbstractViewHelper
 
     protected $escapeOutput = false;
 
-    public function initializeArguments()
+    public function initializeArguments(): void
     {
         $this->registerArgument('tags', '\AcademicPuma\RestClient\Model\Tags', 'List of tags', true);
         $this->registerArgument('maxcount', 'int', 'Maximum number of a tag used within the selection', true);
@@ -58,8 +58,7 @@ class TagCloudViewHelper extends AbstractViewHelper
         array $arguments,
         Closure $renderChildrenClosure,
         RenderingContextInterface $renderingContext
-    ): string
-    {
+    ): string {
         $min = self::TAG_MIN_SIZE;
         $max = self::TAG_MAX_SIZE;
 
@@ -94,5 +93,4 @@ class TagCloudViewHelper extends AbstractViewHelper
 
         return implode(" ", $items);
     }
-
 }

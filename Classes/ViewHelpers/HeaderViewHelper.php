@@ -46,7 +46,7 @@ class HeaderViewHelper extends AbstractViewHelper
 
     protected $escapeOutput = false;
 
-    public function initializeArguments()
+    public function initializeArguments(): void
     {
         $this->registerArgument('group', 'string', 'The group name', true);
         $this->registerArgument('listHash', 'string', 'The list hash', true);
@@ -58,14 +58,13 @@ class HeaderViewHelper extends AbstractViewHelper
         array $arguments,
         Closure $renderChildrenClosure,
         RenderingContextInterface $renderingContext
-    ): string
-    {
+    ): string {
         $group = $arguments['group'];
         $listHash = $arguments['listHash'];
         $groupingKey = $arguments['groupingKey'];
         $entrytypes = $arguments['entrytypes'];
 
-        $labelContent = $groupingKey == 'entrytype' ? self::getEntrytypeLabel($group, $entrytypes): $group;
+        $labelContent = $groupingKey == 'entrytype' ? self::getEntrytypeLabel($group, $entrytypes) : $group;
         $label = new TagBuilder('span');
         $label->addAttribute('class', 'bibsonomy-group-name');
         $label->setContent($labelContent);
@@ -94,5 +93,4 @@ class HeaderViewHelper extends AbstractViewHelper
 
         return $entrytype;
     }
-
 }

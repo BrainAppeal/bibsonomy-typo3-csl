@@ -45,7 +45,7 @@ class CSSViewHelper extends AbstractViewHelper
 
     protected $escapeOutput = false;
 
-    public function initializeArguments()
+    public function initializeArguments(): void
     {
         $this->registerArgument('css', 'string', 'The custom CSS definitions', true);
     }
@@ -54,8 +54,7 @@ class CSSViewHelper extends AbstractViewHelper
         array $arguments,
         Closure $renderChildrenClosure,
         RenderingContextInterface $renderingContext
-    ): string
-    {
+    ): string {
         $css = $arguments['css'];
 
         if (!empty($css)) {
@@ -66,5 +65,4 @@ class CSSViewHelper extends AbstractViewHelper
 
         return "";
     }
-
 }

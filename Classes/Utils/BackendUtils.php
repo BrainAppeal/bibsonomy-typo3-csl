@@ -172,15 +172,11 @@ class BackendUtils
         try {
             $result = $queryBuilder
                 ->select('uid', 'title')
-                ->from($dbName)
-                ->where(
-                    $queryBuilder->expr()->eq('cruser_id', $userId)
-                )
-                ->execute();
+                ->from($dbName)->where($queryBuilder->expr()->eq('cruser_id', $userId))->executeQuery();
             while ($row = $result->fetch()) {
                 $config['items'][] = array($row['title'], $row['uid']);
             }
-        } catch (DBALException|Exception $e) {
+        } catch (DBALException | Exception $e) {
             $e->getMessage();
         }
 
@@ -198,11 +194,7 @@ class BackendUtils
         try {
             $result = $queryBuilder
                 ->select('uid', 'host_address', 'host_user_name', 'host_api_key', 'enable_o_auth')
-                ->from($dbName)
-                ->where(
-                    $queryBuilder->expr()->eq('cruser_id', $userId)
-                )
-                ->execute();
+                ->from($dbName)->where($queryBuilder->expr()->eq('cruser_id', $userId))->executeQuery();
             while ($row = $result->fetch()) {
                 if ($row["enable_o_auth"] == 0) {
                     $config['items'][] = array("{$row['host_address']}:{$row['host_user_name']} (API Key)", $row["uid"]);
@@ -210,7 +202,7 @@ class BackendUtils
                     $config['items'][] = array("{$row['host_address']}:{$row['host_user_name']} (OAuth)", $row["uid"]);
                 }
             }
-        } catch (DBALException|Exception $e) {
+        } catch (DBALException | Exception $e) {
             $e->getMessage();
         }
 

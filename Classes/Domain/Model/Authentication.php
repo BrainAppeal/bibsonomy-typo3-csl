@@ -364,5 +364,4 @@ class Authentication extends AbstractEntity
     {
         $this->enableOAuth = $enableOAuth;
     }
-
 }

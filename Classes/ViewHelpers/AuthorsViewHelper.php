@@ -57,8 +57,7 @@ class AuthorsViewHelper extends AbstractViewHelper
         array                     $arguments,
         Closure                   $renderChildrenClosure,
         RenderingContextInterface $renderingContext
-    ): string
-    {
+    ): string {
         $post = $arguments['post'];
         $authorLinks = $arguments['authorLinks'] ?? [];
         $mode = $arguments['mode'];
@@ -118,5 +117,4 @@ class AuthorsViewHelper extends AbstractViewHelper
         $container->setContent($content);
         return $container->render();
     }
-
 }

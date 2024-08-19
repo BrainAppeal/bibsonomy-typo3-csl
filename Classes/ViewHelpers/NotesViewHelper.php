@@ -45,7 +45,7 @@ class NotesViewHelper extends AbstractViewHelper
 
     protected $escapeOutput = false;
 
-    public function initializeArguments()
+    public function initializeArguments(): void
     {
         $this->registerArgument('post', '\AcademicPuma\RestClient\Model\Post', 'The post to render as citation', true);
     }
@@ -54,8 +54,7 @@ class NotesViewHelper extends AbstractViewHelper
         array $arguments,
         Closure $renderChildrenClosure,
         RenderingContextInterface $renderingContext
-    ): string
-    {
+    ): string {
         $post = $arguments['post']->getResource();
         $note = $post->getNote();
 
@@ -68,5 +67,4 @@ class NotesViewHelper extends AbstractViewHelper
 
         return "";
     }
-
 }

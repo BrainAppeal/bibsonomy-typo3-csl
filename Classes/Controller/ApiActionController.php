@@ -34,7 +34,7 @@ use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\AuthenticationRepository;
 use AcademicPuma\RestClient\Authentication\BasicAuthAccessor;
 use AcademicPuma\RestClient\Authentication\OAuthAccessor;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
-use TYPO3\CMS\Core\Messaging\AbstractMessage;
+use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
@@ -54,10 +54,7 @@ class ApiActionController extends ActionController
      */
     protected $authenticationRepository = null;
 
-    /**
-     * @param AuthenticationRepository $authenticationRepository
-     */
-    public function injectAuthenticationRepository(AuthenticationRepository $authenticationRepository)
+    public function __construct(AuthenticationRepository $authenticationRepository)
     {
         $this->authenticationRepository = $authenticationRepository;
     }
@@ -71,9 +68,11 @@ class ApiActionController extends ActionController
             $auth = $this->authenticationRepository->findByUid($authSettings['beauth']['user']);
 
             if (empty($auth)) {
-                $message = LocalizationUtility::translate("LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.api.authentication.error",
-                    'ExtBibsonomyCsl');
-                $this->addFlashMessage($message, "", AbstractMessage::ERROR);
+                $message = LocalizationUtility::translate(
+                    "LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.api.authentication.error",
+                    'ExtBibsonomyCsl'
+                );
+                $this->addFlashMessage($message, "", ContextualFeedbackSeverity::ERROR);
                 return;
             }
 
@@ -84,8 +83,12 @@ class ApiActionController extends ActionController
                 $this->accessor = new BasicAuthAccessor($host, $apiUser, $apiKey, $proxy);
             } else {
                 $extensionConfiguration = GeneralUtility::makeInstance(ExtensionConfiguration::class)->get('ext_bibsonomy_csl');
-                $this->accessor = new OAuthAccessor($host, unserialize($auth->getSerializedAccessToken(), $proxy),
-                    $extensionConfiguration['oauthConsumerToken'], $extensionConfiguration['oauthConsumerSecret']);
+                $this->accessor = new OAuthAccessor(
+                    $host,
+                    unserialize($auth->getSerializedAccessToken(), $proxy),
+                    $extensionConfiguration['oauthConsumerToken'],
+                    $extensionConfiguration['oauthConsumerSecret']
+                );
             }
         } else {
             $host = $authSettings['custom']['host'];
@@ -112,5 +115,4 @@ class ApiActionController extends ActionController
     {
         $this->host = $host;
     }
-
 }

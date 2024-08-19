@@ -34,8 +34,10 @@ use AcademicPuma\ExtBibsonomyCsl\Domain\Model\CitationStylesheet;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
 use AcademicPuma\RestClient\Renderer\XMLModelUnserializer;
 use Exception;
+use Psr\Http\Message\ResponseInterface;
 use Seboettg\CiteProc\StyleSheet;
 use TYPO3\CMS\Core\Messaging\AbstractMessage;
+use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 use TYPO3\CMS\Core\Utility\File\ExtendedFileUtility;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
@@ -57,10 +59,7 @@ class CitationStylesheetController extends ActionController
      */
     protected $citationStylesheetRepository = null;
 
-    /**
-     * @param CitationStylesheetRepository $citationStylesheetRepository
-     */
-    public function injectCitationStylesheetRepository(CitationStylesheetRepository $citationStylesheetRepository)
+    public function __construct(CitationStylesheetRepository $citationStylesheetRepository)
     {
         $this->citationStylesheetRepository = $citationStylesheetRepository;
     }
@@ -70,7 +69,7 @@ class CitationStylesheetController extends ActionController
      *
      * @return string
      */
-    public function listAction(): string
+    public function listAction(): ResponseInterface
     {
         global $GLOBALS;
         $userId = $GLOBALS["BE_USER"]->user["uid"];
@@ -84,7 +83,7 @@ class CitationStylesheetController extends ActionController
         $post = $modelUnserializer->convertToModel();
         $this->view->assign('post', $post);
 
-        return $this->view->render();
+        return $this->htmlResponse($this->view->render());
     }
 
     /**
@@ -92,9 +91,9 @@ class CitationStylesheetController extends ActionController
      *
      * @return string
      */
-    public function newAction(): string
+    public function newAction(): ResponseInterface
     {
-        return $this->view->render();
+        return $this->htmlResponse($this->view->render());
     }
 
     /**
@@ -102,9 +101,9 @@ class CitationStylesheetController extends ActionController
      *
      * @return string
      */
-    public function uploadAction(): string
+    public function uploadAction(): ResponseInterface
     {
-        return $this->view->render();
+        return $this->htmlResponse($this->view->render());
     }
 
     /**
@@ -112,9 +111,9 @@ class CitationStylesheetController extends ActionController
      *
      * @return string
      */
-    public function importAction(): string
+    public function importAction(): ResponseInterface
     {
-        return $this->view->render();
+        return $this->htmlResponse($this->view->render());
     }
 
     /**
@@ -124,7 +123,7 @@ class CitationStylesheetController extends ActionController
      * @throws StopActionException
      * @throws IllegalObjectTypeException
      */
-    public function createAction(CitationStylesheet $newCitationStylesheet)
+    public function createAction(CitationStylesheet $newCitationStylesheet): void
     {
         global $GLOBALS;
         $userId = $GLOBALS["BE_USER"]->user["uid"];
@@ -135,16 +134,21 @@ class CitationStylesheetController extends ActionController
 
             if ($file) {
                 $fileUtility = GeneralUtility::makeInstance(ExtendedFileUtility::class);
-                $fileName = $fileUtility->getUniqueName($file['name'],
-                    GeneralUtility::getFileAbsFileName('uploads/'), 1);
+                $fileName = $fileUtility->getUniqueName(
+                    $file['name'],
+                    GeneralUtility::getFileAbsFileName('uploads/'),
+                    1
+                );
                 GeneralUtility::upload_copy_move($file['tmp_name'], $fileName);
 
                 $uploadXml = file_get_contents($fileName);
                 $newCitationStylesheet->setXmlSource($uploadXml);
             } else {
-                $error = LocalizationUtility::translate("LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.citationstylesheet.import.error",
-                    'ExtBibsonomyCsl');
-                $this->addFlashMessage($error, 'ERROR', AbstractMessage::ERROR);
+                $error = LocalizationUtility::translate(
+                    "LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.citationstylesheet.import.error",
+                    'ExtBibsonomyCsl'
+                );
+                $this->addFlashMessage($error, 'ERROR', ContextualFeedbackSeverity::ERROR);
                 $this->redirect('list');
                 return;
             }
@@ -156,17 +160,21 @@ class CitationStylesheetController extends ActionController
                 $importXml = StyleSheet::loadStyleSheet($import);
                 $newCitationStylesheet->setXmlSource($importXml);
             } catch (Exception $e) {
-                $error = LocalizationUtility::translate("LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.citationstylesheet.import.error",
-                    'ExtBibsonomyCsl');
-                $this->addFlashMessage($error, 'ERROR', AbstractMessage::ERROR);
+                $error = LocalizationUtility::translate(
+                    "LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.citationstylesheet.import.error",
+                    'ExtBibsonomyCsl'
+                );
+                $this->addFlashMessage($error, 'ERROR', ContextualFeedbackSeverity::ERROR);
                 $this->redirect('list');
                 return;
             }
         }
 
-        $message = LocalizationUtility::translate("LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.citationstylesheet.new.success",
-            'ExtBibsonomyCsl');
-        $this->addFlashMessage($message, "", AbstractMessage::OK);
+        $message = LocalizationUtility::translate(
+            "LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.citationstylesheet.new.success",
+            'ExtBibsonomyCsl'
+        );
+        $this->addFlashMessage($message, "", ContextualFeedbackSeverity::OK);
         $this->citationStylesheetRepository->add($newCitationStylesheet);
         $this->redirect('list');
     }
@@ -175,14 +183,14 @@ class CitationStylesheetController extends ActionController
      * action edit
      *
      * @param CitationStylesheet $citationStylesheet
-     * @TYPO3\CMS\Extbase\Annotation\IgnoreValidation("citationStylesheet")
      * @return string
      */
-    public function editAction(CitationStylesheet $citationStylesheet): string
+    #[\TYPO3\CMS\Extbase\Annotation\IgnoreValidation(['value' => 'citationStylesheet'])]
+    public function editAction(CitationStylesheet $citationStylesheet): ResponseInterface
     {
         $this->view->assign('citationStylesheet', $citationStylesheet);
 
-        return $this->view->render();
+        return $this->htmlResponse($this->view->render());
     }
 
     /**
@@ -193,11 +201,13 @@ class CitationStylesheetController extends ActionController
      * @throws StopActionException
      * @throws UnknownObjectException
      */
-    public function updateAction(CitationStylesheet $citationStylesheet)
+    public function updateAction(CitationStylesheet $citationStylesheet): void
     {
-        $message = LocalizationUtility::translate("LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.citationstylesheet.edit.success",
-            'ExtBibsonomyCsl');
-        $this->addFlashMessage($message, "", AbstractMessage::OK);
+        $message = LocalizationUtility::translate(
+            "LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.citationstylesheet.edit.success",
+            'ExtBibsonomyCsl'
+        );
+        $this->addFlashMessage($message, "", ContextualFeedbackSeverity::OK);
         $this->citationStylesheetRepository->update($citationStylesheet);
         $this->redirect('list');
     }
@@ -209,11 +219,13 @@ class CitationStylesheetController extends ActionController
      * @throws IllegalObjectTypeException
      * @throws StopActionException
      */
-    public function deleteAction(CitationStylesheet $citationStylesheet)
+    public function deleteAction(CitationStylesheet $citationStylesheet): void
     {
-        $message = LocalizationUtility::translate("LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.citationstylesheet.delete.success",
-            'ExtBibsonomyCsl');
-        $this->addFlashMessage($message, "", AbstractMessage::WARNING);
+        $message = LocalizationUtility::translate(
+            "LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.citationstylesheet.delete.success",
+            'ExtBibsonomyCsl'
+        );
+        $this->addFlashMessage($message, "", ContextualFeedbackSeverity::WARNING);
         $this->citationStylesheetRepository->remove($citationStylesheet);
         $this->redirect('list');
     }

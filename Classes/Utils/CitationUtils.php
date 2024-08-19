@@ -44,7 +44,8 @@ class CitationUtils
      * @param $renderedText
      * @return string
      */
-    public static function authorWithLink($cslItem, $renderedText): string {
+    public static function authorWithLink($cslItem, $renderedText): string
+    {
         // TODO
         return self::authorWithoutLink($cslItem, $renderedText);
     }
@@ -56,7 +57,8 @@ class CitationUtils
      * @param $renderedText
      * @return string
      */
-    public static function authorWithoutLink($cslItem, $renderedText): string {
+    public static function authorWithoutLink($cslItem, $renderedText): string
+    {
         return '<span class="csl-author">' . $renderedText . '</span>';
     }
 
@@ -68,7 +70,8 @@ class CitationUtils
      * @param $renderedText
      * @return string
      */
-    public static function titleWithLink($cslItem, $renderedText): string {
+    public static function titleWithLink($cslItem, $renderedText): string
+    {
         if (!empty($cslItem->URL)) {
             return '<span class="csl-title"><a href="' . $cslItem->URL . '">' . htmlspecialchars_decode($renderedText) . '</a></span>';
         }
@@ -83,7 +86,8 @@ class CitationUtils
      * @param $renderedText
      * @return string
      */
-    public static function titleWithoutLink($cslItem, $renderedText): string {
+    public static function titleWithoutLink($cslItem, $renderedText): string
+    {
         return '<span class="csl-title">' . htmlspecialchars_decode($renderedText) . '</span>';
     }
 
@@ -94,7 +98,8 @@ class CitationUtils
      * @param $renderedText
      * @return string
      */
-    public static function citationNumber($cslItem, $renderedText): string {
+    public static function citationNumber($cslItem, $renderedText): string
+    {
         return '<span class="csl-number">' . $renderedText . '</span>';
     }
 
@@ -105,8 +110,8 @@ class CitationUtils
      * @param $renderedText
      * @return string
      */
-    public static function hidden($cslItem, $renderedText): string {
+    public static function hidden($cslItem, $renderedText): string
+    {
         return '<span style="display: none;">' . $renderedText . '</span>';
     }
-
 }

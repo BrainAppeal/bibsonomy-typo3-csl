@@ -70,7 +70,7 @@ class PostUtils
      *
      * @param Posts $posts pre-sorted (by year) publication list
      */
-    public static function transformToYearGroupedArray(Posts &$posts)
+    public static function transformToYearGroupedArray(Posts &$posts): void
     {
         $groupedPosts = [];
         if (!empty($posts->toArray())) {
@@ -89,5 +89,4 @@ class PostUtils
     {
         return in_array($type, self::DEFAULT_ENTRYTYPES);
     }
-
 }

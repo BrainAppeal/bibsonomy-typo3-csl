@@ -30,6 +30,7 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
+use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 
 /**
@@ -38,9 +39,8 @@ use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 class BackendController extends ActionController
 {
 
-    public function indexAction(): string
+    public function indexAction(): ResponseInterface
     {
-        return $this->view->render();
+        return $this->htmlResponse($this->view->render());
     }
-
 }

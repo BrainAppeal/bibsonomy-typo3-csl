@@ -51,7 +51,7 @@ class CitationViewHelper extends AbstractViewHelper
 
     protected $escapeOutput = false;
 
-    public function initializeArguments()
+    public function initializeArguments(): void
     {
         $this->registerArgument('post', '\AcademicPuma\RestClient\Model\Post', 'The post to render as citation', true);
         $this->registerArgument('language', 'string', 'The language', true);
@@ -63,8 +63,7 @@ class CitationViewHelper extends AbstractViewHelper
         array $arguments,
         Closure $renderChildrenClosure,
         RenderingContextInterface $renderingContext
-    ): string
-    {
+    ): string {
         $post = $arguments['post'];
         $language = $arguments['language'] ?: 'en-US';
         $stylesheet = $arguments['stylesheet'] ?: StyleSheet::loadStyleSheet('apa');
@@ -74,15 +73,15 @@ class CitationViewHelper extends AbstractViewHelper
             return '-';
         }
 
-        $authorFunction = function($cslItem, $renderedText) {
+        $authorFunction = function ($cslItem, $renderedText) {
             return CitationUtils::authorWithoutLink($cslItem, $renderedText);
         };
 
-        $citationNumberFunction = function($cslItem, $renderedText) {
+        $citationNumberFunction = function ($cslItem, $renderedText) {
             return CitationUtils::hidden($cslItem, $renderedText);
         };
 
-        $titleFunction = function($cslItem, $renderedText) {
+        $titleFunction = function ($cslItem, $renderedText) {
             return CitationUtils::titleWithoutLink($cslItem, $renderedText);
         };
 

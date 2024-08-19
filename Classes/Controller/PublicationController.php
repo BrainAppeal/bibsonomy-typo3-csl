@@ -30,6 +30,7 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\Controller;
 
+use AcademicPuma\ExtBibsonomyCsl\Controller\ApiActionController;
 use AcademicPuma\ExtBibsonomyCsl\Domain\Repository\CitationStylesheetRepository;
 use AcademicPuma\ExtBibsonomyCsl\Utils\ApiUtils;
 use AcademicPuma\ExtBibsonomyCsl\Utils\PostUtils;
@@ -43,6 +44,7 @@ use AcademicPuma\RestClient\RESTClient;
 use Exception;
 use GuzzleHttp\Exception\BadResponseException;
 use GuzzleHttp\Exception\GuzzleException;
+use Psr\Http\Message\ResponseInterface;
 use Seboettg\CiteProc\Exception\CiteProcException;
 use Seboettg\CiteProc\StyleSheet;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -63,10 +65,7 @@ class PublicationController extends ApiActionController
      */
     protected $citationStylesheetRepository = null;
 
-    /**
-     * @param CitationStylesheetRepository $citationStylesheetRepository
-     */
-    public function injectCitationStylesheetRepository(CitationStylesheetRepository $citationStylesheetRepository)
+    public function __construct(CitationStylesheetRepository $citationStylesheetRepository)
     {
         $this->citationStylesheetRepository = $citationStylesheetRepository;
     }
@@ -77,7 +76,7 @@ class PublicationController extends ApiActionController
      * @return string
      * @throws CiteProcException
      */
-    public function listAction(): string
+    public function listAction(): ResponseInterface
     {
         // create API accessor
         $this->makeAccessor();
@@ -104,7 +103,6 @@ class PublicationController extends ApiActionController
                     } else {
                         $this->view->assign('stylesheet', StyleSheet::loadStyleSheet('apa'));
                     }
-
                 } else {
                     $stylesheet = $this->citationStylesheetRepository->findByUid($databaseId);
                     $this->view->assign('stylesheet', $stylesheet->getXmlSource());
@@ -180,7 +178,7 @@ class PublicationController extends ApiActionController
             $this->view->assign('authorLinks', $authorLinks);
         }
 
-        return $this->view->render();
+        return $this->htmlResponse($this->view->render());
     }
 
     /**
@@ -190,7 +188,7 @@ class PublicationController extends ApiActionController
      * @param string $userName
      * @return string
      */
-    public function showAction(string $intraHash, string $userName): string
+    public function showAction(string $intraHash, string $userName): ResponseInterface
     {
         // create API accessor
         $this->makeAccessor();
@@ -201,13 +199,13 @@ class PublicationController extends ApiActionController
         try {
             $client->getPostDetails($userName, $intraHash);
             $post = $client->model();
-        } catch (BadResponseException|GuzzleException|Exception $e) {
+        } catch (BadResponseException | GuzzleException | Exception $e) {
             $post = new Post();
         }
 
         $this->view->assign('post', $post);
 
-        return $this->view->render();
+        return $this->htmlResponse($this->view->render());
     }
 
     public function getPosts(array $settings, bool $raw = false): Posts
@@ -280,7 +278,7 @@ class PublicationController extends ApiActionController
                     ->model($treatCurlyBraces, $treatBackslashes, $bibtexCleaning)
                     ->toArray();
             }
-        } catch (BadResponseException|GuzzleException|Exception $e) {
+        } catch (BadResponseException | GuzzleException | Exception $e) {
             return new Posts();
         }
 
@@ -333,7 +331,7 @@ class PublicationController extends ApiActionController
         }
     }
 
-    private function groupAndSortPosts(Posts &$posts, array $settings)
+    private function groupAndSortPosts(Posts &$posts, array $settings): void
     {
         $grouping = $settings['grouping'];
         $groupingKey = $grouping['key'];
@@ -420,7 +418,7 @@ class PublicationController extends ApiActionController
         return $posts;
     }
 
-    private function transformToEntrytypeGroupedArray(Posts &$posts, array $settings)
+    private function transformToEntrytypeGroupedArray(Posts &$posts, array $settings): void
     {
         $sortKey = $settings['sortKey'];
         $sortOrder = $settings['sortOrder'];
@@ -513,8 +511,7 @@ class PublicationController extends ApiActionController
                     foreach ($query->model()->getSubTags() as $subtag) {
                         $tags[] = $subtag->getName();
                     }
-                } catch (BadResponseException|GuzzleException|Exception $e) {
-
+                } catch (BadResponseException | GuzzleException | Exception $e) {
                 }
             }
         }
@@ -530,8 +527,7 @@ class PublicationController extends ApiActionController
                     foreach ($query->model()->getSubTags() as $subtag) {
                         $tags[] = 'sys:not:' . trim(filter_var($subtag, FILTER_SANITIZE_URL));
                     }
-                } catch (BadResponseException|GuzzleException|Exception $e) {
-
+                } catch (BadResponseException | GuzzleException | Exception $e) {
                 }
             }
         }
