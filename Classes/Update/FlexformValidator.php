@@ -154,6 +154,9 @@ class FlexformValidator
             $stylesheetMode->value = "name";
         }
 
+        // Convert bool flags to 0/1
+        $bibtexCleaning = WizardUtils::getXMLField($config, "settings.layout.bibtexCleaning");
+        $bibtexCleaning->value = filter_var($bibtexCleaning->value, FILTER_VALIDATE_BOOLEAN) ? "1" : "0";
         return $config;
     }
 

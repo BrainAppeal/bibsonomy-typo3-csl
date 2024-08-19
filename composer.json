@@ -19,8 +19,8 @@
         "issues": "https://bitbucket.org/bibsonomy/bibsonomy-typo3-csl/issues/"
     },
     "require": {
-        "php": "^7.3 || ^8.0",
-        "academicpuma/restclient-php": "^1.2.4",
+        "php": "^8.0",
+        "academicpuma/restclient-php": "^1.2.5",
         "seboettg/citeproc-php": "^2.6",
         "ext-curl": "*",
         "ext-dom": "*",
@@ -30,7 +30,8 @@
         "ext-simplexml": "*"
     },
     "require-dev": {
-        "typo3/cms-core": "^10.4 || ^11.5",
+        "typo3/tailor": "^1.5.0",
+        "typo3/cms-core": "^11.5",
         "typo3/testing-framework": "^6.16"
     },
     "autoload": {

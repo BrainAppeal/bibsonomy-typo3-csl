@@ -39,10 +39,15 @@ class ApiUtils
 {
     public static function getRestClient($accessor, array $settings): RESTClient
     {
-        if ($settings['auth']['ssl'] != 'path') {
-            return new RESTClient($accessor, ['verify' => filter_var($settings['auth']['ssl'], FILTER_VALIDATE_BOOLEAN)]);
+        $sslAuth = $settings['auth']['ssl'];
+        if ($sslAuth === null) {
+            return new RESTClient($accessor);
         } else {
-            return new RESTClient($accessor, ['verify' => $settings['auth']['sslPath']]);
+            if ($sslAuth != 'path') {
+                return new RESTClient($accessor, ['verify' => filter_var($sslAuth, FILTER_VALIDATE_BOOLEAN)]);
+            } else {
+                return new RESTClient($accessor, ['verify' => $sslAuth]);
+            }
         }
     }
 }
