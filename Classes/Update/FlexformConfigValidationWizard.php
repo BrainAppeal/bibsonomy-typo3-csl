@@ -3,13 +3,10 @@
 namespace AcademicPuma\ExtBibsonomyCsl\Update;
 
 use AcademicPuma\ExtBibsonomyCsl\Utils\WizardUtils;
-use Doctrine\DBAL\DBALException;
-use RuntimeException;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\Restriction\DeletedRestriction;
 use TYPO3\CMS\Core\Registry;
 use TYPO3\CMS\Core\Resource\ResourceStorage;
-use TYPO3\CMS\Core\Resource\StorageRepository;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Install\Updates\DatabaseUpdatedPrerequisite;
 use TYPO3\CMS\Install\Updates\ReferenceIndexUpdatedPrerequisite;
@@ -168,11 +165,7 @@ class FlexformConfigValidationWizard implements UpgradeWizardInterface, Repeatab
         if ($validated) {
             $queryBuilder = $connectionPool->getQueryBuilderForTable(self::TT_CONTENT);
             $queryBuilder->update(self::TT_CONTENT)
-                ->set(self::FLEXFORM_COL, $validated->asXML())
-                ->where(
-                    $queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($entry['uid'], \PDO::PARAM_INT))
-                )
-                ->execute();
+                ->set(self::FLEXFORM_COL, $validated->asXML())->where($queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($entry['uid'], \PDO::PARAM_INT)))->executeStatement();
         }
     }
 

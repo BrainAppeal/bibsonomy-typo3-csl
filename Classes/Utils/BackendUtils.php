@@ -30,7 +30,6 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\Utils;
 
-use Doctrine\DBAL\DBALException;
 use Doctrine\DBAL\Driver\Exception;
 use ReflectionClass;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
@@ -64,6 +63,11 @@ class BackendUtils
         'odp' => 'application/vnd.oasis.opendocument.presentation'
     );
 
+    public static $INDEX_SUPPORTED = array(
+        'uni-stuttgart.de',
+        'uni-wuerzburg.de',
+    );
+
     public static function getMimeType($fileName): string
     {
         $match = array();
@@ -76,7 +80,7 @@ class BackendUtils
 
     public static function isStylesheetValid($stylesheet): bool
     {
-        if (!empty($stylesheet) && strpos($stylesheet, '<?xml') === 0) {
+        if (!empty($stylesheet) && str_starts_with($stylesheet, '<?xml')) {
             return true;
         }
 
@@ -101,7 +105,7 @@ class BackendUtils
         // Get the content as a string on a successful request
         $content = '';
         if ($response->getStatusCode() === 200) {
-            if (strpos($response->getHeaderLine('Content-Type'), 'application/json') === 0) {
+            if (str_starts_with($response->getHeaderLine('Content-Type'), 'application/json')) {
                 $content = $response->getBody()->getContents();
             }
         }
@@ -112,9 +116,6 @@ class BackendUtils
                 $config['items'][] = array($server->instanceName, $server->instanceUrl);
             }
         }
-
-        // Add test server to list
-        $config['items'][] = array('PUMA Test', 'http://bibsonomy.azg/');
 
         return $config;
     }
@@ -176,7 +177,7 @@ class BackendUtils
             while ($row = $result->fetch()) {
                 $config['items'][] = array($row['title'], $row['uid']);
             }
-        } catch (DBALException | Exception $e) {
+        } catch (Exception $e) {
             $e->getMessage();
         }
 
@@ -202,7 +203,7 @@ class BackendUtils
                     $config['items'][] = array("{$row['host_address']}:{$row['host_user_name']} (OAuth)", $row["uid"]);
                 }
             }
-        } catch (DBALException | Exception $e) {
+        } catch (Exception $e) {
             $e->getMessage();
         }
 
@@ -212,7 +213,7 @@ class BackendUtils
     public static function isIndexSupported($hostUrl): bool
     {
         foreach (self::$INDEX_SUPPORTED as $url) {
-            if (strpos($hostUrl, $url) !== false) {
+            if (str_contains($hostUrl, $url)) {
                 return true;
             }
         }

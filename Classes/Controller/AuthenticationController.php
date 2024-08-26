@@ -168,4 +168,16 @@ class AuthenticationController extends ActionController
         $this->authenticationRepository->remove($authentication);
         $this->redirect('list');
     }
+
+    /**
+     * action oauth
+     *
+     * @param Authentication $authentication
+     * @throws IllegalObjectTypeException
+     * @throws StopActionException
+     */
+    public function oauthAction(Authentication $authentication): void
+    {
+        $this->redirect('list');
+    }
 }
