@@ -1,73 +1,73 @@
 {
-    "name": "academicpuma/ext-bibsonomy-csl",
-    "type": "typo3-cms-extension",
-    "description": "TYPO3 extension for PUMA and BibSonomy using CSL",
-    "homepage": "https://www.bibsonomy.org/",
-    "license": "GPL-3.0-only",
-    "authors": [
-        {
-            "name": "Kevin Choong",
-            "role": "Developer"
-        },
-        {
-            "name": "Sebastian Böttger",
-            "role": "Developer"
-        }
-    ],
-    "support": {
-        "source": "https://bitbucket.org/bibsonomy/bibsonomy-typo3-csl/src/",
-        "issues": "https://bitbucket.org/bibsonomy/bibsonomy-typo3-csl/issues/"
+  "name": "academicpuma/ext-bibsonomy-csl",
+  "type": "typo3-cms-extension",
+  "description": "TYPO3 extension for PUMA and BibSonomy using CSL",
+  "homepage": "https://www.bibsonomy.org/",
+  "license": "GPL-3.0-only",
+  "authors": [
+    {
+      "name": "Kevin Choong",
+      "role": "Developer"
     },
-    "require": {
-        "php": "^8.0",
-        "academicpuma/restclient-php": "^1.2.5",
-        "seboettg/citeproc-php": "^2.6",
-        "ext-curl": "*",
-        "ext-dom": "*",
-        "ext-iconv": "*",
-        "ext-json": "*",
-        "ext-pdo": "*",
-        "ext-simplexml": "*"
+    {
+      "name": "Sebastian Böttger",
+      "role": "Developer"
+    }
+  ],
+  "support": {
+    "source": "https://bitbucket.org/bibsonomy/bibsonomy-typo3-csl/src/",
+    "issues": "https://bitbucket.org/bibsonomy/bibsonomy-typo3-csl/issues/"
+  },
+  "require": {
+    "php": "^8.1",
+    "academicpuma/restclient-php": "^1.2.5",
+    "seboettg/citeproc-php": "^2.6",
+    "ext-curl": "*",
+    "ext-dom": "*",
+    "ext-iconv": "*",
+    "ext-json": "*",
+    "ext-pdo": "*",
+    "ext-simplexml": "*"
+  },
+  "require-dev": {
+    "typo3/tailor": "^1.6.0",
+    "typo3/cms-core": "^12.4",
+    "typo3/testing-framework": "^8.2"
+  },
+  "autoload": {
+    "psr-4": {
+      "AcademicPuma\\ExtBibsonomyCsl\\": "Classes"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "AcademicPuma\\ExtBibsonomyCsl\\Tests\\": "Tests"
+    }
+  },
+  "replace": {
+    "typo3-ter/ext-bibsonomy-csl": "self.version"
+  },
+  "config": {
+    "allow-plugins": {
+      "typo3/class-alias-loader": true,
+      "typo3/cms-composer-installers": true
     },
-    "require-dev": {
-        "typo3/tailor": "^1.5.0",
-        "typo3/cms-core": "^11.5",
-        "typo3/testing-framework": "^6.16"
-    },
-    "autoload": {
-        "psr-4": {
-            "AcademicPuma\\ExtBibsonomyCsl\\": "Classes"
-        }
-    },
-    "autoload-dev": {
-        "psr-4": {
-            "AcademicPuma\\ExtBibsonomyCsl\\Tests\\": "Tests"
-        }
-    },
-    "replace": {
-        "typo3-ter/ext-bibsonomy-csl": "self.version"
-    },
-    "config": {
-        "allow-plugins": {
-            "typo3/class-alias-loader": true,
-            "typo3/cms-composer-installers": true
-        },
-        "vendor-dir": ".Build/vendor",
-        "bin-dir": ".Build/bin",
-        "sort-packages": true
-    },
-    "scripts": {
-        "post-autoload-dump": [
-            "TYPO3\\TestingFramework\\Composer\\ExtensionTestEnvironment::prepare"
-        ]
-    },
-    "extra": {
-        "typo3/cms": {
-            "cms-package-dir": "{$vendor-dir}/typo3/cms",
-            "web-dir": ".Build/public",
-            "extension-key": "ext_bibsonomy_csl"
-        }
-    },
-    "minimum-stability": "dev",
-    "prefer-stable": true
+    "vendor-dir": ".Build/vendor",
+    "bin-dir": ".Build/bin",
+    "sort-packages": true
+  },
+  "scripts": {
+    "post-autoload-dump": [
+      "TYPO3\\TestingFramework\\Composer\\ExtensionTestEnvironment::prepare"
+    ]
+  },
+  "extra": {
+    "typo3/cms": {
+      "cms-package-dir": "{$vendor-dir}/typo3/cms",
+      "web-dir": ".Build/public",
+      "extension-key": "ext_bibsonomy_csl"
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
 }
