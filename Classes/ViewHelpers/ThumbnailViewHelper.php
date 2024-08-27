@@ -34,7 +34,9 @@ use AcademicPuma\ExtBibsonomyCsl\Utils\PostUtils;
 use AcademicPuma\RestClient\Model\Post;
 use Closure;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\Utility\PathUtility;
+use TYPO3\CMS\Extbase\Mvc\Web\Routing\UriBuilder;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 use TYPO3Fluid\Fluid\Core\ViewHelper\TagBuilder;
@@ -64,16 +66,17 @@ class ThumbnailViewHelper extends AbstractViewHelper
         $post = $arguments['post'];
         $documents = $post->getDocuments();
 
-        if ($documents !== null and $documents->count() > 0) {
+        if (false and $documents !== null and $documents->count() > 0) {
             $fileName = $documents[0]->getFileName();
             $userName = $post->getUser()->getName();
             $intraHash = $post->getResource()->getIntraHash();
             $arguments = ["intraHash" => $intraHash, "fileName" => $fileName, "userName" => $userName];
-            $uriBuilder = $renderingContext->getControllerContext()->getUriBuilder();
-
+            /** @var RenderingContext $renderingContext */
+            /** @var UriBuilder $uriBuilder */
+            $uriBuilder = GeneralUtility::makeInstance(UriBuilder::class, $renderingContext->getRequest());
             $uriBuilder->reset();
             $imgUrl = $uriBuilder->uriFor('show', $arguments, 'Document', 'extbibsonomycsl', 'publicationlist');
-            $img = self::buildImage($post, $imgUrl, $renderingContext);
+            $img = self::buildImage($post, $imgUrl);
 
             if ($enableLink) {
                 $uriBuilder->reset();
@@ -91,17 +94,18 @@ class ThumbnailViewHelper extends AbstractViewHelper
             // no documents, showing dummy thumbnail for entrytype
             $entrytype = $post->getResource()->getEntrytype();
             $entrytype = PostUtils::isDefaultEntrytype($entrytype) ? $entrytype : 'misc';
-            $extPath = PathUtility::getRelativePathTo(ExtensionManagementUtility::extPath('ext_bibsonomy_csl'));
+            $extPath = ExtensionManagementUtility::extPath('ext_bibsonomy_csl');
             $imgPath = $extPath . "Resources/Public/Images/entrytypes/$entrytype.jpg";
+            $imgUrl = PathUtility::getAbsoluteWebPath($imgPath);
 
             $img = new TagBuilder('img');
-            $img->addAttribute('src', $imgPath);
+            $img->addAttribute('src', $imgUrl);
 
             return $img->render();
         }
     }
 
-    protected static function buildImage(Post $post, string $url, RenderingContextInterface $renderingContext): string
+    protected static function buildImage(Post $post, string $url): string
     {
         // no way to guarantee line wrap for img alt-text
         // https://stackoverflow.com/questions/2731484/can-i-wrap-img-alt-text
