@@ -74,10 +74,10 @@ class LinkViewHelper extends AbstractViewHelper
                 }
                 break;
             case 'download':
-                $documents = $arguments['post']->getDocuments();
-                if ($documents !== null and $documents->count() > 0) {
-                    return self::renderDownload($post, $documents[0], $type, $renderingContext);
-                }
+                // $documents = $arguments['post']->getDocuments();
+                // if ($documents !== null and $documents->count() > 0) {
+                //     return self::renderDownload($post, $documents[0], $type, $renderingContext);
+                // }
                 break;
             case 'host':
                 $host = $resource->getHref();

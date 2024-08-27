@@ -148,11 +148,11 @@ class AuthenticationController extends ActionController
      * @throws StopActionException
      * @throws UnknownObjectException
      */
-    public function updateAction(Authentication $authentication): void
+    public function updateAction(Authentication $authentication): ResponseInterface
     {
         // $this->addFlashMessage('The object was updated. Please be aware that this action is publicly accessible unless you implement an access check. See https://docs.typo3.org/p/friendsoftypo3/extension-builder/master/en-us/User/Index.html', '', ContextualFeedbackSeverity::WARNING);
         $this->authenticationRepository->update($authentication);
-        $this->redirect('list');
+        return $this->redirect('list');
     }
 
     /**
@@ -162,11 +162,11 @@ class AuthenticationController extends ActionController
      * @throws IllegalObjectTypeException
      * @throws StopActionException
      */
-    public function deleteAction(Authentication $authentication): void
+    public function deleteAction(Authentication $authentication): ResponseInterface
     {
         // $this->addFlashMessage('The object was deleted. Please be aware that this action is publicly accessible unless you implement an access check. See https://docs.typo3.org/p/friendsoftypo3/extension-builder/master/en-us/User/Index.html', '', ContextualFeedbackSeverity::WARNING);
         $this->authenticationRepository->remove($authentication);
-        $this->redirect('list');
+        return $this->redirect('list');
     }
 
     /**
@@ -176,8 +176,8 @@ class AuthenticationController extends ActionController
      * @throws IllegalObjectTypeException
      * @throws StopActionException
      */
-    public function oauthAction(Authentication $authentication): void
+    public function oauthAction(Authentication $authentication): ResponseInterface
     {
-        $this->redirect('list');
+        return $this->redirect('list');
     }
 }

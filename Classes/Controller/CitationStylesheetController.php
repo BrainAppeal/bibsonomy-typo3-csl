@@ -123,7 +123,7 @@ class CitationStylesheetController extends ActionController
      * @throws StopActionException
      * @throws IllegalObjectTypeException
      */
-    public function createAction(CitationStylesheet $newCitationStylesheet): void
+    public function createAction(CitationStylesheet $newCitationStylesheet): ResponseInterface
     {
         global $GLOBALS;
         $userId = $GLOBALS["BE_USER"]->user["uid"];
@@ -149,8 +149,7 @@ class CitationStylesheetController extends ActionController
                     'ExtBibsonomyCsl'
                 );
                 $this->addFlashMessage($error, 'ERROR', ContextualFeedbackSeverity::ERROR);
-                $this->redirect('list');
-                return;
+                return $this->redirect('list');
             }
         }
 
@@ -165,8 +164,7 @@ class CitationStylesheetController extends ActionController
                     'ExtBibsonomyCsl'
                 );
                 $this->addFlashMessage($error, 'ERROR', ContextualFeedbackSeverity::ERROR);
-                $this->redirect('list');
-                return;
+                return $this->redirect('list');
             }
         }
 
@@ -176,7 +174,7 @@ class CitationStylesheetController extends ActionController
         );
         $this->addFlashMessage($message, "", ContextualFeedbackSeverity::OK);
         $this->citationStylesheetRepository->add($newCitationStylesheet);
-        $this->redirect('list');
+        return $this->redirect('list');
     }
 
     /**
@@ -201,7 +199,7 @@ class CitationStylesheetController extends ActionController
      * @throws StopActionException
      * @throws UnknownObjectException
      */
-    public function updateAction(CitationStylesheet $citationStylesheet): void
+    public function updateAction(CitationStylesheet $citationStylesheet): ResponseInterface
     {
         $message = LocalizationUtility::translate(
             "LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.citationstylesheet.edit.success",
@@ -209,7 +207,7 @@ class CitationStylesheetController extends ActionController
         );
         $this->addFlashMessage($message, "", ContextualFeedbackSeverity::OK);
         $this->citationStylesheetRepository->update($citationStylesheet);
-        $this->redirect('list');
+        return $this->redirect('list');
     }
 
     /**
@@ -219,7 +217,7 @@ class CitationStylesheetController extends ActionController
      * @throws IllegalObjectTypeException
      * @throws StopActionException
      */
-    public function deleteAction(CitationStylesheet $citationStylesheet): void
+    public function deleteAction(CitationStylesheet $citationStylesheet): ResponseInterface
     {
         $message = LocalizationUtility::translate(
             "LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.citationstylesheet.delete.success",
@@ -227,6 +225,6 @@ class CitationStylesheetController extends ActionController
         );
         $this->addFlashMessage($message, "", ContextualFeedbackSeverity::WARNING);
         $this->citationStylesheetRepository->remove($citationStylesheet);
-        $this->redirect('list');
+        return $this->redirect('list');
     }
 }
