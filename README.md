@@ -30,6 +30,9 @@ Before starting development of ext_bibsonomy_csl it is recommended to study the 
 
 Change log
 ----------
+### Version 3.3.7 ###
+* Support for TYPO3 v12
+* Fixed deprecation issues for v13
 
 ### Version 3.3.6 ###
 * Add searchtype selection to switch between 'Search Index' and 'Local' query (Default: Search Index)
