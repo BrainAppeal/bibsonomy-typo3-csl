@@ -1,24 +1,21 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <T3DataStructure>
     <ROOT>
-        <TCEforms>
-            <sheetTitle>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.about.tab
+        <sheetTitle>
+            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.about.tab
             </sheetTitle>
-            <sheetDescription>
-                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.about.tab.description
-            </sheetDescription>
-        </TCEforms>
+        <sheetDescription>
+            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.about.tab.description
+        </sheetDescription>
         <type>array</type>
         <el>
             <settings.debug>
-                <TCEforms>
-                    <label>
-                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.debug
-                    </label>
-                    <config>
-                        <type>check</type>
-                    </config>
-                </TCEforms>
+                <label>
+                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.debug
+                </label>
+                <config>
+                    <type>check</type>
+                </config>
             </settings.debug>
         </el>
     </ROOT>

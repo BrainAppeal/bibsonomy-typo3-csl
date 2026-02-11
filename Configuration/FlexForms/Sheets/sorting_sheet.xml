@@ -1,202 +1,188 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <T3DataStructure>
     <ROOT>
-        <TCEforms>
-            <sheetTitle>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.sorting.tab
+        <sheetTitle>
+            LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.sorting.tab
             </sheetTitle>
-        </TCEforms>
         <type>array</type>
         <el>
             <settings.grouping.key>
-                <TCEforms>
-                    <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.grouping</label>
-                    <config>
-                        <type>select</type>
-                        <renderType>selectSingle</renderType>
-                        <items>
-                            <numIndex index="0" type="array">
-                                <numIndex index="0">
-                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.grouping.none
-                                </numIndex>
-                                <numIndex index="1">none</numIndex>
+                <label>
+                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.grouping</label>
+                <config>
+                    <type>select</type>
+                    <renderType>selectSingle</renderType>
+                    <items>
+                        <numIndex index="0" type="array">
+                            <numIndex index="0">
+                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.grouping.none
                             </numIndex>
-                            <numIndex index="1" type="array">
-                                <numIndex index="0">
-                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.grouping.yearAsc
-                                </numIndex>
-                                <numIndex index="1">yearAsc</numIndex>
+                            <numIndex index="1">none</numIndex>
+                        </numIndex>
+                        <numIndex index="1" type="array">
+                            <numIndex index="0">
+                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.grouping.yearAsc
                             </numIndex>
-                            <numIndex index="2" type="array">
-                                <numIndex index="0">
-                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.grouping.yearDesc
-                                </numIndex>
-                                <numIndex index="1">yearDesc</numIndex>
+                            <numIndex index="1">yearAsc</numIndex>
+                        </numIndex>
+                        <numIndex index="2" type="array">
+                            <numIndex index="0">
+                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.grouping.yearDesc
                             </numIndex>
-                            <numIndex index="3" type="array">
-                                <numIndex index="0">
-                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.grouping.entrytype
-                                </numIndex>
-                                <numIndex index="1">entrytype</numIndex>
+                            <numIndex index="1">yearDesc</numIndex>
+                        </numIndex>
+                        <numIndex index="3" type="array">
+                            <numIndex index="0">
+                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.grouping.entrytype
                             </numIndex>
-                            <numIndex index="4" type="array">
-                                <numIndex index="0">
-                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.grouping.dblp
-                                </numIndex>
-                                <numIndex index="1">dblp</numIndex>
+                            <numIndex index="1">entrytype</numIndex>
+                        </numIndex>
+                        <numIndex index="4" type="array">
+                            <numIndex index="0">
+                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.grouping.dblp
                             </numIndex>
-                        </items>
-                    </config>
-                </TCEforms>
+                            <numIndex index="1">dblp</numIndex>
+                        </numIndex>
+                    </items>
+                </config>
             </settings.grouping.key>
 
             <settings.grouping.anchors>
-                <TCEforms>
-                    <label>
-                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.grouping.anchors
-                    </label>
-                    <config>
-                        <type>check</type>
-                    </config>
-                </TCEforms>
+                <label>
+                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.grouping.anchors
+                </label>
+                <config>
+                    <type>check</type>
+                </config>
             </settings.grouping.anchors>
 
             <settings.sorting.sortKey>
-                <TCEforms>
-                    <label>
-                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.sorting.sortKey
-                    </label>
-                    <config>
-                        <type>select</type>
-                        <renderType>selectSingle</renderType>
-                        <items>
-                            <numIndex index="0" type="array">
-                                <numIndex index="0">
-                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.sorting.sortKey.year
-                                </numIndex>
-                                <numIndex index="1">year</numIndex>
+                <label>
+                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.sorting.sortKey
+                </label>
+                <config>
+                    <type>select</type>
+                    <renderType>selectSingle</renderType>
+                    <items>
+                        <numIndex index="0" type="array">
+                            <numIndex index="0">
+                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.sorting.sortKey.year
                             </numIndex>
-                            <numIndex index="1" type="array">
-                                <numIndex index="0">
-                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.sorting.sortKey.title
-                                </numIndex>
-                                <numIndex index="1">title</numIndex>
+                            <numIndex index="1">year</numIndex>
+                        </numIndex>
+                        <numIndex index="1" type="array">
+                            <numIndex index="0">
+                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.sorting.sortKey.title
                             </numIndex>
-                            <numIndex index="2" type="array">
-                                <numIndex index="0">
-                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.sorting.sortKey.author
-                                </numIndex>
-                                <numIndex index="1">author</numIndex>
+                            <numIndex index="1">title</numIndex>
+                        </numIndex>
+                        <numIndex index="2" type="array">
+                            <numIndex index="0">
+                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.sorting.sortKey.author
                             </numIndex>
-                            <numIndex index="3" type="array">
-                                <numIndex index="0">
-                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.sorting.sortKey.entrytype
-                                </numIndex>
-                                <numIndex index="1">entrytype</numIndex>
+                            <numIndex index="1">author</numIndex>
+                        </numIndex>
+                        <numIndex index="3" type="array">
+                            <numIndex index="0">
+                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.sorting.sortKey.entrytype
                             </numIndex>
-                            <numIndex index="4" type="array">
-                                <numIndex index="0">
-                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.sorting.sortKey.month
-                                </numIndex>
-                                <numIndex index="1">month</numIndex>
+                            <numIndex index="1">entrytype</numIndex>
+                        </numIndex>
+                        <numIndex index="4" type="array">
+                            <numIndex index="0">
+                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.sorting.sortKey.month
                             </numIndex>
-                        </items>
-                    </config>
-                </TCEforms>
+                            <numIndex index="1">month</numIndex>
+                        </numIndex>
+                    </items>
+                </config>
             </settings.sorting.sortKey>
 
             <settings.sorting.sortOrder>
-                <TCEforms>
-                    <label>
-                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.sorting.sortOrder
-                    </label>
-                    <config>
-                        <type>select</type>
-                        <renderType>selectSingle</renderType>
-                        <items>
-                            <numIndex index="0" type="array">
-                                <numIndex index="0">
-                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.sorting.sortOrder.desc
-                                </numIndex>
-                                <numIndex index="1">desc</numIndex>
+                <label>
+                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.sorting.sortOrder
+                </label>
+                <config>
+                    <type>select</type>
+                    <renderType>selectSingle</renderType>
+                    <items>
+                        <numIndex index="0" type="array">
+                            <numIndex index="0">
+                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.sorting.sortOrder.desc
                             </numIndex>
-                            <numIndex index="1" type="array">
-                                <numIndex index="0">
-                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.sorting.sortOrder.asc
-                                </numIndex>
-                                <numIndex index="1">asc</numIndex>
+                            <numIndex index="1">desc</numIndex>
+                        </numIndex>
+                        <numIndex index="1" type="array">
+                            <numIndex index="0">
+                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.sorting.sortOrder.asc
                             </numIndex>
-                        </items>
-                    </config>
-                </TCEforms>
+                            <numIndex index="1">asc</numIndex>
+                        </numIndex>
+                    </items>
+                </config>
             </settings.sorting.sortOrder>
 
             <settings.filtering.entrytypes>
-                <TCEforms>
-                    <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.filtering.entrytype
+                <label>
+                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.filtering.entrytype
                     </label>
-                    <config>
-                        <type>input</type>
-                        <size>30</size>
-                        <max>255</max>
-                    </config>
-                </TCEforms>
+                <config>
+                    <type>input</type>
+                    <size>30</size>
+                    <max>255</max>
+                </config>
             </settings.filtering.entrytypes>
 
             <settings.filtering.numericYear>
-                <TCEforms>
-                    <label>
-                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.filtering.numericyear
-                    </label>
-                    <config>
-                        <type>check</type>
-                        <default>1</default>
-                    </config>
-                </TCEforms>
+                <label>
+                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.filtering.numericyear
+                </label>
+                <config>
+                    <type>check</type>
+                    <default>1</default>
+                </config>
             </settings.filtering.numericYear>
 
             <settings.filtering.year>
-                <TCEforms>
-                    <label>LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.filtering.year
+                <label>
+                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.filtering.year
                     </label>
-                    <config>
-                        <type>input</type>
-                        <size>4</size>
-                        <max>4</max>
-                    </config>
-                </TCEforms>
+                <config>
+                    <type>input</type>
+                    <size>4</size>
+                    <max>4</max>
+                </config>
             </settings.filtering.year>
 
             <settings.filtering.duplicates>
-                <TCEforms>
-                    <label>
-                        LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.filtering.duplicates
-                    </label>
-                    <config>
-                        <type>select</type>
-                        <renderType>selectSingle</renderType>
-                        <default>1</default>
-                        <items>
-                            <numIndex index="0" type="array">
-                                <numIndex index="0">
-                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.filtering.duplicates.none
-                                </numIndex>
-                                <numIndex index="1">0</numIndex>
+                <label>
+                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.filtering.duplicates
+                </label>
+                <config>
+                    <type>select</type>
+                    <renderType>selectSingle</renderType>
+                    <default>1</default>
+                    <items>
+                        <numIndex index="0" type="array">
+                            <numIndex index="0">
+                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.filtering.duplicates.none
                             </numIndex>
-                            <numIndex index="1" type="array">
-                                <numIndex index="0">
-                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.filtering.duplicates.soft
-                                </numIndex>
-                                <numIndex index="1">1</numIndex>
+                            <numIndex index="1">0</numIndex>
+                        </numIndex>
+                        <numIndex index="1" type="array">
+                            <numIndex index="0">
+                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.filtering.duplicates.soft
                             </numIndex>
-                            <numIndex index="2" type="array">
-                                <numIndex index="0">
-                                    LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.filtering.duplicates.hard
-                                </numIndex>
-                                <numIndex index="1">2</numIndex>
+                            <numIndex index="1">1</numIndex>
+                        </numIndex>
+                        <numIndex index="2" type="array">
+                            <numIndex index="0">
+                                LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:flexform.filtering.duplicates.hard
                             </numIndex>
-                        </items>
-                    </config>
-                </TCEforms>
+                            <numIndex index="1">2</numIndex>
+                        </numIndex>
+                    </items>
+                </config>
             </settings.filtering.duplicates>
         </el>
     </ROOT>
