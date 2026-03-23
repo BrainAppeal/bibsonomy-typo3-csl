@@ -30,7 +30,7 @@
 
 namespace AcademicPuma\ExtBibsonomyCsl\Utils;
 
-use Doctrine\DBAL\Driver\Exception;
+use Doctrine\DBAL\Exception;
 use ReflectionClass;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use TYPO3\CMS\Core\Database\ConnectionPool;
@@ -162,7 +162,6 @@ class BackendUtils
         $config['items'][] = array('Springer LNCS', 'lncs.csl');
 
         // Load stylesheets from database
-        global $GLOBALS;
         $userId = $GLOBALS["BE_USER"]->user["uid"];
 
         $dbName = "tx_extbibsonomycsl_domain_model_citationstylesheet";
@@ -174,7 +173,7 @@ class BackendUtils
             $result = $queryBuilder
                 ->select('uid', 'title')
                 ->from($dbName)->where($queryBuilder->expr()->eq('cruser_id', $userId))->executeQuery();
-            while ($row = $result->fetch()) {
+            while ($row = $result->fetchAssociative()) {
                 $config['items'][] = array($row['title'], $row['uid']);
             }
         } catch (Exception $e) {
@@ -186,7 +185,6 @@ class BackendUtils
 
     public static function getAuthentications(array &$config): array
     {
-        global $GLOBALS;
         $userId = $GLOBALS["BE_USER"]->user["uid"];
 
         $dbName = "tx_extbibsonomycsl_domain_model_authentication";
@@ -196,7 +194,7 @@ class BackendUtils
             $result = $queryBuilder
                 ->select('uid', 'host_address', 'host_user_name', 'host_api_key', 'enable_o_auth')
                 ->from($dbName)->where($queryBuilder->expr()->eq('cruser_id', $userId))->executeQuery();
-            while ($row = $result->fetch()) {
+            while ($row = $result->fetchAssociative()) {
                 if ($row["enable_o_auth"] == 0) {
                     $config['items'][] = array("{$row['host_address']}:{$row['host_user_name']} (API Key)", $row["uid"]);
                 } else {

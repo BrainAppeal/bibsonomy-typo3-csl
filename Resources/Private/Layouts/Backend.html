@@ -4,23 +4,27 @@
 
 	<div class="be-bibsonomy-csl">
 		<div class="be-bibsonomy-csl-header">
-			<f:be.menus.actionMenu>
-				<f:be.menus.actionMenuItem label="{f:translate(key: 'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.menu.overview')}"
-										   controller="Backend"
-										   action="index"/>
-
-				<f:be.menus.actionMenuItem label="{f:translate(key: 'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.menu.stylesheets')}"
-										   controller="CitationStylesheet"
-										   action="list"/>
-
-				<f:be.menus.actionMenuItem label="{f:translate(key: 'LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.menu.authentication')}"
-										   controller="Authentication"
-										   action="list"/>
-			</f:be.menus.actionMenu>
+			<select class="form-select" id="be-bibsonomy-csl-menu">
+				<option value="{f:uri.action(controller: 'Backend', action: 'index')}">
+					<f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.menu.overview"/>
+				</option>
+				<option value="{f:uri.action(controller: 'CitationStylesheet', action: 'list')}">
+					<f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.menu.stylesheets"/>
+				</option>
+				<option value="{f:uri.action(controller: 'Authentication', action: 'list')}">
+					<f:translate key="LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_db.xlf:module.menu.authentication"/>
+				</option>
+			</select>
 		</div>
 
         <f:flashMessages />
 
 		<f:render section="content"/>
 	</div>
+
+	<script>
+		document.getElementById('be-bibsonomy-csl-menu').addEventListener('change', function() {
+			window.location.href = this.value;
+		});
+	</script>
 </html>

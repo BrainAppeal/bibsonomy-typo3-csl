@@ -52,12 +52,7 @@ use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 class CitationStylesheetController extends ActionController
 {
 
-    /**
-     * citationStylesheetRepository
-     *
-     * @var CitationStylesheetRepository
-     */
-    protected $citationStylesheetRepository = null;
+    protected CitationStylesheetRepository $citationStylesheetRepository;
 
     public function __construct(CitationStylesheetRepository $citationStylesheetRepository)
     {
@@ -71,7 +66,6 @@ class CitationStylesheetController extends ActionController
      */
     public function listAction(): ResponseInterface
     {
-        global $GLOBALS;
         $userId = $GLOBALS["BE_USER"]->user["uid"];
 
         $citationStylesheets = $this->citationStylesheetRepository->findByCruserId($userId);
@@ -125,7 +119,6 @@ class CitationStylesheetController extends ActionController
      */
     public function createAction(CitationStylesheet $newCitationStylesheet): ResponseInterface
     {
-        global $GLOBALS;
         $userId = $GLOBALS["BE_USER"]->user["uid"];
         $newCitationStylesheet->setCruserId($userId);
 

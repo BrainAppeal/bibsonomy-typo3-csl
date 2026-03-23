@@ -1,5 +1,24 @@
 window.addEventListener("DOMContentLoaded", function () {
+    // Event delegation for click-based actions
+    document.addEventListener('click', function (e) {
+        var target = e.target.closest('[data-action]');
+        if (!target) return;
 
+        var action = target.dataset.action;
+        if (action === 'toggle-snippet') {
+            e.preventDefault();
+            toggleSnippet(target);
+        } else if (action === 'reset-filter') {
+            e.preventDefault();
+            resetFilterPosts();
+        }
+    });
+
+    // Event delegation for filter input
+    var filterInput = document.getElementById('bibsonomyInlineFilter');
+    if (filterInput) {
+        filterInput.addEventListener('input', filterPosts);
+    }
 });
 
 function toggleSnippet(btn) {

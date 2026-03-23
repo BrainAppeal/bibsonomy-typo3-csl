@@ -44,15 +44,10 @@ use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
  */
 class ApiActionController extends ActionController
 {
-    protected $host;
-    protected $accessor;
+    protected ?string $host = null;
+    protected BasicAuthAccessor|OAuthAccessor|null $accessor = null;
 
-    /**
-     * authenticationRepository
-     *
-     * @var AuthenticationRepository
-     */
-    protected $authenticationRepository = null;
+    protected AuthenticationRepository $authenticationRepository;
 
     public function __construct(AuthenticationRepository $authenticationRepository)
     {

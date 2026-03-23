@@ -96,8 +96,8 @@ class AuthorsViewHelper extends AbstractViewHelper
     static private function createLink(string $postId, string $snippetId, string $label): string
     {
         $link = new TagBuilder('a');
-        $link->addAttribute('href', "#$postId");
-        $link->addAttribute('onclick', "toggleSnippet(this)");
+        $link->addAttribute('href', "#");
+        $link->addAttribute('data-action', "toggle-snippet");
         $link->addAttribute('data-post', $postId);
         $link->addAttribute('data-snippet', $snippetId);
         $link->setContent($label);

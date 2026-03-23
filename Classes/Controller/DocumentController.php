@@ -34,7 +34,8 @@ use AcademicPuma\ExtBibsonomyCsl\Utils\ApiUtils;
 use AcademicPuma\ExtBibsonomyCsl\Utils\BackendUtils;
 use AcademicPuma\RestClient\Config\DocumentType;
 use GuzzleHttp\Exception\GuzzleException;
-use TYPO3\CMS\Core\Http\HtmlResponse;
+use Psr\Http\Message\ResponseInterface;
+use TYPO3\CMS\Core\Http\Response;
 
 /**
  * DocumentController
@@ -45,28 +46,28 @@ class DocumentController extends ApiActionController
     /**
      * action show
      *
-     *
      * @param string $intraHash
      * @param string $fileName
      * @param string $userName
-     * @return string
      * @throws GuzzleException
      */
-    public function showAction(string $intraHash, string $fileName, string $userName): string
+    public function showAction(string $intraHash, string $fileName, string $userName): ResponseInterface
     {
         // create API accessor and REST client
         $this->makeAccessor();
         $client = ApiUtils::getRestClient($this->accessor, $this->settings);
 
-        $response = $client->getDocumentFile($userName, $intraHash, $fileName, DocumentType::LARGE_PREVIEW)->getQuery();
-        if ($response->getStatusCode() === 200) {
-            header('Content-Disposition: attachment; filename="' . basename($fileName) . '.jpg');
-            print $response->getStream();
-        } else {
-            print '';
+        $apiResponse = $client->getDocumentFile($userName, $intraHash, $fileName, DocumentType::LARGE_PREVIEW)->getQuery();
+        if ($apiResponse->getStatusCode() === 200) {
+            $response = new Response();
+            $response = $response
+                ->withHeader('Content-Disposition', 'attachment; filename="' . basename($fileName) . '.jpg"')
+                ->withHeader('Content-Type', 'image/jpeg');
+            $response->getBody()->write((string)$apiResponse->getStream());
+            return $response;
         }
 
-        exit();
+        return (new Response())->withStatus(404);
     }
 
     /**
@@ -75,25 +76,26 @@ class DocumentController extends ApiActionController
      * @param string $intraHash
      * @param string $fileName
      * @param string $userName
-     * @return string
      * @throws GuzzleException
      */
-    public function downloadAction(string $intraHash, string $fileName, string $userName): string | HtmlResponse
+    public function downloadAction(string $intraHash, string $fileName, string $userName): ResponseInterface
     {
         $this->makeAccessor();
         $client = ApiUtils::getRestClient($this->accessor, $this->settings);
-        $response = $client->getDocumentFile($userName, $intraHash, $fileName)->getQuery();
+        $apiResponse = $client->getDocumentFile($userName, $intraHash, $fileName)->getQuery();
 
-        if ($response->getStatusCode() === 200) {
-            header('Content-Type: ' . BackendUtils::getMimeType($fileName));
-            header('Content-Disposition: inline; filename="' . $fileName . '"');
-            print $response->getStream();
-        } else {
-            $message = 'Unable to retrieve the requested document. Please try again later.';
-            header('Content-Type: text/plain');
-            print $message;
+        if ($apiResponse->getStatusCode() === 200) {
+            $response = new Response();
+            $response = $response
+                ->withHeader('Content-Type', BackendUtils::getMimeType($fileName))
+                ->withHeader('Content-Disposition', 'inline; filename="' . $fileName . '"');
+            $response->getBody()->write((string)$apiResponse->getStream());
+            return $response;
         }
 
-        exit();
+        $response = new Response();
+        $response = $response->withHeader('Content-Type', 'text/plain');
+        $response->getBody()->write('Unable to retrieve the requested document. Please try again later.');
+        return $response;
     }
 }

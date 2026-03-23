@@ -1,0 +1,23 @@
+mod {
+    wizards.newContentElement.wizardItems.plugins {
+        elements {
+            publicationlist {
+                iconIdentifier = ext-bibsonomy-csl-icon
+                title = LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:extbibsonomycsl.publicationlist.name
+                description = LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:extbibsonomycsl.publicationlist.description
+                tt_content_defValues {
+                    CType = extbibsonomycsl_publicationlist
+                }
+            }
+            tagcloud {
+                iconIdentifier = ext-bibsonomy-csl-icon
+                title = LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:extbibsonomycsl.tagcloud.name
+                description = LLL:EXT:ext_bibsonomy_csl/Resources/Private/Language/locallang_be.xlf:extbibsonomycsl.tagcloud.description
+                tt_content_defValues {
+                    CType = extbibsonomycsl_tagcloud
+                }
+            }
+        }
+        show = *
+    }
+}

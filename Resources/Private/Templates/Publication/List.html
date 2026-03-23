@@ -29,8 +29,8 @@
 
         <f:if condition="{layout.inlineFilter}">
             <div class="bibsonomy-inline-filter">
-                <input id="bibsonomyInlineFilter" type="text" placeholder="{f:translate(key:'post.filter.placeholder')}" oninput="filterPosts()"/>
-                <a href="#" onclick="resetFilterPosts()">
+                <input id="bibsonomyInlineFilter" type="text" placeholder="{f:translate(key:'post.filter.placeholder')}" data-action="filter-posts"/>
+                <a href="#" data-action="reset-filter">
                     <f:translate key="post.filter.reset"/>
                 </a>
             </div>

@@ -58,12 +58,7 @@ class PublicationController extends ApiActionController
 
     const POST_COUNT_LIMIT = 250;
 
-    /**
-     * citationStylesheetRepository
-     *
-     * @var CitationStylesheetRepository
-     */
-    protected $citationStylesheetRepository = null;
+    protected CitationStylesheetRepository $citationStylesheetRepository;
 
     public function __construct(CitationStylesheetRepository $citationStylesheetRepository)
     {
@@ -440,7 +435,7 @@ class PublicationController extends ApiActionController
     private function getEntrytypeLabels(array $entrytypes, string $lang = 'en-US'): array
     {
         $result = [];
-        if ($this->settings['auth']['host'] !== null && str_contains($this->settings['auth']['host'], 'wueresearch')) {
+        if (!empty($this->settings['auth']['custom']['host']) && str_contains($this->settings['auth']['custom']['host'], 'wueresearch')) {
             $customEntrytypesCsv = file_get_contents(
                 GeneralUtility::getFileAbsFileName('EXT:ext_bibsonomy_csl/Resources/Private/Custom/wueresearch/entrytypes.csv')
             );

@@ -47,12 +47,7 @@ use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 class AuthenticationController extends ActionController
 {
 
-    /**
-     * authenticationRepository
-     *
-     * @var AuthenticationRepository
-     */
-    protected $authenticationRepository = null;
+    protected AuthenticationRepository $authenticationRepository;
 
     public function __construct(AuthenticationRepository $authenticationRepository)
     {
@@ -66,7 +61,6 @@ class AuthenticationController extends ActionController
      */
     public function listAction(): ResponseInterface
     {
-        global $GLOBALS;
         $userId = $GLOBALS["BE_USER"]->user["uid"];
 
         $authentications = $this->authenticationRepository->findByCruserId($userId);
@@ -102,9 +96,8 @@ class AuthenticationController extends ActionController
      * @throws StopActionException
      * @throws IllegalObjectTypeException
      */
-    public function createAction(Authentication $newAuthentication): void
+    public function createAction(Authentication $newAuthentication): ResponseInterface
     {
-        global $GLOBALS;
         $userId = $GLOBALS["BE_USER"]->user["uid"];
         $newAuthentication->setCruserId($userId);
 
@@ -114,7 +107,7 @@ class AuthenticationController extends ActionController
         );
         $this->addFlashMessage($message, "", ContextualFeedbackSeverity::OK);
         $this->authenticationRepository->add($newAuthentication);
-        $this->redirect('list');
+        return $this->redirect('list');
     }
 
     /**

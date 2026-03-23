@@ -34,6 +34,8 @@ use AcademicPuma\ExtBibsonomyCsl\Utils\UrlUtils;
 use AcademicPuma\RestClient\Model\Document;
 use AcademicPuma\RestClient\Model\Post;
 use Closure;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Extbase\Mvc\Web\Routing\UriBuilder;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 use TYPO3Fluid\Fluid\Core\Rendering\RenderingContextInterface;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
@@ -74,10 +76,10 @@ class LinkViewHelper extends AbstractViewHelper
                 }
                 break;
             case 'download':
-                // $documents = $arguments['post']->getDocuments();
-                // if ($documents !== null and $documents->count() > 0) {
-                //     return self::renderDownload($post, $documents[0], $type, $renderingContext);
-                // }
+                $documents = $arguments['post']->getDocuments();
+                if ($documents !== null and $documents->count() > 0) {
+                    return self::renderDownload($post, $documents[0], $type, $renderingContext);
+                }
                 break;
             case 'host':
                 $host = $resource->getHref();
@@ -104,7 +106,8 @@ class LinkViewHelper extends AbstractViewHelper
         $intraHash = $post->getResource()->getIntraHash();
         $arguments = ["intraHash" => $intraHash, "userName" => $userName];
 
-        $uriBuilder = $renderingContext->getControllerContext()->getUriBuilder();
+        $uriBuilder = GeneralUtility::makeInstance(UriBuilder::class);
+        $uriBuilder->setRequest($renderingContext->getRequest());
         $uriBuilder->reset();
         $url = $uriBuilder->uriFor('show', $arguments, 'Publication', 'extbibsonomycsl', 'publicationlist');
         $label = LocalizationUtility::translate('post.links.details', 'ExtBibsonomyCsl');
@@ -126,7 +129,8 @@ class LinkViewHelper extends AbstractViewHelper
         $fileName = $document->getFileName();
         $arguments = ["intraHash" => $intraHash, "fileName" => $fileName, "userName" => $userName];
 
-        $uriBuilder = $renderingContext->getControllerContext()->getUriBuilder();
+        $uriBuilder = GeneralUtility::makeInstance(UriBuilder::class);
+        $uriBuilder->setRequest($renderingContext->getRequest());
         $uriBuilder->reset();
         $url = $uriBuilder->uriFor('download', $arguments, 'Document', 'extbibsonomycsl', 'publicationlist');
         $label = LocalizationUtility::translate('post.links.download', 'ExtBibsonomyCsl');

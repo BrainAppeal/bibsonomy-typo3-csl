@@ -65,7 +65,7 @@ class AnchorViewHelper extends AbstractViewHelper
 
         $link = new TagBuilder('a');
         $link->addAttribute('href', "#posts_$group");
-        $link->addAttribute('onclick', 'resetFilterPosts()');
+        $link->addAttribute('data-action', 'reset-filter');
         $link->setContent($label);
 
         $button = new TagBuilder('li');
