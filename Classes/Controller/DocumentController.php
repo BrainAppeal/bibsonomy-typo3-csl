@@ -35,14 +35,13 @@ use AcademicPuma\ExtBibsonomyCsl\Utils\BackendUtils;
 use AcademicPuma\RestClient\Config\DocumentType;
 use GuzzleHttp\Exception\GuzzleException;
 use Psr\Http\Message\ResponseInterface;
-use TYPO3\CMS\Core\Http\Response;
+use TYPO3\CMS\Core\Http\PropagateResponseException;
 
 /**
  * DocumentController
  */
 class DocumentController extends ApiActionController
 {
-
     /**
      * action show
      *
@@ -50,24 +49,27 @@ class DocumentController extends ApiActionController
      * @param string $fileName
      * @param string $userName
      * @throws GuzzleException
+     * @throws PropagateResponseException
      */
     public function showAction(string $intraHash, string $fileName, string $userName): ResponseInterface
     {
-        // create API accessor and REST client
         $this->makeAccessor();
         $client = ApiUtils::getRestClient($this->accessor, $this->settings);
 
         $apiResponse = $client->getDocumentFile($userName, $intraHash, $fileName, DocumentType::LARGE_PREVIEW)->getQuery();
-        if ($apiResponse->getStatusCode() === 200) {
-            $response = new Response();
-            $response = $response
-                ->withHeader('Content-Disposition', 'attachment; filename="' . basename($fileName) . '.jpg"')
-                ->withHeader('Content-Type', 'image/jpeg');
-            $response->getBody()->write((string)$apiResponse->getStream());
-            return $response;
+        if ($apiResponse->getStatusCode() !== 200) {
+            throw new PropagateResponseException($this->responseFactory->createResponse(404), 1714478499);
         }
 
-        return (new Response())->withStatus(404);
+        $body = $this->streamFactory->createStream((string)$apiResponse->getStream());
+        $response = $this->responseFactory->createResponse()
+            ->withHeader('Cache-Control', 'private')
+            ->withHeader('Content-Disposition', 'attachment; filename="' . basename($fileName) . '.jpg"')
+            ->withHeader('Content-Type', 'image/jpeg')
+            ->withHeader('Content-Length', (string)$body->getSize())
+            ->withBody($body);
+
+        throw new PropagateResponseException($response, 1714478500);
     }
 
     /**
@@ -77,6 +79,7 @@ class DocumentController extends ApiActionController
      * @param string $fileName
      * @param string $userName
      * @throws GuzzleException
+     * @throws PropagateResponseException
      */
     public function downloadAction(string $intraHash, string $fileName, string $userName): ResponseInterface
     {
@@ -84,18 +87,22 @@ class DocumentController extends ApiActionController
         $client = ApiUtils::getRestClient($this->accessor, $this->settings);
         $apiResponse = $client->getDocumentFile($userName, $intraHash, $fileName)->getQuery();
 
-        if ($apiResponse->getStatusCode() === 200) {
-            $response = new Response();
-            $response = $response
-                ->withHeader('Content-Type', BackendUtils::getMimeType($fileName))
-                ->withHeader('Content-Disposition', 'inline; filename="' . $fileName . '"');
-            $response->getBody()->write((string)$apiResponse->getStream());
-            return $response;
+        if ($apiResponse->getStatusCode() !== 200) {
+            $errorBody = $this->streamFactory->createStream('Unable to retrieve the requested document. Please try again later.');
+            $errorResponse = $this->responseFactory->createResponse(502)
+                ->withHeader('Content-Type', 'text/plain')
+                ->withBody($errorBody);
+            throw new PropagateResponseException($errorResponse, 1714478501);
         }
 
-        $response = new Response();
-        $response = $response->withHeader('Content-Type', 'text/plain');
-        $response->getBody()->write('Unable to retrieve the requested document. Please try again later.');
-        return $response;
+        $body = $this->streamFactory->createStream((string)$apiResponse->getStream());
+        $response = $this->responseFactory->createResponse()
+            ->withHeader('Cache-Control', 'private')
+            ->withHeader('Content-Type', BackendUtils::getMimeType($fileName))
+            ->withHeader('Content-Disposition', 'inline; filename="' . $fileName . '"')
+            ->withHeader('Content-Length', (string)$body->getSize())
+            ->withBody($body);
+
+        throw new PropagateResponseException($response, 1714478502);
     }
 }

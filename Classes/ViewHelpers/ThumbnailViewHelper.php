@@ -66,14 +66,15 @@ class ThumbnailViewHelper extends AbstractViewHelper
         $post = $arguments['post'];
         $documents = $post->getDocuments();
 
-        if (false and $documents !== null and $documents->count() > 0) {
+        if ($documents !== null and $documents->count() > 0) {
             $fileName = $documents[0]->getFileName();
             $userName = $post->getUser()->getName();
             $intraHash = $post->getResource()->getIntraHash();
             $arguments = ["intraHash" => $intraHash, "fileName" => $fileName, "userName" => $userName];
             /** @var RenderingContext $renderingContext */
             /** @var UriBuilder $uriBuilder */
-            $uriBuilder = GeneralUtility::makeInstance(UriBuilder::class, $renderingContext->getRequest());
+            $uriBuilder = GeneralUtility::makeInstance(UriBuilder::class);
+            $uriBuilder->setRequest($renderingContext->getRequest());
             $uriBuilder->reset();
             $imgUrl = $uriBuilder->uriFor('show', $arguments, 'Document', 'extbibsonomycsl', 'publicationlist');
             $img = self::buildImage($post, $imgUrl);

@@ -106,8 +106,12 @@ class CitationViewHelper extends AbstractViewHelper
         try {
             $cslRenderer = new CSLModelRenderer();
             $citeProc = new CiteProc($stylesheet, $language, $additionalMarkup);
-            $csl = $cslRenderer->render($post);
-            $output .= $citeProc->render(json_decode(json_encode(array($csl)))); // TODO refactor
+            $cslJson = $cslRenderer->render($post);
+            $cslItem = json_decode($cslJson);
+            if (!is_object($cslItem)) {
+                return '-';
+            }
+            $output .= $citeProc->render([$cslItem]);
         } catch (Exception | CiteProcException $e) {
             return $e->getMessage();
         }
