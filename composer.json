@@ -32,6 +32,7 @@
   "require-dev": {
     "typo3/tailor": "^1.6.0",
     "typo3/cms-core": "^13.4",
+    "typo3/cms-install": "^13.4",
     "typo3/testing-framework": "^9.2"
   },
   "autoload": {
