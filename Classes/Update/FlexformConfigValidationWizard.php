@@ -1,18 +1,23 @@
 <?php
 
+declare(strict_types=1);
+
 namespace AcademicPuma\ExtBibsonomyCsl\Update;
 
 use AcademicPuma\ExtBibsonomyCsl\Utils\WizardUtils;
+use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\Restriction\DeletedRestriction;
 use TYPO3\CMS\Core\Registry;
 use TYPO3\CMS\Core\Resource\ResourceStorage;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Install\Attribute\UpgradeWizard;
 use TYPO3\CMS\Install\Updates\DatabaseUpdatedPrerequisite;
 use TYPO3\CMS\Install\Updates\ReferenceIndexUpdatedPrerequisite;
 use TYPO3\CMS\Install\Updates\RepeatableInterface;
 use TYPO3\CMS\Install\Updates\UpgradeWizardInterface;
 
+#[UpgradeWizard(FlexformConfigValidationWizard::IDENTIFIER)]
 class FlexformConfigValidationWizard implements UpgradeWizardInterface, RepeatableInterface
 {
     /**
@@ -39,6 +44,11 @@ class FlexformConfigValidationWizard implements UpgradeWizardInterface, Repeatab
      * Table column holding the migration to be
      */
     const FLEXFORM_COL = "pi_flexform";
+
+    /**
+     * Table column holding the content type
+     */
+    const CTYPE_COL = "CType";
 
     /**
      * @var ResourceStorage
@@ -98,28 +108,43 @@ class FlexformConfigValidationWizard implements UpgradeWizardInterface, Repeatab
 
         try {
             $connectionPool = GeneralUtility::makeInstance(ConnectionPool::class);
-            $queryBuilder = $connectionPool->getQueryBuilderForTable(self::TT_CONTENT);
-            $queryBuilder->getRestrictions()
-                ->removeAll()
-                ->add(GeneralUtility::makeInstance(DeletedRestriction::class));
 
             $limit = 5000;
             $offset = 0;
 
             do {
+                // A fresh query builder per iteration – reusing the same builder would
+                // append the from()/where() parts on every loop pass.
+                $queryBuilder = $connectionPool->getQueryBuilderForTable(self::TT_CONTENT);
+                $queryBuilder->getRestrictions()
+                    ->removeAll()
+                    ->add(GeneralUtility::makeInstance(DeletedRestriction::class));
+
+                $pluginTypes = [WizardUtils::PUBLICATION_LIST_TYPE, WizardUtils::TAG_CLOUD_TYPE];
                 $queryBuilder
-                    ->select('uid', 'pid', 'cruser_id', WizardUtils::LIST_TYPE, self::FLEXFORM_COL)
+                    ->select('uid', 'pid', self::CTYPE_COL, WizardUtils::LIST_TYPE, self::FLEXFORM_COL)
                     ->from(self::TT_CONTENT)
                     ->where(
-                        $queryBuilder->expr()->eq(WizardUtils::LIST_TYPE, $queryBuilder->createNamedParameter(WizardUtils::PUBLICATION_LIST_TYPE))
-                    )
-                    ->orWhere(
-                        $queryBuilder->expr()->eq(WizardUtils::LIST_TYPE, $queryBuilder->createNamedParameter(WizardUtils::TAG_CLOUD_TYPE))
+                        $queryBuilder->expr()->or(
+                            // Records already migrated to a dedicated CType.
+                            $queryBuilder->expr()->in(
+                                self::CTYPE_COL,
+                                $queryBuilder->createNamedParameter($pluginTypes, Connection::PARAM_STR_ARRAY)
+                            ),
+                            // Legacy records still using the "list" CType + list_type subtype.
+                            $queryBuilder->expr()->and(
+                                $queryBuilder->expr()->eq(self::CTYPE_COL, $queryBuilder->createNamedParameter('list')),
+                                $queryBuilder->expr()->in(
+                                    WizardUtils::LIST_TYPE,
+                                    $queryBuilder->createNamedParameter($pluginTypes, Connection::PARAM_STR_ARRAY)
+                                )
+                            )
+                        )
                     )
                     ->orderBy('uid')
                     ->setMaxResults($limit)
                     ->setFirstResult($offset);
-                $records = $queryBuilder->execute()->fetchAll();
+                $records = $queryBuilder->executeQuery()->fetchAllAssociative();
                 foreach ($records as $record) {
                     $this->validateEntry($record);
                 }
@@ -131,6 +156,21 @@ class FlexformConfigValidationWizard implements UpgradeWizardInterface, Repeatab
             return false;
         }
         return true;
+    }
+
+    /**
+     * Determine the effective plugin type of a tt_content record. After the
+     * list_type-to-CType migration the plugin signature lives in the "CType"
+     * column; before that it was stored in "list_type".
+     */
+    protected function resolvePluginType(array $entry): string
+    {
+        $cType = $entry[self::CTYPE_COL] ?? '';
+        if (in_array($cType, [WizardUtils::PUBLICATION_LIST_TYPE, WizardUtils::TAG_CLOUD_TYPE], true)) {
+            return $cType;
+        }
+
+        return (string)($entry[WizardUtils::LIST_TYPE] ?? '');
     }
 
     /**
@@ -147,17 +187,25 @@ class FlexformConfigValidationWizard implements UpgradeWizardInterface, Repeatab
 
         $connectionPool = GeneralUtility::makeInstance(ConnectionPool::class);
 
+        $pluginType = $this->resolvePluginType($entry);
+        if ($pluginType === '') {
+            return;
+        }
+
         $original = simplexml_load_string($entry[self::FLEXFORM_COL]);
+        if ($original === false) {
+            return;
+        }
         $validator = new FlexformValidator();
-        $validated = $validator->validate($original, $entry[WizardUtils::LIST_TYPE]);
+        $validated = $validator->validate($original, $pluginType);
 
         // Validate selected citation stylesheet
-        if ($entry[WizardUtils::LIST_TYPE] == WizardUtils::PUBLICATION_LIST_TYPE) {
+        if ($pluginType == WizardUtils::PUBLICATION_LIST_TYPE) {
             $stylesheetMode = WizardUtils::getXMLFieldValue($validated, "settings.layout.stylesheet");
             if ($stylesheetMode == "default") {
                 // Validate, if stylesheet mode is default
                 $legacyStylesheetId = WizardUtils::getXMLFieldValue($original, "settings.bib_stylesheet");
-                $legacyStylesheet = $legacyStylesheetId ? $this->getStylesheet($legacyStylesheetId, $entry['cruser_id']) : [];
+                $legacyStylesheet = $legacyStylesheetId ? $this->getStylesheet($legacyStylesheetId) : [];
                 $validated = $validator->validateStylesheet($validated, $legacyStylesheetId, $legacyStylesheet);
             }
         }
@@ -169,19 +217,20 @@ class FlexformConfigValidationWizard implements UpgradeWizardInterface, Repeatab
         }
     }
 
-    protected function getStylesheet(string $id, string $cruserId): array
+    protected function getStylesheet(string $id): array
     {
         $connectionPool = GeneralUtility::makeInstance(ConnectionPool::class);
         $queryBuilder = $connectionPool->getQueryBuilderForTable(self::STYLESHEET_TABLE);
+        // Note: tt_content no longer stores the creating backend user (cruser_id was
+        // removed in TYPO3 v12), so the legacy stylesheet can only be matched by its id.
         $queryBuilder
             ->select('uid', 'pid', 'cruser_id', 'id')
             ->from(self::STYLESHEET_TABLE)
             ->where(
-                $queryBuilder->expr()->eq('id', $queryBuilder->createNamedParameter($id)),
-                $queryBuilder->expr()->eq('cruser_id', $queryBuilder->createNamedParameter($cruserId, \PDO::PARAM_INT))
+                $queryBuilder->expr()->eq('id', $queryBuilder->createNamedParameter($id))
             )
             ->orderBy('uid');
-        $result = $queryBuilder->execute()->fetchAll();
+        $result = $queryBuilder->executeQuery()->fetchAllAssociative();
 
         if ($result) {
             return $result[0];
