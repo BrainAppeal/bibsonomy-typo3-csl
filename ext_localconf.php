@@ -16,7 +16,8 @@ ExtensionUtility::configurePlugin(
         DocumentController::class => 'show, download'
     ],
     // non-cacheable actions
-    []
+    [],
+    ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
 );
 
 ExtensionUtility::configurePlugin(
@@ -26,7 +27,8 @@ ExtensionUtility::configurePlugin(
         TagController::class => 'list'
     ],
     // non-cacheable actions
-    []
+    [],
+    ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
 );
 
 $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['ext/install']['update']['extBibsonomyCsl_flexformConfigValidationWizard']
