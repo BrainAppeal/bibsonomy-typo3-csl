@@ -213,7 +213,7 @@ class FlexformConfigValidationWizard implements UpgradeWizardInterface, Repeatab
         if ($validated) {
             $queryBuilder = $connectionPool->getQueryBuilderForTable(self::TT_CONTENT);
             $queryBuilder->update(self::TT_CONTENT)
-                ->set(self::FLEXFORM_COL, $validated->asXML())->where($queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($entry['uid'], \PDO::PARAM_INT)))->executeStatement();
+                ->set(self::FLEXFORM_COL, $validated->asXML())->where($queryBuilder->expr()->eq('uid', $queryBuilder->createNamedParameter($entry['uid'], Connection::PARAM_INT)))->executeStatement();
         }
     }
 
