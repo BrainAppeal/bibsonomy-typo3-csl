@@ -1,7 +1,16 @@
 BibSonomy/PUMA CSL
 =============
 
-[![TYPO3 10](https://img.shields.io/badge/TYPO3-10-orange.svg)](https://get.typo3.org/version/10)
+> [!IMPORTANT]
+> **This is a fork** of the official extension repository
+> [bitbucket.org/bibsonomy/bibsonomy-typo3-csl](https://bitbucket.org/bibsonomy/bibsonomy-typo3-csl/)
+> (branch `develop-v13`), maintained at
+> [github.com/BrainAppeal/bibsonomy-typo3-csl](https://github.com/BrainAppeal/bibsonomy-typo3-csl).
+> It contains bugfixes for TYPO3 v13.4 — most notably a completed migration of the
+> plugins from the deprecated `list_type` registration to `CType` (including a
+> matching upgrade wizard) and working FlexForm plugin settings.
+
+[![TYPO3 13](https://img.shields.io/badge/TYPO3-13-orange.svg)](https://get.typo3.org/version/13)
 [![Latest Stable Version](http://poser.pugx.org/academicpuma/ext-bibsonomy-csl/v)](https://extensions.typo3.org/extension/ext_bibsonomy_csl) 
 [![Latest Unstable Version](http://poser.pugx.org/academicpuma/ext-bibsonomy-csl/v/unstable)](https://bitbucket.org/bibsonomy/bibsonomy-typo3-csl/)
 [![Total Downloads](http://poser.pugx.org/academicpuma/ext-bibsonomy-csl/downloads)](https://packagist.org/packages/academicpuma/ext-bibsonomy-csl)
