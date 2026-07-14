@@ -49,7 +49,7 @@ class TagController extends ApiActionController
     /**
      * action list
      *
-     * @return string
+     * @return ResponseInterface
      */
     public function listAction(): ResponseInterface
     {
@@ -57,7 +57,7 @@ class TagController extends ApiActionController
         $this->makeAccessor();
 
         // get tags
-        $tags = $this->getTags($this->settings['tags']);
+        $tags = $this->getTags($this->settings);
 
         // filter & sort tags
         $this->filterByBlacklist($tags, $this->settings['tags']);
@@ -83,11 +83,11 @@ class TagController extends ApiActionController
     {
         // create REST client
         $client = ApiUtils::getRestClient($this->accessor, $settings);
-
-        $grouping = $settings['sourceType'];
-        $groupingName = $settings['sourceId'];
-        $relatedTags = $settings['related'] ? explode(" ", trim($settings['related'])) : [];
-        $limit = intval($settings['maxcount']);
+        $tagSettings = $this->settings['tags'];
+        $grouping = $tagSettings['sourceType'];
+        $groupingName = $tagSettings['sourceId'];
+        $relatedTags = $tagSettings['related'] ? explode(" ", trim($tagSettings['related'])) : [];
+        $limit = (int)($tagSettings['maxcount'] ?? 20);
 
         if (count($relatedTags) > 0) {
             try {
@@ -101,14 +101,14 @@ class TagController extends ApiActionController
                     $limit
                 );
                 $result = $client->model()->toArray();
-            } catch (BadResponseException | GuzzleException | Exception $e) {
+            } catch (BadResponseException|GuzzleException|Exception $e) {
                 return new Tags();
             }
         } else {
             try {
                 $client->getTags($grouping, $groupingName, '', TagOrder::FREQUENCY, 0, $limit);
                 $result = $client->model()->toArray();
-            } catch (BadResponseException | GuzzleException | Exception $e) {
+            } catch (BadResponseException|GuzzleException|Exception $e) {
                 return new Tags();
             }
         }
@@ -116,7 +116,7 @@ class TagController extends ApiActionController
         return new Tags($result);
     }
 
-    private function filterByBlacklist(Tags &$tags, array $settings): void
+    private function filterByBlacklist(Tags $tags, array $settings): void
     {
         $blacklistTags = $settings['blacklist'] ? explode(" ", trim($settings['blacklist'])) : [];
 
