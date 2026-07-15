@@ -7,13 +7,13 @@ namespace AcademicPuma\ExtBibsonomyCsl\Update;
 use AcademicPuma\ExtBibsonomyCsl\Utils\WizardUtils;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Database\Query\QueryBuilder;
 use TYPO3\CMS\Core\Database\Query\Restriction\DeletedRestriction;
 use TYPO3\CMS\Core\Registry;
 use TYPO3\CMS\Core\Resource\ResourceStorage;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Install\Attribute\UpgradeWizard;
 use TYPO3\CMS\Install\Updates\DatabaseUpdatedPrerequisite;
-use TYPO3\CMS\Install\Updates\ReferenceIndexUpdatedPrerequisite;
 use TYPO3\CMS\Install\Updates\RepeatableInterface;
 use TYPO3\CMS\Install\Updates\UpgradeWizardInterface;
 
@@ -107,44 +107,19 @@ class FlexformConfigValidationWizard implements UpgradeWizardInterface, Repeatab
         }
 
         try {
-            $connectionPool = GeneralUtility::makeInstance(ConnectionPool::class);
-
             $limit = 5000;
             $offset = 0;
 
             do {
                 // A fresh query builder per iteration – reusing the same builder would
                 // append the from()/where() parts on every loop pass.
-                $queryBuilder = $connectionPool->getQueryBuilderForTable(self::TT_CONTENT);
-                $queryBuilder->getRestrictions()
-                    ->removeAll()
-                    ->add(GeneralUtility::makeInstance(DeletedRestriction::class));
-
-                $pluginTypes = [WizardUtils::PUBLICATION_LIST_TYPE, WizardUtils::TAG_CLOUD_TYPE];
-                $queryBuilder
+                $records = $this->createMatchingQueryBuilder()
                     ->select('uid', 'pid', self::CTYPE_COL, WizardUtils::LIST_TYPE, self::FLEXFORM_COL)
-                    ->from(self::TT_CONTENT)
-                    ->where(
-                        $queryBuilder->expr()->or(
-                            // Records already migrated to a dedicated CType.
-                            $queryBuilder->expr()->in(
-                                self::CTYPE_COL,
-                                $queryBuilder->createNamedParameter($pluginTypes, Connection::PARAM_STR_ARRAY)
-                            ),
-                            // Legacy records still using the "list" CType + list_type subtype.
-                            $queryBuilder->expr()->and(
-                                $queryBuilder->expr()->eq(self::CTYPE_COL, $queryBuilder->createNamedParameter('list')),
-                                $queryBuilder->expr()->in(
-                                    WizardUtils::LIST_TYPE,
-                                    $queryBuilder->createNamedParameter($pluginTypes, Connection::PARAM_STR_ARRAY)
-                                )
-                            )
-                        )
-                    )
                     ->orderBy('uid')
                     ->setMaxResults($limit)
-                    ->setFirstResult($offset);
-                $records = $queryBuilder->executeQuery()->fetchAllAssociative();
+                    ->setFirstResult($offset)
+                    ->executeQuery()
+                    ->fetchAllAssociative();
                 foreach ($records as $record) {
                     $this->validateEntry($record);
                 }
@@ -156,6 +131,46 @@ class FlexformConfigValidationWizard implements UpgradeWizardInterface, Repeatab
             return false;
         }
         return true;
+    }
+
+    /**
+     * Builds a query builder that matches every PUMA/BibSonomy plugin instance
+     * in tt_content – both records already migrated to a dedicated CType and
+     * legacy "list" records still carrying the plugin signature in list_type.
+     *
+     * Shared by executeUpdate() (adds select/order/limit) and updateNecessary()
+     * (adds a count) so both use the exact same match criteria.
+     */
+    protected function createMatchingQueryBuilder(): QueryBuilder
+    {
+        $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)
+            ->getQueryBuilderForTable(self::TT_CONTENT);
+        $queryBuilder->getRestrictions()
+            ->removeAll()
+            ->add(GeneralUtility::makeInstance(DeletedRestriction::class));
+
+        $pluginTypes = [WizardUtils::PUBLICATION_LIST_TYPE, WizardUtils::TAG_CLOUD_TYPE];
+        $queryBuilder
+            ->from(self::TT_CONTENT)
+            ->where(
+                $queryBuilder->expr()->or(
+                    // Records already migrated to a dedicated CType.
+                    $queryBuilder->expr()->in(
+                        self::CTYPE_COL,
+                        $queryBuilder->createNamedParameter($pluginTypes, Connection::PARAM_STR_ARRAY)
+                    ),
+                    // Legacy records still using the "list" CType + list_type subtype.
+                    $queryBuilder->expr()->and(
+                        $queryBuilder->expr()->eq(self::CTYPE_COL, $queryBuilder->createNamedParameter('list')),
+                        $queryBuilder->expr()->in(
+                            WizardUtils::LIST_TYPE,
+                            $queryBuilder->createNamedParameter($pluginTypes, Connection::PARAM_STR_ARRAY)
+                        )
+                    )
+                )
+            );
+
+        return $queryBuilder;
     }
 
     /**
@@ -203,8 +218,11 @@ class FlexformConfigValidationWizard implements UpgradeWizardInterface, Repeatab
         if ($pluginType == WizardUtils::PUBLICATION_LIST_TYPE) {
             $stylesheetMode = WizardUtils::getXMLFieldValue($validated, "settings.layout.stylesheet");
             if ($stylesheetMode == "default") {
-                // Validate, if stylesheet mode is default
-                $legacyStylesheetId = WizardUtils::getXMLFieldValue($original, "settings.bib_stylesheet");
+                // Validate, if stylesheet mode is default.
+                // getXMLFieldValue() returns the <value> node as a SimpleXMLElement;
+                // cast it to string for the id-based lookups below.
+                $legacyStylesheetValue = WizardUtils::getXMLFieldValue($original, "settings.bib_stylesheet");
+                $legacyStylesheetId = $legacyStylesheetValue !== null ? (string)$legacyStylesheetValue : null;
                 $legacyStylesheet = $legacyStylesheetId ? $this->getStylesheet($legacyStylesheetId) : [];
                 $validated = $validator->validateStylesheet($validated, $legacyStylesheetId, $legacyStylesheet);
             }
@@ -249,7 +267,15 @@ class FlexformConfigValidationWizard implements UpgradeWizardInterface, Repeatab
      */
     public function updateNecessary(): bool
     {
-        return true;
+        try {
+            return (int)$this->createMatchingQueryBuilder()
+                ->count('uid')
+                ->executeQuery()
+                ->fetchOne() > 0;
+        } catch (\Exception $e) {
+            // On query errors (e.g. a missing column) don't block the upgrade run.
+            return false;
+        }
     }
 
     /**
@@ -265,8 +291,6 @@ class FlexformConfigValidationWizard implements UpgradeWizardInterface, Repeatab
         return [
             // Ensures that the database table fields are up-to-date.
             DatabaseUpdatedPrerequisite::class,
-            // The reference index needs to be up-to-date.
-            ReferenceIndexUpdatedPrerequisite::class,
         ];
     }
 }
