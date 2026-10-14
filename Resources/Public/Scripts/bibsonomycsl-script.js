@@ -9,7 +9,10 @@ window.addEventListener("DOMContentLoaded", function () {
             e.preventDefault();
             toggleSnippet(target);
         } else if (action === 'reset-filter') {
-            e.preventDefault();
+            // Group anchors (href="#posts_...") reset the filter too, but must still jump to their group
+            if (target.getAttribute('href') === '#') {
+                e.preventDefault();
+            }
             resetFilterPosts();
         }
     });
@@ -65,7 +68,11 @@ function filterPosts() {
 }
 
 function resetFilterPosts() {
-    document.querySelector('#bibsonomyInlineFilter').value = '';
+    // The inline filter is optional (layout.inlineFilter), the group anchors are not
+    let input = document.querySelector('#bibsonomyInlineFilter');
+    if (input) {
+        input.value = '';
+    }
 
     // Show all headers
     document.querySelectorAll('.bibsonomy-group-header').forEach(function(header) {
